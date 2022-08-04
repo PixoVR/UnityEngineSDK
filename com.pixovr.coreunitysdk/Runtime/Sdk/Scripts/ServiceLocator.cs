@@ -1,3 +1,4 @@
+using PicoVR.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -79,9 +80,6 @@ namespace PixoVR.Core.Services.Locator
 
             services.Remove(key);
         }
-    }
-    public interface IService
-    {
     }
 }
 
