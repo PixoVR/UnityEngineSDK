@@ -1,0 +1,33 @@
+{
+  "name": "com.pixovr.loginunitysdk",
+  "version": "1.0.0",
+  "displayName": "Login Unity SDK",
+  "description": "Unity Plugin for the implementation of the Login screen.",
+  "unity": "2020.3",
+  "unityRelease": "36f1",
+  "documentationUrl": "https://example.com/",
+  "changelogUrl": "https://example.com/changelog.html",
+  "licensesUrl": "https://example.com/licensing.html",
+  "keywords": [
+    "PixoVR",
+    "Login",
+    "SDK"
+  ],
+  "author": {
+    "name": "PixoVR",
+    "email": "help@pixovr.com",
+    "url": "https://www.pixovr.com"
+  },
+  "repository": {
+    "url": "https://github.com/PixoVR/com.pixovr.apexunitysdk.git",
+    "type": "git"
+  },
+  "type": "library",
+  "samples": [
+    {
+      "displayName": "Login Screen",
+      "description": "A Demo showing the flow of using the Login Screen SDK.",
+      "path": "Samples"
+    }
+  ]
+}
