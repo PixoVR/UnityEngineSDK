@@ -356,6 +356,9 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@3.0.2\Runtime\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="TinCan">
+      <HintPath>Packages\com.pixovr.apexunitysdk-main\Lib\Runtime\TinCan.dll</HintPath>
+    </Reference>
     <Reference Include="unityplastic">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@1.17.1\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
     </Reference>
@@ -895,6 +898,18 @@
     <ProjectReference Include="Assembly-CSharp.csproj">
       <Project>{951811BD-AC6D-3EF2-93AC-3996776A4E3B}</Project>
       <Name>Assembly-CSharp</Name>
+    </ProjectReference>
+    <ProjectReference Include="PixoVR.CoreUnitySDK.csproj">
+      <Project>{62D9DE97-E7F1-93CC-55D5-125058B87376}</Project>
+      <Name>PixoVR.CoreUnitySDK</Name>
+    </ProjectReference>
+    <ProjectReference Include="PixoVR.ApexUnitySDK.csproj">
+      <Project>{562956F1-37EC-3EC9-F76F-48627ED490D8}</Project>
+      <Name>PixoVR.ApexUnitySDK</Name>
+    </ProjectReference>
+    <ProjectReference Include="PixoVR.LoginUnitySDK.csproj">
+      <Project>{E51DD2C4-98EC-F7F5-74D3-C85DEB1CD0FF}</Project>
+      <Name>PixoVR.LoginUnitySDK</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

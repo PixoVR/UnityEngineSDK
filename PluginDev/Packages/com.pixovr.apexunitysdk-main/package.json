@@ -1,0 +1,33 @@
+{
+  "name": "com.pixovr.apexunitysdk",
+  "version": "1.0.5",
+  "displayName": "Apex Unity SDK",
+  "description": "Unity Plugin for the implementation of the Apex API.",
+  "unity": "2020.1",
+  "unityRelease": "0b5",
+  "documentationUrl": "https://example.com/",
+  "changelogUrl": "https://example.com/changelog.html",
+  "licensesUrl": "https://example.com/licensing.html",
+  "keywords": [
+    "PixoVR",
+    "Apex",
+    "SDK"
+  ],
+  "author": {
+    "name": "PixoVR",
+    "email": "help@pixovr.com",
+    "url": "https://www.pixovr.com"
+  },
+  "repository": {
+    "url": "https://github.com/PixoVR/com.pixovr.apexunitysdk.git",
+    "type": "git"
+  },
+  "type": "library",
+  "samples": [
+    {
+      "displayName": "Apex Demo",
+      "description": "A Demo showing the flow of using the Apex Unity SDK.",
+      "path": "Samples~/DemoApexReporter"
+    }
+  ]
+}
