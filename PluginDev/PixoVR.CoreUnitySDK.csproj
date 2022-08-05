@@ -57,8 +57,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Core Unity Sdk\Runtime\Sdk\Scripts\Bootstrapper.cs" />
-    <Compile Include="Assets\Core Unity Sdk\Runtime\Sdk\Scripts\ServiceLocator.cs" />
     <Compile Include="Assets\Core Unity Sdk\Runtime\Sdk\Scripts\Interfaces\IService.cs" />
+    <Compile Include="Assets\Core Unity Sdk\Runtime\Sdk\Scripts\ServiceLocator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Core Unity Sdk\Runtime\PixoVR.CoreUnitySDK.Runtime.asmdef" />
