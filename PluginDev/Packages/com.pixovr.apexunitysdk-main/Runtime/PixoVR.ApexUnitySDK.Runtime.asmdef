@@ -1,0 +1,16 @@
+{
+    "name": "PixoVR.ApexUnitySDK",
+    "rootNamespace": "PixoVR.Apex",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [
+		"TinCan.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

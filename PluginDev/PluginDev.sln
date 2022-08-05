@@ -1,0 +1,44 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PixoVR.ApexUnitySDK", "PixoVR.ApexUnitySDK.csproj", "{562956F1-37EC-3EC9-F76F-48627ED490D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{951811BD-AC6D-3EF2-93AC-3996776A4E3B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PixoVR.LoginUnitySDK", "PixoVR.LoginUnitySDK.csproj", "{E51DD2C4-98EC-F7F5-74D3-C85DEB1CD0FF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PixoVR.CoreUnitySDK", "PixoVR.CoreUnitySDK.csproj", "{62D9DE97-E7F1-93CC-55D5-125058B87376}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{0C03B2B0-F8AB-FD9B-6A53-022E300E6D9A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{562956F1-37EC-3EC9-F76F-48627ED490D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{562956F1-37EC-3EC9-F76F-48627ED490D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{562956F1-37EC-3EC9-F76F-48627ED490D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{562956F1-37EC-3EC9-F76F-48627ED490D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{951811BD-AC6D-3EF2-93AC-3996776A4E3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{951811BD-AC6D-3EF2-93AC-3996776A4E3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{951811BD-AC6D-3EF2-93AC-3996776A4E3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{951811BD-AC6D-3EF2-93AC-3996776A4E3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E51DD2C4-98EC-F7F5-74D3-C85DEB1CD0FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E51DD2C4-98EC-F7F5-74D3-C85DEB1CD0FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E51DD2C4-98EC-F7F5-74D3-C85DEB1CD0FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E51DD2C4-98EC-F7F5-74D3-C85DEB1CD0FF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{62D9DE97-E7F1-93CC-55D5-125058B87376}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62D9DE97-E7F1-93CC-55D5-125058B87376}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62D9DE97-E7F1-93CC-55D5-125058B87376}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62D9DE97-E7F1-93CC-55D5-125058B87376}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C03B2B0-F8AB-FD9B-6A53-022E300E6D9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C03B2B0-F8AB-FD9B-6A53-022E300E6D9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C03B2B0-F8AB-FD9B-6A53-022E300E6D9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C03B2B0-F8AB-FD9B-6A53-022E300E6D9A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
