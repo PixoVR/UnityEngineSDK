@@ -14,7 +14,7 @@ namespace PicoVR.Event
     public class StepItem
     {
         [SerializeField] private string stepID;
-        [SerializeField] private List<FunctionStep> functionSteps;
+        [SerializeField] private List<FunctionStep> functionsSteps;
         [SerializeField] private string voiceOverIDForWrongAction;
     }
     
