@@ -4,18 +4,27 @@ using UnityEngine;
 
 namespace PicoVR.Event
 {
-    public class Event : MonoBehaviour
+    [System.Serializable]
+    public class Event
     {
-        // Start is called before the first frame update
-        void Start()
+        public enum Effect
         {
-        
+            GrableObject,
+            GiveItemToPlayer,
+            RemoveItemFromPlayerEquipment,
+            GiveExperiencePoints,
+            StartDialog,
+            EndDialog,
+            SpawnObject,
+            TeleportPlayer,
+            GiveQuest,
+            RemoveQuest,
+            IncrementActualStatusOfQuest,
+            EnableOrDisableAnotherEvent
         }
-
-        // Update is called once per frame
-        void Update()
-        {
         
-        }
+        public string    eventName;
+        public bool finished;         //is event finished?
+        public bool isPlaying;        //is event playing?
     }
 }
