@@ -77,6 +77,7 @@
     <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Scripts\Movement\Teleporter.cs" />
     <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Scripts\Editor\GrabbableEditor.cs" />
     <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Scripts\Editor\HandPoseAreaEditor.cs" />
+    <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\Widget\Scripts\VariantDialog.cs" />
     <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Scripts\Demo\Demo Scene\CubeBreak.cs" />
     <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Scripts\Demo\Demo Scene\ToggleAutoMoveFlying.cs" />
     <Compile Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Scripts\Templates\GrabbableEventDebugger.cs" />
@@ -196,7 +197,7 @@
     <None Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Documents\CHANGELOG.txt" />
     <None Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Documents\CREDITS.txt" />
     <None Include="Assets\VrInput Unity Sdk\RunTime\SDK\AutoHand\Examples\Shaders\Outline.shader" />
-    <None Include="Assets\VrInput Unity Sdk\RunTime\PixoVR.CoreUnitySDK.Runtime.asmdef" />
+    <None Include="Assets\VrInput Unity Sdk\RunTime\PixoVR.VrinputUnitySDK.Runtime.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
