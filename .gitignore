@@ -66,6 +66,9 @@ ExportedObj/
 PluginDev/ExportedObj/
 PluginDev/.consulo/
 PluginDev/*.csproj
+/PluginDev/*.csproj
+/*/*.csproj
+*/*.csproj
 PluginDev/*.unityproj
 PluginDev/*.sln
 PluginDev/*.suo
