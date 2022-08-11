@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PicoVR.Core
+namespace PixoVR.Core
 {
     public interface IService
     {

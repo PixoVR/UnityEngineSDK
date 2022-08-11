@@ -47,14 +47,18 @@ namespace Outline_Pass
             };
 
             RenderTargetIdentifier cameraTargetID = new RenderTargetIdentifier(BuiltinRenderTextureType.CameraTarget);
-#if UNITY_2020_OR_NEWER
+/*
+ * #if UNITY_2020_OR_NEWER
             //m_OutlinePass.cameraDepth = renderer.cameraDepthTarget == cameraTargetID ? renderer.cameraColorTarget : renderer.cameraDepthTarget;
 #else
             m_OutlinePass.cameraDepth = renderer.cameraDepthTarget == cameraTargetID ? renderer.cameraColorTarget : renderer.cameraDepthTarget;
 #endif
+*/
+            m_OutlinePass.cameraDepth = renderer.cameraColorTarget;
             m_OutlinePass.cameraColorTarget = renderer.cameraColorTarget;
 
             renderer.EnqueuePass(m_OutlinePass);
+
         }
         private void CreateMaterials(OutlinePass.OutlineMaterials materials)
         {
