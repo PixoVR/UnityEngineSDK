@@ -1,0 +1,26 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "86998e62-e41e-30b5-6bfc-4d399b7dba28": {
+      "ProjectGuid": "86998e62-e41e-30b5-6bfc-4d399b7dba28",
+      "DisplayName": "Unity.XR.PicoXR",
+      "ColorIndex": 0
+    },
+    "99911292-b8e6-d224-16e4-3fc0fd74513c": {
+      "ProjectGuid": "99911292-b8e6-d224-16e4-3fc0fd74513c",
+      "DisplayName": "PixoVR.Vrinput.UnitySDK",
+      "ColorIndex": 1
+    },
+    "1280a315-9881-4a9a-eb82-730cd5221fe8": {
+      "ProjectGuid": "1280a315-9881-4a9a-eb82-730cd5221fe8",
+      "DisplayName": "FishNet.Example",
+      "ColorIndex": 2
+    },
+    "c2db86c5-7870-2daf-b651-084158ba31a2": {
+      "ProjectGuid": "c2db86c5-7870-2daf-b651-084158ba31a2",
+      "DisplayName": "FishNet.Runtime",
+      "ColorIndex": 3
+    }
+  },
+  "NextColorIndex": 4
+}
