@@ -6869,6 +6869,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9413d460e98076241a1f46c91201217d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 2
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   ignoreMe: 0
   fingers:
   - {fileID: 1680164199726272498}
@@ -7020,6 +7023,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9413d460e98076241a1f46c91201217d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   ignoreMe: 0
   fingers:
   - {fileID: 1680164200507896958}
@@ -7171,6 +7177,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9413d460e98076241a1f46c91201217d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   ignoreMe: 0
   fingers:
   - {fileID: 1680164200974975361}
@@ -7322,6 +7331,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9413d460e98076241a1f46c91201217d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   ignoreMe: 0
   fingers:
   - {fileID: 1680164199501165411}
@@ -7697,6 +7709,22 @@ PrefabInstance:
       propertyPath: followRotation
       value: 
       objectReference: {fileID: 7942002210253447911, guid: a5226a72c9553294abfe172a458b5805, type: 3}
+    - target: {fileID: 8971166321188397740, guid: 56ead9dc16628174989544076e2522d7, type: 3}
+      propertyPath: <IsNested>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8971166321188397740, guid: 56ead9dc16628174989544076e2522d7, type: 3}
+      propertyPath: <PrefabId>k__BackingField
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8971166321188397740, guid: 56ead9dc16628174989544076e2522d7, type: 3}
+      propertyPath: <AssetPathHash>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8971166321188397740, guid: 56ead9dc16628174989544076e2522d7, type: 3}
+      propertyPath: <ComponentIndex>k__BackingField
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 9100094654249455996, guid: 56ead9dc16628174989544076e2522d7, type: 3}
       propertyPath: MaxDistance
       value: 25
@@ -8095,6 +8123,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 477562666818879018}
     m_Modifications:
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <IsNested>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <PrefabId>k__BackingField
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <AssetPathHash>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <ComponentIndex>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 165222653978168724, guid: 386242486c5972145be957989b61c7df, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -8787,6 +8831,18 @@ PrefabInstance:
       propertyPath: followRotation
       value: 
       objectReference: {fileID: 7942002210360757120, guid: a5226a72c9553294abfe172a458b5805, type: 3}
+    - target: {fileID: 8971166321188397740, guid: 393566584cd7aae4e92c16be3dd85bae, type: 3}
+      propertyPath: <IsNested>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8971166321188397740, guid: 393566584cd7aae4e92c16be3dd85bae, type: 3}
+      propertyPath: <PrefabId>k__BackingField
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8971166321188397740, guid: 393566584cd7aae4e92c16be3dd85bae, type: 3}
+      propertyPath: <ComponentIndex>k__BackingField
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 9100094654249455996, guid: 393566584cd7aae4e92c16be3dd85bae, type: 3}
       propertyPath: MaxDistance
       value: 25
@@ -8972,6 +9028,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 477562666818879018}
     m_Modifications:
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <IsNested>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <PrefabId>k__BackingField
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <AssetPathHash>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2031308978052996520, guid: 386242486c5972145be957989b61c7df, type: 3}
+      propertyPath: <ComponentIndex>k__BackingField
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 165222653978168724, guid: 386242486c5972145be957989b61c7df, type: 3}
       propertyPath: m_Layer
       value: 0
