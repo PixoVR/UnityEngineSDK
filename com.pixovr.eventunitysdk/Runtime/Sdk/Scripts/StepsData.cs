@@ -11,8 +11,10 @@ namespace PicoVR.Event
 
         public StepItem GetStepItem(string stepID)
         {
-            for (int i = 0; i < listOfSteps.Count; i++) {
-                if (listOfSteps[i].GetStepID() == stepID) {
+            for (int i = 0; i < listOfSteps.Count; i++)
+            {
+                if (listOfSteps[i].GetStepID() == stepID)
+                {
                     return listOfSteps[i];
                 }
             }
@@ -22,16 +24,50 @@ namespace PicoVR.Event
 
         public StepItem GetNextStep(string currentStepID)
         {
-            for (int i = 0; i < listOfSteps.Count-1; i++) {
-                if (listOfSteps[i].GetStepID() == currentStepID) {
+            for (int i = 0; i < listOfSteps.Count - 1; i++)
+            {
+                if (listOfSteps[i].GetStepID() == currentStepID)
+                {
                     return listOfSteps[i + 1];
                 }
             }
 
             return null;
         }
+
+        public StepDataInformation GetStepInformation(string stepID)
+        {
+            StepDataInformation stepDataInformation;
+            StepItem stepItem = GetStepItem(stepID);
+            stepDataInformation.StepID = stepItem.GetStepID();
+            stepDataInformation.FunctionsSteps = stepItem.GetListOfFunctionStructs();
+            stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
+
+            return stepDataInformation;
+        }
     }
-    
+
+    public struct StepDataInformation
+    {
+        public string StepID;
+        public List<FunctionStruct> FunctionsSteps;
+        public string VoiceOverIDWrongAction;
+    }
+
+    public struct FunctionStruct
+    {
+        public Function Function;
+        public bool IsSoloMode;
+        public List<string> ItemsForActivate;
+        public List<string> ItemsForDeactivate;
+        public string VoiceOverId;
+        public List<int> PercentForSetParamsOnObject;
+        // public string Title;
+        // public string Description;
+        // public List<string> AnswerVariants;
+        public string NextStepOnFinish;
+    }
+
     [System.Serializable]
     public class StepItem
     {
@@ -56,70 +92,90 @@ namespace PicoVR.Event
 
         public FunctionStep GetNextFunctionStep(int currentStepIndex)
         {
-            if ((currentStepIndex+1) == functionsSteps.Count || currentStepIndex<0)
+            if ((currentStepIndex + 1) == functionsSteps.Count || currentStepIndex < 0)
             {
                 return null;
             }
             else
             {
-                return functionsSteps[currentStepIndex+1];
+                return functionsSteps[currentStepIndex + 1];
             }
         }
+
+        public List<FunctionStruct> GetListOfFunctionStructs()
+        {
+            List<FunctionStruct> listOfFunctionStructs = new List<FunctionStruct>();
+            for (int i = 0; i < functionsSteps.Count; i++)
+            {
+                listOfFunctionStructs.Add(functionsSteps[i].GetFunctionInformation());
+            }
+
+            return listOfFunctionStructs;
+        }
     }
-    
+
     [System.Serializable]
     public class FunctionStep
     {
         [SerializeField] private Function function;
-        [SerializeField] public bool soloMode = true;
-        // private bool IsQuiz => function != Function.Quiz ? true : false;
-        
-        
+        [SerializeField] private bool soloMode = true;
+
         [SerializeField] private List<string> itemsForActivate; //view, take, highlight, activate
-        // [DrawIf("IsQuiz",false)]
+
         [SerializeField] private List<string> itemsForDeactivate; //turn off, close, put in place, turn off highlight
-        // [DrawIf("IsQuiz",true)]
+
+        [SerializeField] private List<int> percentForSetParamsOnObject;
+
         [SerializeField] private string voiceOver;
-        
-        [DrawIf(nameof(function), Function.Quiz)]
-        [SerializeField] private QuizParams quizParams;
 
+        // [DrawIf(nameof(function), Function.Quiz)] [SerializeField]
+        // private QuizParams quizParams;
 
-        [SerializeField] private bool goToNextStepOnFinish;
+        [SerializeField] private string nextStepId;
 
         public int GetFunctionId()
         {
             return (int)function;
         }
-        // [DrawIf(nameof(function), Function.Quiz)]
-        // [SerializeField] private string title;
-        //
-        // [DrawIf(nameof(function), Function.Quiz)]
-        // [SerializeField] private string description;
-        //
-        // [DrawIf(nameof(function), Function.Quiz)]
-        // [SerializeField] private List<string> answerVariants;
+
+
+        public FunctionStruct GetFunctionInformation()
+        {
+            FunctionStruct functionStruct;
+            functionStruct.Function = function;
+            functionStruct.IsSoloMode = soloMode;
+            functionStruct.ItemsForActivate = itemsForActivate;
+            functionStruct.ItemsForDeactivate = itemsForDeactivate;
+            functionStruct.VoiceOverId = voiceOver;
+            functionStruct.PercentForSetParamsOnObject = percentForSetParamsOnObject;
+            // functionStruct.Title = quizParams.title;
+            // functionStruct.Description = quizParams.description;
+            // functionStruct.AnswerVariants = quizParams.answerVariants;
+            functionStruct.NextStepOnFinish = nextStepId;
+            return functionStruct;
+        }
     }
 
-    [System.Serializable]
-    public struct QuizParams
-    {
-        public string title;
-        public string description;
-        public List<string> answerVariants;
-    }
+
+    // [System.Serializable]
+    // public struct QuizParams
+    // {
+    //     public string title;
+    //     public string description;
+    //     public List<string> answerVariants;
+    // }
 
     [System.Serializable]
     public enum Function
     {
-        ActivateObject =0,
+        ActivateObject = 0,
         HighlightObjects,
         PlayVoiceOver,
         OpenTheDoor,
         GrableObject,
         OutlineObjects,
-        ShowTheDialog,
-        Quiz
+        
+        ShowTheDialog
+        // Quiz
     }
 }
-
