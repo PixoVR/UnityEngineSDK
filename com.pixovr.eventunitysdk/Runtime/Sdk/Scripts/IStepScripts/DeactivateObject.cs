@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,12 +5,9 @@ namespace PicoVR.Event
 {
     public class DeactivateObject : IStep
     {
-        public void StartStep(FunctionStruct functionStruct)
+        public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            foreach (var obj in functionStruct.ItemsForDeactivate)
-            {
-                // obj.dictionaryOfItems
-            }
+            throw new System.NotImplementedException();
         }
     }
 }

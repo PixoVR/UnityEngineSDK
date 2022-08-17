@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,9 +7,11 @@ namespace PicoVR.Event
     {
         //call ServiceLocator 
         //call ServiceLocator.AudioManager
-        public void StartStep(FunctionStruct functionStruct)
+        public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
         {
+            Debug.Log("Play VO__");
             // ServiceLocator.AudioManager.PlayVoiceOver(functionStruct.VoiceOverId);
         }
+
     }
 }

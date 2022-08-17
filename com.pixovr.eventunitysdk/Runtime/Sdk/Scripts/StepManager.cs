@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PicoVR.Event
@@ -6,23 +7,26 @@ namespace PicoVR.Event
     public class StepManager : MonoBehaviour
     {
         [SerializeField] private StepsData stepsData;
-        private StepDataInformation stepDataInformation;
+        [SerializeField] private VoiceOverData voiceOverData;
+        private StepItem stepItemData;
         private string currentStepID;
         private string idVoiceOverWrongAction;
+        
 
         private Dictionary<ItemsEnum, GameObject> dictionaryOfItems = new Dictionary<ItemsEnum, GameObject>();
+        
+        private List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
 
-        // [SerializeField] Dictionary<ItemsEnum, GameObject> dictionaryOfItems = new Dictionary<ItemsEnum, GameObject>();
-
-        // EventBetter.YieldListener<RegisterItem>
-
-
+        
         private void OnEnable()
         {
             dictionaryOfItems.Clear();
-            stepDataInformation = stepsData.GetStepInformation();
-            currentStepID = stepDataInformation.StepID;
-            idVoiceOverWrongAction = stepDataInformation.VoiceOverIDWrongAction;
+            EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.GameObject));
+            EventBetter.Listen(this, (ClickItemEvent msg) => RegisterClickOnItems(msg.item));
+
+            stepItemData = stepsData.GetStepItem();
+            currentStepID = stepItemData.stepID;
+            idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
         }
 
         private void Start()
@@ -37,20 +41,49 @@ namespace PicoVR.Event
 
         private void StartScenario()
         {
-            currentStepID = stepDataInformation.StepID;
-            idVoiceOverWrongAction = stepDataInformation.VoiceOverIDWrongAction;
+            currentStepID = stepItemData.stepID;
+            idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
             // stepDataInformation.FunctionStep ;
             
         }
 
-        private void StartFunction(FunctionStruct functionStruct)
+        private void StartFunction(StepItem stepItem)
         {
-
+            switch (stepItem.functionStep.function)
+            {
+                case Function.PlayVoiceOver:
+                    PlayStep(new PlayVoiceOver(), stepItem);
+                    break;
+                case Function.ActivateObject:
+                    // ActivateObjects(new ActivateObject(), stepFunction);
+                    break;
+                case Function.HighlightObjects:
+                    // ActivateObjects(new HighlightObject(), stepFunction);
+                    break;
+                default:
+                    Debug.Log("");
+                    break;
+            }
         }
+
+        public void PlayStep(IStep step, StepItem stepFunction)
+        {
+            step.StartStep(stepFunction);
+        }
+
+        
+
 
         public void RegisterItems(ItemsEnum item, GameObject gameObject)
         {
+            Debug.Log("Registered item : " + item.ToString() );
             dictionaryOfItems.Add(item, gameObject);
+        }
+
+        public void RegisterClickOnItems(ItemsEnum item)
+        {
+            Debug.Log("RegisterClickOnItems  item : " + item.ToString() );
+            listOfTrigeredItems.Add(item);
         }
 
         public Dictionary<ItemsEnum, GameObject> ReturnItemsDictionary(ItemsEnum item, GameObject gameObject)
@@ -67,7 +100,7 @@ namespace PicoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        Item01,
+        Item01 = 0,
         Item02,
         Item03,
         Item04,

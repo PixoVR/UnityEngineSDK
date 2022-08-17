@@ -9,7 +9,6 @@ namespace PicoVR.Event
     {
         public List<StepItem> listOfSteps;
         
-
         public StepItem GetStepItem(string stepID = "")
         {
             if (stepID == "")
@@ -28,85 +27,89 @@ namespace PicoVR.Event
             return null;
         }
         
-        public StepItem GetStepItem(int elementId = 0)
-        {
-            if (elementId <= 0)
-            {
-                return null;
-            }
-            
-            return listOfSteps[elementId];
-        }
+        // public StepItem GetStepItem(int elementId = 0)
+        // {
+        //     if (elementId <= 0)
+        //     {
+        //         return null;
+        //     }
+        //     
+        //     return listOfSteps[elementId];
+        // }
         
+      
 
-        public StepDataInformation GetStepInformation(string stepID = "")
-        {
-            StepDataInformation stepDataInformation;
-            StepItem stepItem = GetStepItem(stepID);
-            stepDataInformation.StepID = stepItem.GetStepID();
-            stepDataInformation.FunctionStep = stepItem.GetFunctionStruct();
-            stepDataInformation.NextSteps = stepItem.GetNextSteps();
-            stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
-
-            return stepDataInformation;
-        }
-        
-        public StepDataInformation GetElementStepInformation(int stepElementID = 0)
-        {
-            StepDataInformation stepDataInformation;
-            StepItem stepItem = GetStepItem(stepElementID);
-            stepDataInformation.StepID = stepItem.GetStepID();
-            stepDataInformation.FunctionStep = stepItem.GetFunctionStruct();
-            stepDataInformation.NextSteps = stepItem.GetNextSteps();
-            stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
-
-            return stepDataInformation;
-        }
-        
-        public List<StepDataInformation> GetListStepsInformation()
-        {
-            List<StepDataInformation> stepsListDataInformation = new List<StepDataInformation>();
-            for (int i = 0; i < listOfSteps.Count; i++)
-            {
-                stepsListDataInformation.Add(GetElementStepInformation(i));
-            }
-
-            return stepsListDataInformation;
-        }
+        // public StepDataInformation GetStepInformation(string stepID = "")
+        // {
+        //     StepDataInformation stepDataInformation;
+        //     StepItem stepItem = GetStepItem(stepID);
+        //     stepDataInformation.StepID = stepItem.GetStepID();
+        //     stepDataInformation.FunctionStep = stepItem.GetFunctionStruct();
+        //     stepDataInformation.NextSteps = stepItem.GetNextSteps();
+        //     stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
+        //
+        //     return stepDataInformation;
+        // }
+        //
+        // public StepDataInformation GetElementStepInformation(int stepElementID = 0)
+        // {
+        //     StepDataInformation stepDataInformation;
+        //     StepItem stepItem = GetStepItem(stepElementID);
+        //     stepDataInformation.StepID = stepItem.GetStepID();
+        //     stepDataInformation.FunctionStep = stepItem.GetFunctionStruct();
+        //     stepDataInformation.NextSteps = stepItem.GetNextSteps();
+        //     stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
+        //
+        //     return stepDataInformation;
+        // }
+        //
+        // public List<StepDataInformation> GetListStepsInformation()
+        // {
+        //     List<StepDataInformation> stepsListDataInformation = new List<StepDataInformation>();
+        //     for (int i = 0; i < listOfSteps.Count; i++)
+        //     {
+        //         stepsListDataInformation.Add(GetElementStepInformation(i));
+        //     }
+        //
+        //     return stepsListDataInformation;
+        // }
     }
 
-    public struct StepDataInformation
-    {
-        public string StepID;
-        public FunctionStruct FunctionStep;
-        public string VoiceOverIDWrongAction;
-        public List<string> NextSteps;
-    }
-
-    public struct FunctionStruct
-    {
-        public Function Function;
-        public bool IsSoloMode;
-        public List<ItemsEnum> ItemsForActivate;
-        public List<ItemsEnum> ItemsForDeactivate;
-        public string VoiceOverId;
-        public List<int> PercentForSetParamsOnObject;
-    }
+    // public struct StepDataInformation
+    // {
+    //     public string StepID;
+    //     public FunctionStruct FunctionStep;
+    //     public string VoiceOverIDWrongAction;
+    //     public List<string> NextSteps;
+    // }
+    //
+    // public struct FunctionStruct
+    // {
+    //     public Function Function;
+    //     public bool IsSoloMode;
+    //     public List<ItemsEnum> ItemsForActivate;
+    //     
+    //     // public List<ItemsEnum> ItemsForDeactivate;
+    //     public string VoiceOverId;
+    //     public List<int> PercentForSetParamsOnObject;
+    // }
 
     [System.Serializable]
     public class StepItem
     {
-        [SerializeField] private string stepID;
-        [SerializeField] private FunctionStep functionStep;
-        [SerializeField] private List<string> nextSteps;
-        [SerializeField] private string voiceOverIDWrongAction;
+        [SerializeField] public string stepID;
+        [SerializeField] public float delayBeforeStart;
+        [SerializeField] public float delayBeforeRepeat;
+        [SerializeField] public StepFunction functionStep;
+        [SerializeField] public List<string> nextSteps;
+        [SerializeField] public string voiceOverIDWrongAction;
 
         public string GetStepID()
         {
             return stepID;
         }
 
-        public FunctionStep GetFunctionStep()
+        public StepFunction GetFunctionStep()
         {
             return functionStep;
         }
@@ -121,30 +124,27 @@ namespace PicoVR.Event
             return nextSteps;
         }
 
-        public FunctionStruct GetFunctionStruct()
-        {
-            return functionStep.GetFunctionInformation();
-        }
+        // public FunctionStruct GetFunctionStruct()
+        // {
+        //     return functionStep.GetFunctionInformation();
+        // }
     }
 
     [System.Serializable]
-    public class FunctionStep
+    public class StepFunction
     {
-        [SerializeField] private Function function;
-        [SerializeField] private bool soloMode = true;
+        [SerializeField] public Function function;
+        [SerializeField] public bool soloMode = true;
+        [SerializeField] public List<ItemsEnum> itemsForActivate; //view, take, highlight, activate
+        [SerializeField] public List<int> percentForSetParamsOnObject;
+        [SerializeField] public string voiceOver;
+        [SerializeField] public string nextStepId;
 
-        [SerializeField] private List<ItemsEnum> itemsForActivate; //view, take, highlight, activate
 
-        [SerializeField] private List<ItemsEnum> itemsForDeactivate; //turn off, close, put in place, turn off highlight
-
-        [SerializeField] private List<int> percentForSetParamsOnObject;
-
-        [SerializeField] private string voiceOver;
-
+        // [SerializeField] private List<ItemsEnum> itemsForDeactivate; //turn off, close, put in place, turn off highlight
         // [DrawIf(nameof(function), Function.Quiz)] [SerializeField]
         // private QuizParams quizParams;
 
-        [SerializeField] private string nextStepId;
 
         public int GetFunctionId()
         {
@@ -152,18 +152,18 @@ namespace PicoVR.Event
         }
 
 
-        public FunctionStruct GetFunctionInformation()
-        {
-            FunctionStruct functionStruct;
-            functionStruct.Function = function;
-            functionStruct.IsSoloMode = soloMode;
-            functionStruct.ItemsForActivate = itemsForActivate;
-            functionStruct.ItemsForDeactivate = itemsForDeactivate;
-            functionStruct.VoiceOverId = voiceOver;
-            functionStruct.PercentForSetParamsOnObject = percentForSetParamsOnObject;
-
-            return functionStruct;
-        }
+        // public FunctionStruct GetFunctionInformation()
+        // {
+        //     FunctionStruct functionStruct;
+        //     functionStruct.Function = function;
+        //     functionStruct.IsSoloMode = soloMode;
+        //     functionStruct.ItemsForActivate = itemsForActivate;
+        //     // functionStruct.ItemsForDeactivate = itemsForDeactivate;
+        //     functionStruct.VoiceOverId = voiceOver;
+        //     functionStruct.PercentForSetParamsOnObject = percentForSetParamsOnObject;
+        //
+        //     return functionStruct;
+        // }
     }
 
 
