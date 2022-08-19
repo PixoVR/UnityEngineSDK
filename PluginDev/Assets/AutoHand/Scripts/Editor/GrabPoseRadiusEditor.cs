@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEditor.SceneManagement;
 
 
-#if UNITY_EDITOR
 
 namespace Autohand {
     [CustomEditor(typeof(GrabbablePoseAdvanced))]
@@ -186,5 +185,3 @@ namespace Autohand {
 
     }
 }
-
-#endif
