@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PicoVR.Event
@@ -11,11 +13,11 @@ namespace PicoVR.Event
         private StepItem stepItemData;
         private string currentStepID;
         private string idVoiceOverWrongAction;
-        
 
-        private Dictionary<ItemsEnum, GameObject> dictionaryOfItems = new Dictionary<ItemsEnum, GameObject>();
+
+        private Dictionary<ItemsEnum, GameObject> dictionaryOfItems;// = new Dictionary<ItemsEnum, GameObject>();
         
-        private List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
+        private List<ItemsEnum> listOfTrigeredItems;// = new List<ItemsEnum>();
 
         
         private void OnEnable()
@@ -43,12 +45,39 @@ namespace PicoVR.Event
         {
             currentStepID = stepItemData.stepID;
             idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
-            // stepDataInformation.FunctionStep ;
-            
+            StartFunction(stepsData.GetStepItem());
         }
 
-        private void StartFunction(StepItem stepItem)
+        private void StartFunction(StepItem stepItem = null)
         {
+            List<GameObject> listGameObjects = new List<GameObject>();
+            foreach (var item in stepItem.functionStep.itemsForActivate)
+            {
+                listGameObjects.Add(dictionaryOfItems[item]);
+            }
+
+            if (stepItem.waitForUserAction)
+            {
+                for (int i = 0; i < stepItem.nextSteps.Count ; i++)
+                {
+                    EventBetter.Listen(this, (ItemInformation msg) 
+                        => StartFunction(stepsData.GetStepItem(stepItem.nextSteps[i])));
+                }
+                
+              
+                foreach (var item in stepItem.nextSteps)
+                {
+                    EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.GameObject));
+                    foreach (var VARIABLE in COLLECTION)
+                    {
+                        
+                    }
+                    stepItem.functionStep.itemsForActivate
+                    // EventBetter.Listen(this, (ItemInformation msg) => StartFunction(msg.item));
+                }
+                
+            }
+
             switch (stepItem.functionStep.function)
             {
                 case Function.PlayVoiceOver:
@@ -58,6 +87,7 @@ namespace PicoVR.Event
                     // ActivateObjects(new ActivateObject(), stepFunction);
                     break;
                 case Function.HighlightObjects:
+                    PlayStep(new HighlightObject(), stepItem);
                     // ActivateObjects(new HighlightObject(), stepFunction);
                     break;
                 default:
@@ -66,12 +96,23 @@ namespace PicoVR.Event
             }
         }
 
-        public void PlayStep(IStep step, StepItem stepFunction)
+        public void PlayStep(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            step.StartStep(stepFunction);
+            step.StartStep(stepItem, gameObjects);
+            // StartStep(stepItem, (int)stepItem.delayBeforeStart*1000,gameObjects);
         }
-
         
+        async public void PlayStepAsync(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
+        {
+            // StartStep(stepItem, (int)stepItem.delayBeforeStart*1000,gameObjects);
+            await Task.Delay((int)stepItem.delayBeforeStart*1000);
+            
+            step.StartStep(stepItem, gameObjects);
+
+            await Task.Delay((int)stepItem.delayAfterStart * 1000);
+
+            StartFunction(stepsData.GetStepItem(stepItem.nextSteps[0])); /////
+        }
 
 
         public void RegisterItems(ItemsEnum item, GameObject gameObject)

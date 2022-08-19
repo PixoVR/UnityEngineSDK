@@ -9,8 +9,9 @@ namespace PicoVR.Event
         //call ServiceLocator.AudioManager
         public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            Debug.Log("Play VO__");
-            // ServiceLocator.AudioManager.PlayVoiceOver(functionStruct.VoiceOverId);
+            Debug.Log("Play VO__" + stepItem.functionStep.voiceOver);
+            // stepItem.functionStep.voiceOver;
+            //ServiceLocator.AudioManager.PlayVoiceOver(functionStruct.VoiceOverId);
         }
 
     }

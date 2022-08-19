@@ -8,7 +8,7 @@ namespace PicoVR.Event
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
-        
+
         public StepItem GetStepItem(string stepID = "")
         {
             if (stepID == "")
@@ -26,81 +26,16 @@ namespace PicoVR.Event
 
             return null;
         }
-        
-        // public StepItem GetStepItem(int elementId = 0)
-        // {
-        //     if (elementId <= 0)
-        //     {
-        //         return null;
-        //     }
-        //     
-        //     return listOfSteps[elementId];
-        // }
-        
-      
-
-        // public StepDataInformation GetStepInformation(string stepID = "")
-        // {
-        //     StepDataInformation stepDataInformation;
-        //     StepItem stepItem = GetStepItem(stepID);
-        //     stepDataInformation.StepID = stepItem.GetStepID();
-        //     stepDataInformation.FunctionStep = stepItem.GetFunctionStruct();
-        //     stepDataInformation.NextSteps = stepItem.GetNextSteps();
-        //     stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
-        //
-        //     return stepDataInformation;
-        // }
-        //
-        // public StepDataInformation GetElementStepInformation(int stepElementID = 0)
-        // {
-        //     StepDataInformation stepDataInformation;
-        //     StepItem stepItem = GetStepItem(stepElementID);
-        //     stepDataInformation.StepID = stepItem.GetStepID();
-        //     stepDataInformation.FunctionStep = stepItem.GetFunctionStruct();
-        //     stepDataInformation.NextSteps = stepItem.GetNextSteps();
-        //     stepDataInformation.VoiceOverIDWrongAction = stepItem.GetWrongActionVoiceOverID();
-        //
-        //     return stepDataInformation;
-        // }
-        //
-        // public List<StepDataInformation> GetListStepsInformation()
-        // {
-        //     List<StepDataInformation> stepsListDataInformation = new List<StepDataInformation>();
-        //     for (int i = 0; i < listOfSteps.Count; i++)
-        //     {
-        //         stepsListDataInformation.Add(GetElementStepInformation(i));
-        //     }
-        //
-        //     return stepsListDataInformation;
-        // }
     }
-
-    // public struct StepDataInformation
-    // {
-    //     public string StepID;
-    //     public FunctionStruct FunctionStep;
-    //     public string VoiceOverIDWrongAction;
-    //     public List<string> NextSteps;
-    // }
-    //
-    // public struct FunctionStruct
-    // {
-    //     public Function Function;
-    //     public bool IsSoloMode;
-    //     public List<ItemsEnum> ItemsForActivate;
-    //     
-    //     // public List<ItemsEnum> ItemsForDeactivate;
-    //     public string VoiceOverId;
-    //     public List<int> PercentForSetParamsOnObject;
-    // }
-
+    
     [System.Serializable]
     public class StepItem
     {
         [SerializeField] public string stepID;
         [SerializeField] public float delayBeforeStart;
-        [SerializeField] public float delayBeforeRepeat;
+        [SerializeField] public float delayAfterStart;
         [SerializeField] public StepFunction functionStep;
+        [SerializeField] public bool waitForUserAction;
         [SerializeField] public List<string> nextSteps;
         [SerializeField] public string voiceOverIDWrongAction;
 
@@ -123,11 +58,6 @@ namespace PicoVR.Event
         {
             return nextSteps;
         }
-
-        // public FunctionStruct GetFunctionStruct()
-        // {
-        //     return functionStep.GetFunctionInformation();
-        // }
     }
 
     [System.Serializable]
@@ -140,40 +70,12 @@ namespace PicoVR.Event
         [SerializeField] public string voiceOver;
         [SerializeField] public string nextStepId;
 
-
-        // [SerializeField] private List<ItemsEnum> itemsForDeactivate; //turn off, close, put in place, turn off highlight
         // [DrawIf(nameof(function), Function.Quiz)] [SerializeField]
-        // private QuizParams quizParams;
-
-
         public int GetFunctionId()
         {
             return (int)function;
         }
-
-
-        // public FunctionStruct GetFunctionInformation()
-        // {
-        //     FunctionStruct functionStruct;
-        //     functionStruct.Function = function;
-        //     functionStruct.IsSoloMode = soloMode;
-        //     functionStruct.ItemsForActivate = itemsForActivate;
-        //     // functionStruct.ItemsForDeactivate = itemsForDeactivate;
-        //     functionStruct.VoiceOverId = voiceOver;
-        //     functionStruct.PercentForSetParamsOnObject = percentForSetParamsOnObject;
-        //
-        //     return functionStruct;
-        // }
     }
-
-
-    // [System.Serializable]
-    // public struct QuizParams
-    // {
-    //     public string title;
-    //     public string description;
-    //     public List<string> answerVariants;
-    // }
 
     [System.Serializable]
     public enum Function
@@ -186,6 +88,5 @@ namespace PicoVR.Event
         OutlineObjects,
         
         ShowTheDialog
-        //,Quiz
     }
 }

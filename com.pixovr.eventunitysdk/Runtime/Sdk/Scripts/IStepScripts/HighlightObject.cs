@@ -7,17 +7,11 @@ namespace PicoVR.Event
     {
         public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            throw new System.NotImplementedException();
-        }
-
-        public void SetActivateStatus(List<GameObject> gameObjects)
-        {
             int layer = LayerMask.NameToLayer("Outline");
             foreach (var item in gameObjects)
             {
                 item.layer = layer;
             }
-
         }
     }
 }

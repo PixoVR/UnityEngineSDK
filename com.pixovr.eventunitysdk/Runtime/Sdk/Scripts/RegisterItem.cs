@@ -1,4 +1,5 @@
 using System;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PicoVR.Event
