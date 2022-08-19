@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using PixoVR.Core;
 using UnityEngine;
@@ -63,19 +62,6 @@ namespace PicoVR.Event
                     EventBetter.Listen(this, (ItemInformation msg) 
                         => StartFunction(stepsData.GetStepItem(stepItem.nextSteps[i])));
                 }
-                
-              
-                foreach (var item in stepItem.nextSteps)
-                {
-                    EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.GameObject));
-                    foreach (var VARIABLE in COLLECTION)
-                    {
-                        
-                    }
-                    stepItem.functionStep.itemsForActivate
-                    // EventBetter.Listen(this, (ItemInformation msg) => StartFunction(msg.item));
-                }
-                
             }
 
             switch (stepItem.functionStep.function)

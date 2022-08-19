@@ -16,8 +16,6 @@ namespace PicoVR.Event
                 item = _item, GameObject = this.gameObject
             });
         }
-
-
     }
 
     [Serializable]
