@@ -42,19 +42,16 @@ namespace PicoVR.Event
 
         private void StartScenario()
         {
-            // currentStepID = stepItemData.stepID;
-            // idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
             StartFunction(stepsData.GetStepItem());
         }
 
-        private void StartFunction(StepItem stepItem = null)
+        private void StartFunction(StepItem stepItem)
         {
             if (stepItem.waitForUserAction)
             {
                 for (int i = 0; i < stepItem.nextSteps.Count ; i++)
                 {
-                    EventBetter.Unlisten<ItemInformation>(()
-                        => StartFunction(stepsData.GetStepItem(stepItem.nextSteps[i])));
+                    EventBetter.Unlisten<ItemInformation>(this);
                 }
             }
             
@@ -82,7 +79,7 @@ namespace PicoVR.Event
                     PlayStep(new PlayVoiceOver(), stepItem);
                     break;
                 case Function.ActivateObject:
-                    PlayStep(new ActivateObject(), stepItem);
+                    PlayStep(new ActivateObject(), stepItem, listGameObjects);
                     break;
                 case Function.HighlightObjects:
                     PlayStep(new HighlightObject(), stepItem);
@@ -138,76 +135,22 @@ namespace PicoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        Item01 = 0,
-        Item02,
-        Item03,
-        Item04,
-        Item05,
-        Item06,
-        Item07,
-        Item08,
-        Item09,
-        Item10,
-        Item11,
+        LaserTool_RH = 0,//right hand
+        LaserTool_LH, 
+        TeleportMarcker_Door_01,
+        Door_01,
+        Lever_TurnSignal,
+        Door_01_Handle_Inside,
+        TeleportMarcker_LB, //Left Back
+        Menu_Button,
+        Report_UI,
+        Checkmark_HeadLight ,
+        Item00,
+        Item01,
         Item12,
         Item13,
         Item14,
-        Item15,
-        Item16,
-        Item17,
-        Item18,
-        Item19,
-        Item20,
-        Item21,
-        Item22,
-        Item23,
-        Item24,
-        Item25,
-        Item26,
-        Item27,
-        Item28,
-        Item29,
-        Item30,
-        Item31,
-        Item32,
-        Item33,
-        Item34,
-        Item35,
-        Item36,
-        Item37,
-        Item38,
-        Item39,
-        Item40,
-        Item41,
-        Item42,
-        Item43,
-        Item44,
-        Item45,
-        Item46,
-        Item47,
-        Item48,
-        Item49,
-        Item50,
-        Item51,
-        Item52,
-        Item53,
-        Item54,
-        Item55,
-        Item56,
-        Item57,
-        Item58,
-        Item59,
-        Item60,
-        Item61,
-        Item62,
-        Item63,
-        Item64,
-        Item65,
-        Item66,
-        Item67,
-        Item68,
-        Item69,
-        Item70
+        Item15
     }
 }
 
