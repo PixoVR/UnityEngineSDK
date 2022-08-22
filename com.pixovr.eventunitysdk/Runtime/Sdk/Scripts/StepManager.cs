@@ -42,13 +42,25 @@ namespace PicoVR.Event
 
         private void StartScenario()
         {
-            currentStepID = stepItemData.stepID;
-            idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
+            // currentStepID = stepItemData.stepID;
+            // idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
             StartFunction(stepsData.GetStepItem());
         }
 
         private void StartFunction(StepItem stepItem = null)
         {
+            if (stepItem.waitForUserAction)
+            {
+                for (int i = 0; i < stepItem.nextSteps.Count ; i++)
+                {
+                    EventBetter.Unlisten<ItemInformation>(()
+                        => StartFunction(stepsData.GetStepItem(stepItem.nextSteps[i])));
+                }
+            }
+            
+            currentStepID = stepItemData.stepID;
+            idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
+            
             List<GameObject> listGameObjects = new List<GameObject>();
             foreach (var item in stepItem.functionStep.itemsForActivate)
             {
@@ -70,11 +82,10 @@ namespace PicoVR.Event
                     PlayStep(new PlayVoiceOver(), stepItem);
                     break;
                 case Function.ActivateObject:
-                    // ActivateObjects(new ActivateObject(), stepFunction);
+                    PlayStep(new ActivateObject(), stepItem);
                     break;
                 case Function.HighlightObjects:
                     PlayStep(new HighlightObject(), stepItem);
-                    // ActivateObjects(new HighlightObject(), stepFunction);
                     break;
                 default:
                     Debug.Log("");
