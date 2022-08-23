@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using PixoVR.Core;
@@ -7,17 +8,13 @@ namespace PicoVR.Event
 {
     public class StepManager : MonoBehaviour
     {
-        [SerializeField] private StepsData stepsData;
-        [SerializeField] private VoiceOverData voiceOverData;
-        private StepItem stepItemData;
-        private string currentStepID;
-        private string idVoiceOverWrongAction;
-
-
-        private Dictionary<ItemsEnum, GameObject> dictionaryOfItems;// = new Dictionary<ItemsEnum, GameObject>();
-        
-        private List<ItemsEnum> listOfTrigeredItems;// = new List<ItemsEnum>();
-
+        [SerializeField] private StepsData _stepsData;
+        [SerializeField] private VoiceOverData _voiceOverData;
+        private StepItem _stepItemData;
+        private string _currentStepID;
+        private string _idVoiceOverWrongAction;
+        private Dictionary<ItemsEnum, GameObject> dictionaryOfItems;
+        private List<ItemsEnum> listOfTrigeredItems;
         
         private void OnEnable()
         {
@@ -25,9 +22,9 @@ namespace PicoVR.Event
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.GameObject));
             EventBetter.Listen(this, (ClickItemEvent msg) => RegisterClickOnItems(msg.item));
 
-            stepItemData = stepsData.GetStepItem();
-            currentStepID = stepItemData.stepID;
-            idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
+            _stepItemData = _stepsData.GetStepItem();
+            _currentStepID = _stepItemData.stepID;
+            _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
         }
 
         private void Start()
@@ -42,7 +39,7 @@ namespace PicoVR.Event
 
         private void StartScenario()
         {
-            StartFunction(stepsData.GetStepItem());
+            StartFunction(_stepsData.GetStepItem());
         }
 
         private void StartFunction(StepItem stepItem)
@@ -55,8 +52,8 @@ namespace PicoVR.Event
                 }
             }
             
-            currentStepID = stepItemData.stepID;
-            idVoiceOverWrongAction = stepItemData.voiceOverIDWrongAction;
+            _currentStepID = _stepItemData.stepID;
+            _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
             
             List<GameObject> listGameObjects = new List<GameObject>();
             foreach (var item in stepItem.functionStep.itemsForActivate)
@@ -69,7 +66,7 @@ namespace PicoVR.Event
                 for (int i = 0; i < stepItem.nextSteps.Count ; i++)
                 {
                     EventBetter.Listen(this, (ItemInformation msg) 
-                        => StartFunction(stepsData.GetStepItem(stepItem.nextSteps[i])));
+                        => StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[i])));
                 }
             }
 
@@ -93,19 +90,17 @@ namespace PicoVR.Event
         public void PlayStep(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
         {
             step.StartStep(stepItem, gameObjects);
-            // StartStep(stepItem, (int)stepItem.delayBeforeStart*1000,gameObjects);
-        }
+            }
         
         async public void PlayStepAsync(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            // StartStep(stepItem, (int)stepItem.delayBeforeStart*1000,gameObjects);
-            await Task.Delay((int)stepItem.delayBeforeStart*1000);
+            await Task.Delay(TimeSpan.FromSeconds(stepItem.delayBeforeStart));
             
             step.StartStep(stepItem, gameObjects);
 
-            await Task.Delay((int)stepItem.delayAfterStart * 1000);
+            await Task.Delay(TimeSpan.FromSeconds(stepItem.delayAfterStart));
 
-            StartFunction(stepsData.GetStepItem(stepItem.nextSteps[0])); /////
+            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); /////
         }
 
 

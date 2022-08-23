@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,17 +8,17 @@ namespace PicoVR.Event
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
-
+        
         public StepItem GetStepItem(string stepID = "")
         {
-            if (stepID == "")
+            if (stepID == string.Empty)
             {
                 return listOfSteps[0];
             }
 
             for (int i = 0; i < listOfSteps.Count; i++)
             {
-                if (listOfSteps[i].GetStepID() == stepID)
+                if (listOfSteps[i].stepID == stepID)
                 {
                     return listOfSteps[i];
                 }
@@ -27,7 +28,7 @@ namespace PicoVR.Event
         }
     }
     
-    [System.Serializable]
+    [Serializable]
     public class StepItem
     {
         [SerializeField] public string stepID;
@@ -37,29 +38,9 @@ namespace PicoVR.Event
         [SerializeField] public bool waitForUserAction;
         [SerializeField] public List<string> nextSteps;
         [SerializeField] public string voiceOverIDWrongAction;
-
-        public string GetStepID()
-        {
-            return stepID;
-        }
-
-        public StepFunction GetFunctionStep()
-        {
-            return functionStep;
-        }
-
-        public string GetWrongActionVoiceOverID()
-        {
-            return voiceOverIDWrongAction;
-        }
-
-        public List<string> GetNextSteps()
-        {
-            return nextSteps;
-        }
     }
 
-    [System.Serializable]
+    [Serializable]
     public class StepFunction
     {
         [SerializeField] public Function function;
@@ -68,15 +49,14 @@ namespace PicoVR.Event
         [SerializeField] public List<int> percentForSetParamsOnObject;
         [SerializeField] public string voiceOver;
         [SerializeField] public string nextStepId;
-
-        // [DrawIf(nameof(function), Function.Quiz)] [SerializeField]
+        
         public int GetFunctionId()
         {
             return (int)function;
         }
     }
 
-    [System.Serializable]
+    [Serializable]
     public enum Function
     {
         ActivateObject = 0,
@@ -85,7 +65,6 @@ namespace PicoVR.Event
         OpenTheDoor,
         GrableObject,
         OutlineObjects,
-        
         ShowTheDialog
     }
 }

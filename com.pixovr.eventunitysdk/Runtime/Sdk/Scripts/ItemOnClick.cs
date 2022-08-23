@@ -7,9 +7,6 @@ namespace PicoVR.Event
     public class ItemOnClick : MonoBehaviour
     {
         private ItemsEnum _item;
-        private void Awake()
-        {
-        }
 
         private void OnDisable()
         {

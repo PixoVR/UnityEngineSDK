@@ -7,7 +7,7 @@ namespace PicoVR.Event
     {
         public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            throw new System.NotImplementedException();
+            Debug.Log("Doesn't exist realization yet");
         }
     }
 }

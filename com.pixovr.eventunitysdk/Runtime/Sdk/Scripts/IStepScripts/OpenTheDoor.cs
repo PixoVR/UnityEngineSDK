@@ -7,11 +7,6 @@ namespace PicoVR.Event
     {
         public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
         {
-            foreach (var item in gameObjects)
-            {
-                //
-                //item.GetComponent<>().OpenTheDoor();
-            }
         }
     }
 }

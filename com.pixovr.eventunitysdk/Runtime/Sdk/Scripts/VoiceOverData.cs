@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PicoVR.Event
@@ -7,21 +8,14 @@ namespace PicoVR.Event
     public class VoiceOverData : ScriptableObject
     {
         
-        [SerializeField] private List<VoiceOverInfo> voiceOverInfos;
+        [SerializeField] private List<VoiceOverInfo> _voiceOverInfos;
 
 
         public AudioClip GetVoiceOverByID(string voID)
         {
-            foreach (var item in voiceOverInfos) {
-                if (item.id.Equals(voID)) {
-                    return item.voiceOver;
-                }
-            }
-
-            return null;
+            return (from item in _voiceOverInfos where item.id.Equals(voID) select item.voiceOver).FirstOrDefault();
         }
-
-
+        
 
         [System.Serializable]
        public struct VoiceOverInfo
