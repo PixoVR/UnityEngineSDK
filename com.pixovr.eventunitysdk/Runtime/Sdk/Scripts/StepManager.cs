@@ -135,16 +135,16 @@ namespace PicoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        LaserTool_RH = 0,//right hand
-        LaserTool_LH, 
-        TeleportMarcker_Door_01,
-        Door_01,
-        Lever_TurnSignal,
-        Door_01_Handle_Inside,
-        TeleportMarcker_LB, //Left Back
-        Menu_Button,
-        Report_UI,
-        Checkmark_HeadLight ,
+        LaserToolRh = 0,//right hand
+        LaserToolLh, 
+        TeleportMarkerDoor01,
+        Door01,
+        LeverTurnSignal,
+        Door01HandleInside,
+        TeleportMarkerLB, //Left Back
+        MenuButton,
+        ReportUI,
+        CheckmarkHeadLight ,
         Item00,
         Item01,
         Item12,
