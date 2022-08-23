@@ -1,0 +1,151 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using PixoVR.Core;
+using UnityEngine;
+
+namespace PicoVR.Event
+{
+    public class StepManager : MonoBehaviour
+    {
+        [SerializeField] private StepsData _stepsData;
+        [SerializeField] private VoiceOverData _voiceOverData;
+        private StepItem _stepItemData;
+        private string _currentStepID;
+        private string _idVoiceOverWrongAction;
+        private Dictionary<ItemsEnum, GameObject> dictionaryOfItems;
+        private List<ItemsEnum> listOfTrigeredItems;
+        
+        private void OnEnable()
+        {
+            dictionaryOfItems.Clear();
+            EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.GameObject));
+            EventBetter.Listen(this, (ClickItemEvent msg) => RegisterClickOnItems(msg.item));
+
+            _stepItemData = _stepsData.GetStepItem();
+            _currentStepID = _stepItemData.stepID;
+            _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
+        }
+
+        private void Start()
+        {
+            StartScenario();
+        }
+
+        public GameObject GetGameObjectByID(ItemsEnum itemId)
+        {
+            return dictionaryOfItems.GetValueOrDefault(itemId);
+        }
+
+        private void StartScenario()
+        {
+            StartFunction(_stepsData.GetStepItem());
+        }
+
+        private void StartFunction(StepItem stepItem)
+        {
+            if (stepItem.waitForUserAction)
+            {
+                for (int i = 0; i < stepItem.nextSteps.Count ; i++)
+                {
+                    EventBetter.Unlisten<ItemInformation>(this);
+                }
+            }
+            
+            _currentStepID = _stepItemData.stepID;
+            _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
+            
+            List<GameObject> listGameObjects = new List<GameObject>();
+            foreach (var item in stepItem.functionStep.itemsForActivate)
+            {
+                listGameObjects.Add(dictionaryOfItems[item]);
+            }
+
+            if (stepItem.waitForUserAction)
+            {
+                for (int i = 0; i < stepItem.nextSteps.Count ; i++)
+                {
+                    EventBetter.Listen(this, (ItemInformation msg) 
+                        => StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[i])));
+                }
+            }
+
+            switch (stepItem.functionStep.function)
+            {
+                case Function.PlayVoiceOver:
+                    PlayStep(new PlayVoiceOver(), stepItem);
+                    break;
+                case Function.ActivateObject:
+                    PlayStep(new ActivateObject(), stepItem, listGameObjects);
+                    break;
+                case Function.HighlightObjects:
+                    PlayStep(new HighlightObject(), stepItem);
+                    break;
+                default:
+                    Debug.Log("");
+                    break;
+            }
+        }
+
+        public void PlayStep(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
+        {
+            step.StartStep(stepItem, gameObjects);
+            }
+        
+        async public void PlayStepAsync(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(stepItem.delayBeforeStart));
+            
+            step.StartStep(stepItem, gameObjects);
+
+            await Task.Delay(TimeSpan.FromSeconds(stepItem.delayAfterStart));
+
+            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); /////
+        }
+
+
+        public void RegisterItems(ItemsEnum item, GameObject gameObject)
+        {
+            Debug.Log("Registered item : " + item.ToString() );
+            dictionaryOfItems.Add(item, gameObject);
+        }
+
+        public void RegisterClickOnItems(ItemsEnum item)
+        {
+            Debug.Log("RegisterClickOnItems  item : " + item.ToString() );
+            listOfTrigeredItems.Add(item);
+        }
+
+        public Dictionary<ItemsEnum, GameObject> ReturnItemsDictionary(ItemsEnum item, GameObject gameObject)
+        {
+            return new Dictionary<ItemsEnum, GameObject>();
+        }
+
+        public GameObject GetGameObjectByItemID(ItemsEnum itemID)
+        {
+            return dictionaryOfItems[itemID];
+        }
+    }
+
+    [System.Serializable]
+    public enum ItemsEnum
+    {
+        LaserToolRh = 0,//right hand
+        LaserToolLh, 
+        TeleportMarkerDoor01,
+        Door01,
+        LeverTurnSignal,
+        Door01HandleInside,
+        TeleportMarkerLB, //Left Back
+        MenuButton,
+        ReportUI,
+        CheckmarkHeadLight ,
+        Item00,
+        Item01,
+        Item12,
+        Item13,
+        Item14,
+        Item15
+    }
+}
+
