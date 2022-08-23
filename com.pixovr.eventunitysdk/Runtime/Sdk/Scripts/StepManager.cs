@@ -87,12 +87,12 @@ namespace PicoVR.Event
             }
         }
 
-        public void PlayStep(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
+        public void PlayStep(IStep step, StepItem stepItem, List<Interactive> gameObjects = null)
         {
             step.StartStep(stepItem, gameObjects);
-            }
+        }
         
-        async public void PlayStepAsync(IStep step, StepItem stepItem, List<GameObject> gameObjects = null)
+        async public void PlayStepAsync(IStep step, StepItem stepItem, List<Interactive> gameObjects = null)
         {
             await Task.Delay(TimeSpan.FromSeconds(stepItem.delayBeforeStart));
             
@@ -133,7 +133,7 @@ namespace PicoVR.Event
         LaserToolRh = 0,//right hand
         LaserToolLh, 
         TeleportMarkerDoor01,
-        Door01,
+        Door01HandleOutside,
         LeverTurnSignal,
         Door01HandleInside,
         TeleportMarkerLB, //Left Back

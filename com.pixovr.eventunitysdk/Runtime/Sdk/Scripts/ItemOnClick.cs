@@ -10,7 +10,7 @@ namespace PicoVR.Event
 
         private void OnDisable()
         {
-            _item = GetComponent<RegisterItem>()._item;
+            _item = GetComponent<RegisterItem>().itemId;
             EventBetter.Raise(new ClickItemEvent()
             {
                 item = _item
