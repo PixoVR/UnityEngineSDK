@@ -5,9 +5,9 @@ namespace PicoVR.Event
 {
     public class HighlightObject : IStep
     {
-        public void StartStep(StepItem stepItem, List<IInteractable> gameObjects)
+        public void StartStep(StepItem stepItem, List<Interactable> interactables)
         {
-            foreach (var item in gameObjects)
+            foreach (var item in interactables)
             {
                 item.Highlight(true);
             }

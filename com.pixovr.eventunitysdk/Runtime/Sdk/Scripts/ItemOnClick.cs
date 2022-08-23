@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PicoVR.Event
 {
-    public class ItemOnClick : MonoBehaviour
+    public class ItemOnClick : Interactable
     {
         private ItemsEnum _item;
 
@@ -16,6 +16,26 @@ namespace PicoVR.Event
                 item = _item
             });
 
+        }
+
+        public override void Interactive(bool state)
+        {
+            Debug.Log("Not Sure is this needed");
+        }
+
+        public override void Highlight(bool state)
+        {
+            Debug.Log("Not Sure is this needed");
+        }
+
+        public override void Execute()
+        {
+            _item = GetComponent<RegisterItem>().itemId;
+            EventBetter.Raise(new ClickItemEvent()
+            {
+                item = _item
+            });
+            
         }
     }
     

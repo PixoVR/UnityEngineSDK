@@ -13,13 +13,13 @@ namespace PicoVR.Event
         private StepItem _stepItemData;
         private string _currentStepID;
         private string _idVoiceOverWrongAction;
-        private Dictionary<ItemsEnum, GameObject> dictionaryOfItems;
+        private Dictionary<ItemsEnum,Interactable > dictionaryOfItems;
         private List<ItemsEnum> listOfTrigeredItems;
         
         private void OnEnable()
         {
             dictionaryOfItems.Clear();
-            EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.GameObject));
+            EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactable));
             EventBetter.Listen(this, (ClickItemEvent msg) => RegisterClickOnItems(msg.item));
 
             _stepItemData = _stepsData.GetStepItem();
@@ -32,7 +32,7 @@ namespace PicoVR.Event
             StartScenario();
         }
 
-        public GameObject GetGameObjectByID(ItemsEnum itemId)
+        public Interactable GetGameObjectByID(ItemsEnum itemId)
         {
             return dictionaryOfItems.GetValueOrDefault(itemId);
         }
@@ -55,7 +55,7 @@ namespace PicoVR.Event
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
             
-            List<GameObject> listGameObjects = new List<GameObject>();
+            List<Interactable> listGameObjects = new List<Interactable>();
             foreach (var item in stepItem.functionStep.itemsForActivate)
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
@@ -87,16 +87,16 @@ namespace PicoVR.Event
             }
         }
 
-        public void PlayStep(IStep step, StepItem stepItem, List<Interactive> gameObjects = null)
+        public void PlayStep(IStep step, StepItem stepItem, List<Interactable> interactables = null)
         {
-            step.StartStep(stepItem, gameObjects);
+            step.StartStep(stepItem, interactables);
         }
         
-        async public void PlayStepAsync(IStep step, StepItem stepItem, List<Interactive> gameObjects = null)
+        async public void PlayStepAsync(IStep step, StepItem stepItem, List<Interactable> interactables = null)
         {
             await Task.Delay(TimeSpan.FromSeconds(stepItem.delayBeforeStart));
             
-            step.StartStep(stepItem, gameObjects);
+            step.StartStep(stepItem, interactables);
 
             await Task.Delay(TimeSpan.FromSeconds(stepItem.delayAfterStart));
 
@@ -104,10 +104,10 @@ namespace PicoVR.Event
         }
 
 
-        public void RegisterItems(ItemsEnum item, GameObject gameObject)
+        public void RegisterItems(ItemsEnum item, Interactable interactable)
         {
             Debug.Log("Registered item : " + item.ToString() );
-            dictionaryOfItems.Add(item, gameObject);
+            dictionaryOfItems.Add(item, interactable);
         }
 
         public void RegisterClickOnItems(ItemsEnum item)
@@ -116,12 +116,12 @@ namespace PicoVR.Event
             listOfTrigeredItems.Add(item);
         }
 
-        public Dictionary<ItemsEnum, GameObject> ReturnItemsDictionary(ItemsEnum item, GameObject gameObject)
+        public Dictionary<ItemsEnum, Interactable> ReturnItemsDictionary(ItemsEnum item, Interactable gameObject)
         {
-            return new Dictionary<ItemsEnum, GameObject>();
+            return new Dictionary<ItemsEnum, Interactable>();
         }
 
-        public GameObject GetGameObjectByItemID(ItemsEnum itemID)
+        public Interactable GetGameObjectByItemID(ItemsEnum itemID)
         {
             return dictionaryOfItems[itemID];
         }

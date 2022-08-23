@@ -5,9 +5,9 @@ namespace PicoVR.Event
 {
     public class DeactivateObject : IStep
     {
-        public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
+        public void StartStep(StepItem stepItem, List<Interactable> interactables = null)
         {
-            Debug.Log("Doesn't exist realization yet");
+            Debug.Log("Not implemented yet");
         }
     }
 }

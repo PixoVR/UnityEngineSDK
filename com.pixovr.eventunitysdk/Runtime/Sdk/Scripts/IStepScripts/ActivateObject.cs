@@ -5,11 +5,12 @@ namespace PicoVR.Event
 {
     public class ActivateObject : IStep
     {
-        public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
-        { 
-            foreach (var item in gameObjects)
+        public void StartStep(StepItem stepItem, List<Interactable> interactables)
+        {
+            foreach (var item in interactables)
             {
-                item.SetActive(true);
+                item.Execute();
+                item.gameObject.SetActive(true);
             }
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PicoVR.Event
 {
-    public abstract class IInteractable
+    public abstract class Interactable : MonoBehaviour
     {
         public abstract void Interactive(bool state);
         public abstract void Highlight(bool state);
