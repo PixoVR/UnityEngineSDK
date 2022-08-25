@@ -9,6 +9,7 @@ namespace PicoVR.Event
 {
     public class StepManager : MonoBehaviour
     {
+        public static bool isListen = false;
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private VoiceOverData _voiceOverData;
         private StepItem _stepItemData;
@@ -22,9 +23,17 @@ namespace PicoVR.Event
 
         private void Awake()
         {
+            
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
+            
+            isListen = true;
+            EventBetter.Raise(new WaitStepManager()
+            {
+                isStart = true,
+            });
+                    // EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
 
-            _stepItemData = _stepsData.GetStepItem();
+                    _stepItemData = _stepsData.GetStepItem();
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
         }

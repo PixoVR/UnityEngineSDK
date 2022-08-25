@@ -5,13 +5,14 @@ using UnityEngine;
 
 namespace PicoVR.Event
 {
-    public class InteractableClass : MonoBehaviour //add interface
+    [RequireComponent(typeof(RegisterItem))]
+    public abstract class InteractableClass : MonoBehaviour //add interface
     {
 
         protected ItemsEnum _name;
         [SerializeField]
         protected GameObject[] model;
-        private void Awake()
+        protected void Awake()
         {
             Register();
         }
