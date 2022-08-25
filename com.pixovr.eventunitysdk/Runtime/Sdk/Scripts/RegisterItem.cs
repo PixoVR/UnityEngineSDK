@@ -7,13 +7,15 @@ namespace PicoVR.Event
     public class RegisterItem : MonoBehaviour
     {
         [SerializeField] 
-        public ItemsEnum _item;
+        public ItemsEnum itemId;        
+        [SerializeField] 
+        private Interactable interactableItem;
 
         private void Awake()
         {
             EventBetter.Raise(new ItemInformation()
             {
-                item = _item, GameObject = this.gameObject
+                item = itemId, interactable = interactableItem
             });
         }
     }
@@ -22,6 +24,6 @@ namespace PicoVR.Event
     public class ItemInformation
     {
         public ItemsEnum item;
-        public GameObject GameObject;
+        public Interactable interactable;
     }
 }

@@ -61,6 +61,8 @@ namespace PicoVR.Event
     {
         ActivateObject = 0,
         HighlightObjects,
+        ActivateAndHighlight,
+        DeactivateAndHighlight,
         PlayVoiceOver,
         OpenTheDoor,
         GrableObject,

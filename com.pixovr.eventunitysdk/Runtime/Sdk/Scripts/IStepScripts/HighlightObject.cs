@@ -5,12 +5,11 @@ namespace PicoVR.Event
 {
     public class HighlightObject : IStep
     {
-        public void StartStep(StepItem stepItem, List<GameObject> gameObjects = null)
+        public void StartStep(StepItem stepItem, List<Interactable> interactables)
         {
-            int layer = LayerMask.NameToLayer("Outline");
-            foreach (var item in gameObjects)
+            foreach (var item in interactables)
             {
-                item.layer = layer;
+                item.Highlight(true);
             }
         }
     }
