@@ -9,13 +9,13 @@ namespace PicoVR.Event
         [SerializeField] 
         public ItemsEnum itemId;        
         [SerializeField] 
-        private Interactable interactableItem;
+        private InteractableClass interactableClassItem;
 
         private void Awake()
         {
             EventBetter.Raise(new ItemInformation()
             {
-                item = itemId, interactable = interactableItem
+                item = itemId, interactableClass = interactableClassItem
             });
         }
     }
@@ -24,6 +24,6 @@ namespace PicoVR.Event
     public class ItemInformation
     {
         public ItemsEnum item;
-        public Interactable interactable;
+        public InteractableClass interactableClass;
     }
 }

@@ -6,7 +6,7 @@ namespace PicoVR.Event
 {
     public class OutlineObjects : IStep
     {
-        public void StartStep(StepItem stepItem, List<Interactable> interactables)
+        public void StartStep(StepItem stepItem, List<InteractableClass> interactables)
         {
 
         }

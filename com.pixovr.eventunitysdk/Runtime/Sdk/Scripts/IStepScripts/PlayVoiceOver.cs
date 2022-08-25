@@ -5,7 +5,7 @@ namespace PicoVR.Event
 {
     public class PlayVoiceOver : IStep
     {
-        public void StartStep(StepItem stepItem, List<Interactable> interactables = null)
+        public void StartStep(StepItem stepItem, List<InteractableClass> interactables = null)
         {
             Debug.Log("Play VO__" + stepItem.functionStep.voiceOver);
         }

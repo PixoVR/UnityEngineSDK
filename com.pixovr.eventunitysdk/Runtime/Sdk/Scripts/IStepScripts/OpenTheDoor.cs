@@ -5,7 +5,7 @@ namespace PicoVR.Event
 {
     public class OpenTheDoor : IStep
     {
-        public void StartStep(StepItem stepItem, List<Interactable> interactables = null)
+        public void StartStep(StepItem stepItem, List<InteractableClass> interactables = null)
         {
             foreach (var item in interactables)
             {
