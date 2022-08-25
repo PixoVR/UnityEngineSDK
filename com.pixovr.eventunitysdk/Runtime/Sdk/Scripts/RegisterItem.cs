@@ -11,7 +11,7 @@ namespace PicoVR.Event
         [SerializeField] 
         private InteractableClass interactableClassItem;
 
-        private void Awake()
+        private void Start()
         {
             EventBetter.Raise(new ItemInformation()
             {

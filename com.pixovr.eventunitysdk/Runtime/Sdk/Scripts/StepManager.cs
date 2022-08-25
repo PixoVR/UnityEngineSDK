@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using PixoVR.Core;
@@ -13,12 +14,12 @@ namespace PicoVR.Event
         private StepItem _stepItemData;
         private string _currentStepID;
         private string _idVoiceOverWrongAction;
-        private Dictionary<ItemsEnum,InteractableClass > dictionaryOfItems;
+        private Dictionary<ItemsEnum,InteractableClass > dictionaryOfItems= new Dictionary<ItemsEnum, InteractableClass> ();
         private List<ItemsEnum> listOfTrigeredItems;
         
-        private void OnEnable()
+        private void Awake()
         {
-            dictionaryOfItems.Clear();
+          //  dictionaryOfItems.Clear();
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
             EventBetter.Listen(this, (ClickItemEvent msg) => RegisterClickOnItems(msg.item));
 
@@ -27,8 +28,9 @@ namespace PicoVR.Event
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
         }
 
-        private void Start()
+        IEnumerator Start()
         {
+            yield return new WaitForSeconds(2);
             StartScenario();
         }
 
