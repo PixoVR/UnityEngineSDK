@@ -11,7 +11,7 @@ namespace PicoVR.Event
         private void OnDisable()
         {
             _item = GetComponent<RegisterItem>().itemId;
-            EventBetter.Raise(new ClickItemEvent()
+            EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _item
             });
@@ -31,17 +31,18 @@ namespace PicoVR.Event
         public override void Execute()
         {
             _item = GetComponent<RegisterItem>().itemId;
-            EventBetter.Raise(new ClickItemEvent()
+            EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _item
             });
-            
         }
     }
     
     [Serializable]
-    public class ClickItemEvent
+    public class TriggeredItemEvent
     {
         public ItemsEnum item;
     }
+    
+    
 }

@@ -48,8 +48,7 @@ namespace PicoVR.Event
         [SerializeField] public List<ItemsEnum> itemsForActivate; //view, take, highlight, activate
         [SerializeField] public List<int> percentForSetParamsOnObject;
         [SerializeField] public string voiceOver;
-        [SerializeField] public string nextStepId;
-        
+
         public int GetFunctionId()
         {
             return (int)function;

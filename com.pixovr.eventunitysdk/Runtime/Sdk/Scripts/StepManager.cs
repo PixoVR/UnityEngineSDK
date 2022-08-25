@@ -14,14 +14,16 @@ namespace PicoVR.Event
         private StepItem _stepItemData;
         private string _currentStepID;
         private string _idVoiceOverWrongAction;
-        private Dictionary<ItemsEnum,InteractableClass > dictionaryOfItems= new Dictionary<ItemsEnum, InteractableClass> ();
+
+        private Dictionary<ItemsEnum, InteractableClass> dictionaryOfItems =
+            new Dictionary<ItemsEnum, InteractableClass>();
+
         private List<ItemsEnum> listOfTrigeredItems;
-        
+
         private void Awake()
         {
-          //  dictionaryOfItems.Clear();
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
-            EventBetter.Listen(this, (ClickItemEvent msg) => RegisterClickOnItems(msg.item));
+            // EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
 
             _stepItemData = _stepsData.GetStepItem();
             _currentStepID = _stepItemData.stepID;
@@ -48,28 +50,19 @@ namespace PicoVR.Event
         {
             if (stepItem.waitForUserAction)
             {
-                for (int i = 0; i < stepItem.nextSteps.Count ; i++)
+                for (int i = 0; i < stepItem.nextSteps.Count; i++)
                 {
                     EventBetter.Unlisten<ItemInformation>(this);
                 }
             }
-            
+
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
-            
+
             List<InteractableClass> listGameObjects = new List<InteractableClass>();
             foreach (var item in stepItem.functionStep.itemsForActivate)
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
-            }
-
-            if (stepItem.waitForUserAction)
-            {
-                for (int i = 0; i < stepItem.nextSteps.Count ; i++)
-                {
-                    EventBetter.Listen(this, (ItemInformation msg) 
-                        => StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[i])));
-                }
             }
 
             switch (stepItem.functionStep.function)
@@ -96,17 +89,33 @@ namespace PicoVR.Event
                     Debug.Log("");
                     break;
             }
+            
+            
+            if (stepItem.waitForUserAction)
+            {
+                EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+            }
+            else
+            {
+                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                EventBetter.Unlisten<TriggeredItemEvent>(this);
+            }
         }
 
         public void PlayStep(IStep step, StepItem stepItem, List<InteractableClass> interactables = null)
         {
+            if (stepItem.delayAfterStart != 0 || stepItem.delayBeforeStart != 0)
+            {
+                PlayStepAsync(step, stepItem, interactables);
+            }
+
             step.StartStep(stepItem, interactables);
         }
-        
+
         async public void PlayStepAsync(IStep step, StepItem stepItem, List<InteractableClass> interactables = null)
         {
             await Task.Delay(TimeSpan.FromSeconds(stepItem.delayBeforeStart));
-            
+
             step.StartStep(stepItem, interactables);
 
             await Task.Delay(TimeSpan.FromSeconds(stepItem.delayAfterStart));
@@ -117,17 +126,29 @@ namespace PicoVR.Event
 
         public void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
-            Debug.Log("Registered item : " + item.ToString() );
+            Debug.Log("Registered item : " + item.ToString());
             dictionaryOfItems.Add(item, interactableClass);
         }
 
-        public void RegisterClickOnItems(ItemsEnum item)
+        public void RegisterTriggeredItems(ItemsEnum item)
         {
-            Debug.Log("RegisterClickOnItems  item : " + item.ToString() );
+            Debug.Log("RegisterClickOnItems  item : " + item.ToString());
+            var stepItem = _stepsData.GetStepItem(_currentStepID);
+            var items = _stepsData.GetStepItem(_currentStepID).functionStep.itemsForActivate;
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (item == items[i])
+                {
+                    StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[i]));
+                }
+            }
+
+
             listOfTrigeredItems.Add(item);
         }
 
-        public Dictionary<ItemsEnum, InteractableClass> ReturnItemsDictionary(ItemsEnum item, InteractableClass gameObject)
+        public Dictionary<ItemsEnum, InteractableClass> ReturnItemsDictionary(ItemsEnum item,
+            InteractableClass gameObject)
         {
             return new Dictionary<ItemsEnum, InteractableClass>();
         }
@@ -141,8 +162,8 @@ namespace PicoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        LaserToolRh = 0,//right hand
-        LaserToolLh, 
+        LaserToolRh = 0, //right hand
+        LaserToolLh,
         TeleportMarkerDoor01,
         Door01HandleOutside,
         LeverTurnSignal,
@@ -150,7 +171,7 @@ namespace PicoVR.Event
         TeleportMarkerLB, //Left Back
         MenuButton,
         ReportUI,
-        CheckmarkHeadLight ,
+        CheckmarkHeadLight,
         Item00,
         Item01,
         Item12,
@@ -159,4 +180,3 @@ namespace PicoVR.Event
         Item15
     }
 }
-
