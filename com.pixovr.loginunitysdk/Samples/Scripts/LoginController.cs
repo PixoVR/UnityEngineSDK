@@ -1,84 +1,84 @@
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
+using PixoVR.Core;
 using PixoVR.Login;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PixoVR.Login.Examples
+public class LoginController : MonoBehaviour
 {
-    public class LoginController : MonoBehaviour
+    [SerializeField]
+    LoginScreen loginscreen;
+    long timeDuration;
+    [SerializeField]
+    bool debug;
+    private void FixedUpdate()
     {
-        [SerializeField]
-        LoginScreen loginscreen;
-        long timeDuration;
-        [SerializeField]
-        bool debug;
-        private void FixedUpdate()
+        if (debug)
         {
-            if (debug)
-            {
-                debug = false;
-                CompleteSession(95, 0, 100, true, true);
-            }
+            debug = false;
+            CompleteSession(95, 0, 100, true, true);
         }
-        void Start()
-        {
-            loginscreen.loginButton.onClick.AddListener(OnLogin);
+    }
 
-        }
-        private void OnLogin()
-        {
+    void Start()
+    {
+        loginscreen.loginButton.onClick.AddListener(OnLogin);
 
-            ApexSystem.Instance.OnLoginSuccess.AddListener(OnLoginSuccess);
-            ApexSystem.Instance.OnLoginFailed.AddListener(OnLoginError);
-            ApexSystem.Login(loginscreen.login.text, loginscreen.pass.text);
-        }
-        private void OnLoginSuccess(LoginResponseContent info)
-        {
-            Debug.Log("OnLoginSuccess");
-            PlayerPrefs.SetString("login", loginscreen.login.text);
-            PlayerPrefs.SetString("pass", loginscreen.pass.text);
-            JoinSession();
+    }
+    private void Awake()
+    {
+        ServiceLocator.Register(this);
+    }
 
-        }
-        private void OnLoginError(FailureResponse info)
-        {
-            Debug.Log("OnLoginError");
-            loginscreen.warning.SetActive(true);
-        }
-        public void JoinSession()
-        {
-            timeDuration = System.DateTime.Now.ToFileTime();
-            Extension contextExtension = new Extension();
-            //contextExtension.Add(new Uri("https://apexurldemo.com/xapi/extension/extra_context_extension"), "This is a test!");
-            //contextExtension.Add("https://apexurldemo.com/xapi/extension/extra_context_extension", "This is a test!");
-            contextExtension.AddSimple("TimeJoined", "2002.08.03");
-            ApexSystem.JoinSession();// contextExtension: contextExtension);
-        }
+    private void OnDestroy()
+    {
+        loginscreen.loginButton.onClick.RemoveListener(OnLogin);
+        ServiceLocator.Unregister(this);
+    }
+    private void OnLogin()
+    {
 
-        public void CompleteSession(float score, float minScore, float maxScore, bool isComplete, bool isSuccess)
-        {
-            float raw = score;
-            float scaled = 100;
+        ApexSystem.Instance.OnLoginSuccess.AddListener(OnLoginSuccess);
+        ApexSystem.Instance.OnLoginFailed.AddListener(OnLoginError);
+        ApexSystem.Login(loginscreen.login.text, loginscreen.pass.text);
+    }
+    private void OnLoginSuccess(LoginResponseContent info)
+    {
+        Debug.Log("OnLoginSuccess");
+        PlayerPrefs.SetString("login", loginscreen.login.text);
+        PlayerPrefs.SetString("pass", loginscreen.pass.text);
+        JoinSession();
 
-            TimeSpan finalTiming = DateTime.Now - DateTime.FromFileTime(timeDuration);
-            int duration = finalTiming.Hours * 360 + finalTiming.Minutes * 60 + finalTiming.Seconds;
+    }
+    private void OnLoginError(FailureResponse info)
+    {
+        Debug.Log("OnLoginError");
+        loginscreen.warning.SetActive(true);
+    }
+    public void JoinSession()
+    {
+        timeDuration = System.DateTime.Now.ToFileTime();
+        Extension contextExtension = new Extension();
+        //contextExtension.Add(new Uri("https://apexurldemo.com/xapi/extension/extra_context_extension"), "This is a test!");
+        //contextExtension.Add("https://apexurldemo.com/xapi/extension/extra_context_extension", "This is a test!");
+        contextExtension.AddSimple("TimeJoined", DateTime.Now.ToString());
+        ApexSystem.JoinSession();// contextExtension: contextExtension);
+    }
 
-            Extension resultExtension = new Extension();
-            resultExtension.Add("https://apexurldemo.com/xapi/extension/score_average", "99.99");
-            resultExtension.AddSimple("expected_score_prediction", score.ToString());
-            ApexSystem.CompleteSession(new SessionData(raw, scaled, minScore, maxScore, duration, isComplete, isSuccess));//, resultExtension: resultExtension);
-        }
-        /* private void OnDestroy()
-         {
-             ApexSystem.Instance.OnLoginSuccess.RemoveListener(OnLoginSuccess);
-         }*/
-        // Update is called once per frame
-        void Update()
-        {
+    public void CompleteSession(float score, float minScore, float maxScore, bool isComplete, bool isSuccess)
+    {
+        float raw = score;
+        float scaled = 100;
 
-        }
+        TimeSpan finalTiming = DateTime.Now - DateTime.FromFileTime(timeDuration);
+        int duration = finalTiming.Hours * 360 + finalTiming.Minutes * 60 + finalTiming.Seconds;
+
+        Extension resultExtension = new Extension();
+        resultExtension.Add("https://apexurldemo.com/xapi/extension/score_average", "99.99");
+        resultExtension.AddSimple("expected_score_prediction", score.ToString());
+        ApexSystem.CompleteSession(new SessionData(raw, scaled, minScore, maxScore, duration, isComplete, isSuccess));//, resultExtension: resultExtension);
     }
 }
