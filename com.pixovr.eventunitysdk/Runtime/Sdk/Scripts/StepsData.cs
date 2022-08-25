@@ -66,6 +66,7 @@ namespace PicoVR.Event
         OpenTheDoor,
         GrableObject,
         OutlineObjects,
-        ShowTheDialog
+        ShowTheDialog,
+        TeleportToPosition
     }
 }

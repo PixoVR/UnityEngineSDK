@@ -23,7 +23,6 @@ namespace PicoVR.Event
         private void Awake()
         {
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
-            // EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
 
             _stepItemData = _stepsData.GetStepItem();
             _currentStepID = _stepItemData.stepID;
@@ -162,7 +161,8 @@ namespace PicoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        LaserToolRh = 0, //right hand
+        StartPosition =0,
+        LaserToolRh, //right hand
         LaserToolLh,
         TeleportMarkerDoor01,
         Door01HandleOutside,
