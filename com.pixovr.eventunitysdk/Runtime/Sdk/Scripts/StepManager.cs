@@ -81,6 +81,15 @@ namespace PicoVR.Event
                 case Function.HighlightObjects:
                     PlayStep(new HighlightObject(), stepItem);
                     break;
+                case Function.GrableObject:
+                    PlayStep(new GrableObject(), stepItem);
+                    break;
+                case Function.ActivateAndHighlight:
+                    PlayStep(new ActivateAndHighlight(), stepItem);
+                    break;
+                case Function.DeactivateAndHighlight:
+                    PlayStep(new DeactivateAndHighlight(), stepItem);
+                    break;
                 default:
                     Debug.Log("");
                     break;
