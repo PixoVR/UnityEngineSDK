@@ -6,7 +6,7 @@ namespace PicoVR.Event
 {
     public class DeactivateAndHighlight : IStep
     {
-        public void StartStep(StepItem stepItem, List<Interactable> interactables)
+        public void StartStep(StepItem stepItem, List<InteractableClass> interactables)
         {
 
         }

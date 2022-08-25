@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PicoVR.Event
 {
-    public class ItemOnClick : Interactable
+    public class ItemOnClick : InteractableClass
     {
         private ItemsEnum _item;
 
