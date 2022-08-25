@@ -7,7 +7,7 @@ namespace PicoVR.Event
 {
     public class InteractableClass : MonoBehaviour //add interface
     {
-        [SerializeField]
+
         protected ItemsEnum _name;
         [SerializeField]
         protected GameObject[] model;

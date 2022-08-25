@@ -13,6 +13,10 @@ namespace PicoVR.Event
 
         private void Start()
         {
+            if (interactableClassItem == null)
+            {
+                interactableClassItem=GetComponent<InteractableClass>();
+            }
             EventBetter.Raise(new ItemInformation()
             {
                 item = itemId, interactableClass = interactableClassItem
