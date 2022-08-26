@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PicoVR.Event
 {
@@ -32,9 +33,7 @@ namespace PicoVR.Event
     public class StepItem
     {
         [SerializeField] public string stepID;
-        [SerializeField] public float delayBeforeStart;
-        [SerializeField] public float delayAfterStart;
-        [SerializeField] public StepFunction functionStep;
+        [FormerlySerializedAs("functionStep")] [SerializeField] public List<StepFunction> functionsStep;
         [SerializeField] public bool waitForUserAction;
         [SerializeField] public List<string> nextSteps;
         [SerializeField] public string voiceOverIDWrongAction;
@@ -44,8 +43,10 @@ namespace PicoVR.Event
     public class StepFunction
     {
         [SerializeField] public Function function;
+        [SerializeField] public float delayBeforeStart;
+        [SerializeField] public float delayAfterStart;
         [SerializeField] public bool soloMode = true;
-        [SerializeField] public List<ItemsEnum> itemsForActivate; //view, take, highlight, activate
+        [FormerlySerializedAs("itemsForActivate")] [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public List<int> percentForSetParamsOnObject;
         [SerializeField] public string voiceOver;
 

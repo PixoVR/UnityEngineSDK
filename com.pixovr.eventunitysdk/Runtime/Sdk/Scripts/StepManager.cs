@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using PixoVR.Core;
 using UnityEngine;
@@ -21,19 +22,20 @@ namespace PicoVR.Event
 
         private List<ItemsEnum> listOfTrigeredItems;
 
+        private bool _isLastFunctionInStep;
         private void Awake()
         {
-            
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
-            
+
             isListen = true;
+            _isLastFunctionInStep = false;
             EventBetter.Raise(new WaitStepManager()
             {
                 isStart = true,
             });
-                    // EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+            // EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
 
-                    _stepItemData = _stepsData.GetStepItem();
+            _stepItemData = _stepsData.GetStepItem();
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
         }
@@ -67,38 +69,41 @@ namespace PicoVR.Event
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
 
-            List<InteractableClass> listGameObjects = new List<InteractableClass>();
-            foreach (var item in stepItem.functionStep.itemsForActivate)
+            for (int i = 0; i < stepItem.functionsStep.Count; i++)
             {
-                listGameObjects.Add(dictionaryOfItems[item]);
+
+                if ((stepItem.functionsStep.Count - i) == 1)
+                {
+                    _isLastFunctionInStep = true;
+                }
+
+                switch (stepItem.functionsStep[i].function)
+                {
+                    case Function.PlayVoiceOver:
+                        PlayStep(new PlayVoiceOver(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.ActivateObject:
+                        PlayStep(new ActivateObject(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.HighlightObjects:
+                        PlayStep(new HighlightObject(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.GrableObject:
+                        PlayStep(new GrableObject(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.ActivateAndHighlight:
+                        PlayStep(new ActivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.DeactivateAndHighlight:
+                        PlayStep(new DeactivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    default:
+                        Debug.Log("");
+                        break;
+                }
             }
 
-            switch (stepItem.functionStep.function)
-            {
-                case Function.PlayVoiceOver:
-                    PlayStep(new PlayVoiceOver(), stepItem);
-                    break;
-                case Function.ActivateObject:
-                    PlayStep(new ActivateObject(), stepItem, listGameObjects);
-                    break;
-                case Function.HighlightObjects:
-                    PlayStep(new HighlightObject(), stepItem);
-                    break;
-                case Function.GrableObject:
-                    PlayStep(new GrableObject(), stepItem);
-                    break;
-                case Function.ActivateAndHighlight:
-                    PlayStep(new ActivateAndHighlight(), stepItem);
-                    break;
-                case Function.DeactivateAndHighlight:
-                    PlayStep(new DeactivateAndHighlight(), stepItem);
-                    break;
-                default:
-                    Debug.Log("");
-                    break;
-            }
-            
-            
+
             if (stepItem.waitForUserAction)
             {
                 EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
@@ -110,25 +115,39 @@ namespace PicoVR.Event
             }
         }
 
-        public void PlayStep(IStep step, StepItem stepItem, List<InteractableClass> interactables = null)
+        public void PlayStep(IStep step, StepItem stepItem, StepFunction function)
         {
-            if (stepItem.delayAfterStart != 0 || stepItem.delayBeforeStart != 0)
+            List<InteractableClass> listGameObjects = new List<InteractableClass>();
+            foreach (var item in function.itemsForAction)
             {
-                PlayStepAsync(step, stepItem, interactables);
+                listGameObjects.Add(dictionaryOfItems[item]);
             }
 
-            step.StartStep(stepItem, interactables);
+            if (function.delayAfterStart != 0 || function.delayBeforeStart != 0)
+            {
+                PlayStepAsync(step, stepItem, function, listGameObjects);
+            }
+            else
+            {
+                if (_isLastFunctionInStep)
+                {
+                    step.StartStep(stepItem, function, listGameObjects);
+                }
+            }
         }
 
-        async public void PlayStepAsync(IStep step, StepItem stepItem, List<InteractableClass> interactables = null)
+        async public void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function, List<InteractableClass> listGameObjects)
         {
-            await Task.Delay(TimeSpan.FromSeconds(stepItem.delayBeforeStart));
+            await Task.Delay(TimeSpan.FromSeconds(function.delayBeforeStart));
 
-            step.StartStep(stepItem, interactables);
+            step.StartStep(stepItem, function, listGameObjects);
 
-            await Task.Delay(TimeSpan.FromSeconds(stepItem.delayAfterStart));
+            await Task.Delay(TimeSpan.FromSeconds(function.delayAfterStart));
 
-            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); /////
+            if (_isLastFunctionInStep)
+            {
+                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); 
+            }
         }
 
 
@@ -142,7 +161,7 @@ namespace PicoVR.Event
         {
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
             var stepItem = _stepsData.GetStepItem(_currentStepID);
-            var items = _stepsData.GetStepItem(_currentStepID).functionStep.itemsForActivate;
+            var items = stepItem.functionsStep.Last().itemsForAction;
             for (int i = 0; i < items.Count; i++)
             {
                 if (item == items[i])
@@ -170,7 +189,7 @@ namespace PicoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        StartPosition =0,
+        StartPosition = 0,
         LaserToolRh, //right hand
         LaserToolLh,
         TeleportMarkerDoor01,

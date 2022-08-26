@@ -5,7 +5,7 @@ namespace PicoVR.Event
 {
     public class ActivateObject : IStep
     {
-        public void StartStep(StepItem stepItem, List<InteractableClass> interactables)
+        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
         {
             foreach (var item in interactables)
             {
