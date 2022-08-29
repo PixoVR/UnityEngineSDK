@@ -23,6 +23,7 @@ namespace PicoVR.Event
         private List<ItemsEnum> listOfTrigeredItems;
 
         private bool _isLastFunctionInStep;
+
         private void Awake()
         {
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
@@ -71,7 +72,6 @@ namespace PicoVR.Event
 
             for (int i = 0; i < stepItem.functionsStep.Count; i++)
             {
-
                 if ((stepItem.functionsStep.Count - i) == 1)
                 {
                     _isLastFunctionInStep = true;
@@ -136,7 +136,8 @@ namespace PicoVR.Event
             }
         }
 
-        async public void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function, List<InteractableClass> listGameObjects)
+        async public void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function,
+            List<InteractableClass> listGameObjects)
         {
             await Task.Delay(TimeSpan.FromSeconds(function.delayBeforeStart));
 
@@ -146,7 +147,7 @@ namespace PicoVR.Event
 
             if (_isLastFunctionInStep)
             {
-                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); 
+                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
             }
         }
 
@@ -190,21 +191,34 @@ namespace PicoVR.Event
     public enum ItemsEnum
     {
         StartPosition = 0,
-        LaserToolRh, //right hand
-        LaserToolLh,
-        TeleportMarkerDoor01,
-        Door01HandleOutside,
-        LeverTurnSignal,
-        Door01HandleInside,
-        TeleportMarkerLB, //Left Back
-        MenuButton,
-        ReportUI,
-        CheckmarkHeadLight,
-        Item00,
-        Item01,
-        Item12,
-        Item13,
-        Item14,
-        Item15
+        LaserToolRh = 1, //right hand
+        LaserToolLh = 2,
+        TeleportMarkerDoor01 = 3,
+        Door01HandleOutside = 4,
+        LeverTurnSignal = 5,
+        Door01HandleInside = 6,
+        TeleportMarkerLB = 7, //Left Back
+        LeftTurnSignalIndicator = 8,
+        LeftTurnSignalLampFront = 9,
+        LeftTurnSignalLampBack = 10,
+        RightTurnSignalIndicator = 11,
+        RightTurnSignalLampFront = 12,
+        RightTurnSignalLampBack = 13,
+        TowardsLampLeft = 14,
+        TowardsLampRight = 15,
+        SidelightLeft = 16,
+        SidelightRight = 17,
+        BrakeHandle = 18,
+        BrakeLightLeft = 19,
+        BrakeLightRight = 20,
+        MenuButton = 21,
+        ReportUI = 22,
+        CheckmarkHeadLight = 23,
+        Item00 = 24,
+        Item01 = 25,
+        Item12 = 26,
+        Item13 = 27,
+        Item14 = 28,
+        Item15 = 29
     }
 }
