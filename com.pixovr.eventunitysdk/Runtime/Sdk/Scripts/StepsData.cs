@@ -9,7 +9,7 @@ namespace PicoVR.Event
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
-        
+
         public StepItem GetStepItem(string stepID = "")
         {
             if (stepID == string.Empty)
@@ -28,12 +28,15 @@ namespace PicoVR.Event
             return null;
         }
     }
-    
+
     [Serializable]
     public class StepItem
     {
         [SerializeField] public string stepID;
-        [FormerlySerializedAs("functionStep")] [SerializeField] public List<StepFunction> functionsStep;
+
+        [FormerlySerializedAs("functionStep")] [SerializeField]
+        public List<StepFunction> functionsStep;
+
         [SerializeField] public bool waitForUserAction;
         [SerializeField] public List<string> nextSteps;
         [SerializeField] public string voiceOverIDWrongAction;
@@ -46,7 +49,10 @@ namespace PicoVR.Event
         [SerializeField] public float delayBeforeStart;
         [SerializeField] public float delayAfterStart;
         [SerializeField] public bool soloMode = true;
-        [FormerlySerializedAs("itemsForActivate")] [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
+
+        [FormerlySerializedAs("itemsForActivate")] [SerializeField]
+        public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
+
         [SerializeField] public List<int> percentForSetParamsOnObject;
         [SerializeField] public string voiceOver;
 
@@ -60,14 +66,17 @@ namespace PicoVR.Event
     public enum Function
     {
         ActivateObject = 0,
-        HighlightObjects,
-        ActivateAndHighlight,
-        DeactivateAndHighlight,
-        PlayVoiceOver,
-        OpenTheDoor,
-        GrableObject,
-        OutlineObjects,
-        ShowTheDialog,
-        TeleportToPosition
+        DeactivateObject = 12,
+        HighlightObjects = 1,
+        ActivateAndHighlight = 2,
+        DeactivateAndHighlight = 3,
+        PlayVoiceOver = 4,
+        OpenTheDoor = 5,
+        GrableObject = 6,
+        OutlineObjects = 7,
+        ShowTheDialog = 8,
+        TeleportToPosition = 9,
+        TransitToScene = 10,
+        WaitingForChoice =11
     }
 }

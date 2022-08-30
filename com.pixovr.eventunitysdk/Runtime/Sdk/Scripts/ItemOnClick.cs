@@ -42,6 +42,8 @@ namespace PicoVR.Event
     public class TriggeredItemEvent
     {
         public ItemsEnum item;
+        public bool isCorrect;
+        public int variantState;
     }
     
     

@@ -9,8 +9,7 @@ namespace PicoVR.Event
         {
             foreach (var item in interactables)
             {
-                item.Execute();
-                item.gameObject.SetActive(true);
+                item.Interactive(true);
             }
         }
     }

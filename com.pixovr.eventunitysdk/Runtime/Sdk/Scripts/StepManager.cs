@@ -63,19 +63,25 @@ namespace PicoVR.Event
             {
                 for (int i = 0; i < stepItem.nextSteps.Count; i++)
                 {
-                    EventBetter.Unlisten<ItemInformation>(this);
+                    EventBetter.Unlisten<TriggeredItemEvent>(this);
                 }
             }
 
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
-
+            bool isWaitForUserChoice = false;
             for (int i = 0; i < stepItem.functionsStep.Count; i++)
             {
                 if ((stepItem.functionsStep.Count - i) == 1)
                 {
                     _isLastFunctionInStep = true;
                 }
+                else
+                {
+                    _isLastFunctionInStep = false;
+                }
+
+                isWaitForUserChoice = false;
 
                 switch (stepItem.functionsStep[i].function)
                 {
@@ -83,6 +89,9 @@ namespace PicoVR.Event
                         PlayStep(new PlayVoiceOver(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.ActivateObject:
+                        PlayStep(new ActivateObject(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.DeactivateObject:
                         PlayStep(new ActivateObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.HighlightObjects:
@@ -97,6 +106,13 @@ namespace PicoVR.Event
                     case Function.DeactivateAndHighlight:
                         PlayStep(new DeactivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
                         break;
+                    case Function.TransitToScene:
+                        PlayStep(new TransitToScene(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.WaitingForChoice:
+                        isWaitForUserChoice = true;
+                        PlayStep(new WaitingForChoice(), stepItem, stepItem.functionsStep[i]);
+                        break;
                     default:
                         Debug.Log("");
                         break;
@@ -106,7 +122,14 @@ namespace PicoVR.Event
 
             if (stepItem.waitForUserAction)
             {
-                EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+                if (isWaitForUserChoice)
+                {
+                    EventBetter.Listen(this, (TriggeredItemEvent msg) => SelectByUserAnswer(msg.item, msg.variantState));
+                }
+                else
+                {
+                    EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+                }
             }
             else
             {
@@ -170,9 +193,15 @@ namespace PicoVR.Event
                     StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[i]));
                 }
             }
-
-
+            
             listOfTrigeredItems.Add(item);
+        }
+        
+        public void SelectByUserAnswer(ItemsEnum item, int variantState)
+        {
+            var stepItem = _stepsData.GetStepItem(_currentStepID);
+            var items = stepItem.functionsStep.Last().itemsForAction.First();
+            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[variantState]));
         }
 
         public Dictionary<ItemsEnum, InteractableClass> ReturnItemsDictionary(ItemsEnum item,
@@ -196,6 +225,7 @@ namespace PicoVR.Event
         TeleportMarkerDoor01 = 3,
         Door01HandleOutside = 4,
         LeverTurnSignal = 5,
+        TeleportInsideCabine = 26,
         Door01HandleInside = 6,
         TeleportMarkerLB = 7, //Left Back
         LeftTurnSignalIndicator = 8,
@@ -204,21 +234,21 @@ namespace PicoVR.Event
         RightTurnSignalIndicator = 11,
         RightTurnSignalLampFront = 12,
         RightTurnSignalLampBack = 13,
-        TowardsLampLeft = 14,
-        TowardsLampRight = 15,
-        SidelightLeft = 16,
-        SidelightRight = 17,
-        BrakeHandle = 18,
-        BrakeLightLeft = 19,
-        BrakeLightRight = 20,
-        MenuButton = 21,
-        ReportUI = 22,
-        CheckmarkHeadLight = 23,
-        Item00 = 24,
-        Item01 = 25,
-        Item12 = 26,
-        Item13 = 27,
-        Item14 = 28,
-        Item15 = 29
+        RightHighBeamIndicator = 14,
+        TowardsLampLeft = 15,
+        TowardsLampRight = 16,
+        SidelightLeft = 17,
+        SidelightRight = 18,
+        BrakeHandle = 19,
+        BrakeLightLeft = 20,
+        BrakeLightRight = 21,
+        MenuButton = 22,
+        ReportUI = 23,
+        CheckmarkHeadLight = 24,
+        TransitToScene_01 = 25,
+        TransitToScene_02 = 27,
+        TransitToScene_03 = 28,
+        Item14 = 29,
+        Item15 = 30
     }
 }
