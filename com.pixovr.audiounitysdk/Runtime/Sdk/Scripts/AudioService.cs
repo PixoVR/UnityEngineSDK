@@ -1,0 +1,67 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace PicoVR.Audio
+{
+    [RequireComponent (typeof(AudioSource))]
+    public class AudioService : MonoBehaviour
+    {
+        [SerializeField]
+        protected AudioSource audiosource;
+        [SerializeField]
+        AudioSource audiosourceFx;
+        float delayRepeat = 20;
+        float isRepeat;
+        AudioClip _lastclip;
+        private void Awake()
+        {
+            Setup();
+        }
+        public void Setup()
+        {
+            transform.SetParent(Camera.main.transform, false);
+            if (audiosource == null)
+            {
+                audiosource = GetComponent<AudioSource>();
+            }
+        }
+        public void PlayVoiceFX(AudioClip clip)
+        {
+            audiosourceFx.Stop();
+            audiosourceFx.clip = clip;
+            audiosourceFx.Play();
+        }
+        public void PlayVoice(AudioClip clip)
+        {
+            audiosource.Stop();
+            audiosource.clip = clip;
+            audiosource.Play();
+        }
+        public void PlayRepeatable(AudioClip clip = null)
+        {
+            isRepeat = 0;
+            audiosource.Stop();
+            audiosource.clip = clip;
+            audiosource.Play();
+            StartCoroutine(WaitUntilRepeatableClipIsOver());
+        }
+        private IEnumerator WaitUntilRepeatableClipIsOver()
+        {
+
+            while (audiosource.isPlaying)
+                yield return null;
+            //yield return new WaitForSeconds(delayRepeat);
+            isRepeat = delayRepeat;
+        }
+        void Update()
+        {
+            isRepeat -= Time.deltaTime;
+            if (isRepeat < 0)
+            {
+                isRepeat = 9999;
+                PlayRepeatable();
+            }
+        }
+    }
+}

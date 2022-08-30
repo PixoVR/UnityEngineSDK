@@ -1,3 +1,4 @@
+using PicoVR.Fade;
 using UnityEngine;
 
 namespace PixoVR.Core.Examples
