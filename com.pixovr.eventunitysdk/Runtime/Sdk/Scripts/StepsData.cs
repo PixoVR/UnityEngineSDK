@@ -74,9 +74,8 @@ namespace PicoVR.Event
         OpenTheDoor = 5,
         GrableOrInteractObject = 6,
         OutlineObjects = 7,
-        ShowTheDialog = 8,
         TeleportToPosition = 9,
         TransitToScene = 10,
-        WaitingForChoice =11
+        WaitingForChoice =11 //function which waiting for result of user action with item state after action
     }
 }
