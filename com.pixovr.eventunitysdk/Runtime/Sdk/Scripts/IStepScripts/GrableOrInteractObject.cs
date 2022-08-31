@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PicoVR.Event
 {
-    public class GrableObject : IStep
+    public class GrableOrInteractObject : IStep
     {
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
         {

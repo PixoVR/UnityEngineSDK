@@ -72,7 +72,7 @@ namespace PicoVR.Event
         DeactivateAndHighlight = 3,
         PlayVoiceOver = 4,
         OpenTheDoor = 5,
-        GrableObject = 6,
+        GrableOrInteractObject = 6,
         OutlineObjects = 7,
         ShowTheDialog = 8,
         TeleportToPosition = 9,

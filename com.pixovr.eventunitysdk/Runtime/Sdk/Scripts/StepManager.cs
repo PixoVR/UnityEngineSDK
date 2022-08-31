@@ -97,8 +97,8 @@ namespace PicoVR.Event
                     case Function.HighlightObjects:
                         PlayStep(new HighlightObject(), stepItem, stepItem.functionsStep[i]);
                         break;
-                    case Function.GrableObject:
-                        PlayStep(new GrableObject(), stepItem, stepItem.functionsStep[i]);
+                    case Function.GrableOrInteractObject:
+                        PlayStep(new GrableOrInteractObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.ActivateAndHighlight:
                         PlayStep(new ActivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
@@ -226,6 +226,7 @@ namespace PicoVR.Event
         Door01HandleOutside = 4,
         LeverTurnSignal = 5,
         TeleportInsideCabine = 26,
+        DoorCabin = 29,
         Door01HandleInside = 6,
         TeleportMarkerLB = 7, //Left Back
         LeftTurnSignalIndicator = 8,
@@ -248,7 +249,6 @@ namespace PicoVR.Event
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
-        Item14 = 29,
         Item15 = 30
     }
 }
