@@ -1,3 +1,4 @@
+using PicoVR.Event;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,9 @@ namespace PicoVR.Audio
         protected AudioSource audiosource;
         [SerializeField]
         AudioSource audiosourceFx;
+        [SerializeField]
+        VoiceOverData sounds;
+
         float delayRepeat = 20;
         float isRepeat;
         AudioClip _lastclip;
@@ -26,10 +30,10 @@ namespace PicoVR.Audio
                 audiosource = GetComponent<AudioSource>();
             }
         }
-        public void PlayVoiceFX(AudioClip clip)
+        public void PlayVoiceFX(string name)
         {
             audiosourceFx.Stop();
-            audiosourceFx.clip = clip;
+            audiosourceFx.clip = sounds.GetVoiceOverByID(name);
             audiosourceFx.Play();
         }
         public void PlayVoice(AudioClip clip)
