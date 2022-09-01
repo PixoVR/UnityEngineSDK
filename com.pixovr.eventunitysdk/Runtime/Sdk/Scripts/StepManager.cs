@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using PicoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
 
@@ -12,13 +13,12 @@ namespace PicoVR.Event
     {
         public static bool isListen = false;
         [SerializeField] private StepsData _stepsData;
-        [SerializeField] private VoiceOverData _voiceOverData;
+        // [SerializeField] private VoiceOverData _voiceOverData;
         private StepItem _stepItemData;
         private string _currentStepID;
         private string _idVoiceOverWrongAction;
 
-        private Dictionary<ItemsEnum, InteractableClass> dictionaryOfItems =
-            new Dictionary<ItemsEnum, InteractableClass>();
+        private Dictionary<ItemsEnum, InteractableClass> dictionaryOfItems;
 
         private List<ItemsEnum> listOfTrigeredItems;
 
@@ -66,7 +66,9 @@ namespace PicoVR.Event
                     EventBetter.Unlisten<TriggeredItemEvent>(this);
                 }
             }
-
+            
+            ServiceLocator.Resolve<AudioService>().StopRepeatable();
+            
             _currentStepID = _stepItemData.stepID;
             _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
             bool isWaitForUserChoice = false;
@@ -82,29 +84,38 @@ namespace PicoVR.Event
                 }
 
                 isWaitForUserChoice = false;
-
+    
                 switch (stepItem.functionsStep[i].function)
                 {
-                    case Function.PlayVoiceOver:
-                        PlayStep(new PlayVoiceOver(), stepItem, stepItem.functionsStep[i]);
-                        break;
                     case Function.ActivateObject:
                         PlayStep(new ActivateObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.DeactivateObject:
-                        PlayStep(new ActivateObject(), stepItem, stepItem.functionsStep[i]);
+                        PlayStep(new DeactivateObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.HighlightObjects:
                         PlayStep(new HighlightObject(), stepItem, stepItem.functionsStep[i]);
-                        break;
-                    case Function.GrableOrInteractObject:
-                        PlayStep(new GrableOrInteractObject(), stepItem, stepItem.functionsStep[i]);
+                        break;                    
+                    case Function.TurnOffHighlightObject:
+                        PlayStep(new TurnOffHighlightObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.ActivateAndHighlight:
                         PlayStep(new ActivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.DeactivateAndHighlight:
                         PlayStep(new DeactivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.PlayVoiceOver:
+                        PlayStep(new PlayVoiceOver(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.OpenTheDoor:
+                        PlayStep(new OpenTheDoor(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.GrableOrInteractObject:
+                        PlayStep(new GrableOrInteractObject(), stepItem, stepItem.functionsStep[i]);
+                        break;
+                    case Function.TeleportToPosition:
+                        PlayStep(new TeleportToPosition(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.TransitToScene:
                         PlayStep(new TransitToScene(), stepItem, stepItem.functionsStep[i]);
@@ -146,7 +157,7 @@ namespace PicoVR.Event
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
 
-            if (function.delayAfterStart != 0 || function.delayBeforeStart != 0)
+            if (function.delayAfterStart != 0)
             {
                 PlayStepAsync(step, stepItem, function, listGameObjects);
             }
@@ -162,7 +173,7 @@ namespace PicoVR.Event
         async public void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function,
             List<InteractableClass> listGameObjects)
         {
-            await Task.Delay(TimeSpan.FromSeconds(function.delayBeforeStart));
+            // await Task.Delay(TimeSpan.FromSeconds(function.delayBeforeStart));
 
             step.StartStep(stepItem, function, listGameObjects);
 

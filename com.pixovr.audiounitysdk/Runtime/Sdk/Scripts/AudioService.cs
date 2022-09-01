@@ -42,6 +42,12 @@ namespace PicoVR.Audio
             audiosource.clip = clip;
             audiosource.Play();
         }
+
+        public void PlayRepeatable(string voiceOver)
+        {
+            PlayRepeatable(sounds.GetVoiceOverByID(voiceOver));
+        }
+
         public void PlayRepeatable(AudioClip clip = null)
         {
             isRepeat = 0;
@@ -50,6 +56,12 @@ namespace PicoVR.Audio
             audiosource.Play();
             StartCoroutine(WaitUntilRepeatableClipIsOver());
         }
+
+        public void StopRepeatable()
+        {
+            isRepeat = 9999;
+        }
+
         private IEnumerator WaitUntilRepeatableClipIsOver()
         {
 
