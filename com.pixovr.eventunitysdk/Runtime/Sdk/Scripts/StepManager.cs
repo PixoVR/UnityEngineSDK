@@ -13,17 +13,15 @@ namespace PixoVR.Event
     {
         public static bool isListen = false;
         [SerializeField] private StepsData _stepsData;
-        // [SerializeField] private VoiceOverData _voiceOverData;
+        [SerializeField] private string _currentStepID;
+
         private StepItem _stepItemData;
-        private string _currentStepID;
         private string _idVoiceOverWrongAction;
-
-        private Dictionary<ItemsEnum, InteractableClass> dictionaryOfItems;
-
-        private List<ItemsEnum> listOfTrigeredItems;
-
         private bool _isLastFunctionInStep;
 
+        private readonly Dictionary<ItemsEnum, InteractableClass> dictionaryOfItems = new Dictionary<ItemsEnum, InteractableClass>();
+        private readonly List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
+        
         private void Awake()
         {
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
@@ -34,7 +32,6 @@ namespace PixoVR.Event
             {
                 isStart = true,
             });
-            // EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
 
             _stepItemData = _stepsData.GetStepItem();
             _currentStepID = _stepItemData.stepID;
@@ -173,8 +170,6 @@ namespace PixoVR.Event
         async public void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function,
             List<InteractableClass> listGameObjects)
         {
-            // await Task.Delay(TimeSpan.FromSeconds(function.delayBeforeStart));
-
             step.StartStep(stepItem, function, listGameObjects);
 
             await Task.Delay(TimeSpan.FromSeconds(function.delayAfterStart));
