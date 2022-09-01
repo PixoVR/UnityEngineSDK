@@ -46,14 +46,13 @@ namespace PicoVR.Event
     public class StepFunction
     {
         [SerializeField] public Function function;
-        [SerializeField] public float delayBeforeStart;
+        // [SerializeField] public float delayBeforeStart;
         [SerializeField] public float delayAfterStart;
-        [SerializeField] public bool soloMode = true;
+        // [SerializeField] public bool soloMode = true;
 
-        [FormerlySerializedAs("itemsForActivate")] [SerializeField]
+        [SerializeField]
         public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
-
-        [SerializeField] public List<int> percentForSetParamsOnObject;
+        // [SerializeField] public List<int> percentForSetParamsOnObject;
         [SerializeField] public string voiceOver;
 
         public int GetFunctionId()
@@ -68,15 +67,14 @@ namespace PicoVR.Event
         ActivateObject = 0,
         DeactivateObject = 12,
         HighlightObjects = 1,
+        TurnOffHighlightObject = 7,
         ActivateAndHighlight = 2,
         DeactivateAndHighlight = 3,
         PlayVoiceOver = 4,
         OpenTheDoor = 5,
         GrableOrInteractObject = 6,
-        OutlineObjects = 7,
-        ShowTheDialog = 8,
         TeleportToPosition = 9,
         TransitToScene = 10,
-        WaitingForChoice =11
+        WaitingForChoice =11 //function which waiting for result of user action with item state after action
     }
 }
