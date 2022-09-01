@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     [CreateAssetMenu(fileName = "StepsData", menuName = "CreateStepsData", order = 3)]
     public class StepsData : ScriptableObject

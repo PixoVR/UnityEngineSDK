@@ -3,11 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using PicoVR.Audio;
+using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     public class StepManager : MonoBehaviour
     {

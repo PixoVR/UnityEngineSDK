@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     [CreateAssetMenu(fileName = "VoiceOverData", menuName = "CreateVoiceOverData", order = 4)]
     public class VoiceOverData : ScriptableObject

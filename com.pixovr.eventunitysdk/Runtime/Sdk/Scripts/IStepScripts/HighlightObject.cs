@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     public class HighlightObject : IStep
     {

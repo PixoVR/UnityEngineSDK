@@ -1,9 +1,8 @@
-using PicoVR.Event;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PicoVR.Audio
+namespace PixoVR.Audio
 {
     [RequireComponent (typeof(AudioSource))]
     public class AudioService : MonoBehaviour
@@ -13,7 +12,7 @@ namespace PicoVR.Audio
         [SerializeField]
         AudioSource audiosourceFx;
         [SerializeField]
-        VoiceOverData sounds;
+        VoiceFxData sounds;
 
         float delayRepeat = 20;
         float isRepeat;

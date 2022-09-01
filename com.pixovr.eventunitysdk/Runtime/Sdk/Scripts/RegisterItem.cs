@@ -2,7 +2,7 @@ using System;
 using PixoVR.Core;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     public class RegisterItem : MonoBehaviour
     {

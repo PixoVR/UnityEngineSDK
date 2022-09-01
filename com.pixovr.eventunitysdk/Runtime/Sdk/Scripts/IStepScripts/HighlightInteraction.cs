@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     public class HighlightInteraction : MonoBehaviour
     {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using PicoVR.Audio;
+using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     public class PlayVoiceOver : IStep
     {

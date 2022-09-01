@@ -1,9 +1,7 @@
 {
     "name": "PixoVR.AudioUnitySDK",
-    "rootNamespace": "PicoVR.Audio",
-    "references": [
-        "GUID:cd9a61e0b6dc53d4cbd2398b3b735fb0"
-    ],
+    "rootNamespace": "PixoVR.Audio",
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

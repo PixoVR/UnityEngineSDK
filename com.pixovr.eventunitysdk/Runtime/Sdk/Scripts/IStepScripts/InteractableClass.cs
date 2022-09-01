@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     [RequireComponent(typeof(RegisterItem))]
     public abstract class InteractableClass : MonoBehaviour //add interface
