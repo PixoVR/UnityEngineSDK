@@ -14,8 +14,7 @@ namespace PixoVR.Event
         public static bool isListen = false;
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private string _currentStepID;
-
-        private StepItem _stepItemData;
+        
         private string _idVoiceOverWrongAction;
         private bool _isLastFunctionInStep;
 
@@ -32,10 +31,6 @@ namespace PixoVR.Event
             {
                 isStart = true,
             });
-
-            _stepItemData = _stepsData.GetStepItem();
-            _currentStepID = _stepItemData.stepID;
-            _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
         }
 
         IEnumerator Start()
@@ -66,8 +61,8 @@ namespace PixoVR.Event
             
             ServiceLocator.Resolve<AudioService>().StopRepeatable();
             
-            _currentStepID = _stepItemData.stepID;
-            _idVoiceOverWrongAction = _stepItemData.voiceOverIDWrongAction;
+            _currentStepID = stepItem.stepID;
+            _idVoiceOverWrongAction = stepItem.voiceOverIDWrongAction;
             bool isWaitForUserChoice = false;
             for (int i = 0; i < stepItem.functionsStep.Count; i++)
             {
