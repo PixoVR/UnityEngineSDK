@@ -21,7 +21,5 @@ namespace PicoVR.Event
             public string id;
             public AudioClip voiceOver;
         }
-        
-        
     }
 }
