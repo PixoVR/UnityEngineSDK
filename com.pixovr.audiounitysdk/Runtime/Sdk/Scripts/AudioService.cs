@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PixoVR.Audio
 {
-    [RequireComponent (typeof(AudioSource))]
+    [RequireComponent(typeof(AudioSource))]
     public class AudioService : MonoBehaviour
     {
         [SerializeField]
@@ -29,7 +29,11 @@ namespace PixoVR.Audio
                 audiosource = GetComponent<AudioSource>();
             }
         }
-        public void PlayVoiceFX(string name)
+        public void StopVoiceFX()
+        {
+            audiosourceFx.Stop();
+        }    
+            public void PlayVoiceFX(string name)
         {
             audiosourceFx.Stop();
             audiosourceFx.clip = sounds.GetVoiceOverByID(name);
