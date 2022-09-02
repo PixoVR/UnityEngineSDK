@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -42,18 +43,24 @@ namespace PixoVR.Audio
             audiosource.Play();
         }
 
-        public void PlayRepeatable(string voiceOver)
+        public void PlayRepeatable(string voiceOver, Action  action)
         {
-            PlayRepeatable(sounds.GetVoiceOverByID(voiceOver));
+            PlayRepeatable(sounds.GetVoiceOverByID(voiceOver),action);
         }
 
-        public void PlayRepeatable(AudioClip clip = null)
+        public void PlayRepeatable(AudioClip clip,  Action  action)
         {
             isRepeat = 0;
             audiosource.Stop();
+            if (clip == null)
+            {
+                Debug.Log("Now Audio File");
+                action?.Invoke();
+                return;
+            }
             audiosource.clip = clip;
             audiosource.Play();
-            StartCoroutine(WaitUntilRepeatableClipIsOver());
+            StartCoroutine(WaitUntilRepeatableClipIsOver(action));
         }
 
         public void StopRepeatable()
@@ -61,22 +68,23 @@ namespace PixoVR.Audio
             isRepeat = 9999;
         }
 
-        private IEnumerator WaitUntilRepeatableClipIsOver()
+        private IEnumerator WaitUntilRepeatableClipIsOver(Action action)
         {
 
             while (audiosource.isPlaying)
                 yield return null;
             //yield return new WaitForSeconds(delayRepeat);
             isRepeat = delayRepeat;
+            action?.Invoke();
         }
-        void Update()
-        {
-            isRepeat -= Time.deltaTime;
-            if (isRepeat < 0)
-            {
-                isRepeat = 9999;
-                PlayRepeatable();
-            }
-        }
+        // void Update()
+        // {
+        //     isRepeat -= Time.deltaTime;
+        //     if (isRepeat < 0)
+        //     {
+        //         isRepeat = 9999;
+        //         // PlayRepeatable(null);
+        //     }
+        // }
     }
 }

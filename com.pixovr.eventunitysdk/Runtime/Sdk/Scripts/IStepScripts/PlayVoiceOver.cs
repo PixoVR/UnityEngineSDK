@@ -13,7 +13,7 @@ namespace PixoVR.Event
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
         {
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
-            ServiceLocator.Resolve<AudioService>().PlayRepeatable(function.voiceOver);
+            //ServiceLocator.Resolve<AudioService>().PlayRepeatable(function.voiceOver, OnStepFinished);
             OnStepFinished?.Invoke();
         }
     }
