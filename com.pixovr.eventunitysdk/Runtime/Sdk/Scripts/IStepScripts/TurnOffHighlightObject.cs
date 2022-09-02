@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +7,7 @@ namespace PixoVR.Event
     {
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
+            Debug.Log("TurnOffHighlightObject : IStep");
             foreach (var item in interactables)
             {
                 item.Highlight(false);

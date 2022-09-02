@@ -8,6 +8,7 @@ namespace PixoVR.Event
     {
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
         {
+            Debug.Log("GrableOrInteractObject : IStep");
             foreach (var item in interactables)
             {
                 item.Execute();

@@ -80,39 +80,51 @@ namespace PixoVR.Event
                 switch (stepItem.functionsStep[i].function)
                 {
                     case Function.ActivateObject:
+                        Debug.Log("case Function.ActivateObject");
                         PlayStep(new ActivateObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.DeactivateObject:
+                        Debug.Log("case Function.DeactivateObject");
                         PlayStep(new DeactivateObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.HighlightObjects:
+                        Debug.Log("case Function.HighlightObjects");
                         PlayStep(new HighlightObject(), stepItem, stepItem.functionsStep[i]);
                         break;                    
                     case Function.TurnOffHighlightObject:
+                        Debug.Log("case Function.TurnOffHighlightObject");
                         PlayStep(new TurnOffHighlightObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.ActivateAndHighlight:
+                        Debug.Log("case Function.ActivateAndHighlight");
                         PlayStep(new ActivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.DeactivateAndHighlight:
-                        PlayStep(new DeactivateAndHighlight(), stepItem, stepItem.functionsStep[i]);
+                        Debug.Log("case Function.DeactivateAndHighlight");
+                        PlayStep(new DeactivateAndHighlightOff(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.PlayVoiceOver:
+                        Debug.Log("case Function.PlayVoiceOver");
                         PlayStep(new PlayVoiceOver(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.OpenTheDoor:
+                        Debug.Log("case Function.OpenTheDoor");
                         PlayStep(new OpenTheDoor(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.GrableOrInteractObject:
+                        Debug.Log("case Function.GrableOrInteractObject");
                         PlayStep(new GrableOrInteractObject(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.TeleportToPosition:
+                        Debug.Log("case Function.TeleportToPosition");
                         PlayStep(new TeleportToPosition(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.TransitToScene:
+                        Debug.Log("case Function.TransitToScene");
                         PlayStep(new TransitToScene(), stepItem, stepItem.functionsStep[i]);
                         break;
                     case Function.WaitingForChoice:
+                        Debug.Log("case Function.WaitingForChoice");
                         isWaitForUserChoice = true;
                         PlayStep(new WaitingForChoice(), stepItem, stepItem.functionsStep[i]);
                         break;
@@ -149,17 +161,17 @@ namespace PixoVR.Event
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
 
-            if (function.delayAfterStart != 0)
-            {
+            // if (function.delayAfterStart != 0)
+            // {
                 PlayStepAsync(step, stepItem, function, listGameObjects);
-            }
-            else
-            {
-                if (_isLastFunctionInStep)
-                {
-                    step.StartStep(stepItem, function, listGameObjects);
-                }
-            }
+            // }
+            // else
+            // {
+            //     if (_isLastFunctionInStep)
+            //     {
+            //         step.StartStep(stepItem, function, listGameObjects);
+            //     }
+            // }
         }
 
         async public void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function,

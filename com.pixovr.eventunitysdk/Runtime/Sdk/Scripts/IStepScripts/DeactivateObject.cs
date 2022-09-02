@@ -7,6 +7,7 @@ namespace PixoVR.Event
     {
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
         {
+            Debug.Log("DeactivateObject : IStep");
             foreach (var item in interactables)
             {
                 item.Interactive(false);
