@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,6 +6,8 @@ namespace PixoVR.Event
 {
     public class ActivateObject : IStep
     {
+        public event Action OnStepFinished;
+
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
         {
             Debug.Log("ActivateObject : IStep");
@@ -12,6 +15,7 @@ namespace PixoVR.Event
             {
                 item.Interactive(true);
             }
+            OnStepFinished?.Invoke();
         }
     }
 }

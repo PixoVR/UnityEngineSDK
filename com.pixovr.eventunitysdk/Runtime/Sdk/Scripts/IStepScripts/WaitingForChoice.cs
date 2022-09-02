@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using PixoVR.Core;
@@ -7,6 +8,8 @@ namespace PixoVR.Event
 {
     public class WaitingForChoice : IStep
     {
+        public event Action OnStepFinished;
+
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
             Debug.Log("WaitingForChoice : IStep");
@@ -14,6 +17,7 @@ namespace PixoVR.Event
             {
                 item.Execute();
             }
+            OnStepFinished?.Invoke();
         }
     }
 }
