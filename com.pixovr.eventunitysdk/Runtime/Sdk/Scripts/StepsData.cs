@@ -62,6 +62,7 @@ namespace PixoVR.Event
     [Serializable]
     public enum Function
     {
+        None = -1,
         ActivateObject = 0,
         DeactivateObject = 12,
         HighlightObjects = 1,
