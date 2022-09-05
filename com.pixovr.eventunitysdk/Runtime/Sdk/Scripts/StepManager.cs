@@ -68,9 +68,9 @@ namespace PixoVR.Event
             _idVoiceOverWrongAction = stepItem.voiceOverIDWrongAction;
             isWaitForUserChoice = false;
             _isLastFunctionInStep = false;
-            
+
             ExecuteFunction(stepItem, 0);
-            
+
             if (stepItem.waitForUserAction)
             {
                 if (isWaitForUserChoice)
@@ -163,15 +163,19 @@ namespace PixoVR.Event
             // }
             // else
             // {
-                step.StartStep(stepItem, function, listGameObjects);
-                if (_isLastFunctionInStep && !stepItem.waitForUserAction )
-                {
-                    StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
-                }
-                else
-                {
-                    step.OnStepFinished += () => { ExecuteFunction(stepItem,numOfFunction+1); };
-                }
+            step.StartStep(stepItem, function, listGameObjects);
+            if (_isLastFunctionInStep && !stepItem.waitForUserAction)
+            {
+                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+            }
+            else if (!_isLastFunctionInStep && function.waitForDone)
+            {
+                step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
+            }
+            else if (!_isLastFunctionInStep)
+            {
+                ExecuteFunction(stepItem, numOfFunction + 1);
+            }
             // }
         }
 
