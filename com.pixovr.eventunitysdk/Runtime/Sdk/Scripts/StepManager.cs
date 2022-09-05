@@ -265,6 +265,11 @@ namespace PixoVR.Event
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
-        Item15 = 30
+        UIHideIndicators = 34,
+        Nothing = 35,
+        DoorOpened = 36,
+        TeleportLB = 37,
+        Item16 = 38
+        
     }
 }

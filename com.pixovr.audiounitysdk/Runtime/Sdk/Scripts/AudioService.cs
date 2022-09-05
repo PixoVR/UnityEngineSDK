@@ -13,10 +13,11 @@ namespace PixoVR.Audio
         [SerializeField]
         AudioSource audiosourceFx;
         [SerializeField]
-        VoiceFxData sounds;
-
+        VoiceOverData voices;
+        [SerializeField]
+        VoiceOverData sounds;
+        int debug;
         float delayRepeat = 20;
-        float isRepeat;
         AudioClip _lastclip;
         private void Awake()
         {
@@ -42,6 +43,7 @@ namespace PixoVR.Audio
         }
         public void PlayVoice(AudioClip clip)
         {
+            StopRepeatable();
             audiosource.Stop();
             audiosource.clip = clip;
             audiosource.Play();
@@ -49,16 +51,16 @@ namespace PixoVR.Audio
 
         public void PlayRepeatable(string voiceOver, Action  action)
         {
+            StopRepeatable();
             PlayRepeatable(sounds.GetVoiceOverByID(voiceOver),action);
         }
 
         public void PlayRepeatable(AudioClip clip,  Action  action)
         {
-            isRepeat = 0;
             audiosource.Stop();
             if (clip == null)
             {
-                Debug.Log("Now Audio File");
+                Debug.Log("No Audio File");
                 action?.Invoke();
                 return;
             }
@@ -66,29 +68,22 @@ namespace PixoVR.Audio
             audiosource.Play();
             StartCoroutine(WaitUntilRepeatableClipIsOver(action));
         }
-
         public void StopRepeatable()
         {
-            isRepeat = 9999;
+            StopCoroutine(WaitUntilRepeatableClipIsOver(null));
         }
-
         private IEnumerator WaitUntilRepeatableClipIsOver(Action action)
         {
-
-            while (audiosource.isPlaying)
-                yield return null;
-            //yield return new WaitForSeconds(delayRepeat);
-            isRepeat = delayRepeat;
-            action?.Invoke();
+            while (true)
+            {
+                debug++;
+                Debug.Log(debug);
+                while (audiosource.isPlaying)
+                    yield return null;
+                yield return new WaitForSeconds(delayRepeat);
+                Debug.Log("repeat " + debug);
+                action?.Invoke();
+            }
         }
-        // void Update()
-        // {
-        //     isRepeat -= Time.deltaTime;
-        //     if (isRepeat < 0)
-        //     {
-        //         isRepeat = 9999;
-        //         // PlayRepeatable(null);
-        //     }
-        // }
     }
 }

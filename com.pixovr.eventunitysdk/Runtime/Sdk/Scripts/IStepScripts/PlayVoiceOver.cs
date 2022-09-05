@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using PixoVR.Audio;
-using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
