@@ -34,6 +34,7 @@ namespace PixoVR.Event
         }
         private void Register()
         {
+            Debug.Log("ItemInformation " + gameObject.name);
             EventBetter.Raise(new ItemInformation()
             {
                 item = itemId,
