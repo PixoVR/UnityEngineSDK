@@ -1,7 +1,7 @@
-using System;
-using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -13,7 +13,7 @@ namespace PixoVR.Event
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
         {
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
-            //ServiceLocator.Resolve<AudioService>().PlayRepeatable(function.voiceOver, OnStepFinished);
+            ServiceLocator.Resolve<AudioService>().PlayRepeatable(function.voiceOver, OnStepFinished);
             OnStepFinished?.Invoke();
         }
     }

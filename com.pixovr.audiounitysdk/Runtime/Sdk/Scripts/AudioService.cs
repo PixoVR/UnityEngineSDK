@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -11,13 +10,13 @@ namespace PixoVR.Audio
         [SerializeField]
         protected AudioSource audiosource;
         [SerializeField]
-        AudioSource audiosourceFx;
+        private AudioSource audiosourceFx;
         [SerializeField]
-        VoiceFxData sounds;
-
-        float delayRepeat = 20;
-        float isRepeat;
-        AudioClip _lastclip;
+        private VoiceOverData voices;
+        [SerializeField]
+        private VoiceOverData soundsFx;
+        private int debug;
+        private float delayRepeat = 20;
         private void Awake()
         {
             Setup();
@@ -37,11 +36,12 @@ namespace PixoVR.Audio
             public void PlayVoiceFX(string name)
         {
             audiosourceFx.Stop();
-            audiosourceFx.clip = sounds.GetVoiceOverByID(name);
+            audiosourceFx.clip = soundsFx.GetVoiceOverByID(name);
             audiosourceFx.Play();
         }
         public void PlayVoice(AudioClip clip)
         {
+            StopRepeatable();
             audiosource.Stop();
             audiosource.clip = clip;
             audiosource.Play();
@@ -49,16 +49,16 @@ namespace PixoVR.Audio
 
         public void PlayRepeatable(string voiceOver, Action  action)
         {
-            PlayRepeatable(sounds.GetVoiceOverByID(voiceOver),action);
+            StopRepeatable();
+            PlayRepeatable(voices.GetVoiceOverByID(voiceOver),action);
         }
 
         public void PlayRepeatable(AudioClip clip,  Action  action)
         {
-            isRepeat = 0;
             audiosource.Stop();
             if (clip == null)
             {
-                Debug.Log("Now Audio File");
+                Debug.Log("No Audio File");
                 action?.Invoke();
                 return;
             }
@@ -66,29 +66,22 @@ namespace PixoVR.Audio
             audiosource.Play();
             StartCoroutine(WaitUntilRepeatableClipIsOver(action));
         }
-
         public void StopRepeatable()
         {
-            isRepeat = 9999;
+            StopCoroutine(WaitUntilRepeatableClipIsOver(null));
         }
-
         private IEnumerator WaitUntilRepeatableClipIsOver(Action action)
         {
-
-            while (audiosource.isPlaying)
-                yield return null;
-            //yield return new WaitForSeconds(delayRepeat);
-            isRepeat = delayRepeat;
-            action?.Invoke();
+            while (true)
+            {
+                debug++;
+                Debug.Log(debug);
+                while (audiosource.isPlaying)
+                    yield return null;
+                yield return new WaitForSeconds(delayRepeat);
+                Debug.Log("repeat " + debug);
+                action?.Invoke();
+            }
         }
-        // void Update()
-        // {
-        //     isRepeat -= Time.deltaTime;
-        //     if (isRepeat < 0)
-        //     {
-        //         isRepeat = 9999;
-        //         // PlayRepeatable(null);
-        //     }
-        // }
     }
 }

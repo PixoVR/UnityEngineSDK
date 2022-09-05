@@ -263,12 +263,17 @@ namespace PixoVR.Event
         BrakeHandle = 19,
         BrakeLightLeft = 20,
         BrakeLightRight = 21,
-        MenuButton = 22,
+        ScoreUI = 22,
         ReportUI = 23,
         CheckmarkHeadLight = 24,
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
-        Item15 = 30
+        UIHideIndicators = 34,
+        Nothing = 35,
+        DoorOpened = 36,
+        TeleportLB = 37,
+        Item16 = 38
+        
     }
 }
