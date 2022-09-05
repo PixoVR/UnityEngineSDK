@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -11,14 +10,13 @@ namespace PixoVR.Audio
         [SerializeField]
         protected AudioSource audiosource;
         [SerializeField]
-        AudioSource audiosourceFx;
+        private AudioSource audiosourceFx;
         [SerializeField]
-        VoiceOverData voices;
+        private VoiceOverData voices;
         [SerializeField]
-        VoiceOverData sounds;
-        int debug;
-        float delayRepeat = 20;
-        AudioClip _lastclip;
+        private VoiceOverData soundsFx;
+        private int debug;
+        private float delayRepeat = 20;
         private void Awake()
         {
             Setup();
@@ -38,7 +36,7 @@ namespace PixoVR.Audio
             public void PlayVoiceFX(string name)
         {
             audiosourceFx.Stop();
-            audiosourceFx.clip = sounds.GetVoiceOverByID(name);
+            audiosourceFx.clip = soundsFx.GetVoiceOverByID(name);
             audiosourceFx.Play();
         }
         public void PlayVoice(AudioClip clip)
@@ -52,7 +50,7 @@ namespace PixoVR.Audio
         public void PlayRepeatable(string voiceOver, Action  action)
         {
             StopRepeatable();
-            PlayRepeatable(sounds.GetVoiceOverByID(voiceOver),action);
+            PlayRepeatable(voices.GetVoiceOverByID(voiceOver),action);
         }
 
         public void PlayRepeatable(AudioClip clip,  Action  action)
