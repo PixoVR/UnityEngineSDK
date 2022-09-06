@@ -3,7 +3,17 @@ guid: d29abb139f40c024192a84e4ada97986
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fbx Default Material
+    second: {fileID: 2100000, guid: 5c2ec930f8d27e74a95bd20f78d63620, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_PlayerHead
+    second: {fileID: 2100000, guid: 96f31687649e0724cacf2d08a94d7558, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
