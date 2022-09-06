@@ -72,15 +72,20 @@ namespace PixoVR.Audio
         }
         private IEnumerator WaitUntilRepeatableClipIsOver(Action action)
         {
+            int _debug = 0;
             while (true)
             {
-                debug++;
-                Debug.Log(debug);
+                _debug++;
+                Debug.Log(_debug);
                 while (audiosource.isPlaying)
                     yield return null;
+                if (_debug == 1)
+                {
+                    action?.Invoke();
+                }
                 yield return new WaitForSeconds(delayRepeat);
                 Debug.Log("repeat " + debug);
-                action?.Invoke();
+ 
             }
         }
     }
