@@ -10,11 +10,10 @@ namespace PixoVR.Event
     {
         public event Action OnStepFinished;
 
-        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
+        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
         {
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
             ServiceLocator.Resolve<AudioService>().PlayRepeatable(function.voiceOver, OnStepFinished);
-          //  OnStepFinished?.Invoke();
         }
     }
 }

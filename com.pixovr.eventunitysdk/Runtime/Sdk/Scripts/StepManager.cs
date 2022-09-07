@@ -1,8 +1,7 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using PicoVR.Event;
 using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
@@ -138,6 +137,14 @@ namespace PixoVR.Event
                     Debug.Log("case Function.TransitToScene");
                     PlayStep(new TransitToScene(), stepItem, stepFunction, numOfFunction);
                     break;
+                case Function.StartPlayAnimation:
+                    Debug.Log("case Function:StartPlayAnimation");
+                    PlayStep(new StartPlayAnimation(), stepItem, stepFunction, numOfFunction);
+                    break;                
+                case Function.StartReverseAnimation:
+                    Debug.Log("case Function:StartReverseAnimation");
+                    PlayStep(new StartReverseAnimation(), stepItem, stepFunction, numOfFunction);
+                    break;
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
@@ -177,19 +184,6 @@ namespace PixoVR.Event
                 ExecuteFunction(stepItem, numOfFunction + 1);
             }
             // }
-        }
-
-        private async void PlayStepAsync(IStep step, StepItem stepItem, StepFunction function,
-            List<InteractableClass> listGameObjects)
-        {
-            step.StartStep(stepItem, function, listGameObjects);
-
-            await Task.Delay(TimeSpan.FromSeconds(function.delayAfterStart));
-
-            if (_isLastFunctionInStep)
-            {
-                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
-            }
         }
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
@@ -236,19 +230,22 @@ namespace PixoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
+        None = 35,
         StartPosition = 0,
         LaserToolRh = 1, //right hand
         LaserToolLh = 2,
         TeleportMarkerDoor01 = 3,
         Door01HandleOutside = 4,
+        DoorCabin = 29,
+        DoorOpened = 36,
+        Door01HandleInside = 6,
         LeverTurnSignal = 5,
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
         LeverTurnSignalTOWARDS = 33,
         TeleportInsideCabine = 26,
-        DoorCabin = 29,
-        Door01HandleInside = 6,
         TeleportMarkerLB = 7, //Left Back
+        UIHideIndicators = 34,
         LeftTurnSignalIndicator = 8,
         LeftTurnSignalLampFront = 9,
         LeftTurnSignalLampBack = 10,
@@ -258,22 +255,18 @@ namespace PixoVR.Event
         RightHighBeamIndicator = 14,
         TowardsLampLeft = 15,
         TowardsLampRight = 16,
+        TeleportLB = 37,
         SidelightLeft = 17,
         SidelightRight = 18,
         BrakeHandle = 19,
         BrakeLightLeft = 20,
         BrakeLightRight = 21,
         ScoreUI = 22,
-        ReportUI = 23,
         CheckmarkHeadLight = 24,
+        ReportUI = 23,
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
-        UIHideIndicators = 34,
-        Nothing = 35,
-        DoorOpened = 36,
-        TeleportLB = 37,
         Item16 = 38
-        
     }
 }

@@ -11,11 +11,13 @@ namespace PixoVR.Event
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
         {
             Debug.Log("ActivateAndHighlight : IStep");
-            foreach (var item in interactables)
-            {
-                item.Interactive(true);
-                item.Highlight(true);
-            }
+            if (interactables != null)
+                foreach (var item in interactables)
+                {
+                    item.Interactive(true);
+                    item.Highlight(true);
+                }
+
             OnStepFinished?.Invoke();
         }
     }

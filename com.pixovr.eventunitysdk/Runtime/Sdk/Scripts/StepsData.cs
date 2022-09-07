@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-    [CreateAssetMenu(fileName = "StepsData", menuName = "CreateStepsData", order = 3)]
+    [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
@@ -74,6 +73,8 @@ namespace PixoVR.Event
         GrableOrInteractObject = 6,
         TeleportToPosition = 9,
         TransitToScene = 10,
-        WaitingForChoice =11 //function which waiting for result of user action with item state after action
+        WaitingForChoice =11, //function which waiting for result of user action with item state after action
+        StartPlayAnimation = 13,
+        StartReverseAnimation =14
     }
 }

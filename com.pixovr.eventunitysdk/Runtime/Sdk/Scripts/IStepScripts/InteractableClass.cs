@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -40,6 +37,11 @@ namespace PixoVR.Event
                 item.layer = layer;
             }
         }
+
+        public virtual void PlayForwardAnimation(bool forward = true)
+        {
+        }
+
         public virtual void Execute()
         { 
         }

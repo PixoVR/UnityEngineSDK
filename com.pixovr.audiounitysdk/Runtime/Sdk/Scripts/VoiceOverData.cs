@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PixoVR.Audio
 {
-    [CreateAssetMenu(fileName = "VoiceOverData", menuName = "CreateVoiceOverData", order = 4)]
+    [CreateAssetMenu(menuName = "Scenarios Data Menu/Create VoiceOver Data", fileName = "VoiceOverData",  order = 3)]
     public class VoiceOverData : ScriptableObject
     {
         [SerializeField] private List<VoiceOverInfo> _voiceOverInfos;
