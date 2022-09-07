@@ -34,7 +34,20 @@ namespace PixoVR.Event
         }
         private void Register()
         {
-            Debug.Log("ItemInformation " + gameObject.name);
+            interactableClassItem.ItemId = itemId;
+            Register(itemId);
+            foreach (var item in interactableClassItem.stepsId)
+            {
+                if (((int)item >= 0)&&(item!=itemId))
+                {
+                    Register(item);
+                }
+            }
+        }
+
+        private void Register(ItemsEnum itemId)
+        {
+            Debug.Log("ItemInformation " ,this);
             EventBetter.Raise(new ItemInformation()
             {
                 item = itemId,

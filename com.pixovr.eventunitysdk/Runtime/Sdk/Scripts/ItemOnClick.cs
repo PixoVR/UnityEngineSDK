@@ -10,7 +10,7 @@ namespace PixoVR.Event
 
         private void OnDisable()
         {
-            _item = GetComponent<RegisterItem>().itemId;
+          //  _item = GetComponent<RegisterItem>()._itemId;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _item
@@ -30,7 +30,7 @@ namespace PixoVR.Event
 
         public override void Execute()
         {
-            _item = GetComponent<RegisterItem>().itemId;
+          //  _item = GetComponent<RegisterItem>()._itemId;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _item

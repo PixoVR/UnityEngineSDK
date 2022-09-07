@@ -5,22 +5,19 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
-    [RequireComponent(typeof(RegisterItem))]
     public abstract class InteractableClass : MonoBehaviour //add interface
     {
-
-        protected ItemsEnum _name;
+        private ItemsEnum itemId;
         [SerializeField]
         protected GameObject[] model;
+        public ItemsEnum[] stepsId;
+        public bool isActive;
+        public ItemsEnum ItemId { get => itemId; set => itemId = value; }
+
         protected void Awake()
         {
-            Register();
         }
-        public void Register()
-        {
-            _name = GetComponent<RegisterItem>().itemId;
-           
-        }
+
         public virtual void Interactive(bool state)
         {
             foreach (var item in model)
