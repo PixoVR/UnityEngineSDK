@@ -188,7 +188,7 @@ namespace PixoVR.Event
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
-            Debug.Log("Registered item : " + item.ToString());
+            Debug.Log("Registered item : " + item.ToString(), interactableClass.gameObject);
             dictionaryOfItems.Add(item, interactableClass);
         }
 
@@ -230,7 +230,7 @@ namespace PixoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        None = 35,
+        None =-1,
         StartPosition = 0,
         LaserToolRh = 1, //right hand
         LaserToolLh = 2,
@@ -259,6 +259,8 @@ namespace PixoVR.Event
         SidelightLeft = 17,
         SidelightRight = 18,
         BrakeHandle = 19,
+        BrakeHandleOn = 38,
+        BrakeLightOff = 39,
         BrakeLightLeft = 20,
         BrakeLightRight = 21,
         ScoreUI = 22,
@@ -267,6 +269,11 @@ namespace PixoVR.Event
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
-        Item16 = 38
+        UIHideIndicators = 34,
+        Nothing = 35,
+        DoorOpened = 36,
+        TeleportLB = 37,
+        Item16 = 40
+        
     }
 }
