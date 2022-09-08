@@ -10,8 +10,10 @@ namespace PixoVR.Event
         private ItemsEnum itemId;
         [SerializeField]
         protected GameObject[] model;
+        protected GameObject[] modelFx;
         public ItemsEnum[] stepsId;
         public bool isActive;
+        public bool isBroken;
         public ItemsEnum ItemId { get => itemId; set => itemId = value; }
 
         protected void Awake()
