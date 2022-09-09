@@ -26,13 +26,13 @@ namespace PixoVR.Event
 
         private void Awake()
         {
-            EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.item, msg.interactableClass));
+            EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.Item, msg.InteractableClass));
 
             isListen = true;
             _isLastFunctionInStep = false;
             EventBetter.Raise(new WaitStepManager()
             {
-                isStart = true,
+                IsStart = true,
             });
         }
 
