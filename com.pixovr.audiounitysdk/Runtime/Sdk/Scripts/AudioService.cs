@@ -7,21 +7,19 @@ namespace PixoVR.Audio
     [RequireComponent(typeof(AudioSource))]
     public class AudioService : MonoBehaviour
     {
-        [SerializeField]
-        protected AudioSource audiosource;
-        [SerializeField]
-        private AudioSource audiosourceFx;
-        [SerializeField]
-        private VoiceOverData voices;
-        [SerializeField]
-        private VoiceOverData soundsFx;
+        [SerializeField] protected AudioSource audiosource;
+        [SerializeField] private AudioSource audiosourceFx;
+        [SerializeField] private VoiceOverData voices;
+        [SerializeField] private VoiceOverData soundsFx;
         private int debug;
         private float delayRepeat = 20;
+
         private void Awake()
         {
             Setup();
         }
-        public void Setup()
+
+        private void Setup()
         {
             transform.SetParent(Camera.main.transform, false);
             if (audiosource == null)
@@ -29,16 +27,24 @@ namespace PixoVR.Audio
                 audiosource = GetComponent<AudioSource>();
             }
         }
+
         public void StopVoiceFX()
         {
             audiosourceFx.Stop();
-        }    
-            public void PlayVoiceFX(string name)
+        }
+
+        public void PlayVoiceFX(string name)
         {
             audiosourceFx.Stop();
+            if (name.Trim() == "")
+            {
+                return;
+            }
+
             audiosourceFx.clip = soundsFx.GetVoiceOverByID(name);
             audiosourceFx.Play();
         }
+
         public void PlayVoice(AudioClip clip)
         {
             StopRepeatable();
@@ -47,13 +53,13 @@ namespace PixoVR.Audio
             audiosource.Play();
         }
 
-        public void PlayRepeatable(string voiceOver, Action  action = null)
+        public void PlayRepeatable(string voiceOver, Action action = null)
         {
             StopRepeatable();
-            PlayRepeatable(voices.GetVoiceOverByID(voiceOver),action);
+            PlayRepeatable(voices.GetVoiceOverByID(voiceOver), action);
         }
 
-        public void PlayRepeatable(AudioClip clip,  Action  action)
+        public void PlayRepeatable(AudioClip clip, Action action = null)
         {
             audiosource.Stop();
             if (clip == null)
@@ -62,14 +68,17 @@ namespace PixoVR.Audio
                 action?.Invoke();
                 return;
             }
+
             audiosource.clip = clip;
             audiosource.Play();
             StartCoroutine(WaitUntilRepeatableClipIsOver(action));
         }
+
         public void StopRepeatable()
         {
             StopCoroutine(WaitUntilRepeatableClipIsOver(null));
         }
+
         private IEnumerator WaitUntilRepeatableClipIsOver(Action action)
         {
             while (audiosource.isPlaying)

@@ -1,20 +1,18 @@
 using PixoVR.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
     public abstract class InteractableClass : MonoBehaviour 
     {
-        private ItemsEnum itemId;
-        [SerializeField]
-        protected GameObject[] model;
-        public ItemsEnum[] stepsId;
+        [SerializeField] protected GameObject[] model;
+        [SerializeField] protected GameObject[] modelBroken;
+        public ItemsEnum[] StepsId;
         public bool isActive;
-        public ItemsEnum ItemId { get => itemId; set => itemId = value; }
+        public bool isBroken;
 
-        protected void Awake()
-        {
-        }
+        public ItemsEnum ItemId { get; set; }
 
         public virtual void Interactive(bool state)
         {
@@ -23,41 +21,36 @@ namespace PixoVR.Event
                 item.SetActive(state);
             }
         }
+
         public virtual void Highlight(bool state)
         {
             int layer = LayerMask.NameToLayer("Outline");
+            
             if (state == false)
             {
                 layer = 0;
             }
+
             foreach (var item in model)
             {
                 item.layer = layer;
             }
         }
 
-        public virtual void PlayForwardAnimation(bool forward = true)
-        {
-        }
-        
         public virtual void OpenInspectionMenu()
-        {
-        }
-        
-        public virtual void OpenDescription()
         {
         }
         
         public virtual void GeneratBreakdown()
         {
         }
-        
+
+        public virtual void PlayForwardAnimation(bool playForward)
+        {
+        }
+
         public virtual void Execute()
-        { 
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = itemId
-            });
+        {
         }
     }
 }
