@@ -1,19 +1,17 @@
 using System;
 using PixoVR.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
     public class RegisterItem : MonoBehaviour
     {
-        [SerializeField]
-        public ItemsEnum itemId;
-        [SerializeField]
-        private InteractableClass interactableClassItem;
+        [FormerlySerializedAs("itemId")] public ItemsEnum ItemId;
+        [SerializeField] private InteractableClass interactableClassItem;
 
         private void Start()
         {
-
             if (interactableClassItem == null)
             {
                 interactableClassItem = GetComponent<InteractableClass>();
@@ -21,24 +19,21 @@ namespace PixoVR.Event
 
             if (!StepManager.isListen)
             {
-                EventBetter.Listen(this, (WaitStepManager msg) =>
-                {
-                    Register();
-                });
+                EventBetter.Listen(this, (WaitStepManager msg) => { Register(); });
             }
             else
             {
                 Register();
             }
-
         }
+
         private void Register()
         {
-            interactableClassItem.ItemId = itemId;
-            Register(itemId);
-            foreach (var item in interactableClassItem.stepsId)
+            interactableClassItem.ItemId = ItemId;
+            Register(ItemId);
+            foreach (var item in interactableClassItem.StepsId)
             {
-                if (((int)item >= 0)&&(item!=itemId))
+                if (((int)item >= 0) && (item != ItemId))
                 {
                     Register(item);
                 }
@@ -47,26 +42,26 @@ namespace PixoVR.Event
 
         private void Register(ItemsEnum itemId)
         {
-            Debug.Log("ItemInformation " ,this);
+            Debug.Log("ItemInformation ", this);
             EventBetter.Raise(new ItemInformation()
             {
-                item = itemId,
-                interactableClass = interactableClassItem
+                Item = itemId,
+                InteractableClass = interactableClassItem
             });
         }
     }
 
 
-
     [Serializable]
     public class ItemInformation
     {
-        public ItemsEnum item;
-        public InteractableClass interactableClass;
+        public ItemsEnum Item;
+        public InteractableClass InteractableClass;
     }
+
     [Serializable]
     public class WaitStepManager
     {
-        public bool isStart;
+        public bool IsStart;
     }
 }
