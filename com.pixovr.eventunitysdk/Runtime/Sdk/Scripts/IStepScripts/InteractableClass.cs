@@ -1,8 +1,9 @@
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
 {
-    public abstract class InteractableClass : MonoBehaviour //add interface
+    public abstract class InteractableClass : MonoBehaviour 
     {
         private ItemsEnum itemId;
         [SerializeField]
@@ -38,9 +39,25 @@ namespace PixoVR.Event
         public virtual void PlayForwardAnimation(bool forward = true)
         {
         }
-
+        
+        public virtual void OpenInspectionMenu()
+        {
+        }
+        
+        public virtual void OpenDescription()
+        {
+        }
+        
+        public virtual void GeneratBreakdown()
+        {
+        }
+        
         public virtual void Execute()
         { 
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = itemId
+            });
         }
     }
 }

@@ -145,6 +145,18 @@ namespace PixoVR.Event
                     Debug.Log("case Function:StartReverseAnimation");
                     PlayStep(new StartReverseAnimation(), stepItem, stepFunction, numOfFunction);
                     break;
+                case Function.OpenInspectionMenuForItem:
+                    Debug.Log("case Function:OpenInspectionMenuForItem");
+                    PlayStep(new OpenInspectionMenuForItem(), stepItem, stepFunction, numOfFunction);
+                    break;
+                case Function.OpenInformationMenuAboutItem:
+                    Debug.Log("case Function:OpenInformationMenuAboutItem");
+                    PlayStep(new OpenInformationMenuAboutItem(), stepItem, stepFunction, numOfFunction);
+                    break;
+                case Function.GenerateBreakdown:
+                    Debug.Log("case Function:GenerateBreakdown");
+                    PlayStep(new GenerateBreakdown(), stepItem, stepFunction, numOfFunction);
+                    break;
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
@@ -183,7 +195,6 @@ namespace PixoVR.Event
             {
                 ExecuteFunction(stepItem, numOfFunction + 1);
             }
-            // }
         }
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
@@ -197,12 +208,15 @@ namespace PixoVR.Event
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var items = stepItem.functionsStep.Last().itemsForAction;
-            for (int i = 0; i < items.Count; i++)
+            bool isItemCorrect = items.Any(s => s == item);
+
+            if (isItemCorrect)
             {
-                if (item == items[i])
-                {
-                    StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[i]));
-                }
+                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[items.IndexOf(item)]));
+            }
+            else
+            {
+                ServiceLocator.Resolve<AudioService>().PlayRepeatable(stepItem.voiceOverIDWrongAction);
             }
 
             listOfTrigeredItems.Add(item);
@@ -245,6 +259,9 @@ namespace PixoVR.Event
         LeverTurnSignalTOWARDS = 33,
         TeleportInsideCabine = 26,
         TeleportMarkerLB = 7, //Left Back
+        TeleportMarkerLF = 41, //Left Forward
+        TeleportMarkerRB = 42, //Right Back
+        TeleportMarkerRF = 43, //Right Forward
         UIHideIndicators = 34,
         LeftTurnSignalIndicator = 8,
         LeftTurnSignalLampFront = 9,
@@ -261,19 +278,17 @@ namespace PixoVR.Event
         BrakeHandle = 19,
         BrakeHandleOn = 38,
         BrakeLightOff = 39,
+        BrakePanel = 40,
         BrakeLightLeft = 20,
         BrakeLightRight = 21,
         ScoreUI = 22,
         CheckmarkHeadLight = 24,
         ReportUI = 23,
+        InspectionUI = 44,
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
-        UIHideIndicators = 34,
         Nothing = 35,
-        DoorOpened = 36,
-        TeleportLB = 37,
-        Item16 = 40
-        
+        Item16 = 45
     }
 }

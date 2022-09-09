@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
@@ -44,12 +45,13 @@ namespace PixoVR.Event
     {
         [SerializeField] public Function function;
         [Space]
+        [FormerlySerializedAs("voiceOver")]
+        [SerializeField] public string voiceOverOrAdditionalParams;
         // [SerializeField] public float delayBeforeStart;
-        [SerializeField] public float delayAfterStart;
+        // [SerializeField] public float delayAfterStart;
         // [SerializeField] public bool soloMode = true;
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         // [SerializeField] public List<int> percentForSetParamsOnObject;
-        [SerializeField] public string voiceOver;
         [SerializeField] public bool waitForDone;
 
         public int GetFunctionId()
@@ -75,6 +77,9 @@ namespace PixoVR.Event
         TransitToScene = 10,
         WaitingForChoice =11, //function which waiting for result of user action with item state after action
         StartPlayAnimation = 13,
-        StartReverseAnimation =14
+        StartReverseAnimation =14,
+        OpenInspectionMenuForItem =15,
+        OpenInformationMenuAboutItem =16,
+        GenerateBreakdown = 17
     }
 }
