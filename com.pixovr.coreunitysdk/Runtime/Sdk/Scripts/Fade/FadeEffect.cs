@@ -1,0 +1,96 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PicoVR.Core.Fade
+{
+    public class FadeEffect : MonoBehaviour
+    {
+        [SerializeField] private RawImage _fadeRawImage;
+
+        public void Fade(FadeAction fadeAction,Action callback)
+        {
+            switch (fadeAction)
+            {
+                case FadeAction.FadeIn:
+                    StartCoroutine(FadeIn());
+                    break;
+                case FadeAction.FadeOut:
+                    StartCoroutine(FadeOut());
+                    break;
+                case FadeAction.FadeInAndOut:
+                    StartCoroutine(FadeInAndOut(callback));
+                    break;
+                case FadeAction.FadeOutAndIn:
+                    StartCoroutine(FadeOutAndIn(callback));
+                    break;
+            }
+        }
+
+        private IEnumerator FadeIn()
+        {
+            for (float i = 0; i <= 1; i += Time.deltaTime)
+            {
+                _fadeRawImage.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+
+        }
+
+        private IEnumerator FadeOut()
+        {
+            for (float i = 1; i >= 0; i -= Time.deltaTime)
+            {
+                _fadeRawImage.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+        }
+
+        private IEnumerator FadeInAndOut(Action callback)
+        {
+            for (float i = 0; i <= 1; i += Time.deltaTime)
+            {
+                _fadeRawImage.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+
+            callback?.Invoke();
+            yield return new WaitForSeconds(1);
+
+            for (float i = 1; i >= 0; i -= Time.deltaTime)
+            {
+                _fadeRawImage.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+        }
+
+        private IEnumerator FadeOutAndIn(Action callback)
+        {
+            for (float i = 1; i >= 0; i -= Time.deltaTime)
+            {
+                _fadeRawImage.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+
+            callback?.Invoke();
+            yield return new WaitForSeconds(1);
+
+            for (float i = 0; i <= 1; i += Time.deltaTime)
+            {
+                _fadeRawImage.color = new Color(0, 0, 0, i);
+                yield return null;
+            }
+        }
+    }
+
+    public enum FadeAction
+    {
+        FadeIn,
+        FadeOut,
+        FadeInAndOut,
+        FadeOutAndIn
+    }
+}
+
