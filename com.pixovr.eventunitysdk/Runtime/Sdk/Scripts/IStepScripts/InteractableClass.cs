@@ -41,8 +41,9 @@ namespace PixoVR.Event
         {
         }
         
-        public virtual void GeneratBreakdown()
+        public virtual void GenerateBreakdown(int percentBroke)
         {
+            isBroken = Random.Range(0, 100) >= percentBroke;
         }
 
         public virtual void PlayForwardAnimation(bool playForward)
@@ -51,6 +52,10 @@ namespace PixoVR.Event
 
         public virtual void Execute()
         {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = ItemId
+            });
         }
     }
 }

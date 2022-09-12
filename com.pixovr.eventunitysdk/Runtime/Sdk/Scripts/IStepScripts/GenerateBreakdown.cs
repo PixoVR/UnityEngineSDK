@@ -12,9 +12,20 @@ namespace PicoVR.Event
         
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
-            foreach (var item in interactables)
+            if (interactables == null) return;
+            
+            var stringsOfPercent = function.voiceOver.Split(new char[] { '#' });
+            bool isOneForAll = stringsOfPercent.Length < interactables.Count;
+
+            if (stringsOfPercent.Length < interactables.Count)
             {
-                item.GeneratBreakdown();
+                Debug.Log("You don't have enough parameters, the first one will be used for all!");
+            }
+
+            for (int i = 0; i < stringsOfPercent.Length; i++)
+            {
+                int percents = isOneForAll ? Int32.Parse(stringsOfPercent[0]) : Int32.Parse(stringsOfPercent[i]);
+                interactables[i].GenerateBreakdown(percents);
             }
         }
     }

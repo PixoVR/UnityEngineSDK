@@ -12,11 +12,14 @@ namespace PicoVR.Event
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
             Debug.Log("StartReverseAnimation : IStep");
+
             if (interactables != null)
+            {
                 foreach (var item in interactables)
                 {
                     item.PlayForwardAnimation(false);
                 }
+            }
 
             OnStepFinished?.Invoke();
         }

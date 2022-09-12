@@ -11,6 +11,7 @@ namespace PixoVR.Event
         public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
         {
             Debug.Log("TeleportToPosition : IStep   Teleport to " + function.itemsForAction[0]);
+            
             interactables?[0].Execute();
             OnStepFinished?.Invoke();
         }

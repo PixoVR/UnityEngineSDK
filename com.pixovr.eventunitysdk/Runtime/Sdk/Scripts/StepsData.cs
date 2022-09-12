@@ -44,14 +44,10 @@ namespace PixoVR.Event
     public class StepFunction
     {
         [SerializeField] public Function function;
-        [Space]
-        [FormerlySerializedAs("voiceOver")]
-        [SerializeField] public string voiceOverOrAdditionalParams;
-        // [SerializeField] public float delayBeforeStart;
-        // [SerializeField] public float delayAfterStart;
-        // [SerializeField] public bool soloMode = true;
+        [Space] 
+        [FormerlySerializedAs("voiceOverOrAdditionalParams")] 
+        [SerializeField] public string voiceOver;
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
-        // [SerializeField] public List<int> percentForSetParamsOnObject;
         [SerializeField] public bool waitForDone;
 
         public int GetFunctionId()

@@ -14,7 +14,7 @@ namespace PicoVR.Event
         
         public StepsData GetDataByID(string id)
         {
-            return (from item in ListOfScenarios where item.NameOfScenario.Equals(id) select item.StepsDataLink).FirstOrDefault();
+            return ListOfScenarios.SingleOrDefault(x => x.NameOfScenario == id).StepsDataLink;
         }
     }
 

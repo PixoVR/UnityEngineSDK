@@ -13,8 +13,7 @@ namespace PixoVR.Event
         public static bool isListen = false;
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private string _currentStepID;
-
-        private string _idVoiceOverWrongAction;
+        
         private bool _isLastFunctionInStep;
         private bool isWaitForUserChoice;
 
@@ -64,7 +63,6 @@ namespace PixoVR.Event
             ServiceLocator.Resolve<AudioService>().StopRepeatable();
 
             _currentStepID = stepItem.stepID;
-            _idVoiceOverWrongAction = stepItem.voiceOverIDWrongAction;
             isWaitForUserChoice = false;
             _isLastFunctionInStep = false;
 
@@ -176,13 +174,8 @@ namespace PixoVR.Event
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
 
-            // if (function.delayAfterStart != 0)
-            // {
-            //     PlayStepAsync(step, stepItem, function, listGameObjects);
-            // }
-            // else
-            // {
             step.StartStep(stepItem, function, listGameObjects);
+            
             if (_isLastFunctionInStep && !stepItem.waitForUserAction)
             {
                 StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
@@ -208,7 +201,7 @@ namespace PixoVR.Event
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var items = stepItem.functionsStep.Last().itemsForAction;
-            bool isItemCorrect = items.Any(s => s == item);
+            var isItemCorrect = items.Any(s => s == item);
 
             if (isItemCorrect)
             {

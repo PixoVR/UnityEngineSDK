@@ -10,9 +10,10 @@ namespace PicoVR.Event
     {
 
         public event Action OnStepFinished;
+        
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
-            interactables[0].Execute();
+            interactables?[0].Execute();
         }
     }
 }

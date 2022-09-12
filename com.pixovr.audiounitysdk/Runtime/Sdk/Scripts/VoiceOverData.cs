@@ -8,7 +8,7 @@ namespace PixoVR.Audio
     public class VoiceOverData : ScriptableObject
     {
         [SerializeField] private List<VoiceOverInfo> _voiceOverInfos;
-        
+
         public AudioClip GetVoiceOverByID(string voID)
         {
             return _voiceOverInfos.SingleOrDefault(x => x.id == voID).voiceOver;
