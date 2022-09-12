@@ -22,6 +22,13 @@ namespace PixoVR.Event
 
         private readonly List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
 
+        private readonly AudioService _audioService;
+
+        public StepManager()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+        
         private void Awake()
         {
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.Item, msg.InteractableClass));
@@ -169,6 +176,7 @@ namespace PixoVR.Event
         private void PlayStep(IStep step, StepItem stepItem, StepFunction function, int numOfFunction)
         {
             List<InteractableClass> listGameObjects = new List<InteractableClass>();
+            
             foreach (var item in function.itemsForAction)
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
@@ -193,12 +201,14 @@ namespace PixoVR.Event
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
             Debug.Log("Registered item : " + item.ToString(), interactableClass.gameObject);
+            
             dictionaryOfItems.Add(item, interactableClass);
         }
 
         private void RegisterTriggeredItems(ItemsEnum item)
         {
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
+            
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var items = stepItem.functionsStep.Last().itemsForAction;
             var isItemCorrect = items.Any(s => s == item);
@@ -209,7 +219,7 @@ namespace PixoVR.Event
             }
             else
             {
-                ServiceLocator.Resolve<AudioService>().PlayRepeatable(stepItem.voiceOverIDWrongAction);
+                _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
             }
 
             listOfTrigeredItems.Add(item);

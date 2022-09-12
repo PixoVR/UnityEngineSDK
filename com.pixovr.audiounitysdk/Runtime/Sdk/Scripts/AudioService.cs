@@ -45,6 +45,11 @@ namespace PixoVR.Audio
             audiosourceFx.Play();
         }
 
+        public void PlayVoice(string voiceOver)
+        {
+            PlayVoice(voices.GetVoiceOverByID(voiceOver));
+        }
+        
         public void PlayVoice(AudioClip clip)
         {
             StopRepeatable();
