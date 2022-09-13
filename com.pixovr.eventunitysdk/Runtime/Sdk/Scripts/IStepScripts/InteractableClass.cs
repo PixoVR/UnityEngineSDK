@@ -1,10 +1,11 @@
+using Codice.Client.Common.Locks;
 using PixoVR.Core;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-    public abstract class InteractableClass : MonoBehaviour 
+    public abstract class InteractableClass : MonoBehaviour
     {
         [SerializeField] protected GameObject[] model;
         [SerializeField] protected GameObject[] modelBroken;
@@ -17,10 +18,10 @@ namespace PixoVR.Event
         public virtual void Interactive(bool state)
         {
             IsActive = state;
-            foreach (var item in model)
+           /* foreach (var item in model)
             {
                 item.SetActive(state);
-            }
+            }*/
         }
 
         public virtual void Highlight(bool state)
@@ -41,7 +42,7 @@ namespace PixoVR.Event
         public virtual void OpenInspectionMenu()
         {
         }
-        
+
         public virtual void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(0, 100) >= percentBroke;
