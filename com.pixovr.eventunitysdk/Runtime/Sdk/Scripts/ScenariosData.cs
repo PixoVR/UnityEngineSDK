@@ -23,5 +23,7 @@ namespace PicoVR.Event
     {
         public string NameOfScenario;
         public StepsData StepsDataLink;
+        public int totalScore;
+        public List<string> FailedStepsLog;
     }
 }
