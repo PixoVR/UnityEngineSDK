@@ -22,12 +22,7 @@ namespace PixoVR.Event
 
         private readonly List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
 
-        private readonly AudioService _audioService;
-
-        public StepManager()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
+        private AudioService _audioService;
         
         private void Awake()
         {
@@ -43,7 +38,8 @@ namespace PixoVR.Event
 
         IEnumerator Start()
         {
-            yield return new WaitForSeconds(2);
+            yield return new WaitForSeconds(1);
+            _audioService = ServiceLocator.Resolve<AudioService>();
             StartScenario();
         }
 
