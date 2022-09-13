@@ -15,10 +15,10 @@ namespace PicoVR.Core.Fade
             switch (fadeAction)
             {
                 case FadeAction.FadeIn:
-                    StartCoroutine(FadeIn());
+                    StartCoroutine(FadeIn(callback));
                     break;
                 case FadeAction.FadeOut:
-                    StartCoroutine(FadeOut());
+                    StartCoroutine(FadeOut(callback));
                     break;
                 case FadeAction.FadeInAndOut:
                     StartCoroutine(FadeInAndOut(callback));
@@ -29,23 +29,24 @@ namespace PicoVR.Core.Fade
             }
         }
 
-        private IEnumerator FadeIn()
+        private IEnumerator FadeIn(Action callback)
         {
             for (float i = 0; i <= 1; i += Time.deltaTime)
             {
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
-
+            callback?.Invoke();
         }
 
-        private IEnumerator FadeOut()
+        private IEnumerator FadeOut(Action callback)
         {
             for (float i = 1; i >= 0; i -= Time.deltaTime)
             {
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
+            callback?.Invoke();
         }
 
         private IEnumerator FadeInAndOut(Action callback)

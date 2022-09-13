@@ -11,13 +11,14 @@ namespace PixoVR.Event
         [SerializeField] protected GameObject[] model;
         [SerializeField] protected GameObject[] modelBroken;
         public ItemsEnum[] StepsId;
-        public bool isActive;
-        public bool isBroken;
+        [FormerlySerializedAs("isActive")] public bool IsActive;
+        [FormerlySerializedAs("isBroken")] public bool IsBroken;
 
         public ItemsEnum ItemId { get; set; }
 
         public virtual void Interactive(bool state)
         {
+            IsActive = state;
             foreach (var item in model)
             {
                 item.SetActive(state);
@@ -27,7 +28,7 @@ namespace PixoVR.Event
         public virtual void Highlight(bool state)
         {
             int layer = LayerMask.NameToLayer("Outline");
-            
+
             if (state == false)
             {
                 layer = 0;
