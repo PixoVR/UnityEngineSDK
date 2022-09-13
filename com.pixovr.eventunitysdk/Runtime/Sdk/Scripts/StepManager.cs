@@ -275,9 +275,9 @@ namespace PixoVR.Event
         RightHighBeamIndicator = 14,
         TowardsLampLeft = 15,
         TowardsLampRight = 16,
+        SideLightLeft = 17,
+        SideLightRight = 18,
         TeleportLB = 37,
-        SidelightLeft = 17,
-        SidelightRight = 18,
         BrakeHandle = 19,
         BrakeHandleOn = 38,
         BrakeLightOff = 39,
@@ -292,6 +292,20 @@ namespace PixoVR.Event
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,
         Nothing = 35,
-        Item16 = 45
+        UserSatDown = 45,
+        UserGotUp = 46,
+        BulbLeftTurnSignalLampFront =  47,
+        BulbRightTurnSignalLampFront =  48,        
+        BulbLeftTurnSignalLampBack =  49,
+        BulbRightTurnSignalLampBack =  50,
+        BulbTowardsLampLeft =  51,
+        BulbTowardsLampRight =  52,
+        BulbSideLightLeft =  53,
+        BulbSideLightRight =  54,
+        BulbBrakeLightLeft =  55,
+        BulbBrakeLightRight =  56,
+        RightAnswer =  57,
+        WrongAnswer =  58,
+        Item16 = 59
     }
 }
