@@ -1,4 +1,3 @@
-using Codice.Client.Common.Locks;
 using PixoVR.Core;
 using UnityEngine;
 using UnityEngine.Serialization;
