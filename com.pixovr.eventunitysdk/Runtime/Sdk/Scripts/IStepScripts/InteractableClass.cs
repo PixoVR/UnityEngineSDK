@@ -1,12 +1,10 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
+using PixoVR.Core;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-    public abstract class InteractableClass : MonoBehaviour //add interface
+    public abstract class InteractableClass : MonoBehaviour 
     {
         [SerializeField] protected GameObject[] model;
         [SerializeField] protected GameObject[] modelBroken;
@@ -40,8 +38,25 @@ namespace PixoVR.Event
             }
         }
 
+        public virtual void OpenInspectionMenu()
+        {
+        }
+        
+        public virtual void GenerateBreakdown(int percentBroke)
+        {
+            isBroken = Random.Range(0, 100) >= percentBroke;
+        }
+
+        public virtual void PlayForwardAnimation(bool playForward)
+        {
+        }
+
         public virtual void Execute()
         {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = ItemId
+            });
         }
     }
 }

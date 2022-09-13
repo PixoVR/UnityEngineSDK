@@ -8,13 +8,18 @@ namespace PixoVR.Event
     {
         public event Action OnStepFinished;
 
-        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
             Debug.Log("OpenTheDoor : IStep");
-            foreach (var item in interactables)
+
+            if (interactables != null)
             {
-                item.Execute();
+                foreach (var item in interactables)
+                {
+                    item.Execute();
+                }
             }
+
             OnStepFinished?.Invoke();
         }
     }

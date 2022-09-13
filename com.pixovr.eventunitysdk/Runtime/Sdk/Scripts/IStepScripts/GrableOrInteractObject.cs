@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,13 +8,18 @@ namespace PixoVR.Event
     {
         public event Action OnStepFinished;
 
-        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables = null)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
             Debug.Log("GrableOrInteractObject : IStep");
-            foreach (var item in interactables)
+
+            if (interactables != null)
             {
-                item.Execute();
+                foreach (var item in interactables)
+                {
+                    item.Execute();
+                }
             }
+
             OnStepFinished?.Invoke();
         }
     }

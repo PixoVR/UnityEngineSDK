@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-    [CreateAssetMenu(fileName = "StepsData", menuName = "CreateStepsData", order = 3)]
+    [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
@@ -44,13 +44,10 @@ namespace PixoVR.Event
     public class StepFunction
     {
         [SerializeField] public Function function;
-        [Space]
-        // [SerializeField] public float delayBeforeStart;
-        [SerializeField] public float delayAfterStart;
-        // [SerializeField] public bool soloMode = true;
-        [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
-        // [SerializeField] public List<int> percentForSetParamsOnObject;
+        [Space] 
+        [FormerlySerializedAs("voiceOverOrAdditionalParams")] 
         [SerializeField] public string voiceOver;
+        [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
 
         public int GetFunctionId()
@@ -74,6 +71,11 @@ namespace PixoVR.Event
         GrableOrInteractObject = 6,
         TeleportToPosition = 9,
         TransitToScene = 10,
-        WaitingForChoice =11 //function which waiting for result of user action with item state after action
+        WaitingForChoice =11, //function which waiting for result of user action with item state after action
+        StartPlayAnimation = 13,
+        StartReverseAnimation =14,
+        OpenInspectionMenuForItem =15,
+        OpenInformationMenuAboutItem =16,
+        GenerateBreakdown = 17
     }
 }

@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace PixoVR.Audio
 {
-    [CreateAssetMenu(fileName = "VoiceOverData", menuName = "CreateVoiceOverData", order = 4)]
+    [CreateAssetMenu(menuName = "Scenarios Data Menu/Create VoiceOver Data", fileName = "VoiceOverData",  order = 3)]
     public class VoiceOverData : ScriptableObject
     {
         [SerializeField] private List<VoiceOverInfo> _voiceOverInfos;
-        
+
         public AudioClip GetVoiceOverByID(string voID)
         {
-            return (from item in _voiceOverInfos where item.id.Equals(voID) select item.voiceOver).FirstOrDefault();
+            return _voiceOverInfos.SingleOrDefault(x => x.id == voID).voiceOver;
         }
         
 
