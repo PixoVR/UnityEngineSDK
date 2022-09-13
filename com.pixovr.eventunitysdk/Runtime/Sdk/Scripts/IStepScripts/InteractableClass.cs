@@ -1,4 +1,5 @@
 using PixoVR.Core;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -7,9 +8,9 @@ namespace PixoVR.Event
     public abstract class InteractableClass : MonoBehaviour
     {
         [SerializeField] protected GameObject[] model;
-        [SerializeField] protected GameObject[] modelBroken;
         public ItemsEnum[] StepsId;
         [FormerlySerializedAs("isActive")] public bool IsActive;
+
         [FormerlySerializedAs("isBroken")] public bool IsBroken;
 
         public ItemsEnum ItemId { get; set; }
@@ -17,10 +18,27 @@ namespace PixoVR.Event
         public virtual void Interactive(bool state)
         {
             IsActive = state;
-           /* foreach (var item in model)
+            ShowModels();
+            
+        }
+
+        private void ShowModels()
+        {
+            if (model.Length <= 1)
             {
-                item.SetActive(state);
-            }*/
+                if (model.Length > 0)
+                {
+                    model[0].SetActive(true);
+                }
+
+                return;
+            }
+
+            int randIndex = IsBroken ? Random.Range(1, model.Length) : 0;
+            for (int i = 0; i < model.Length; i++)
+            {
+                model[i].SetActive(i == randIndex);
+            }
         }
 
         public virtual void Highlight(bool state)

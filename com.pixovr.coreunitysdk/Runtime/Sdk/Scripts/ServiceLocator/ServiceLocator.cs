@@ -30,5 +30,10 @@ namespace PixoVR.Core
 
             return null;
         }
+
+        public static void UnregisterAll()
+        {
+            _registeredObjects.Clear();
+        }
     }
 }

@@ -2104,10 +2104,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   model: []
-  modelBroken: []
   StepsId: 
-  isActive: 0
-  isBroken: 0
+  IsActive: 0
+  IsBroken: 0
   startScene: 1
 --- !u!4 &349959570
 Transform:
@@ -3390,10 +3389,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   model: []
-  modelBroken: []
   StepsId: 
-  isActive: 0
-  isBroken: 0
+  IsActive: 0
+  IsBroken: 0
   grabbable: {fileID: 368096019}
   handeRig: {fileID: 368096018}
   joint: {fileID: 631323543}
@@ -10346,10 +10344,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DoorGrab
       objectReference: {fileID: 0}
-    - target: {fileID: 4810494213825128584, guid: a289ea6c8b452ee49862533101ac4ca2,
+    - target: {fileID: 4600517235728683916, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
-      propertyPath: showEvents
-      value: 1
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5458942793593926939, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
@@ -10405,11 +10403,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6765544849201777585, guid: a289ea6c8b452ee49862533101ac4ca2,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
@@ -10479,6 +10472,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7110813934019355869, guid: 50deb637d3932794e9c87a0047044639,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 50deb637d3932794e9c87a0047044639, type: 3}

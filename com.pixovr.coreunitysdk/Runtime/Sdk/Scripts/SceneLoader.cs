@@ -18,11 +18,18 @@ namespace PicoVR.Vrinput
             if (lastScene == nextScene)
                 return;
             lastScene = nextScene;
-            ServiceLocator.Resolve<FadeEffect>().Fade(FadeAction.FadeOut, () =>
+            ServiceLocator.Resolve<FadeEffect>().Fade(FadeAction.FadeIn, () =>
             {
-                SceneManager.LoadScene(nextScene);
-                lastScene = "";
+                ServiceLocator.UnregisterAll();
+                StartCoroutine((PrepareLoad()));
             });
+        }
+
+        IEnumerator PrepareLoad()
+        {
+            yield return new WaitForSeconds(1);
+            SceneManager.LoadScene(nextScene);
+            lastScene = "";
         }
     }
 }
