@@ -1,0 +1,33 @@
+{
+  "name": "com.pixovr.fadeunitysdk",
+  "version": "1.0.0",
+  "displayName": "Fade Unity SDK",
+  "description": "Unity Plugin for the implementation of the Fade Sdk.",
+  "unity": "2021.3",
+  "unityRelease": "7f1",
+  "documentationUrl": "https://example.com/",
+  "changelogUrl": "https://example.com/changelog.html",
+  "licensesUrl": "https://example.com/licensing.html",
+  "keywords": [
+    "PixoVR",
+    "Fade",
+    "SDK"
+  ],
+  "author": {
+    "name": "PixoVR",
+    "email": "help@pixovr.com",
+    "url": "https://www.pixovr.com"
+  },
+  "repository": {
+    "url": "https://github.com/PixoVR/com.pixovr.fadeunitysdk.git",
+    "type": "git"
+  },
+  "type": "library",
+  "samples": [
+    {
+      "displayName": "Fade Pixo Unity Sdk",
+      "description": "Fade SDK.",
+      "path": "Samples"
+    }
+  ]
+}

@@ -1,4 +1,3 @@
-using FishNet.Object;
 using NaughtyAttributes;
 using System;
 using System.Collections;
@@ -52,7 +51,7 @@ namespace Autohand {
 
     [RequireComponent(typeof(Rigidbody)), DefaultExecutionOrder(-10)]
     /// <summary>This is the base of the Auto Hand hand class, used for organizational purposes</summary>
-    public class HandBase : NetworkBehaviour {
+    public class HandBase : MonoBehaviour {
 
 
         [AutoHeader("AUTO HAND")]
@@ -100,6 +99,11 @@ namespace Autohand {
 
         [EnableIf("enableIK"), Tooltip("This will offset each fingers bend (0 is no bend, 1 is full bend)")]
         public float gripOffset = 0.1f;
+
+
+
+
+
 
         //HIDDEN ADVANCED SETTINGS
         [NonSerialized, Tooltip("The maximum allowed velocity of the hand"), Min(0)]
@@ -322,11 +326,8 @@ namespace Autohand {
         }
 
         protected Vector3 lastFixedPosition;
-        protected virtual void FixedUpdate() 
-        {
-            if (!IsOwner) return;
-
-            if (!IsGrabbing() && enableMovement && follow != null && !body.isKinematic) {
+        protected virtual void FixedUpdate() {
+            if(!IsGrabbing() && enableMovement && follow != null && !body.isKinematic) {
                 MoveTo();
                 TorqueTo();
                 velocityTracker.UpdateThrowing();
@@ -353,10 +354,7 @@ namespace Autohand {
 
 
         float lastUpdateTime; 
-        protected virtual void Update() 
-        {
-            if (!IsOwner) return;
-
+        protected virtual void Update() {
             if(CollisionCount() == 0 && enableMovement && follow != null && !body.isKinematic && !IsGrabbing()) {
                 var deltaTime = (Time.realtimeSinceStartup - lastUpdateTime);
                 var startHandPos = transform.position;

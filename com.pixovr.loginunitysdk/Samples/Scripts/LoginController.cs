@@ -1,12 +1,13 @@
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
+using PixoVR.Core;
 using PixoVR.Login;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PixoVR.Login.Examples
+namespace PixoVR.Login.Samples
 {
     public class LoginController : MonoBehaviour
     {
@@ -23,10 +24,21 @@ namespace PixoVR.Login.Examples
                 CompleteSession(95, 0, 100, true, true);
             }
         }
+
         void Start()
         {
             loginscreen.loginButton.onClick.AddListener(OnLogin);
 
+        }
+        private void Awake()
+        {
+            ServiceLocator.Register(this);
+        }
+
+        private void OnDestroy()
+        {
+            loginscreen.loginButton.onClick.RemoveListener(OnLogin);
+            ServiceLocator.Unregister(this);
         }
         private void OnLogin()
         {
@@ -54,7 +66,7 @@ namespace PixoVR.Login.Examples
             Extension contextExtension = new Extension();
             //contextExtension.Add(new Uri("https://apexurldemo.com/xapi/extension/extra_context_extension"), "This is a test!");
             //contextExtension.Add("https://apexurldemo.com/xapi/extension/extra_context_extension", "This is a test!");
-            contextExtension.AddSimple("TimeJoined", "2002.08.03");
+            contextExtension.AddSimple("TimeJoined", DateTime.Now.ToString());
             ApexSystem.JoinSession();// contextExtension: contextExtension);
         }
 
@@ -70,15 +82,6 @@ namespace PixoVR.Login.Examples
             resultExtension.Add("https://apexurldemo.com/xapi/extension/score_average", "99.99");
             resultExtension.AddSimple("expected_score_prediction", score.ToString());
             ApexSystem.CompleteSession(new SessionData(raw, scaled, minScore, maxScore, duration, isComplete, isSuccess));//, resultExtension: resultExtension);
-        }
-        /* private void OnDestroy()
-         {
-             ApexSystem.Instance.OnLoginSuccess.RemoveListener(OnLoginSuccess);
-         }*/
-        // Update is called once per frame
-        void Update()
-        {
-
         }
     }
 }

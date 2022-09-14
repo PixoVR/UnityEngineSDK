@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: a3cce7128b385f349ac01db2b891ff77
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - stepsData: {fileID: 11400000, guid: a6f04dd2e176a404aa3ed89631b61463, type: 2}
+  - voiceOverData: {fileID: 11400000, guid: cc371a104cd8bdc45ac0449127564bd9, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

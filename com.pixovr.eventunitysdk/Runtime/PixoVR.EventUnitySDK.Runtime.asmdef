@@ -1,0 +1,17 @@
+{
+    "name": "PixoVR.EventUnitySDK",
+    "rootNamespace": "PicoVR.Event",
+    "references": [
+        "GUID:5d8181e6af9aad14e882c41f3622e993",
+        "GUID:d76688c0a76625b478510f4d23950715"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
