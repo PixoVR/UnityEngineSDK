@@ -29,8 +29,8 @@ namespace PicoVR.Event
         [SerializeField] public ItemsEnum ItemIDOnScene;
         public List<string> OptionsAnswers;
         public int Scoring;
-        public int CorrectAnswerID_IfNotBroken;
-        public int CorrectAnswerID_Broken;
+        public List<int> CorrectAnswerID_IfNotBroken;
+        public List<int> CorrectAnswerID_Broken;
         public string VoiceOverID_IfNotBroken;
         public string VoiceOverID_Broken;
         public string VoiceOverIncorrectAnswer;
