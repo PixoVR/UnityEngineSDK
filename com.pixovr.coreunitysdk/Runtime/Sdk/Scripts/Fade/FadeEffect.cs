@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,78 +9,73 @@ namespace PicoVR.Core.Fade
 {
     public class FadeEffect : MonoBehaviour
     {
-        [SerializeField] private RawImage _fadeRawImage;
+        [SerializeField] private Image _fadeImage;
 
-        public void Fade(FadeAction fadeAction)
+        public void Fade(FadeAction fadeAction, float duration, Action onComplete = null)
         {
             switch (fadeAction)
             {
                 case FadeAction.FadeIn:
-                    StartCoroutine(FadeIn());
+                    FadeIn(duration, onComplete);
                     break;
                 case FadeAction.FadeOut:
-                    StartCoroutine(FadeOut());
+                    FadeOut(duration, onComplete);
                     break;
                 case FadeAction.FadeInAndOut:
-                    StartCoroutine(FadeInAndOut());
+                    FadeInAndOut(duration, onComplete);
                     break;
                 case FadeAction.FadeOutAndIn:
-                    StartCoroutine(FadeOutAndIn());
+                    FadeOutAndIn(duration, onComplete);
                     break;
             }
         }
 
-        private IEnumerator FadeIn()
+        private void FadeIn(float duration, Action onComplete)
         {
-            for (float i = 0; i <= 1; i += Time.deltaTime)
+            _fadeImage.DOFade(1f, duration).OnComplete(() =>
             {
-                _fadeRawImage.color = new Color(0, 0, 0, i);
-                yield return null;
-            }
-
+                onComplete.Invoke();
+            });
         }
 
-        private IEnumerator FadeOut()
+        private void FadeOut(float duration, Action onComplete)
         {
-            for (float i = 1; i >= 0; i -= Time.deltaTime)
+            _fadeImage.DOFade(0f, duration).OnComplete(() =>
             {
-                _fadeRawImage.color = new Color(0, 0, 0, i);
-                yield return null;
-            }
+                onComplete.Invoke();
+            });
         }
 
-        private IEnumerator FadeInAndOut()
+        private void FadeInAndOut(float duration, Action onComplete)
         {
-            for (float i = 0; i <= 1; i += Time.deltaTime)
-            {
-                _fadeRawImage.color = new Color(0, 0, 0, i);
-                yield return null;
-            }
+            var sequence = DOTween.Sequence();
 
-            yield return new WaitForSeconds(1);
+            sequence.Append(_fadeImage.DOFade(1f, duration));
 
-            for (float i = 1; i >= 0; i -= Time.deltaTime)
+            sequence.AppendInterval(1f);
+
+            sequence.Append(_fadeImage.DOFade(0f, duration));
+
+            sequence.OnComplete(() =>
             {
-                _fadeRawImage.color = new Color(0, 0, 0, i);
-                yield return null;
-            }
+                onComplete.Invoke();
+            });
         }
 
-        private IEnumerator FadeOutAndIn()
+        private void FadeOutAndIn(float duration, Action onComplete)
         {
-            for (float i = 1; i >= 0; i -= Time.deltaTime)
-            {
-                _fadeRawImage.color = new Color(0, 0, 0, i);
-                yield return null;
-            }
+            var sequence = DOTween.Sequence();
 
-            yield return new WaitForSeconds(1);
+            sequence.Append(_fadeImage.DOFade(0f, duration));
 
-            for (float i = 0; i <= 1; i += Time.deltaTime)
+            sequence.AppendInterval(1f);
+
+            sequence.Append(_fadeImage.DOFade(1f, duration));
+
+            sequence.OnComplete(() =>
             {
-                _fadeRawImage.color = new Color(0, 0, 0, i);
-                yield return null;
-            }
+                onComplete.Invoke();
+            });
         }
     }
 

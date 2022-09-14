@@ -1,12 +1,17 @@
 {
     "name": "PixoVR.CoreUnitySDK",
     "rootNamespace": "PicoVR.Core",
-    "references": [],
+    "references": [
+        "GUID:26424c99c006c284083168e88d6dcb2a",
+        "GUID:d302c02d784bbfa4197ed8513d30fc78"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
-    "precompiledReferences": [],
+    "precompiledReferences": [
+        "DOTween.dll"
+    ],
     "autoReferenced": true,
     "defineConstraints": [],
     "versionDefines": [],
