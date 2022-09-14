@@ -643,7 +643,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 4b9b83fee6864eb45b6e7a9e79172dce,
         type: 3}
       propertyPath: m_RootOrder
-      value: 41
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4b9b83fee6864eb45b6e7a9e79172dce,
         type: 3}
@@ -1899,7 +1899,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 44
+  m_RootOrder: 45
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &315822081
 PrefabInstance:
@@ -3204,7 +3204,7 @@ PrefabInstance:
     - target: {fileID: 5458942793593926939, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: m_RootOrder
-      value: 53
+      value: 52
       objectReference: {fileID: 0}
     - target: {fileID: 5458942793593926939, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
@@ -6436,7 +6436,7 @@ Transform:
   - {fileID: 626504046}
   - {fileID: 899099099}
   m_Father: {fileID: 0}
-  m_RootOrder: 40
+  m_RootOrder: 41
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &1435583895
 GameObject:
@@ -6846,7 +6846,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 4b9b83fee6864eb45b6e7a9e79172dce,
         type: 3}
       propertyPath: m_RootOrder
-      value: 43
+      value: 42
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4b9b83fee6864eb45b6e7a9e79172dce,
         type: 3}
@@ -7570,7 +7570,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 42
+  m_RootOrder: 43
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1743080001
 GameObject:
@@ -8147,7 +8147,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 4b9b83fee6864eb45b6e7a9e79172dce,
         type: 3}
       propertyPath: m_RootOrder
-      value: 45
+      value: 44
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4b9b83fee6864eb45b6e7a9e79172dce,
         type: 3}
@@ -9001,7 +9001,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 52
+  m_RootOrder: 53
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1919930516
 PrefabInstance:
@@ -10344,11 +10344,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: DoorGrab
       objectReference: {fileID: 0}
-    - target: {fileID: 4600517235728683916, guid: a289ea6c8b452ee49862533101ac4ca2,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5458942793593926939, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: m_RootOrder
@@ -10402,6 +10397,16 @@ PrefabInstance:
     - target: {fileID: 5458942793593926939, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8528348096898103444, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
+      propertyPath: m_Limits.max
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 8528348096898103444, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
+      propertyPath: m_Limits.min
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
