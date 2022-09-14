@@ -245,12 +245,8 @@ namespace PixoVR.Event
     {
         None =-1,
         StartPosition = 0,
-        LaserToolRh = 1, //right hand
-        LaserToolLh = 2,
         TeleportMarkerDoor01 = 3,
         Door01HandleOutside = 4,
-        DoorCabin = 29,
-        DoorOpened = 36,
         Door01HandleInside = 6,
         LeverTurnSignal = 5,
         LeverTurnSignalDOWN = 31,
@@ -271,19 +267,19 @@ namespace PixoVR.Event
         RightTurnSignalTruckLampBack = 13, //Truck
         RightTurnSignalTrailerLampBack = 73, //Trailer
         LeftTurnSignalTrailerLampBack = 74, //Trailer
-        UIHideIndicators = 34,
         RightHighBeamIndicator = 14,
         TowardsHighBeamLampLeft = 15,
         TowardsHighBeamLampRight = 16,
         SideLightLeft = 17,
         SideLightRight = 18,
-        // TeleportLB = 37,
         BrakeHandle = 19,
         BrakeHandleOn = 38,
         BrakeLightOff = 39,
         BrakePanel = 40,
         BrakeLightLeft = 20,
         BrakeLightRight = 21,
+        BrakeLightTrailerLeft = 75,
+        BrakeLightTrailerRight = 76,
         ScoreUI = 22,
         CheckmarkHeadLight = 24,
         ReportUI = 23,
@@ -318,6 +314,12 @@ namespace PixoVR.Event
         AngleHighBeamLampRight = 72,
         RightAnswer =  57,
         WrongAnswer =  58,
-        Item16 = 75
+        LaserToolRh = 1, //right hand
+        LaserToolLh = 2,
+        DoorCabin = 29,
+        DoorOpened = 36,
+        UIHideIndicators = 34,
+        // TeleportLB = 37,
+        Item16 = 77
     }
 }
