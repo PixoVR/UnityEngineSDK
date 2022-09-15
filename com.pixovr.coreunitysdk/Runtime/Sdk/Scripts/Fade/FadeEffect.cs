@@ -37,6 +37,7 @@ namespace PicoVR.Core.Fade
                 yield return null;
             }
             callback?.Invoke();
+            _fadeRawImage.color = new Color(0, 0, 0, 1);
         }
 
         private IEnumerator FadeOut(Action callback)
@@ -47,6 +48,7 @@ namespace PicoVR.Core.Fade
                 yield return null;
             }
             callback?.Invoke();
+            _fadeRawImage.color = new Color(0, 0, 0, 0);
         }
 
         private IEnumerator FadeInAndOut(Action callback)
@@ -65,6 +67,7 @@ namespace PicoVR.Core.Fade
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
+            _fadeRawImage.color = new Color(0, 0, 0, 0);
         }
 
         private IEnumerator FadeOutAndIn(Action callback)
@@ -83,6 +86,7 @@ namespace PicoVR.Core.Fade
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
+            _fadeRawImage.color = new Color(0, 0, 0, 1);
         }
     }
 

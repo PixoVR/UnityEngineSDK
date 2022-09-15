@@ -8,7 +8,23 @@ namespace PixoVR.Event
     public class RegisterItem : MonoBehaviour
     {
         [FormerlySerializedAs("itemId")] public ItemsEnum ItemId;
+        [SerializeField] private int iDis;
         [SerializeField] private InteractableClass interactableClassItem;
+
+        [SerializeField] private int itemSeek;
+        [SerializeField] private bool setbyNum;
+
+        private void OnValidate()
+        {
+            if (setbyNum)
+            {
+                setbyNum = false;
+                
+                ItemId = (ItemsEnum)itemSeek;
+            }
+
+            iDis = (int)ItemId;
+        }
 
         private void Start()
         {
@@ -33,7 +49,8 @@ namespace PixoVR.Event
             Register(ItemId);
             foreach (var item in interactableClassItem.StepsId)
             {
-                if (((int)item >= 0) && (item != ItemId))
+                //if (((int)item >= 0) && (item != ItemId))
+                    if (item != ItemId)
                 {
                     Register(item);
                 }
