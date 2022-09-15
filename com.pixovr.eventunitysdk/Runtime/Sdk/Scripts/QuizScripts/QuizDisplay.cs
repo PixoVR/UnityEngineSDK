@@ -146,10 +146,7 @@ namespace PixoVR.Vrinput.Widget
                 }
             }
         }
-
-
-
-
+        
         public void SetMultyMode() //bool isMulty)
         {
             for (int i = 0; i < buttons.Length; i++)
@@ -214,6 +211,7 @@ namespace PixoVR.Vrinput.Widget
             noText.text = locText;
             return this;
         }
+        
     }
 }
 

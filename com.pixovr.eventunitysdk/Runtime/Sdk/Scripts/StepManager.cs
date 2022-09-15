@@ -242,6 +242,24 @@ namespace PixoVR.Event
         {
             return dictionaryOfItems[itemID];
         }
+        
+        [ContextMenu("CheckAvailabilityItemsFromScenario")]
+        public  void CheckAvailability()
+        {
+            foreach (var step in _stepsData.listOfSteps)
+            {
+                foreach (var function in step.functionsStep)
+                {
+                    foreach (var item in function.itemsForAction)
+                    {
+                        if (!dictionaryOfItems.ContainsKey(item))
+                        {
+                            Debug.Log("Item: " + item.ToString() + " - not registered!");
+                        }
+                    }
+                }
+            }
+        }
     }
 
     [System.Serializable]
