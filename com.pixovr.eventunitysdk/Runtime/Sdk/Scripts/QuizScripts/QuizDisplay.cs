@@ -123,24 +123,24 @@ namespace PixoVR.Vrinput.Widget
                 {
                     if (true /*selectedAnswer.isCorrect*/) //TODO
                     {
-                        if (question.VO_ID_RightAnswer_NotBroken != "")
+                        if (question.VO_ID_RightAnswerBroken != "")
                         {
                             // Play(sfxCorrectAnswer)
                         }
                         else
                         {
-                            // Play(question.VO_ID_RightAnswer_NotBroken)
+                            // Play(question.VO_ID_RightAnswerBroken)
                         }
                     }
                     else
                     {
-                        if (question.VO_ID_Incorrect_NotBroken != "")
+                        if (question.VO_ID_Incorrect_Broken != "")
                         {
                             // Play(sfxIncorrectAnswer)
                         }
                         else
                         {
-                            // Play(question.VO_ID_Incorrect_NotBroken)
+                            // Play(question.VO_ID_Incorrect_Broken)
                         }
                     }
                 }

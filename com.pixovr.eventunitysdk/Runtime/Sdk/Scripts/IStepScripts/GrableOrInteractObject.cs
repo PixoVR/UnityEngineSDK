@@ -19,8 +19,6 @@ namespace PixoVR.Event
                     item.Execute();
                 }
             }
-
-            OnStepFinished?.Invoke();
         }
     }
 }

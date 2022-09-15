@@ -177,6 +177,11 @@ namespace PixoVR.Event
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
+            
+            if (!_isLastFunctionInStep && function.waitForDone)
+            {
+                step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
+            }
 
             step.StartStep(stepItem, function, listGameObjects);
             
@@ -186,14 +191,6 @@ namespace PixoVR.Event
                 {
                     StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                 }
-                else
-                {
-                    step.OnStepFinished += () => { StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
-                }
-            }
-            else if (!_isLastFunctionInStep && function.waitForDone)
-            {
-                step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
             }
             else if (!_isLastFunctionInStep)
             {
