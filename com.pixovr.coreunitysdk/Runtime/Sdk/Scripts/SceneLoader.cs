@@ -12,6 +12,7 @@ namespace PicoVR.Vrinput
         [SerializeField] private string nextScene;
 
         private string lastScene;
+        [SerializeField] private Scenario scenario;
 
         public void LoadScene()
         {
@@ -29,7 +30,15 @@ namespace PicoVR.Vrinput
         {
             yield return new WaitForSeconds(1);
             SceneManager.LoadScene(nextScene);
+            PlayerPrefs.SetInt("scenario", (int)scenario);
             lastScene = "";
         }
+    }
+
+    public enum Scenario
+    {
+        CONTROLTEST = 0,
+        PRACTICEMODE,
+        EVALUATIONMODE
     }
 }

@@ -1,7 +1,9 @@
+using System;
 using PixoVR.Core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
@@ -65,7 +67,7 @@ namespace PixoVR.Event
             IsBroken = Random.Range(0, 100) >= percentBroke;
         }
 
-        public virtual void PlayForwardAnimation(bool playForward)
+        public virtual void PlayForwardAnimation(bool playForward,Action callback)
         {
         }
 

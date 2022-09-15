@@ -1,6 +1,6 @@
 {
     "name": "PixoVR.CoreUnitySDK",
-    "rootNamespace": "PicoVR.Core",
+    "rootNamespace": "PixoVR.Core",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

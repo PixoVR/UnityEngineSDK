@@ -17,11 +17,11 @@ namespace PicoVR.Event
             {
                 foreach (var item in interactables)
                 {
-                    item.PlayForwardAnimation(false);
+                    item.PlayForwardAnimation(false,OnStepFinished);
                 }
             }
 
-            OnStepFinished?.Invoke();
+            //OnStepFinished?.Invoke();
         }
     }
 }
