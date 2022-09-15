@@ -177,6 +177,11 @@ namespace PixoVR.Event
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
+            
+            if (!_isLastFunctionInStep && function.waitForDone)
+            {
+                step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
+            }
 
             step.StartStep(stepItem, function, listGameObjects);
             
@@ -186,14 +191,6 @@ namespace PixoVR.Event
                 {
                     StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                 }
-                else
-                {
-                    step.OnStepFinished += () => { StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
-                }
-            }
-            else if (!_isLastFunctionInStep && function.waitForDone)
-            {
-                step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
             }
             else if (!_isLastFunctionInStep)
             {
@@ -244,6 +241,24 @@ namespace PixoVR.Event
         public InteractableClass GetGameObjectByItemID(ItemsEnum itemID)
         {
             return dictionaryOfItems[itemID];
+        }
+        
+        [ContextMenu("CheckAvailabilityItemsFromScenario")]
+        public  void CheckAvailability()
+        {
+            foreach (var step in _stepsData.listOfSteps)
+            {
+                foreach (var function in step.functionsStep)
+                {
+                    foreach (var item in function.itemsForAction)
+                    {
+                        if (!dictionaryOfItems.ContainsKey(item))
+                        {
+                            Debug.Log("Item: " + item.ToString() + " - not registered!");
+                        }
+                    }
+                }
+            }
         }
     }
 
