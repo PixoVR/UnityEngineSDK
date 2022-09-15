@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 942679f3b21ec464399adb8983d8a8aa
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _quizData: {fileID: 11400000, guid: ef96de7b442817a43b32e8671dd4dd48, type: 2}
+  - sfxCorrectAnswer: {instanceID: 0}
+  - sfxWrongAnswer: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

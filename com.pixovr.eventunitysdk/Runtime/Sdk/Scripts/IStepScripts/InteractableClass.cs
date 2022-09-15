@@ -56,7 +56,7 @@ namespace PixoVR.Event
             }
         }
 
-        public virtual void OpenInspectionMenu()
+        public virtual void OpenInspectionMenu(string quizId)
         {
         }
 
