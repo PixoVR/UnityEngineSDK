@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PixoVR.Audio;
 using PixoVR.Event;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -23,7 +24,8 @@ namespace PicoVR.Event
     {
         public string NameOfScenario;
         public StepsData StepsDataLink;
-        public int totalScore;
-        public List<string> FailedStepsLog;
+        public VoiceOverData VoiceOverData;
+        public QuizData QuizData;
+        public int MaxScore;
     }
 }

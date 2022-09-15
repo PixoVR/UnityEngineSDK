@@ -180,9 +180,16 @@ namespace PixoVR.Event
 
             step.StartStep(stepItem, function, listGameObjects);
             
-            if (_isLastFunctionInStep && !stepItem.waitForUserAction)
+            if (_isLastFunctionInStep)
             {
-                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                if (!stepItem.waitForUserAction)
+                {
+                    StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                }
+                else
+                {
+                    step.OnStepFinished += () => { StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
+                }
             }
             else if (!_isLastFunctionInStep && function.waitForDone)
             {
