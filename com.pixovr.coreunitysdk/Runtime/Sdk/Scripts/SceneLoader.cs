@@ -1,11 +1,9 @@
 using PicoVR.Core.Fade;
-using PixoVR.Core;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PicoVR.Vrinput
+namespace PixoVR.Core
 {
     public class SceneLoader : MonoBehaviour
     {
