@@ -1,6 +1,6 @@
 {
-    "name": "PixoVR.Vrinput.UnitySDK",
-    "rootNamespace": "PicoVR.Vrinput",
+    "name": "PixoVR.UI.UnitySDK",
+    "rootNamespace": "PicoVR.UI",
     "references": [
         "NaughtyAttributes.Core",
         "NaughtyAttributes.Editor",

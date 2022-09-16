@@ -1,8 +1,8 @@
 {
-  "name": "com.pixovr.vrinputunitysdk",
+  "name": "com.pixovr.uiunitysdk",
   "version": "1.0.0",
-  "displayName": "VRInput Unity SDK",
-  "description": "Unity Plugin for the implementation of the VR Input Sdk.",
+  "displayName": "UI Unity SDK",
+  "description": "Unity Plugin for the implementation of the UI Sdk.",
   "unity": "2021.3",
   "unityRelease": "7f1",
   "documentationUrl": "https://example.com/",
@@ -10,7 +10,7 @@
   "licensesUrl": "https://example.com/licensing.html",
   "keywords": [
     "PixoVR",
-    "VRInput",
+    "UI",
     "SDK"
   ],
   "author": {
@@ -25,8 +25,8 @@
   "type": "library",
   "samples": [
     {
-      "displayName": "vrinput Pixo Unity Sdk",
-      "description": "vrinput SDK.",
+      "displayName": "UI Pixo Unity Sdk",
+      "description": "UI SDK.",
       "path": "Samples"
     }
   ]
