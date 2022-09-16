@@ -1,28 +1,31 @@
+using System;
 using System.Collections.Generic;
 using PicoVR.Event;
-using PixoVR.Event;
+using PicoVR.Vrinput;
+using PixoVR.Audio;
+using PixoVR.Core;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 
-namespace PixoVR.Vrinput.Widget
+namespace PixoVR.Event
 {
-
-    public class QuizDisplay : MonoBehaviour
+    public class QuizDisplay : InteractableClass
     {
         [SerializeField] private QuizData _quizData;
+        [SerializeField] private TMP_Text _questionText;
+        [SerializeField] private AnswerOption[] _answerOptions;
+        [SerializeField] private Button _confirmButton;
+        [SerializeField] private TMP_Text _confirmText;
+        [SerializeField] private TMP_Text singleText;
         [SerializeField] private AudioClip sfxCorrectAnswer;
         [SerializeField] private AudioClip sfxIncorrectAnswer;
-
-        [SerializeField] private Toggle _confirmButton;
-        [SerializeField] private Toggle noButton;
-        [SerializeField] private TMP_Text yesText;
-        [SerializeField] private TMP_Text noText;
-        [SerializeField] protected TMP_Text titleText;
-        [SerializeField] protected TMP_Text infoText;
-        [SerializeField] private TMP_Text singleText;
-        [SerializeField] protected Toggle[] buttons;
+        [SerializeField] private AudioClip sfxFixBrokenItem;
+        [Space] [SerializeField] private Toggle[] _toggles;
+        [Space] [SerializeField] private bool multiple;
         private Color32 normal = new Color32(230, 144, 18, 255); //orange
         private Color32 selected = new Color32(149, 205, 6, 255); //green
 
@@ -31,89 +34,139 @@ namespace PixoVR.Vrinput.Widget
 
         private UnityEvent onYesClick = new UnityEvent();
         private UnityEvent onNoClick = new UnityEvent();
-        [SerializeField] bool multiple;
 
-        
         private Quiz currentQuiz;
         private int currentQuestion;
         private InteractableClass itemInQuestion;
-        private ItemsEnum  itemIdInQuestion;
+        private ItemsEnum itemIdInQuestion;
         private bool isItemBroken;
 
-        public Toggle[] Buttons
-        {
-            get => buttons;
-            set => buttons = value;
-        }
+        private bool isSelectedCorrectAnswer;
+        private AudioService _audioService;
 
-        protected void Awake()
-        {
-            //   ToggleAutoListener buttonYesAutoListener = new ToggleAutoListener(yesButton, OnYesButtonClick);
-            //   ToggleAutoListener buttonNoAutoListener = new ToggleAutoListener(noButton, OnNoButtonClick);
-            //   buttonYesAutoListener.Subscribe();
-            //   buttonNoAutoListener.Subscribe();
 
-            for (int i = 0; i < buttons.Length; i++)
+        private void OnEnable()
+        {
+            for (int i = 0; i < _toggles.Length; i++)
             {
-                Toggle btn;
-                btn = buttons[i];
-                buttons[i].onValueChanged.AddListener((value) => { ColorOnClick(btn, value); });
+                _answerOptions[i].ToggleChanged += OnToggleChanged;
             }
 
-            if (multiple)
-            {
-                SetMultyMode();
-            }
-
-        }
-
-        public void StartQuiz(string quizID)
-        {
-            currentQuiz = _quizData.GetQuizItem(quizID);
-            SetQuestionText(currentQuiz.Questions[0].Question);
-            SetAnswersOptions(currentQuiz.Questions[0].OptionsAnswers);
-        
-        }
-
-        private void SetAnswersOptions(List<string> optionsAnswers)
-        {
-            // foreach (var VARIABLE in optionsAnswers)
+            // if (multiple)
             // {
-            //     
+            //     SetMultyMode();
             // }
+
+            _audioService = ServiceLocator.Resolve<AudioService>();
+            _confirmButton.onClick.AddListener(OnConfirmButtonClick);
         }
 
-        public void SetQuestionText(string question)
+
+        private void OnConfirmButtonClick()
         {
-            titleText.SetText(question);
+            if (currentQuestion < currentQuiz.Questions.Count)
+            {
+                if (isSelectedCorrectAnswer)
+                {
+                    currentQuestion += 1;
+                    SetQuestionInformation();
+                }
+                else
+                {
+                    EventSystem.current.SetSelectedGameObject(null);
+                }
+                PlayVoiceOverOrSFXOnContinue();
+            }
+            else if (currentQuestion == currentQuiz.Questions.Count)
+            {
+                EventBetter.Raise(new TriggeredItemEvent()
+                {
+                    item = ItemId
+                });
+                PlayVoiceOverOrSFXOnContinue();
+                Hide();
+            }
         }
 
-        public void PlayVoiceOverOrSFXOnContinue()
+
+        //when changed selected answer
+        private void OnToggleChanged(Toggle toggle, bool isCorrect)
         {
-            // AnswerToggle[] selectedAnswer = 
-            QuestionInformation question = currentQuiz.Questions[currentQuestion];
+            isSelectedCorrectAnswer = isCorrect;
+        }
+
+        //instantiate needed quiz
+
+        private void SetQuestionInformation()
+        {
+            SetQuestionText(currentQuiz.Questions[currentQuestion].Question);
+            SetAnswersOptions(currentQuiz.Questions[currentQuestion]);
+        }
+
+        private void SetAnswersOptions(QuestionInformation questionInformation)
+        {
+            var optionsAnswers = questionInformation.OptionsAnswers;
+            isItemBroken = itemInQuestion.IsBroken;
+            var correctAnswers = isItemBroken
+                ? questionInformation.CorrectAnswerID_Broken
+                : questionInformation.CorrectAnswerID_IfNotBroken;
+
+            for (int i = 0; i < _answerOptions.Length; i++)
+            {
+                if (i < optionsAnswers.Count)
+                {
+                    _answerOptions[i].SetText(optionsAnswers[i]);
+                }
+                else
+                {
+                    _answerOptions[i].ActivateGameObject(false);
+                }
+            }
+
+            foreach (var answer in correctAnswers)
+            {
+                _answerOptions[answer].SetCorrectOnNot(true);
+            }
+
+            // Shuffle();
+        }
+
+        private void SetQuestionText(string questionText)
+        {
+            _questionText.SetText(questionText);
+        }
+
+        private void PlayVoiceOverOrSFXOnContinue()
+        {
+            QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion];
             if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
             {
-                if (true /*selectedAnswer.isCorrect*/)   //TODO
+                if (isSelectedCorrectAnswer) //TODO
                 {
-                    if (question.VO_ID_RightAnswer_NotBroken != "")
+                    if (questionInformation.VO_ID_RightAnswer_NotBroken != "")
                     {
-                        // Play(sfxCorrectAnswer)
+                        if (sfxCorrectAnswer != null)
+                        {
+                            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+                        }
                     }
                     else
                     {
-                        // Play(question.VO_ID_RightAnswer_NotBroken)
+                        _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
                     }
                 }
                 else
                 {
-                    if (question.VO_ID_Incorrect_NotBroken != "")
+                    if (questionInformation.VO_ID_Incorrect_NotBroken != "")
                     {
-                        // Play(sfxIncorrectAnswer)
+                        if (sfxCorrectAnswer != null)
+                        {
+                            _audioService.PlayVoiceFX(sfxIncorrectAnswer);
+                        }
                     }
                     else
                     {
-                        // Play(question.VO_ID_Incorrect_NotBroken)
+                        _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
                     }
                 }
             }
@@ -121,97 +174,77 @@ namespace PixoVR.Vrinput.Widget
             {
                 if (isItemBroken)
                 {
-                    if (true /*selectedAnswer.isCorrect*/) //TODO
+                    if (isSelectedCorrectAnswer) 
                     {
-                        if (question.VO_ID_RightAnswerBroken != "")
+                        if (questionInformation.VO_ID_RightAnswerBroken != "")
                         {
-                            // Play(sfxCorrectAnswer)
+                            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+                            //add delay
+                            _audioService.PlayVoiceFX(sfxFixBrokenItem);
                         }
                         else
                         {
-                            // Play(question.VO_ID_RightAnswerBroken)
+                            _audioService.PlayVoice(questionInformation.VO_ID_RightAnswerBroken);
                         }
                     }
                     else
                     {
-                        if (question.VO_ID_Incorrect_Broken != "")
+                        if (questionInformation.VO_ID_Incorrect_Broken != "")
                         {
-                            // Play(sfxIncorrectAnswer)
+                            _audioService.PlayVoiceFX(sfxIncorrectAnswer);
                         }
                         else
                         {
-                            // Play(question.VO_ID_Incorrect_Broken)
+                            _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_Broken);
                         }
                     }
                 }
             }
         }
         
-        public void SetMultyMode() //bool isMulty)
-        {
-            for (int i = 0; i < buttons.Length; i++)
-            {
-                //if (isMulty)
-                buttons[i].group = null;
-            }
 
-            singleText.text = "(Select a multiple options)";
-        }
 
         protected void ColorOnClick(Toggle _toggle, bool state)
         {
-            // Debug.Log("toggle "+_toggle + " " + state);
             ColorBlock cb = _toggle.colors;
             cb.normalColor = ((_toggle.isOn) ? selected : normal);
             cb.selectedColor = ((_toggle.isOn) ? selectedCurrent : normalCurrent);
             cb.highlightedColor = ((_toggle.isOn) ? selected : normal);
             _toggle.colors = cb;
-            //  AudioController.Instance.Play(SoundFX.UI_Select);
-            return;
-        }
-
-        public QuizDisplay Title(string locText)
-        {
-            titleText.text = locText;
-            return this;
-        }
-
-        public QuizDisplay InfoText(string locText)
-        {
-            infoText.text = locText;
-            return this;
-        }
-
-        protected void OnYesButtonClick(bool state)
-        {
-            /*   AudioController.Instance.Play(yesFx);
-               onYesClick.SafeInvoke();*/
-            Hide();
-        }
-
-        public void Hide()
-        {
-        }
-
-        public QuizDisplay SetupYesNoHandler(UnityEvent onYesClick, UnityEvent onNoClick)
-        {
-            this.onYesClick = onYesClick;
-            this.onNoClick = onNoClick;
-            return this;
-        }
-
-        public QuizDisplay YesText(string locText)
-        {
-            yesText.text = locText;
-            return this;
-        }
-
-        public QuizDisplay NoText(string locText)
-        {
-            noText.text = locText;
-            return this;
         }
         
+
+        private void Hide()
+        {
+            IsActive = false;
+            if (model.Length <= 1)
+            {
+                if (model.Length > 0)
+                {
+                    model[0].SetActive(true);
+                }
+            }
+        }
+        
+        
+        public void SetMultiMode() //bool isMulty)
+        {
+            for (int i = 0; i < _toggles.Length; i++)
+            {
+                //if (isMulti)
+                _toggles[i].group = null;
+            }
+
+            singleText.text = "(Select a multiple options)";
+        }
+
+
+        public override void OpenInspectionMenu(string quizID)
+        {
+            currentQuiz = _quizData.GetQuizItem(quizID);
+            SetQuestionText(currentQuiz.Questions[0].Question);
+            SetAnswersOptions(currentQuiz.Questions[0]);
+            currentQuestion = 1;
+        }
     }
 }
-
