@@ -73,6 +73,7 @@ namespace PixoVR.Event
 
         public virtual void Execute()
         {
+            Debug.Log("Execute Raise X"+(int)ItemId+" "+ItemId);
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
