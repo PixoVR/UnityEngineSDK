@@ -2123,22 +2123,22 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 54
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &368096018 stripped
+--- !u!54 &366055984 stripped
 Rigidbody:
-  m_CorrespondingSourceObject: {fileID: 8979518339437394579, guid: a289ea6c8b452ee49862533101ac4ca2,
+  m_CorrespondingSourceObject: {fileID: 6229847163146286959, guid: a289ea6c8b452ee49862533101ac4ca2,
     type: 3}
   m_PrefabInstance: {fileID: 631323536}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &368096019 stripped
+--- !u!114 &366055987 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2066945907821288671, guid: a289ea6c8b452ee49862533101ac4ca2,
+  m_CorrespondingSourceObject: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2,
     type: 3}
   m_PrefabInstance: {fileID: 631323536}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626499746}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 822bc9090447b9c40833509c4a32e597, type: 3}
+  m_Script: {fileID: 11500000, guid: b075c85d270f1374cbc9180f1a412023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &517597242
@@ -3074,27 +3074,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 617977457}
   m_CullTransparentMesh: 1
---- !u!1 &626499746 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3535798097432648823, guid: a289ea6c8b452ee49862533101ac4ca2,
-    type: 3}
-  m_PrefabInstance: {fileID: 631323536}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &626499747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626499746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5dc4b3128e82bec4b8c93075030fecdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  grab: {fileID: 368096019}
-  rig: {fileID: 368096018}
-  interactableClass: {fileID: 0}
 --- !u!1 &626504045
 GameObject:
   m_ObjectHideFlags: 0
@@ -3218,11 +3197,49 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: rig
+      value: 
+      objectReference: {fileID: 366055984}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 366055987}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixoVR.Core.SceneLoader, PixoVR.CoreUnitySDK
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: scenario
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 402537268179661069, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
+      propertyPath: OnMax.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 402537268179661069, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
+      propertyPath: OnMin.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1435197308738930596, guid: a289ea6c8b452ee49862533101ac4ca2,
@@ -9905,6 +9922,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b075c85d270f1374cbc9180f1a412023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!54 &2067259549 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 6229847163146286959, guid: a289ea6c8b452ee49862533101ac4ca2,
+    type: 3}
+  m_PrefabInstance: {fileID: 6155235506160972845}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2072118133
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10309,6 +10332,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: rig
+      value: 
+      objectReference: {fileID: 2067259549}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.size
       value: 1
