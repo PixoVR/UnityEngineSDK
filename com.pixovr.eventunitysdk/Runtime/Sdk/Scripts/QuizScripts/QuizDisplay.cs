@@ -52,11 +52,6 @@ namespace PixoVR.Event
                 _answerOptions[i].ToggleChanged += OnToggleChanged;
             }
 
-            // if (multiple)
-            // {
-            //     SetMultyMode();
-            // }
-
             _audioService = ServiceLocator.Resolve<AudioService>();
             _confirmButton.onClick.AddListener(OnConfirmButtonClick);
         }
@@ -226,19 +221,11 @@ namespace PixoVR.Event
             }
         }
         
-        
-        public void SetMultiMode() //bool isMulty)
+        public void SetMultiMode()
         {
-            // for (int i = 0; i < _toggles.Length; i++)
-            // {
-            //     //if (isMulti)
-            //     _toggles[i].group = null;
-            // }
-
             singleText.text = "(Select a multiple options)";
         }
-
-
+        
         public override void OpenInspectionMenu(string quizID)
         {
             currentQuiz = _quizData.GetQuizItem(quizID);
