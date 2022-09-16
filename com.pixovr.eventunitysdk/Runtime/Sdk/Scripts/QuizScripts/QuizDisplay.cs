@@ -24,7 +24,7 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxCorrectAnswer;
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
-        [Space] [SerializeField] private Toggle[] _toggles;
+        // [Space] [SerializeField] private Toggle[] _toggles;
         [Space] [SerializeField] private bool multiple;
         private Color32 normal = new Color32(230, 144, 18, 255); //orange
         private Color32 selected = new Color32(149, 205, 6, 255); //green
@@ -47,7 +47,7 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            for (int i = 0; i < _toggles.Length; i++)
+            for (int i = 0; i < _answerOptions.Length; i++)
             {
                 _answerOptions[i].ToggleChanged += OnToggleChanged;
             }
@@ -229,11 +229,11 @@ namespace PixoVR.Event
         
         public void SetMultiMode() //bool isMulty)
         {
-            for (int i = 0; i < _toggles.Length; i++)
-            {
-                //if (isMulti)
-                _toggles[i].group = null;
-            }
+            // for (int i = 0; i < _toggles.Length; i++)
+            // {
+            //     //if (isMulti)
+            //     _toggles[i].group = null;
+            // }
 
             singleText.text = "(Select a multiple options)";
         }
