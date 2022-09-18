@@ -16,7 +16,7 @@ namespace PixoVR.Event
             {
                 foreach (var item in interactables)
                 {
-                    item.Execute();
+                    item.Execute(OnStepFinished);
                 }
             }
         }
