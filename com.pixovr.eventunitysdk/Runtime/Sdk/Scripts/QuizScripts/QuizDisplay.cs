@@ -94,8 +94,8 @@ namespace PixoVR.Event
 
         private void SetQuestionInformation()
         {
-            SetQuestionText(currentQuiz.Questions[currentQuestion].Question);
-            SetAnswersOptions(currentQuiz.Questions[currentQuestion]);
+            SetQuestionText(currentQuiz.Questions[currentQuestion-1].Question);
+            SetAnswersOptions(currentQuiz.Questions[currentQuestion-1]);
         }
 
         private void SetAnswersOptions(QuestionInformation questionInformation)
@@ -133,7 +133,7 @@ namespace PixoVR.Event
 
         private void PlayVoiceOverOrSFXOnContinue()
         {
-            QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion];
+            QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion-1];
             if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
             {
                 if (isSelectedCorrectAnswer) //TODO
@@ -211,6 +211,7 @@ namespace PixoVR.Event
 
         private void Hide()
         {
+            // QuizDisplay.SetActive(true);
             IsActive = false;
             if (model.Length <= 1)
             {
@@ -228,7 +229,9 @@ namespace PixoVR.Event
         
         public override void OpenInspectionMenu(string quizID)
         {
+            // QuizDisplay.SetActive(true);
             currentQuiz = _quizData.GetQuizItem(quizID);
+            
             SetQuestionText(currentQuiz.Questions[0].Question);
             SetAnswersOptions(currentQuiz.Questions[0]);
             currentQuestion = 1;

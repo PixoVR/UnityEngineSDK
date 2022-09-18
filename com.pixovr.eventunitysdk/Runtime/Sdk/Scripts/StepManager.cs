@@ -114,8 +114,8 @@ namespace PixoVR.Event
                     Debug.Log("case Function.ActivateAndHighlight");
                     PlayStep(new ActivateAndHighlight(), stepItem, stepFunction, numOfFunction);
                     break;
-                case Function.DeactivateAndHighlight:
-                    Debug.Log("case Function.DeactivateAndHighlight");
+                case Function.DeactivateAndHighlightOff:
+                    Debug.Log("case Function.DeactivateAndHighlightOff");
                     PlayStep(new DeactivateAndHighlightOff(), stepItem, stepFunction, numOfFunction);
                     break;
                 case Function.PlayVoiceOver:

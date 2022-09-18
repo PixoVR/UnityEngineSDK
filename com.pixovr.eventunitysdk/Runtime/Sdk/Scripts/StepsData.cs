@@ -65,7 +65,7 @@ namespace PixoVR.Event
         HighlightObjects = 1,
         TurnOffHighlightObject = 7,
         ActivateAndHighlight = 2,
-        DeactivateAndHighlight = 3,
+        DeactivateAndHighlightOff = 3,
         PlayVoiceOver = 4,
         OpenTheDoor = 5,
         GrableOrInteractObject = 6,
