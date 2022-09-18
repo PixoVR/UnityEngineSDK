@@ -14,14 +14,13 @@ namespace PixoVR.Event
         [FormerlySerializedAs("isActive")] public bool IsActive;
 
         [FormerlySerializedAs("isBroken")] public bool IsBroken;
-
+        [SerializeField] private Action callback;
         public ItemsEnum ItemId { get; set; }
 
         public virtual void Interactive(bool state)
         {
             IsActive = state;
             ShowModels();
-            
         }
 
         private void ShowModels()
@@ -67,17 +66,23 @@ namespace PixoVR.Event
             IsBroken = Random.Range(0, 100) >= percentBroke;
         }
 
-        public virtual void PlayForwardAnimation(bool playForward,Action callback)
+        public virtual void PlayForwardAnimation(bool playForward, Action callback)
         {
+            callback?.Invoke();
         }
 
         public virtual void Execute()
         {
-            Debug.Log("Execute Raise X"+(int)ItemId+" "+ItemId);
+            Debug.Log("Execute Raise X" + (int)ItemId + " " + ItemId);
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
             });
+        }
+
+        public virtual void Execute(Action callback)
+        {
+            this.callback = callback;
         }
     }
 }

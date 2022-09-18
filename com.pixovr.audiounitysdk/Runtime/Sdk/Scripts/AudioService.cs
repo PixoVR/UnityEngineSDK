@@ -21,7 +21,7 @@ namespace PixoVR.Audio
 
         private void Setup()
         {
-            transform.SetParent(Camera.main.transform, false);
+            transform.SetParent(Camera.main.transform, true);
             if (audiosource == null)
             {
                 audiosource = GetComponent<AudioSource>();
