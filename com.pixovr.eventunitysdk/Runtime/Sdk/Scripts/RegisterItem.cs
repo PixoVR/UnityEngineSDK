@@ -14,17 +14,23 @@ namespace PixoVR.Event
         [SerializeField] public int itemSeek;
         [SerializeField] public bool setbyNum;
 
-        private void OnValidate()
+        [ContextMenu("Get Item by num")]
+        private void GetItemByNumber()
         {
-            if (setbyNum)
-            {
-                setbyNum = false;
-                
-                ItemId = (ItemsEnum)itemSeek;
-            }
-
+            ItemId = (ItemsEnum)itemSeek;
             iDis = (int)ItemId;
         }
+
+        private void GetItemByNumber(int num)
+        {
+            itemSeek = num;
+            GetItemByNumber();
+        }
+        /* public  void OnValidate()
+         {
+             iDis = (int)ItemId;
+             Debug.Log("onvalidate "+ItemId);
+         }*/
 
         private void Start()
         {
@@ -48,7 +54,7 @@ namespace PixoVR.Event
             interactableClassItem.ItemId = ItemId;
             if (ItemId >= 0)
             {
-                Register(ItemId);
+                Register(ItemId,interactableClassItem);
             }
 
             foreach (var item in interactableClassItem.StepsId)
@@ -56,16 +62,16 @@ namespace PixoVR.Event
                 //if (((int)item >= 0) && (item != ItemId))
                     if (item != ItemId)
                 {
-                    Register(item);
+                    Register(item,interactableClassItem);
                 }
             }
         }
 
-        private void Register(ItemsEnum itemId)
+        public void Register(ItemsEnum itemId,InteractableClass interactableClassItem)
         {
-            if ((int)itemId==12)
+            if ((int)itemId<0)
             {
-                ;
+                return;
             }
             Debug.Log("ItemInformation X"+(int)itemId +" "+itemId, this);
             EventBetter.Raise(new ItemInformation()
