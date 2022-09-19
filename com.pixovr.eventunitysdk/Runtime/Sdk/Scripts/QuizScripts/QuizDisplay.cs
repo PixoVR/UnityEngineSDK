@@ -48,10 +48,6 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            for (int i = 0; i < _answerOptions.Length; i++)
-            {
-                _answerOptions[i].ToggleChanged += OnToggleChanged;
-            }
 
             // if (StatesService.QuizData != null)
             // {
@@ -59,7 +55,7 @@ namespace PixoVR.Event
             // }
 
             _audioService = ServiceLocator.Resolve<AudioService>();
-            _confirmButton.onClick.AddListener(OnConfirmButtonClick);
+
         }
 
         private void OnDisable()
@@ -246,6 +242,13 @@ namespace PixoVR.Event
         public override void OpenInspectionMenu(string quizID)
         {
             Interactive(true);
+            
+            for (int i = 0; i < _answerOptions.Length; i++)
+            {
+                _answerOptions[i].ToggleChanged += OnToggleChanged;
+            }
+            _confirmButton.onClick.AddListener(OnConfirmButtonClick);
+            
             // QuizDisplay.SetActive(true);
             currentQuiz = _quizData.GetQuizItem(quizID);
             
