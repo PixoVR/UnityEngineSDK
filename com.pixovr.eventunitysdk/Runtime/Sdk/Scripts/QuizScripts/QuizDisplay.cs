@@ -16,6 +16,7 @@ namespace PixoVR.Event
     public class QuizDisplay : InteractableClass
     {
         [SerializeField] private QuizData _quizData;
+        [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
         [SerializeField] private AnswerOption[] _answerOptions;
         [SerializeField] private Button _confirmButton;
@@ -59,6 +60,11 @@ namespace PixoVR.Event
 
             _audioService = ServiceLocator.Resolve<AudioService>();
             _confirmButton.onClick.AddListener(OnConfirmButtonClick);
+        }
+
+        private void OnDisable()
+        {
+            _confirmButton.onClick.RemoveListener(OnConfirmButtonClick);
         }
 
 
@@ -106,7 +112,12 @@ namespace PixoVR.Event
         private void SetAnswersOptions(QuestionInformation questionInformation)
         {
             var optionsAnswers = questionInformation.OptionsAnswers;
-            isItemBroken = itemInQuestion.IsBroken;
+            if ( itemIdInQuestion != ItemsEnum.None || itemInQuestion == null)
+            {
+                itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
+                isItemBroken = itemInQuestion.IsBroken;
+            }
+
             var correctAnswers = isItemBroken
                 ? questionInformation.CorrectAnswerID_Broken
                 : questionInformation.CorrectAnswerID_IfNotBroken;
