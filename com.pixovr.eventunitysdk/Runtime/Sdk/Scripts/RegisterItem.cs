@@ -59,8 +59,7 @@ namespace PixoVR.Event
 
             foreach (var item in interactableClassItem.StepsId)
             {
-                //if (((int)item >= 0) && (item != ItemId))
-                    if (item != ItemId)
+                if (item != ItemId)
                 {
                     Register(item,interactableClassItem);
                 }
