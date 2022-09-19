@@ -6,7 +6,7 @@ using PixoVR.Event;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     [CreateAssetMenu(menuName = "Scenarios Data Menu/QuizData", fileName = "QuizData", order = 4)]
     public class QuizData : ScriptableObject

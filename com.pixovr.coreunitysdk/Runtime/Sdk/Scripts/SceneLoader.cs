@@ -1,4 +1,4 @@
-using PicoVR.Core.Fade;
+using PixoVR.Core.Fade;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
