@@ -47,10 +47,10 @@ namespace PixoVR.Event
         {
 
             
-            // if (StatesService.QuizData != null)
-            // {
-            //     _quizData = StatesService.QuizData;
-            // }
+            if (StatesService.QuizData != null)
+            {
+                _quizData = StatesService.QuizData;
+            }
 
             _audioService = ServiceLocator.Resolve<AudioService>();
 
