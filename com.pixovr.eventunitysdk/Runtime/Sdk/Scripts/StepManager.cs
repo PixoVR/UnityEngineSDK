@@ -39,7 +39,11 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            StatesService.UpdateStepsData(_stepsData);
+            if (StatesService.StepsData != null)
+            {
+                _stepsData = StatesService.StepsData;
+            }
+            // StatesService.UpdateStepsData(_stepsData);
         }
 
         IEnumerator Start()
@@ -69,7 +73,7 @@ namespace PixoVR.Event
             //     for (int i = 0; i < stepItem.nextSteps.Count; i++)
             //     {
             //         EventBetter.Unlisten<TriggeredItemEvent>(this);
-            //     }
+            //     }   
             // }
             //
             // ServiceLocator.Resolve<AudioService>().StopRepeatable();

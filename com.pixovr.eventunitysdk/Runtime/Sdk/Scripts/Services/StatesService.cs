@@ -8,7 +8,7 @@ namespace PicoVR.Event
     {
         public static ScoreState ScoreState { private set; get; }
         public static StepsData StepsData { private set; get; }
-        public static QuizState QuizState { private set; get; }
+        public static QuizData QuizData { private set; get; }
 
         public static void UpdateScoreState(ScoreState scoreState)
         {
@@ -20,9 +20,9 @@ namespace PicoVR.Event
             StepsData = stepsdata;
         }
 
-        public static void UpdateQuizState(QuizState quizState)
+        public static void UpdateQuizState(QuizData quizState)
         {
-            QuizState = quizState;
+            QuizData = quizState;
         }
     }
 
@@ -30,17 +30,5 @@ namespace PicoVR.Event
     {
         public int MaxScore { get; set; }
         public int CurrentScore { get; set; }
-    }
-
-    public class StepsState
-    {
-        public StepsData CurrentStepsData { get; set; }
-        public VoiceOverData CurrentVoiceOverData { get; set; }
-    }
-
-    
-    public class QuizState
-    {
-        public QuizData CurrentQuizData;
     }
 }
