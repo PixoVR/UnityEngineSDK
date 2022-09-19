@@ -33,9 +33,6 @@ namespace PixoVR.Event
         private Color32 normalCurrent = new Color32(230, 100, 18, 255); //orange
         private Color32 selectedCurrent = new Color32(112, 156, 0, 255); //green
 
-        private UnityEvent onYesClick = new UnityEvent();
-        private UnityEvent onNoClick = new UnityEvent();
-
         private Quiz currentQuiz;
         private int currentQuestion;
         private InteractableClass itemInQuestion;
@@ -49,6 +46,7 @@ namespace PixoVR.Event
         private void OnEnable()
         {
 
+            
             // if (StatesService.QuizData != null)
             // {
             //     _quizData = StatesService.QuizData;
@@ -108,7 +106,8 @@ namespace PixoVR.Event
         private void SetAnswersOptions(QuestionInformation questionInformation)
         {
             var optionsAnswers = questionInformation.OptionsAnswers;
-            if ( itemIdInQuestion != ItemsEnum.None || itemInQuestion == null)
+            itemIdInQuestion = questionInformation.BreakableObjectID;
+            if ( itemIdInQuestion != ItemsEnum.None)
             {
                 itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
                 isItemBroken = itemInQuestion.IsBroken;
@@ -206,6 +205,33 @@ namespace PixoVR.Event
                         }
                     }
                 }
+                else
+                {
+                    if (isSelectedCorrectAnswer) 
+                    {
+                        if (questionInformation.VO_ID_RightAnswer_NotBroken != "")
+                        {
+                            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+                            //add delay
+                            _audioService.PlayVoiceFX(sfxFixBrokenItem);
+                        }
+                        else
+                        {
+                            _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
+                        }
+                    }
+                    else
+                    {
+                        if (questionInformation.VO_ID_Incorrect_NotBroken != "")
+                        {
+                            _audioService.PlayVoiceFX(sfxIncorrectAnswer);
+                        }
+                        else
+                        {
+                            _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
+                        }
+                    }
+                }
             }
         }
         
@@ -229,7 +255,7 @@ namespace PixoVR.Event
             {
                 if (model.Length > 0)
                 {
-                    model[0].SetActive(true);
+                    model[0].SetActive(false);
                 }
             }
         }
