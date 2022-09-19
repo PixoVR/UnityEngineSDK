@@ -200,7 +200,7 @@ namespace PixoVR.Event
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
-            Debug.Log("Registered item : " + item.ToString(), interactableClass.gameObject);
+            Debug.Log("Registered item : X"+(int)item+"  " + item.ToString(), interactableClass.gameObject);
             
             dictionaryOfItems.Add(item, interactableClass);
         }
@@ -254,7 +254,7 @@ namespace PixoVR.Event
                     {
                         if (!dictionaryOfItems.ContainsKey(item))
                         {
-                            Debug.Log("Item: " + item.ToString() + " - not registered!");
+                            Debug.Log("Item: " +(int)item+ "    "+ item.ToString() + " - not registered!");
                         }
                     }
                 }

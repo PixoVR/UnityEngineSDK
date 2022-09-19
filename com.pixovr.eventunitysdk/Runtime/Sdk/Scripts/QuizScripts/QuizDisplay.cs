@@ -229,6 +229,7 @@ namespace PixoVR.Event
         
         public override void OpenInspectionMenu(string quizID)
         {
+            Interactive(true);
             // QuizDisplay.SetActive(true);
             currentQuiz = _quizData.GetQuizItem(quizID);
             

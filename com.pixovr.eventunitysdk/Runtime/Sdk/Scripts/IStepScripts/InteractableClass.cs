@@ -14,7 +14,7 @@ namespace PixoVR.Event
         [FormerlySerializedAs("isActive")] public bool IsActive;
 
         [FormerlySerializedAs("isBroken")] public bool IsBroken;
-        [SerializeField] private Action callback;
+        [SerializeField] private Action _callback;
         public ItemsEnum ItemId { get; set; }
 
         public virtual void Interactive(bool state)
@@ -23,7 +23,7 @@ namespace PixoVR.Event
             ShowModels();
         }
 
-        private void ShowModels()
+        protected void ShowModels()
         {
             if (model.Length <= 1)
             {
@@ -80,9 +80,14 @@ namespace PixoVR.Event
             });
         }
 
-        public virtual void Execute(Action callback)
+        public virtual void ActivateSetCallback(Action callback)
         {
-            this.callback = callback;
+            this._callback = callback;
+            OnActivateSetCallback();
+        }
+
+        public virtual void OnActivateSetCallback()
+        {
         }
     }
 }
