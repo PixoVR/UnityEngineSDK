@@ -41,19 +41,15 @@ namespace PixoVR.Event
 
         private bool isSelectedCorrectAnswer;
         private AudioService _audioService;
-
-
+        
         private void OnEnable()
         {
-
-            
             if (StatesService.QuizData != null)
             {
                 _quizData = StatesService.QuizData;
             }
-
+            
             _audioService = ServiceLocator.Resolve<AudioService>();
-
         }
 
         private void OnDisable()
