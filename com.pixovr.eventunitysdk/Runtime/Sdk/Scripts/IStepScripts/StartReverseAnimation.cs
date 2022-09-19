@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using PixoVR.Event;
 using UnityEngine;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     public class StartReverseAnimation : IStep
     {

@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PicoVR.Vrinput
+namespace PixoVR.Vrinput
 {
     public class AnswerOption : MonoBehaviour
     {

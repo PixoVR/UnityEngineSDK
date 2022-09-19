@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using PicoVR.Event;
-using PicoVR.Vrinput;
+using PixoVR.Event;
+using PixoVR.Vrinput;
 using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
@@ -52,10 +52,10 @@ namespace PixoVR.Event
                 _answerOptions[i].ToggleChanged += OnToggleChanged;
             }
 
-            if (StatesService.QuizData != null)
-            {
-                _quizData = StatesService.QuizData;
-            }
+            // if (StatesService.QuizData != null)
+            // {
+            //     _quizData = StatesService.QuizData;
+            // }
 
             _audioService = ServiceLocator.Resolve<AudioService>();
             _confirmButton.onClick.AddListener(OnConfirmButtonClick);

@@ -1,14 +1,16 @@
-using PicoVR.Event;
-using PixoVR.Audio;
 using PixoVR.Event;
+using PixoVR.Audio;
 
-namespace PicoVR.Event
+
+namespace PixoVR.Event
 {
     public static class StatesService
     {
         public static ScoreState ScoreState { private set; get; }
         public static StepsData StepsData { private set; get; }
         public static QuizData QuizData { private set; get; }
+        
+        public static VoiceOverData VoiceOverData { private set; get; }
 
         public static void UpdateScoreState(ScoreState scoreState)
         {
@@ -23,6 +25,11 @@ namespace PicoVR.Event
         public static void UpdateQuizState(QuizData quizState)
         {
             QuizData = quizState;
+        }
+        
+        public static void UpdateVoiceOverData(VoiceOverData voiceOverData)
+        {
+            VoiceOverData = voiceOverData;
         }
     }
 

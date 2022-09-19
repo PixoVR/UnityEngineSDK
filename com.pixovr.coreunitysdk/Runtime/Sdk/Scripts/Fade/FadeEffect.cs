@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PicoVR.Core.Fade
+namespace PixoVR.Core.Fade
 {
     public class FadeEffect : MonoBehaviour
     {
