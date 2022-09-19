@@ -39,10 +39,10 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            // if (StatesService.StepsData != null)
-            // {
-            //     _stepsData = StatesService.StepsData;
-            // }
+            if (StatesService.StepsData != null)
+            {
+                _stepsData = StatesService.StepsData;
+            }
             // StatesService.UpdateStepsData(_stepsData);
         }
 
