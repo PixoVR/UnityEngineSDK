@@ -26,11 +26,6 @@ namespace PixoVR.Event
             itemSeek = num;
             GetItemByNumber();
         }
-        /* public  void OnValidate()
-         {
-             iDis = (int)ItemId;
-             Debug.Log("onvalidate "+ItemId);
-         }*/
 
         private void Start()
         {

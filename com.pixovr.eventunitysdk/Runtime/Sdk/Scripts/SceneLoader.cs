@@ -1,9 +1,10 @@
-using PixoVR.Core.Fade;
 using System.Collections;
+using PixoVR.Core;
+using PixoVR.Core.Fade;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PixoVR.Core
+namespace PixoVR.Event
 {
     public class SceneLoader : MonoBehaviour
     {
@@ -11,6 +12,7 @@ namespace PixoVR.Core
 
         private string lastScene;
         [SerializeField] private Scenario scenario;
+        [SerializeField] private ScenariosData scenariosData;
 
         public void LoadScene()
         {
@@ -27,8 +29,12 @@ namespace PixoVR.Core
         IEnumerator PrepareLoad()
         {
             yield return new WaitForSeconds(1);
+            if (scenariosData != null)
+            {
+                StatesService.UpdateStepsData(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
+            }
+
             SceneManager.LoadScene(nextScene);
-            PlayerPrefs.SetInt("scenario", (int)scenario);
             lastScene = "";
         }
     }

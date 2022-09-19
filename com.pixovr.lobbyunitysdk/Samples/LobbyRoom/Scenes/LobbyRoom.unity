@@ -3232,6 +3232,11 @@ PrefabInstance:
       propertyPath: scenario
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: scenariosData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9fe7b609fa08eb54d9f3b7f52b03a99d,
+        type: 2}
     - target: {fileID: 402537268179661069, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: OnMax.m_PersistentCalls.m_Calls.Array.size
@@ -10369,6 +10374,11 @@ PrefabInstance:
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: scenariosData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9fe7b609fa08eb54d9f3b7f52b03a99d,
+        type: 2}
     - target: {fileID: 1435197308738930596, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: m_Name
