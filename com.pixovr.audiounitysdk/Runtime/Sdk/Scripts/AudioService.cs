@@ -45,6 +45,13 @@ namespace PixoVR.Audio
             audiosourceFx.clip = soundsFx.GetVoiceOverByID(name);
             audiosourceFx.Play();
         }
+        
+        public void PlayVoiceFX(AudioClip clip)
+        {
+            audiosourceFx.Stop();
+            audiosourceFx.clip = clip;
+            audiosourceFx.Play();
+        }
 
         public void PlayVoice(string voiceOver)
         {
@@ -55,9 +62,9 @@ namespace PixoVR.Audio
             }
             else
             {
-                Debug.LogError("audio clip not found "+voiceOver);
-               // StopRepeatable();
-             //   audiosource.Stop();
+                Debug.LogError("audio clip not found "+voiceOver); 
+                // StopRepeatable();
+                // audiosource.Stop();
             }
         }
 

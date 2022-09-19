@@ -114,8 +114,8 @@ namespace PixoVR.Event
                     Debug.Log("case Function.ActivateAndHighlight");
                     PlayStep(new ActivateAndHighlight(), stepItem, stepFunction, numOfFunction);
                     break;
-                case Function.DeactivateAndHighlight:
-                    Debug.Log("case Function.DeactivateAndHighlight");
+                case Function.DeactivateAndHighlightOff:
+                    Debug.Log("case Function.DeactivateAndHighlightOff");
                     PlayStep(new DeactivateAndHighlightOff(), stepItem, stepFunction, numOfFunction);
                     break;
                 case Function.PlayVoiceOver:
@@ -200,7 +200,7 @@ namespace PixoVR.Event
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
-            Debug.Log("Registered item : " + item.ToString(), interactableClass.gameObject);
+            Debug.Log("Registered item : X"+(int)item+"  " + item.ToString(), interactableClass.gameObject);
             
             dictionaryOfItems.Add(item, interactableClass);
         }
@@ -254,7 +254,7 @@ namespace PixoVR.Event
                     {
                         if (!dictionaryOfItems.ContainsKey(item))
                         {
-                            Debug.Log("Item: " + item.ToString() + " - not registered!");
+                            Debug.Log("Item: " +(int)item+ "    "+ item.ToString() + " - not registered!");
                         }
                     }
                 }
