@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using PixoVR.Event;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -20,12 +19,9 @@ namespace PixoVR.Audio
             Setup();
         }
 
-        private void OnEnable()
+        public void InitCurrentVoiceOverdata(VoiceOverData voData)
         {
-            if (StatesService.VoiceOverData != null)
-            {
-                voices = StatesService.VoiceOverData;
-            }
+            voices = voData;
         }
 
         private void Setup()

@@ -25,6 +25,8 @@ namespace PixoVR.Event
 
         private AudioService _audioService;
         
+        private VoiceOverData _voData;
+        
         private void Awake()
         {
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.Item, msg.InteractableClass));
@@ -43,7 +45,11 @@ namespace PixoVR.Event
             {
                 _stepsData = StatesService.StepsData;
             }
-            // StatesService.UpdateStepsData(_stepsData);
+            
+            if (StatesService.VoiceOverData != null)
+            {
+                _audioService.InitCurrentVoiceOverdata(StatesService.VoiceOverData);
+            }
         }
 
         IEnumerator Start()
