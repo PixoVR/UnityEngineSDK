@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -36,6 +37,15 @@ namespace PixoVR.Event
             });
         }
 
+        private void OnEnable()
+        {
+            if (StatesService.StepsData != null)
+            {
+                _stepsData = StatesService.StepsData;
+            }
+            // StatesService.UpdateStepsData(_stepsData);
+        }
+
         IEnumerator Start()
         {
             yield return new WaitForSeconds(1);
@@ -55,6 +65,43 @@ namespace PixoVR.Event
 
         private void StartFunction(StepItem stepItem)
         {
+
+            StartCoroutine(StartFunctionEnumerator(stepItem));
+            
+            // if (stepItem.waitForUserAction)
+            // {
+            //     for (int i = 0; i < stepItem.nextSteps.Count; i++)
+            //     {
+            //         EventBetter.Unlisten<TriggeredItemEvent>(this);
+            //     }   
+            // }
+            //
+            // ServiceLocator.Resolve<AudioService>().StopRepeatable();
+            //
+            // _currentStepID = stepItem.stepID;
+            // isWaitForUserChoice = false;
+            // _isLastFunctionInStep = false;
+            //
+            // ExecuteFunction(stepItem, 0);
+            //
+            // if (stepItem.waitForUserAction)
+            // {
+            //     if (isWaitForUserChoice)
+            //     {
+            //         EventBetter.Listen(this,
+            //             (TriggeredItemEvent msg) => SelectByUserAnswer(msg.item, msg.variantState));
+            //     }
+            //     else
+            //     {
+            //         EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+            //     }
+            // }
+        }
+        
+        IEnumerator StartFunctionEnumerator(StepItem stepItem)
+        {
+            yield return new WaitForSeconds(0.5f);
+
             if (stepItem.waitForUserAction)
             {
                 for (int i = 0; i < stepItem.nextSteps.Count; i++)
@@ -189,7 +236,11 @@ namespace PixoVR.Event
             {
                 if (!stepItem.waitForUserAction)
                 {
-                    StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                    if (stepItem.nextSteps.Count != 0)
+                    {
+                        StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                    }
+
                 }
             }
             else if (!_isLastFunctionInStep)

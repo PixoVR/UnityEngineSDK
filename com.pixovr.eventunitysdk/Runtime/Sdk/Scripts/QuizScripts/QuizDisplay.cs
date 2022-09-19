@@ -52,6 +52,11 @@ namespace PixoVR.Event
                 _answerOptions[i].ToggleChanged += OnToggleChanged;
             }
 
+            if (StatesService.QuizData != null)
+            {
+                _quizData = StatesService.QuizData;
+            }
+
             _audioService = ServiceLocator.Resolve<AudioService>();
             _confirmButton.onClick.AddListener(OnConfirmButtonClick);
         }
