@@ -12,17 +12,21 @@ namespace PixoVR.Event
         {
             Interactive(true);
         }
+
         [ContextMenu("light OFF")]
         private void lightOFF()
         {
             Interactive(false);
         }
+
         private void Awake()
         {
             if (model.Length < 2)
             {
                 Debug.LogError("simple one model", this);
             }
+
+            Interactive(false);
         }
 
         public override void Interactive(bool state)
