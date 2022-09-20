@@ -2107,6 +2107,7 @@ MonoBehaviour:
   StepsId: 
   IsActive: 0
   IsBroken: 0
+  ItemId: 0
   startScene: 1
 --- !u!4 &349959570
 Transform:
@@ -3232,6 +3233,11 @@ PrefabInstance:
       propertyPath: scenario
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: scenariosData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9fe7b609fa08eb54d9f3b7f52b03a99d,
+        type: 2}
     - target: {fileID: 402537268179661069, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: OnMax.m_PersistentCalls.m_Calls.Array.size
@@ -10369,6 +10375,11 @@ PrefabInstance:
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: scenariosData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9fe7b609fa08eb54d9f3b7f52b03a99d,
+        type: 2}
     - target: {fileID: 1435197308738930596, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: m_Name
@@ -10497,11 +10508,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7110813934019355869, guid: 50deb637d3932794e9c87a0047044639,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 50deb637d3932794e9c87a0047044639, type: 3}
