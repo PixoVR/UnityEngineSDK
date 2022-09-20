@@ -210,6 +210,14 @@ namespace PixoVR.Event
                     Debug.Log("case Function:GenerateBreakdown");
                     PlayStep(new GenerateBreakdown(), stepItem, stepFunction, numOfFunction);
                     break;
+                case Function.TurnONObjects:
+                    Debug.Log("case Function.ActivateObject");
+                    PlayStep(new ActivateObject(), stepItem, stepFunction, numOfFunction);
+                    break;
+                case Function.TurnOFFObjects:
+                    Debug.Log("case Function.DeactivateObject");
+                    PlayStep(new DeactivateObject(), stepItem, stepFunction, numOfFunction);
+                    break;
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
