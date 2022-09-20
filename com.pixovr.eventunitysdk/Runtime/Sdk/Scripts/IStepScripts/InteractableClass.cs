@@ -15,7 +15,7 @@ namespace PixoVR.Event
 
         [FormerlySerializedAs("isBroken")] public bool IsBroken;
         [SerializeField] private Action _callback;
-        public ItemsEnum ItemId { get; set; }
+        public ItemsEnum ItemId;// { get; set; }
 
         public virtual void Interactive(bool state)
         {

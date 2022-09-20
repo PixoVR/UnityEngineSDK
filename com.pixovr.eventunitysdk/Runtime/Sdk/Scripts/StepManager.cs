@@ -45,17 +45,16 @@ namespace PixoVR.Event
             {
                 _stepsData = StatesService.StepsData;
             }
-            
-            if (StatesService.VoiceOverData != null)
-            {
-                _audioService.InitCurrentVoiceOverdata(StatesService.VoiceOverData);
-            }
         }
 
         IEnumerator Start()
         {
             yield return new WaitForSeconds(1);
             _audioService = ServiceLocator.Resolve<AudioService>();
+            if (StatesService.VoiceOverData != null)
+            {
+                _audioService.InitCurrentVoiceOverdata(StatesService.VoiceOverData);
+            }
             StartScenario();
         }
 
