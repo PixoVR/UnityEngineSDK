@@ -13,8 +13,8 @@ namespace PixoVR.Event
         {
             Debug.Log("TeleportToPosition : IStep   Teleport to " + function.itemsForAction[0]);
 
-            interactables?[0].Execute();
-            FunctionFinished();
+            interactables?[0].ActivateSetCallback(FunctionFinished);
+           // FunctionFinished();
         }
 
         public void FunctionFinished()
