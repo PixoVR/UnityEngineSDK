@@ -82,7 +82,6 @@ namespace PixoVR.Audio
             audiosource.Play();
         }
 
-        private string lastVoice;
         public void PlayRepeatable(string voiceOver, Action action = null)
         {
             if (lastVoice == voiceOver)
