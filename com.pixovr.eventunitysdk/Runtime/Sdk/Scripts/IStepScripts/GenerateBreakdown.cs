@@ -1,7 +1,6 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using PixoVR.Event;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -27,6 +26,18 @@ namespace PixoVR.Event
                 int percents = isOneForAll ? Int32.Parse(stringsOfPercent[0]) : Int32.Parse(stringsOfPercent[i]);
                 interactables[i].GenerateBreakdown(percents);
             }
+
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
+            OnStepFinished?.Invoke();
+            // EventBetter.Raise(new FunctionStatus()
+            // {
+            //     IsDone = true,
+            //     TypeOfFunction = Function.GenerateBreakdown
+            // });
         }
     }
 }

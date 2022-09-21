@@ -94,6 +94,10 @@ namespace PixoVR.Event
         public virtual void OnActivateSetCallback()
         {
         }
+        
+        public virtual void TurnOnOffState(bool turnOn)
+        {
+        }
     }
 
     public enum ModelState

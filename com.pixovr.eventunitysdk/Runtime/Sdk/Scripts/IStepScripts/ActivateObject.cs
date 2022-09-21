@@ -8,13 +8,19 @@ namespace PixoVR.Event
     {
         public event Action OnStepFinished;
 
-        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables)
         {
             Debug.Log("ActivateObject : IStep");
             foreach (var item in interactables)
             {
                 item.Interactive(true);
             }
+
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
             OnStepFinished?.Invoke();
         }
     }
