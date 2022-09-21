@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using PixoVR.Core;
 using PixoVR.Core.Fade;
@@ -13,13 +14,18 @@ namespace PixoVR.Event
         private string lastScene;
         [SerializeField] private Scenario scenario;
         [SerializeField] private ScenariosData scenariosData;
+        private FadeEffect fadeeffect;
+        private void Start()
+        {
+            fadeeffect = ServiceLocator.Resolve<FadeEffect>();
+        }
 
         public void LoadScene()
         {
             if (lastScene == nextScene)
                 return;
             lastScene = nextScene;
-            ServiceLocator.Resolve<FadeEffect>().Fade(FadeAction.FadeIn, () =>
+            fadeeffect.Fade(FadeAction.FadeIn, () =>
             {
                 ServiceLocator.UnregisterAll();
                 StartCoroutine((PrepareLoad()));
