@@ -15,7 +15,7 @@ namespace PixoVR.Event
 
         [FormerlySerializedAs("isBroken")] public bool IsBroken;
         [SerializeField] private Action _callback;
-        public ItemsEnum ItemId;// { get; set; }
+        public ItemsEnum ItemId; // { get; set; }
 
         public virtual void Interactive(bool state)
         {
@@ -23,22 +23,27 @@ namespace PixoVR.Event
             ShowModels();
         }
 
+        public virtual void Active(bool state)
+        {
+            IsActive = state;
+        }
+
         protected void ShowModels()
         {
-            if (model.Length <= 1)
+            if (model.Length > 0)
             {
-                if (model.Length > 0)
-                {
-                    model[0].SetActive(true);
-                }
-
-                return;
+                model[(int)ModelState.NORMAL].SetActive(true);
             }
 
-            int randIndex = IsBroken ? Random.Range(1, model.Length) : 0;
-            for (int i = 0; i < model.Length; i++)
+            if ((IsBroken)&&(model.Length > 1))
             {
-                model[i].SetActive(i == randIndex);
+                model[(int)ModelState.NORMAL].SetActive(false);
+
+                int randIndex = Random.Range(1, model.Length);
+                for (int i = 1; i < model.Length; i++)
+                {
+                    model[i].SetActive(i == randIndex);
+                }
             }
         }
 
@@ -89,5 +94,11 @@ namespace PixoVR.Event
         public virtual void OnActivateSetCallback()
         {
         }
+    }
+
+    public enum ModelState
+    {
+        NORMAL = 0,
+        BROKEN
     }
 }
