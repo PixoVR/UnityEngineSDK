@@ -7,14 +7,46 @@ namespace PixoVR.Event
 {
     public class SimpleInteractable : InteractableClass
     {
-        public override void Interactive(bool state)
+        [ContextMenu("light ON")]
+        private void lightOn()
         {
-            foreach (var item in model)
-            {
-                item.SetActive(state);
-            }
+            Interactive(true);
         }
 
-        
+        [ContextMenu("light OFF")]
+        private void lightOFF()
+        {
+            Interactive(false);
+        }
+
+        private void Awake()
+        {
+            if (model.Length < 2)
+            {
+                Debug.LogError("simple one model", this);
+            }
+
+            Interactive(false);
+        }
+
+        public override void Interactive(bool state)
+        {
+            if (state)
+            {
+                if (IsBroken)
+                    model[1].SetActive(state);
+                else
+                {
+                    model[0].SetActive(state);
+                }
+            }
+            else
+            {
+                foreach (var item in model)
+                {
+                    item.SetActive(false);
+                }
+            }
+        }
     }
 }

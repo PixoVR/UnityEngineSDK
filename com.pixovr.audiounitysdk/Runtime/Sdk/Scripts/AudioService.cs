@@ -13,6 +13,7 @@ namespace PixoVR.Audio
         [SerializeField] private VoiceOverData soundsFx;
         private int debug;
         private float delayRepeat = 20;
+        private string lastVoice;
 
         private void Awake()
         {
@@ -83,6 +84,12 @@ namespace PixoVR.Audio
 
         public void PlayRepeatable(string voiceOver, Action action = null)
         {
+            if (lastVoice == voiceOver)
+            {
+                return;
+            }
+
+            lastVoice = voiceOver;
             StopRepeatable();
             PlayRepeatable(voices.GetVoiceOverByID(voiceOver), action);
         }
@@ -111,6 +118,7 @@ namespace PixoVR.Audio
         {
             while (audiosource.isPlaying)
                 yield return null;
+            lastVoice = "";
             action?.Invoke();
             while (true)
             {
