@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -16,11 +17,19 @@ namespace PixoVR.Event
             {
                 foreach (var item in interactables)
                 {
-                    item.PlayForwardAnimation(false,OnStepFinished);
+                    item.PlayForwardAnimation(false, FunctionFinished);
                 }
             }
+        }
 
-            //OnStepFinished?.Invoke();
+        public void FunctionFinished()
+        {
+            OnStepFinished?.Invoke();
+            // EventBetter.Raise(new FunctionStatus()
+            // {
+            //     IsDone = true,
+            //     TypeOfFunction = Function.StartReverseAnimation
+            // });
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PixoVR.Core;
 
 namespace PixoVR.Event
 {
@@ -12,6 +13,18 @@ namespace PixoVR.Event
             {
                 item.TurnOnOffState(true);
             }
+
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
+            OnStepFinished?.Invoke();
+            // EventBetter.Raise(new FunctionStatus()
+            // {
+            //     IsDone = true,
+            //     TypeOfFunction = Function.TurnONObjects
+            // });
         }
     }
 }

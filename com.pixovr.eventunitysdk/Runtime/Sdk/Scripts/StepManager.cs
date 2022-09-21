@@ -14,6 +14,7 @@ namespace PixoVR.Event
         public static bool isListen = false;
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private string _currentStepID;
+        [SerializeField] private int _currentFunctionID;
         
         private bool _isLastFunctionInStep;
         private bool isWaitForUserChoice;
@@ -140,6 +141,7 @@ namespace PixoVR.Event
 
         private void ExecuteFunction(StepItem stepItem, int numOfFunction)
         {
+            _currentFunctionID = numOfFunction;
             StepFunction stepFunction = stepItem.functionsStep[numOfFunction];
             _isLastFunctionInStep = (stepItem.functionsStep.Count - numOfFunction) == 1;
             isWaitForUserChoice = false;
@@ -212,7 +214,7 @@ namespace PixoVR.Event
                     break;
                 case Function.TurnONObjects:
                     Debug.Log("case Function.ActivateObject");
-                    PlayStep(new ActivateObject(), stepItem, stepFunction, numOfFunction);
+                    PlayStep(new TurnOnObjects(), stepItem, stepFunction, numOfFunction);
                     break;
                 case Function.TurnOFFObjects:
                     Debug.Log("case Function.DeactivateObject");
@@ -221,7 +223,7 @@ namespace PixoVR.Event
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
-                    PlayStep(new TurnOnObjects(), stepItem, stepFunction, numOfFunction);
+                    PlayStep(new WaitingForChoice(), stepItem, stepFunction, numOfFunction);
                     break;
                 default:
                     Debug.Log("");
@@ -238,10 +240,6 @@ namespace PixoVR.Event
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
             
-            if (!_isLastFunctionInStep && function.waitForDone)
-            {
-                step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
-            }
 
             step.StartStep(stepItem, function, listGameObjects);
             
@@ -253,12 +251,20 @@ namespace PixoVR.Event
                     {
                         StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                     }
-
                 }
             }
-            else if (!_isLastFunctionInStep)
+            else 
             {
-                ExecuteFunction(stepItem, numOfFunction + 1);
+                if (function.waitForDone)
+                {
+                    step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
+                    // EventBetter.Listen(this,
+                    //     (FunctionStatus msg) => ExecuteFunction(stepItem, numOfFunction + 1));
+                }
+                else
+                { 
+                    ExecuteFunction(stepItem, numOfFunction + 1);
+                }
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -22,7 +23,17 @@ namespace PixoVR.Event
                 }
             }
 
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
             OnStepFinished?.Invoke();
+            // EventBetter.Raise(new FunctionStatus()
+            // {
+            //     IsDone = true,
+            //     TypeOfFunction = Function.DeactivateAndHighlightOff
+            // });
         }
     }
 }

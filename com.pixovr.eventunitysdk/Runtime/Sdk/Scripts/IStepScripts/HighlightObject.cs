@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -8,16 +9,26 @@ namespace PixoVR.Event
     {
         public event Action OnStepFinished;
 
-        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables)
         {
             Debug.Log("HighlightObject : IStep");
-            
+
             foreach (var item in interactables)
             {
                 item.Highlight(true);
             }
-            
+
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
             OnStepFinished?.Invoke();
+            // EventBetter.Raise(new FunctionStatus()
+            // {
+            //     IsDone = true,
+            //     TypeOfFunction = Function.PlayVoiceOver
+            // });
         }
     }
 }
