@@ -900,7 +900,7 @@ MonoBehaviour:
   IsActive: 0
   IsBroken: 0
   ItemId: 0
-  _canvasGroup: {fileID: 0}
+  _canvasGroup: {fileID: 7312581261020538281}
   _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
   _stepManager: {fileID: 0}
   _questionText: {fileID: 7658210769432607427}
@@ -1577,8 +1577,8 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6853713814226015067}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
+  m_Alpha: 0
+  m_Interactable: 0
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
 --- !u!1 &6853802453549784225
