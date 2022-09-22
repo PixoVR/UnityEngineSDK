@@ -25,6 +25,11 @@ namespace PixoVR.Vrinput
             toggle.onValueChanged.AddListener(arg0 => { Changed(toggle); });
         }
 
+        private void OnDisable()
+        {
+            toggle.onValueChanged.RemoveListener(arg0 => { Changed(toggle); });
+        }
+
         public void Changed(Toggle toggle)
         {
             ToggleChanged?.Invoke(toggle, isAnswerCorrect);
