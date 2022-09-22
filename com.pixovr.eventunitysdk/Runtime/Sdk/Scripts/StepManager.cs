@@ -248,7 +248,15 @@ namespace PixoVR.Event
                 {
                     if (stepItem.nextSteps.Count != 0)
                     {
-                        StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                        if (function.waitForDone)
+                        {
+                            step.OnStepFinished += () => { StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
+                        }
+                        else
+                        {
+                            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                        }
+
                     }
                 }
             }
