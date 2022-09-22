@@ -21,7 +21,7 @@ namespace PixoVR.Core.Fade
                     StartCoroutine(FadeOut(callback));
                     break;
                 case FadeAction.FadeInAndOut:
-                    StartCoroutine(FadeInAndOut(centerCallback,callback));
+                    StartCoroutine(FadeInAndOut(callback,centerCallback));
                     break;
                 case FadeAction.FadeOutAndIn:
                     StartCoroutine(FadeOutAndIn(callback));
@@ -51,7 +51,7 @@ namespace PixoVR.Core.Fade
             _fadeRawImage.color = new Color(0, 0, 0, 0);
         }
 
-        private IEnumerator FadeInAndOut(Action centerCallback,Action callback)
+        private IEnumerator FadeInAndOut(Action callback,Action centerCallback)
         {
             for (float i = 0; i <= 1; i += Time.deltaTime)
             {
