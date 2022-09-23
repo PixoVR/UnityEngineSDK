@@ -1126,6 +1126,7 @@ MonoBehaviour:
   IsBroken: 0
   ItemId: 0
   _canvasGroup: {fileID: 7312581261020538281}
+  _nearWaypoint: {fileID: 510017343}
   _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
   _stepManager: {fileID: 0}
   _questionText: {fileID: 7658210769432607427}
