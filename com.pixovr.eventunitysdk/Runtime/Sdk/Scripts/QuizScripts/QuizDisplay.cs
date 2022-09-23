@@ -149,7 +149,7 @@ namespace PixoVR.Event
                     {
                         if (sfxCorrectAnswer != null)
                         {
-                            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+                            _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
                         }
                     }
                     else
@@ -163,7 +163,7 @@ namespace PixoVR.Event
                     {
                         if (sfxCorrectAnswer != null)
                         {
-                            _audioService.PlayVoiceFX(sfxIncorrectAnswer);
+                            _audioService.PlayOnlyOneVoiceFX(sfxIncorrectAnswer);
                         }
                     }
                     else
@@ -180,9 +180,9 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_RightAnswerBroken != "")
                         {
-                            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+                            _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
                             //add delay
-                            _audioService.PlayVoiceFX(sfxFixBrokenItem);
+                            _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
                         }
                         else
                         {
@@ -193,7 +193,7 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_Incorrect_Broken != "")
                         {
-                            _audioService.PlayVoiceFX(sfxIncorrectAnswer);
+                            _audioService.PlayOnlyOneVoiceFX(sfxIncorrectAnswer);
                         }
                         else
                         {
@@ -207,9 +207,9 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_RightAnswer_NotBroken != "")
                         {
-                            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+                            _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
                             //add delay
-                            _audioService.PlayVoiceFX(sfxFixBrokenItem);
+                            _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
                         }
                         else
                         {
@@ -220,7 +220,7 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_Incorrect_NotBroken != "")
                         {
-                            _audioService.PlayVoiceFX(sfxIncorrectAnswer);
+                            _audioService.PlayOnlyOneVoiceFX(sfxIncorrectAnswer);
                         }
                         else
                         {
