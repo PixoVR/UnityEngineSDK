@@ -13,7 +13,9 @@ namespace PixoVR.Event
 {
     public class QuizDisplay : InteractableClass
     {
-        [Space] [SerializeField] private CanvasGroup _canvasGroup;
+        [Space] 
+        [SerializeField] private CanvasGroup _canvasGroup;
+        [SerializeField] private NearWaypoint _nearWaypoint;
         [SerializeField] private QuizData _quizData;
         [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
@@ -300,6 +302,12 @@ namespace PixoVR.Event
             IsActive = state;
             _canvasGroup.alpha = state ? 1 : 0;
             _canvasGroup.interactable = state;
+
+            if (state)
+            {
+                _nearWaypoint.CheckNearestPoint();
+            }
+            
         }
     }
 }

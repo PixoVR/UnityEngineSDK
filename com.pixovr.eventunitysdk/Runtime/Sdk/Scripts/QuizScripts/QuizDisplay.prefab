@@ -848,6 +848,230 @@ MonoBehaviour:
   answerOption: {fileID: 2470556345941018945}
   toggle: {fileID: 9196716666371202092}
   isAnswerCorrect: 0
+--- !u!1 &5216533330651763396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533330651763399}
+  m_Layer: 0
+  m_Name: FL
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533330651763399
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533330651763396}
+  m_LocalRotation: {x: -0, y: 0.17967972, z: -0, w: 0.9837252}
+  m_LocalPosition: {x: -1.3500004, y: 1.5, z: 1.2600002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5216533330777584655}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 20.702, z: 0}
+--- !u!1 &5216533330719226833
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533330719226832}
+  m_Layer: 0
+  m_Name: FR
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533330719226832
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533330719226833}
+  m_LocalRotation: {x: -0, y: -0.25207543, z: -0, w: 0.96770763}
+  m_LocalPosition: {x: 4.7700005, y: 1.5, z: 0.8200002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5216533330777584655}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: -29.201, z: 0}
+--- !u!1 &5216533330777584653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533330777584655}
+  m_Layer: 0
+  m_Name: QuizWaypoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533330777584655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533330777584653}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.74, y: 0, z: -7.12}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5216533330651763399}
+  - {fileID: 5216533330719226832}
+  - {fileID: 5216533330887895180}
+  - {fileID: 5216533332579553009}
+  - {fileID: 5216533331816418312}
+  - {fileID: 5216533332191524417}
+  m_Father: {fileID: 4626889821911797273}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5216533330887895181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533330887895180}
+  m_Layer: 0
+  m_Name: TruckL
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533330887895180
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533330887895181}
+  m_LocalRotation: {x: 0.000000008502656, y: 0.9500686, z: 0.00000002548234, w: 0.31204137}
+  m_LocalPosition: {x: -3.1, y: 1.5, z: -5.79}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5216533330777584655}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 143.635, z: 0}
+--- !u!1 &5216533331816418313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533331816418312}
+  m_Layer: 0
+  m_Name: TrailerL
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533331816418312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533331816418313}
+  m_LocalRotation: {x: -0.0000000073793793, y: -0.96281356, z: -0.000000025830017,
+    w: -0.27016693}
+  m_LocalPosition: {x: -1.7399998, y: 1.5, z: -17.990002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5216533330777584655}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 508.65198, z: 0}
+--- !u!1 &5216533332191524422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533332191524417}
+  m_Layer: 0
+  m_Name: TrailerR
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533332191524417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533332191524422}
+  m_LocalRotation: {x: -0.000000005306433, y: 0.9793547, z: 0.000000026334138, w: -0.20214944}
+  m_LocalPosition: {x: 5.63, y: 1.5, z: -18.25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5216533330777584655}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 203.325, z: 0}
+--- !u!1 &5216533332579553014
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5216533332579553009}
+  m_Layer: 0
+  m_Name: TruckR
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5216533332579553009
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5216533332579553014}
+  m_LocalRotation: {x: -0.000000009664289, y: 0.93134135, z: 0.000000025064859, w: -0.3641475}
+  m_LocalPosition: {x: 5.41, y: 1.5, z: -5.97}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5216533330777584655}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 222.71, z: 0}
 --- !u!1 &5313999811979284707
 GameObject:
   m_ObjectHideFlags: 0
@@ -879,6 +1103,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6631408595066372615}
+  - {fileID: 5216533330777584655}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -901,6 +1126,7 @@ MonoBehaviour:
   IsBroken: 0
   ItemId: 0
   _canvasGroup: {fileID: 7312581261020538281}
+  _nearWaypoint: {fileID: 510017343}
   _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
   _stepManager: {fileID: 0}
   _questionText: {fileID: 7658210769432607427}
@@ -1494,7 +1720,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6853713814226015067}
-  m_LocalRotation: {x: -0, y: -0.9997177, z: -0, w: -0.02376049}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -5.79}
   m_LocalScale: {x: 0.1, y: 0.1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1563,12 +1789,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   waypoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 5216533330651763396}
+  - {fileID: 5216533330719226833}
+  - {fileID: 5216533330887895181}
+  - {fileID: 5216533332579553014}
+  - {fileID: 5216533331816418313}
+  - {fileID: 5216533332191524422}
 --- !u!225 &7312581261020538281
 CanvasGroup:
   m_ObjectHideFlags: 0
