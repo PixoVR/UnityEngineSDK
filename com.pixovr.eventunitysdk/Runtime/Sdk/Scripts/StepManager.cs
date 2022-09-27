@@ -71,7 +71,6 @@ namespace PixoVR.Event
 
         private void StartFunction(StepItem stepItem)
         {
-
             StartCoroutine(StartFunctionEnumerator(stepItem));
             
             // if (stepItem.waitForUserAction)
@@ -249,7 +248,15 @@ namespace PixoVR.Event
                 {
                     if (stepItem.nextSteps.Count != 0)
                     {
-                        StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                        if (function.waitForDone)
+                        {
+                            step.OnStepFinished += () => { StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
+                        }
+                        else
+                        {
+                            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                        }
+
                     }
                 }
             }
@@ -338,12 +345,15 @@ namespace PixoVR.Event
         None =-1,
         StartPosition = 0,
         TeleportMarkerDoor01 = 3,
+        DoorCabin = 29,
         Door01HandleOutside = 4,
         Door01HandleInside = 6,
+        //---//
         LeverTurnSignal = 5,
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
         LeverTurnSignalTOWARDS = 33,
+        //---//
         TeleportInsideCabine = 26,
         TeleportMarkerTruckLB = 7, //Left Back
         TeleportMarkerTruckLF = 41, //Left Forward
@@ -351,27 +361,47 @@ namespace PixoVR.Event
         TeleportMarkerTruckRF = 43, //Right Forward
         TeleportMarkerTrailerLB = 59, //Trailer Left Back
         TeleportMarkerTrailerRB = 60, //Trailer Right Back
+        //----//
+        RightHighBeamIndicator = 14,
+        LampTowardsHighBeamLeft = 15,
+        LampTowardsHighBeamRight = 16,
+        BulbLampTowardsHighBeamLeft =  51,
+        BulbLampTowardsHighBeamRight =  52,
+        // ----- //
         LeftTurnSignalIndicator = 8,
         LeftTurnSignalLampFront = 9,
+        BulbLeftTurnSignalLampFront =  47,
         LeftTurnSignalTruckLampBack = 10, //Truck
+        BulbLeftTurnSignalTruckLampBack =  49,
+        LeftTurnSignalTrailerLampBack = 74, //Trailer
+        BulbLeftTurnSignalTrailerLampBack =  61,
+        // ----- //
         RightTurnSignalIndicator = 11,
         RightTurnSignalLampFront = 12,
+        BulbRightTurnSignalLampFront =  48,        
         RightTurnSignalTruckLampBack = 13, //Truck
+        BulbRightTurnSignalTruckLampBack =  50,
         RightTurnSignalTrailerLampBack = 73, //Trailer
-        LeftTurnSignalTrailerLampBack = 74, //Trailer
-        RightHighBeamIndicator = 14,
-        TowardsHighBeamLampLeft = 15,
-        TowardsHighBeamLampRight = 16,
-        SideLightLeft = 17,
-        SideLightRight = 18,
+        BulbRightTurnSignalTrailerLampBack =  62,
+        // --- //
         BrakeHandle = 19,
         BrakeHandleOn = 38,
         BrakeLightOff = 39,
-        BrakePanel = 40,
-        BrakeLightLeft = 20,
-        BrakeLightRight = 21,
+        BrakeTruckLightLeft = 20,
+        BulbBrakeTruckLightLeft =  55,
+        BrakeTruckLightRight = 21,
+        BulbBrakeTruckLightRight =  56,
         BrakeLightTrailerLeft = 75,
         BrakeLightTrailerRight = 76,
+        BulbBrakeLightTrailerLeft =  63,
+        BulbBrakeLightTrailerRight =  64,
+        BrakePanel = 40,
+        // --- //
+        SideLightLeft = 17,
+        SideLightRight = 18,
+        BulbSideLightLeft =  53,
+        BulbSideLightRight =  54,
+        // -- --
         ScoreUI = 22,
         CheckmarkHeadLight = 24,
         ReportUI = 23,
@@ -382,20 +412,6 @@ namespace PixoVR.Event
         Nothing = 35,
         UserSatDown = 45,
         UserGotUp = 46,
-        BulbLeftTurnSignalLampFront =  47,
-        BulbRightTurnSignalLampFront =  48,        
-        BulbLeftTurnSignalTruckLampBack =  49,
-        BulbRightTurnSignalTruckLampBack =  50,
-        BulbLeftTurnSignalTrailerLampBack =  61,
-        BulbRightTurnSignalTrailerLampBack =  62,
-        BulbHighBeamLampLeft =  51,
-        BulbHighBeamLampRight =  52,
-        BulbSideLightLeft =  53,
-        BulbSideLightRight =  54,
-        BulbBrakeTruckLightLeft =  55,
-        BulbBrakeTruckLightRight =  56,
-        BulbBrakeTrailerLightLeft =  63,
-        BulbBrakeTrailerLightRight =  64,
         AnimationLeftTurnSignalLampFront =  65,
         AnimationRightTurnSignalLampFront =  66,
         AnimationLeftTurnSignalTruckLampBack =  67,
@@ -408,7 +424,6 @@ namespace PixoVR.Event
         WrongAnswer =  58,
         LaserToolRh = 1, //right hand
         LaserToolLh = 2,
-        DoorCabin = 29,
         DoorOpened = 36,
         UIHideIndicators = 34,
         // TeleportLB = 37,
