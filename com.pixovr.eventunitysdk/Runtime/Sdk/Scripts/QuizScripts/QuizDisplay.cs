@@ -86,7 +86,7 @@ namespace PixoVR.Event
 
         IEnumerator OnConfirmButtonAfterPlayMusic()
         {
-            _audioService.PlayVoiceFX(sfxCorrectAnswer);
+            _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
             yield return new WaitForSeconds(1f);
 
             if (currentQuestion < currentQuiz.Questions.Count)

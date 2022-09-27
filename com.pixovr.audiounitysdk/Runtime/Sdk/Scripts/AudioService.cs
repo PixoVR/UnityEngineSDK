@@ -114,6 +114,11 @@ namespace PixoVR.Audio
 
         public void StopRepeatable()
         {
+            if (_repeatableAudio == null)
+            {
+                Debug.LogWarning("Repeatable sound is not exist");
+                return;
+            }
             _repeatableAudio.Stop();
 
             StopCoroutine(_playRepeatableCoroutine);
