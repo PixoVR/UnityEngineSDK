@@ -3489,11 +3489,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadScene
+      value: LoadNextScene
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PixoVR.Core.SceneLoader, PixoVR.CoreUnitySDK
+      value: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -3886,7 +3886,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1101264584}
         m_TargetAssemblyTypeName: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
-        m_MethodName: LoadScene
+        m_MethodName: LoadNextScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5515,7 +5515,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1101264584}
         m_TargetAssemblyTypeName: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
-        m_MethodName: LoadScene
+        m_MethodName: LoadNextScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5561,7 +5561,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 10, y: 2.220446e-16, z: 10}
+  m_Size: {x: 10, y: 0, z: 10}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1128342473
 MeshRenderer:
@@ -5622,7 +5622,7 @@ Transform:
   m_GameObject: {fileID: 1128342471}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.399, y: 0.01, z: 1.736}
-  m_LocalScale: {x: 2.5, y: 2.5, z: 2.324067}
+  m_LocalScale: {x: 2.5, y: 0, z: 2.324067}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -12417,11 +12417,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadScene
+      value: LoadNextScene
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PicoVR.Vrinput.SceneLoader, PixoVR.CoreUnitySDK
+      value: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -12558,7 +12558,7 @@ PrefabInstance:
     - target: {fileID: 477562667618382221, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.259
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 477562667618382221, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
