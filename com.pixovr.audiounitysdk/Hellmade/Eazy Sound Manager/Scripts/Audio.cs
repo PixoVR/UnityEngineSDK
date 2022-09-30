@@ -579,10 +579,15 @@ namespace Hellmade.Sound
                     }
             }
 
+            if (!AudioSource.isPlaying)
+            {
+                AudioStopped?.Invoke(this);
+            }
+
             // Completely stop audio if it finished the process of stopping
             if (Volume == 0f && Stopping)
             {
-                AudioStopped?.Invoke(this);
+                // AudioStopped?.Invoke(this);
                 AudioSource.Stop();
                 Stopping = false;
                 IsPlaying = false;

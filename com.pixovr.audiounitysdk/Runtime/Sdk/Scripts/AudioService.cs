@@ -98,7 +98,7 @@ namespace PixoVR.Audio
 
             _lastVoiceName = string.Empty;
 
-            var soundId = EazySoundManager.PlaySound(clip);
+            var soundId = EazySoundManager.PlayMusic(clip);
 
             _repeatableAudio = EazySoundManager.GetAudio(soundId);
 
@@ -108,8 +108,9 @@ namespace PixoVR.Audio
         private void OnRepeatableAudioStopped(Hellmade.Sound.Audio audio)
         {
             RepeatableAudioStopped.Invoke();
+            _repeatableAudio.AudioStopped -= OnRepeatableAudioStopped;
 
-           _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
+            _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
         }
 
         public void StopRepeatable()
@@ -119,10 +120,15 @@ namespace PixoVR.Audio
                 Debug.LogWarning("Repeatable sound is not exist");
                 return;
             }
+
             _repeatableAudio.Stop();
 
-            StopCoroutine(_playRepeatableCoroutine);
+            if (_playRepeatableCoroutine != null)
+            {
+                StopCoroutine(_playRepeatableCoroutine);
+            }
 
+            _repeatableAudio.AudioStopped -= OnRepeatableAudioStopped;
             _repeatableAudio = null;
         }
 
