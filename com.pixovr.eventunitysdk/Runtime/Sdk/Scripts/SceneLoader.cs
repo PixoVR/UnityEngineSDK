@@ -20,7 +20,7 @@ namespace PixoVR.Event
             fadeeffect = ServiceLocator.Resolve<FadeEffect>();
         }
 
-        public void LoadScene()
+        public void LoadNextScene()
         {
             if (lastScene == nextScene)
                 return;

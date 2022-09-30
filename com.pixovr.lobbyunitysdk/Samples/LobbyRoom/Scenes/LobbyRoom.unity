@@ -3489,11 +3489,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadScene
+      value: LoadNextScene
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PixoVR.Core.SceneLoader, PixoVR.CoreUnitySDK
+      value: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -3736,7 +3736,7 @@ GameObject:
   m_Component:
   - component: {fileID: 685937911}
   m_Layer: 4
-  m_Name: -------------Controllers-------------------- (1)
+  m_Name: '-------------Controllers-------------------- '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3886,7 +3886,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1101264584}
         m_TargetAssemblyTypeName: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
-        m_MethodName: LoadScene
+        m_MethodName: LoadNextScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5515,7 +5515,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1101264584}
         m_TargetAssemblyTypeName: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
-        m_MethodName: LoadScene
+        m_MethodName: LoadNextScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5561,7 +5561,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 10, y: 2.220446e-16, z: 10}
+  m_Size: {x: 1, y: 0, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1128342473
 MeshRenderer:
@@ -5612,7 +5612,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128342471}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &1128342475
 Transform:
   m_ObjectHideFlags: 0
@@ -5621,8 +5621,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128342471}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.399, y: 0.01, z: 1.736}
-  m_LocalScale: {x: 2.5, y: 2.5, z: 2.324067}
+  m_LocalPosition: {x: -0.8741, y: 0.01, z: 3.5962}
+  m_LocalScale: {x: 18.00211, y: 0, z: 20.643864}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -12417,11 +12417,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadScene
+      value: LoadNextScene
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PicoVR.Vrinput.SceneLoader, PixoVR.CoreUnitySDK
+      value: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -12540,10 +12540,32 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1483852317, guid: 50deb637d3932794e9c87a0047044639, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1483852319, guid: 50deb637d3932794e9c87a0047044639, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1483852319, guid: 50deb637d3932794e9c87a0047044639, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 477562666447811322, guid: 50deb637d3932794e9c87a0047044639,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.134
+      objectReference: {fileID: 0}
     - target: {fileID: 477562667618382218, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
       propertyPath: m_Name
       value: Player Container
+      objectReference: {fileID: 0}
+    - target: {fileID: 477562667618382218, guid: 50deb637d3932794e9c87a0047044639,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 477562667618382221, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
@@ -12558,7 +12580,7 @@ PrefabInstance:
     - target: {fileID: 477562667618382221, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.259
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 477562667618382221, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
@@ -12598,6 +12620,11 @@ PrefabInstance:
     - target: {fileID: 477562667618382221, guid: 50deb637d3932794e9c87a0047044639,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7536506080923550221, guid: 50deb637d3932794e9c87a0047044639,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
