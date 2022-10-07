@@ -115,7 +115,8 @@ namespace PixoVR.Event
                 }
             }
 
-            ServiceLocator.Resolve<AudioService>().StopRepeatable();
+            _audioService.StopRepeatable();
+            //ServiceLocator.Resolve<AudioService>().StopRepeatable();
 
             _currentStepID = stepItem.stepID;
             isWaitForUserChoice = false;
