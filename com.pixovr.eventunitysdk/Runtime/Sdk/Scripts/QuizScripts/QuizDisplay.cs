@@ -15,6 +15,7 @@ namespace PixoVR.Event
     {
         [Space] 
         [SerializeField] private CanvasGroup _canvasGroup;
+        [SerializeField] private GameObject _quizDisplay;
         [SerializeField] private NearWaypoint _nearWaypoint;
         [SerializeField] private QuizData _quizData;
         [SerializeField] private StepManager _stepManager;
@@ -86,7 +87,7 @@ namespace PixoVR.Event
 
         IEnumerator OnConfirmButtonAfterPlayMusic()
         {
-            _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
+            // _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
             yield return new WaitForSeconds(1f);
 
             if (currentQuestion < currentQuiz.Questions.Count)
@@ -103,11 +104,18 @@ namespace PixoVR.Event
             }
             else if (currentQuestion == currentQuiz.Questions.Count)
             {
-                EventBetter.Raise(new TriggeredItemEvent()
+                if (isSelectedCorrectAnswer)
                 {
-                    item = ItemId
-                });
-                Hide();
+                    EventBetter.Raise(new TriggeredItemEvent()
+                    {
+                        item = ItemId
+                    });
+                    Hide();
+                }
+                else
+                {
+                    EventSystem.current.SetSelectedGameObject(null);
+                }
             }
         }
 
@@ -175,7 +183,7 @@ namespace PixoVR.Event
             {
                 if (isSelectedCorrectAnswer) //TODO
                 {
-                    if (questionInformation.VO_ID_RightAnswer_NotBroken != "")
+                    if (questionInformation.VO_ID_RightAnswer_NotBroken == "")
                     {
                         if (sfxCorrectAnswer != null)
                         {
@@ -189,7 +197,7 @@ namespace PixoVR.Event
                 }
                 else
                 {
-                    if (questionInformation.VO_ID_Incorrect_NotBroken != "")
+                    if (questionInformation.VO_ID_Incorrect_NotBroken == "")
                     {
                         if (sfxCorrectAnswer != null)
                         {
@@ -208,11 +216,11 @@ namespace PixoVR.Event
                 {
                     if (isSelectedCorrectAnswer)
                     {
-                        if (questionInformation.VO_ID_RightAnswerBroken != "")
+                        if (questionInformation.VO_ID_RightAnswerBroken == "")
                         {
                             _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
                             //add delay
-                            _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
+                            // _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
                         }
                         else
                         {
@@ -221,7 +229,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        if (questionInformation.VO_ID_Incorrect_Broken != "")
+                        if (questionInformation.VO_ID_Incorrect_Broken == "")
                         {
                             _audioService.PlayOnlyOneVoiceFX(sfxIncorrectAnswer);
                         }
@@ -235,11 +243,11 @@ namespace PixoVR.Event
                 {
                     if (isSelectedCorrectAnswer)
                     {
-                        if (questionInformation.VO_ID_RightAnswer_NotBroken != "")
+                        if (questionInformation.VO_ID_RightAnswer_NotBroken == "")
                         {
                             _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
                             //add delay
-                            _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
+                            // _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
                         }
                         else
                         {
@@ -248,7 +256,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        if (questionInformation.VO_ID_Incorrect_NotBroken != "")
+                        if (questionInformation.VO_ID_Incorrect_NotBroken == "")
                         {
                             _audioService.PlayOnlyOneVoiceFX(sfxIncorrectAnswer);
                         }
@@ -300,7 +308,9 @@ namespace PixoVR.Event
         public override void Interactive(bool state)
         {
             IsActive = state;
+            // _quizDisplay.SetActive(state);
             _canvasGroup.alpha = state ? 1 : 0;
+            _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
 
             if (state)
