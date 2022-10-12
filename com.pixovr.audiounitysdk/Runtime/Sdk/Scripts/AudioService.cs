@@ -15,7 +15,7 @@ namespace PixoVR.Audio
 
         private Hellmade.Sound.Audio _repeatableAudio;
 
-        private float _soundRepeatDelay = 30;
+        private const float _soundRepeatDelay = 30;
 
         private string _lastVoiceName;
         private Coroutine _playRepeatableCoroutine;
