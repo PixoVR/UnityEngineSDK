@@ -9,12 +9,14 @@ namespace PixoVR.Event
 {
     public abstract class InteractableClass : MonoBehaviour
     {
-        [SerializeField] protected GameObject[] model;
+        [SerializeField] protected GameObject[] models;
         public ItemsEnum[] StepsId;
-        [FormerlySerializedAs("isActive")] public bool IsActive;
+        public bool IsActive;
 
-        [FormerlySerializedAs("isBroken")] public bool IsBroken;
-        public ItemsEnum ItemId; // { get; set; }
+        public bool IsBroken;
+        public ItemsEnum ItemId; 
+        [SerializeField]
+        private Outline _outline;
 
         public virtual void Interactive(bool state)
         {
@@ -29,36 +31,32 @@ namespace PixoVR.Event
 
         protected void ShowModels()
         {
-            if (model.Length > 0)
+            if (models.Length > 0)
             {
-                model[(int)ModelState.NORMAL].SetActive(true);
+                models[(int)ModelState.NORMAL].SetActive(true);
             }
 
-            if ((IsBroken)&&(model.Length > 1))
+            if ((IsBroken)&&(models.Length > 1))
             {
-                model[(int)ModelState.NORMAL].SetActive(false);
+                models[(int)ModelState.NORMAL].SetActive(false);
 
-                int randIndex = Random.Range(1, model.Length);
-                for (int i = 1; i < model.Length; i++)
+                int randIndex = Random.Range(1, models.Length);
+                for (int i = 1; i < models.Length; i++)
                 {
-                    model[i].SetActive(i == randIndex);
+                    models[i].SetActive(i == randIndex);
                 }
             }
         }
 
         public virtual void Highlight(bool state)
         {
-            int layer = LayerMask.NameToLayer("Outline");
-
-            if (state == false)
+            if (_outline == null)
             {
-                layer = 0;
+                Debug.LogWarning("Outline is not exist");
+                return;
             }
-
-            foreach (var item in model)
-            {
-                item.layer = layer;
-            }
+            
+            _outline.enabled = state;
         }
 
         public virtual void OpenInspectionMenu(string quizId)

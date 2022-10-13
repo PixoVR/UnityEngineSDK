@@ -7,25 +7,8 @@ namespace PixoVR.Event
 {
     public class RegisterItem : MonoBehaviour
     {
-        [FormerlySerializedAs("itemId")] public ItemsEnum ItemId;
-        [SerializeField] private int iDis;
+         public ItemsEnum ItemId;
         [SerializeField] private InteractableClass interactableClassItem;
-
-        [SerializeField] public int itemSeek;
-        [SerializeField] public bool setbyNum;
-
-        [ContextMenu("Get Item by num")]
-        private void GetItemByNumber()
-        {
-            ItemId = (ItemsEnum)itemSeek;
-            iDis = (int)ItemId;
-        }
-
-        private void GetItemByNumber(int num)
-        {
-            itemSeek = num;
-            GetItemByNumber();
-        }
 
         private void Start()
         {
@@ -75,8 +58,7 @@ namespace PixoVR.Event
             });
         }
     }
-
-
+    
     [Serializable]
     public class ItemInformation
     {

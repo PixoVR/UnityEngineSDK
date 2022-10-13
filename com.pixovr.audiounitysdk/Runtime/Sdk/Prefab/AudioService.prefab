@@ -44,7 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f52c6fac532fc247885a2f70912c2f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audiosource: {fileID: 0}
-  audiosourceFx: {fileID: 0}
   voices: {fileID: 0}
   soundsFx: {fileID: 0}
