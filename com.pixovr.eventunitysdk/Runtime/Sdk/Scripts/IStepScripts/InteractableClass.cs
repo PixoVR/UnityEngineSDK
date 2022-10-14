@@ -1,22 +1,19 @@
 using System;
+using JJKeller;
 using PixoVR.Core;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
     public abstract class InteractableClass : MonoBehaviour
     {
-        [SerializeField] protected GameObject[] models;
-        public ItemsEnum[] StepsId;
-        public bool IsActive;
-
-        public bool IsBroken;
         public ItemsEnum ItemId; 
-        [SerializeField]
-        private Outline _outline;
+        public bool IsActive;
+        public bool IsBroken;
+        public ItemsEnum[] StepsId;
+        [SerializeField] protected GameObject[] models;
+        [SerializeField] private Outline _outline;
 
         public virtual void Interactive(bool state)
         {
@@ -89,8 +86,6 @@ namespace PixoVR.Event
         public virtual void TurnOnOffState(bool turnOn)
         {
         }
-
-        
     }
 
     public enum ModelState
