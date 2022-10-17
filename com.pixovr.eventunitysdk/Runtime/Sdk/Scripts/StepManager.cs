@@ -387,7 +387,7 @@ namespace PixoVR.Event
         // --- //
         BrakeHandle = 19,
         BrakeHandleOn = 38,
-        BrakeLightOff = 39,
+        BrakeHandleOff = 39,
         BrakeTruckLightLeft = 20,
         BulbBrakeTruckLightLeft =  55,
         BrakeTruckLightRight = 21,

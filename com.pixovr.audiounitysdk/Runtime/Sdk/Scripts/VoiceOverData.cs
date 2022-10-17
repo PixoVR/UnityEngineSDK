@@ -11,7 +11,8 @@ namespace PixoVR.Audio
 
         public AudioClip GetVoiceOverByID(string voID)
         {
-            return _voiceOverInfos.SingleOrDefault(x => x.id == voID).voiceOver;
+            AudioClip audioClip = _voiceOverInfos.SingleOrDefault(x => x.id == voID).voiceOver;
+            return audioClip;
         }
         
 
