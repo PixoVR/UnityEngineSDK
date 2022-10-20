@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using JJKeller;
 using PixoVR.Core;
 using UnityEngine;
@@ -59,7 +60,15 @@ namespace PixoVR.Event
         public virtual void OpenInspectionMenu(string quizId)
         {
         }
+        
+        public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
+        {
+        }
 
+        public virtual void SetDefaultState()
+        {
+        }
+        
         public virtual void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(0, 100) >= percentBroke;
@@ -79,6 +88,8 @@ namespace PixoVR.Event
             });
         }
 
+        
+        //should be delete
         public virtual void ActivateSetCallback(Action callback)
         {
         }

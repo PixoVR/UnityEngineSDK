@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using PixoVR.Vrinput;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -13,9 +14,9 @@ namespace PixoVR.Event
 {
     public class QuizDisplay : InteractableClass
     {
+
         [Space] 
         [SerializeField] private CanvasGroup _canvasGroup;
-        [SerializeField] private GameObject _quizDisplay;
         [SerializeField] private NearWaypoint _nearWaypoint;
         [SerializeField] private QuizData _quizData;
         [SerializeField] private StepManager _stepManager;
@@ -27,9 +28,7 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxCorrectAnswer;
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
-
-
-        // [Space] [SerializeField] private Toggle[] _toggles;
+        
         [Space] [SerializeField] private bool multiple;
         private Color32 normal = new Color32(230, 144, 18, 255); //orange
         private Color32 selected = new Color32(149, 205, 6, 255); //green
@@ -136,6 +135,7 @@ namespace PixoVR.Event
         {
             var optionsAnswers = questionInformation.OptionsAnswers;
             itemIdInQuestion = questionInformation.BreakableObjectID;
+            isItemBroken = false;
             if (itemIdInQuestion != ItemsEnum.None)
             {
                 itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
@@ -145,12 +145,18 @@ namespace PixoVR.Event
             var correctAnswers = isItemBroken
                 ? questionInformation.CorrectAnswerID_Broken
                 : questionInformation.CorrectAnswerID_IfNotBroken;
-
+            
+            foreach (var answerOption in _answerOptions)
+            {
+                answerOption.gameObject.SetActive(true);
+            }
+            
             for (int i = 0; i < _answerOptions.Length; i++)
             {
                 if (i < optionsAnswers.Count)
                 {
                     _answerOptions[i].SetText(optionsAnswers[i]);
+                    _answerOptions[i].SetCorrectOnNot(false);
                 }
                 else
                 {
