@@ -204,6 +204,10 @@ namespace PixoVR.Event
                     Debug.Log("case Function:OpenInspectionMenuForItem");
                     PlayStep(new OpenInspectionMenuForItem(), stepItem, stepFunction, numOfFunction);
                     break;
+                case Function.PrepareInspectionReport:
+                    Debug.Log("case Function:PrepareInspectionReport");
+                    PlayStep(new PrepareInspectionReport(), stepItem, stepFunction, numOfFunction);
+                    break;
                 case Function.OpenInformationMenuAboutItem:
                     Debug.Log("case Function:OpenInformationMenuAboutItem");
                     PlayStep(new OpenInformationMenuAboutItem(), stepItem, stepFunction, numOfFunction);
@@ -212,11 +216,15 @@ namespace PixoVR.Event
                     Debug.Log("case Function:GenerateBreakdown");
                     PlayStep(new GenerateBreakdown(), stepItem, stepFunction, numOfFunction);
                     break;
-                case Function.TurnONObjects:
+                case Function.SetDefaultState:
+                    Debug.Log("case Function:SetDefaultStateForItem");
+                    PlayStep(new SetDefaultStateForItem(), stepItem, stepFunction, numOfFunction);
+                    break;
+                case Function.TurnOnObjects:
                     Debug.Log("case Function.ActivateObject");
                     PlayStep(new TurnOnObjects(), stepItem, stepFunction, numOfFunction);
                     break;
-                case Function.TurnOFFObjects:
+                case Function.TurnOffObjects:
                     Debug.Log("case Function.DeactivateObject");
                     PlayStep(new TurnOffObjects(), stepItem, stepFunction, numOfFunction);
                     break;

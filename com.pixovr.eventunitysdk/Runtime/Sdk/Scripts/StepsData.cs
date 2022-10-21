@@ -44,9 +44,9 @@ namespace PixoVR.Event
     public class StepFunction
     {
         [SerializeField] public Function function;
-        [Space] 
-        [FormerlySerializedAs("voiceOverOrAdditionalParams")] 
+        [Space]
         [SerializeField] public string voiceOver;
+        [SerializeField] public bool isGuidelineVo = true;
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
 
@@ -75,9 +75,11 @@ namespace PixoVR.Event
         StartPlayAnimation = 13,
         StartReverseAnimation =14,
         OpenInspectionMenuForItem =15,
+        PrepareInspectionReport = 20,
         OpenInformationMenuAboutItem =16,
         GenerateBreakdown = 17,
-        TurnOFFObjects = 18,
-        TurnONObjects = 19
+        TurnOffObjects = 18,
+        TurnOnObjects = 19,
+        SetDefaultState = 21
     }
 }
