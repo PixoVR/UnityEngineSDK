@@ -21,7 +21,7 @@ namespace PixoVR.Event
 
         private void Awake()
         {
-            if (models.Length < 2)
+            if (correctModels.Length < 2)
             {
                 Debug.LogError("simple one model", this);
             }
@@ -34,15 +34,15 @@ namespace PixoVR.Event
             if (state)
             {
                 if (IsBroken)
-                    models[1].SetActive(state);
+                    correctModels[1].SetActive(state);
                 else
                 {
-                    models[0].SetActive(state);
+                    correctModels[0].SetActive(state);
                 }
             }
             else
             {
-                foreach (var item in models)
+                foreach (var item in correctModels)
                 {
                     item.SetActive(false);
                 }

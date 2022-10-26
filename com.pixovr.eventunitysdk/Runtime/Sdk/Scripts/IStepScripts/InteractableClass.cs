@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using JJKeller;
 using PixoVR.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
@@ -13,7 +14,9 @@ namespace PixoVR.Event
         public bool IsActive;
         public bool IsBroken;
         public ItemsEnum[] StepsId;
-        [SerializeField] protected GameObject[] models;
+        [FormerlySerializedAs("models")] 
+        [SerializeField] protected GameObject[] correctModels;
+        [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
 
         public virtual void Interactive(bool state)
@@ -29,19 +32,19 @@ namespace PixoVR.Event
 
         protected void ShowModels()
         {
-            if (models.Length > 0)
+            if (correctModels.Length > 0)
             {
-                models[(int)ModelState.NORMAL].SetActive(true);
+                correctModels[(int)ModelState.NORMAL].SetActive(true);
             }
 
-            if ((IsBroken)&&(models.Length > 1))
+            if ((IsBroken)&&(correctModels.Length > 1))
             {
-                models[(int)ModelState.NORMAL].SetActive(false);
+                correctModels[(int)ModelState.NORMAL].SetActive(false);
 
-                int randIndex = Random.Range(1, models.Length);
-                for (int i = 1; i < models.Length; i++)
+                int randIndex = Random.Range(1, correctModels.Length);
+                for (int i = 1; i < correctModels.Length; i++)
                 {
-                    models[i].SetActive(i == randIndex);
+                    correctModels[i].SetActive(i == randIndex);
                 }
             }
         }

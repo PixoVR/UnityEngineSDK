@@ -396,6 +396,7 @@ namespace PixoVR.Event
         BrakeHandle = 19,
         BrakeHandleOn = 38,
         BrakeHandleOff = 39,
+        BrakeHandleInndicator = 77,
         BrakeTruckLightLeft = 20,
         BulbBrakeTruckLightLeft =  55,
         BrakeTruckLightRight = 21,
@@ -436,6 +437,6 @@ namespace PixoVR.Event
         DoorOpened = 36,
         UIHideIndicators = 34,
         // TeleportLB = 37,
-        Item16 = 77
+        Item16 = 78
     }
 }
