@@ -12,6 +12,7 @@ namespace PixoVR.Audio
         [SerializeField] private VoiceOverData soundsFx;
 
         private readonly List<int> _playingAudiosIDs = new List<int>();
+        private readonly List<int> _playingFxIDs = new List<int>();
 
         private Hellmade.Sound.Audio _repeatableAudio;
 
@@ -27,31 +28,45 @@ namespace PixoVR.Audio
             voices = voData;
         }
 
-        public void PlayOnlyOneVoiceFX(string fxName)
+        public void PlayFX(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
 
             if (clip == null)
             {
                 Debug.LogError("audio clip not found " + fxName);
-
                 return;
             }
 
             var soundId = EazySoundManager.PlaySound(clip);
 
-            _playingAudiosIDs.Add(soundId);
+            _playingFxIDs.Add(soundId);
         }
 
-        public void PlayOnlyOneVoiceFX(AudioClip clip)
+        public void PlayOnlyOneFX(string fxName)
         {
-            _playingAudiosIDs.Clear();
+            StopAllFx();
+            _playingFxIDs.Clear();
+            var clip = soundsFx.GetAudioClipVO(fxName);
 
-            StopAllSounds();
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found " + fxName);
+                return;
+            }
 
             var soundId = EazySoundManager.PlaySound(clip);
+            _playingFxIDs.Add(soundId);
+        }
+        
+        public void PlayOnlyOneFX(AudioClip clip)
+        {
+            _playingFxIDs.Clear();
 
-            _playingAudiosIDs.Add(soundId);
+            StopAllFx();
+
+            var soundId = EazySoundManager.PlaySound(clip);
+            _playingFxIDs.Add(soundId);
         }
 
         public void PlayVoice(string voiceOver)
@@ -137,11 +152,18 @@ namespace PixoVR.Audio
             _repeatableAudio = null;
         }
 
-        public void StopAllSounds()
+        public void StopAllVoiceOvers()
+        {
+            EazySoundManager.StopAllMusic();
+
+            _playingAudiosIDs.Clear();
+        }
+        
+        public void StopAllFx()
         {
             EazySoundManager.StopAllSounds();
 
-            _playingAudiosIDs.Clear();
+            _playingFxIDs.Clear();
         }
 
         private IEnumerator PlayRepeatableCoroutine()
