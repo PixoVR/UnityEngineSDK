@@ -12322,7 +12322,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2005852773}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 29cccfe361453ba4c82d282c934d9223, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 8980f6acb66cd714095d4c8644207ccc, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -12345,7 +12345,7 @@ VideoPlayer:
   m_ControlledAudioTrackCount: 1
   m_PlayOnAwake: 1
   m_SkipOnDrop: 1
-  m_Looping: 1
+  m_Looping: 0
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
