@@ -14,7 +14,6 @@ namespace PixoVR.Event
 {
     public class QuizDisplay : InteractableClass
     {
-
         [Space] 
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private NearWaypoint _nearWaypoint;
