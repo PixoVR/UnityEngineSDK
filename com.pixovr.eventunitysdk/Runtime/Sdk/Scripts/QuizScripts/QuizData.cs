@@ -78,10 +78,15 @@ namespace PixoVR.Event
             return IsAnswerCorrect ? Scoring : 0;
         }
         
-        public void SetSelectedAnswer(string userAnswer, bool isCorrect)
+        public void SetSelectedAnswer(string userAnswer)
         {
             SelectedAnswer = userAnswer;
-            IsAnswerCorrect = isCorrect;
         }
+        
+        // public void SetSelectedAnswer(string userAnswer, bool isCorrect)
+        // {
+        //     SelectedAnswer = userAnswer;
+        //     IsAnswerCorrect = isCorrect;
+        // }
     }
 }

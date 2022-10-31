@@ -37,6 +37,8 @@ namespace PixoVR.Event
 
         private Quiz currentQuiz;
         private int currentQuestion;
+        private string selectedAnswer;
+        private string correctAnswer;
         private InteractableClass itemInQuestion;
         private ItemsEnum itemIdInQuestion;
         private bool isItemBroken;
@@ -57,6 +59,7 @@ namespace PixoVR.Event
                 _quizData = StatesService.QuizData;
             }
 
+            ClearAnswersHistory();
             SubscribeOnButtons();
         }
 
@@ -69,6 +72,18 @@ namespace PixoVR.Event
             }
 
             _confirmButton.onClick.AddListener(OnConfirmButtonClick);
+        }
+
+        private void ClearAnswersHistory()
+        {
+            foreach (var quiz in _quizData.ListOfQuizzes)
+            {
+                foreach (var question in quiz.Questions)
+                {
+                    question.SetCorrectAnswer("");
+                    question.SetSelectedAnswer("");
+                }
+            }
         }
 
         private void OnDisable()
@@ -90,6 +105,8 @@ namespace PixoVR.Event
 
             if (currentQuestion < currentQuiz.Questions.Count)
             {
+                currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
+
                 if (isSelectedCorrectAnswer)
                 {
                     currentQuestion += 1;
@@ -118,8 +135,9 @@ namespace PixoVR.Event
         }
 
         //when changed selected answer
-        private void OnToggleChanged(Toggle toggle, bool isCorrect)
+        private void OnToggleChanged(Toggle toggle,string selected, bool isCorrect)
         {
+            selectedAnswer = selected;
             isSelectedCorrectAnswer = isCorrect;
         }
 
@@ -165,6 +183,8 @@ namespace PixoVR.Event
 
             foreach (var answer in correctAnswers)
             {
+                var answers = questionInformation.OptionsAnswers;
+                currentQuiz.Questions[currentQuestion].SetCorrectAnswer(answers[answer]);
                 _answerOptions[answer].SetCorrectOnNot(true);
             }
 
