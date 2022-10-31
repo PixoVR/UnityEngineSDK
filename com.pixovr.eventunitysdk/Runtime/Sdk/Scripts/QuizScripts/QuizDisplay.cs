@@ -334,7 +334,6 @@ namespace PixoVR.Event
         public override void Interactive(bool state)
         {
             IsActive = state;
-            // _quizDisplay.SetActive(state);
             _canvasGroup.alpha = state ? 1 : 0;
             _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
@@ -343,7 +342,6 @@ namespace PixoVR.Event
             {
                 _nearWaypoint.CheckNearestPoint();
             }
-            
         }
     }
 }
