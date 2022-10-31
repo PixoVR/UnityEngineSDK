@@ -32,7 +32,6 @@ namespace PixoVR.Event
         public string QuizId;
         [Space]
         public List<QuestionInformation> Questions;
-
     }
     
     [Serializable]
@@ -50,5 +49,44 @@ namespace PixoVR.Event
         public string VO_ID_Incorrect_NotBroken;
         public string VO_ID_RightAnswerBroken;
         public string VO_ID_Incorrect_Broken;
+        private string CorrectAnswer;
+        private string SelectedAnswer;
+        private bool IsAnswerCorrect;
+
+        public string GetSelectedAnswer()
+        {
+            return SelectedAnswer;
+        }
+        
+        public string GetCorrectAnswer()
+        {
+            return CorrectAnswer;
+        }
+
+        public void SetCorrectAnswer(string correct)
+        {
+            CorrectAnswer = correct;
+        }
+
+        public bool GetIsAnswerCorrect()
+        {
+            return IsAnswerCorrect;
+        }
+
+        public int GetEarnedScoring()
+        {
+            return IsAnswerCorrect ? Scoring : 0;
+        }
+        
+        public void SetSelectedAnswer(string userAnswer)
+        {
+            SelectedAnswer = userAnswer;
+        }
+        
+        // public void SetSelectedAnswer(string userAnswer, bool isCorrect)
+        // {
+        //     SelectedAnswer = userAnswer;
+        //     IsAnswerCorrect = isCorrect;
+        // }
     }
 }

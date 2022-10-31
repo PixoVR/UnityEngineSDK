@@ -13,7 +13,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private Toggle toggle;
         [SerializeField] private bool isAnswerCorrect;
 
-        public event Action<Toggle, bool> ToggleChanged;
+        public event Action<Toggle,string, bool> ToggleChanged;
 
         private void Start()
         {
@@ -32,7 +32,7 @@ namespace PixoVR.Vrinput
 
         public void Changed(Toggle toggle)
         {
-            ToggleChanged?.Invoke(toggle, isAnswerCorrect);
+            ToggleChanged?.Invoke(toggle, answerOption.text ,isAnswerCorrect);
         }
 
         public void SetText(string option)
