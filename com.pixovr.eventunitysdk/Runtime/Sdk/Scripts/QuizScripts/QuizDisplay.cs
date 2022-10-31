@@ -103,7 +103,7 @@ namespace PixoVR.Event
             // _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
             yield return new WaitForSeconds(1f);
 
-            if (currentQuestion < currentQuiz.Questions.Count)
+            if (currentQuestion < currentQuiz.Questions.Count -1)
             {
                 currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
 
@@ -117,8 +117,9 @@ namespace PixoVR.Event
                     EventSystem.current.SetSelectedGameObject(null);
                 }
             }
-            else if (currentQuestion == currentQuiz.Questions.Count)
+            else if (currentQuestion == currentQuiz.Questions.Count-1)
             {
+                currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
                 if (isSelectedCorrectAnswer)
                 {
                     EventBetter.Raise(new TriggeredItemEvent()
@@ -144,8 +145,8 @@ namespace PixoVR.Event
         //instantiate needed quiz
         private void SetQuestionInformation()
         {
-            SetQuestionText(currentQuiz.Questions[currentQuestion - 1].Question);
-            SetAnswersOptions(currentQuiz.Questions[currentQuestion - 1]);
+            SetQuestionText(currentQuiz.Questions[currentQuestion].Question);
+            SetAnswersOptions(currentQuiz.Questions[currentQuestion]);
         }
 
         private void SetAnswersOptions(QuestionInformation questionInformation)
@@ -203,7 +204,7 @@ namespace PixoVR.Event
                 _audioService = ServiceLocator.Resolve<AudioService>();
             }
 
-            QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion - 1];
+            QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion];
             if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
             {
                 if (isSelectedCorrectAnswer) //TODO
@@ -327,7 +328,7 @@ namespace PixoVR.Event
 
             SetQuestionText(currentQuiz.Questions[0].Question);
             SetAnswersOptions(currentQuiz.Questions[0]);
-            currentQuestion = 1;
+            currentQuestion = 0;
         }
 
         public override void Interactive(bool state)

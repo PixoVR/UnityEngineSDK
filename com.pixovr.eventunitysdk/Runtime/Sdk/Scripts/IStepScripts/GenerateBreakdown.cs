@@ -21,7 +21,7 @@ namespace PixoVR.Event
                 Debug.Log("You don't have enough parameters, the first one will be used for all!");
             }
 
-            for (int i = 0; i < stringsOfPercent.Length; i++)
+            for (int i = 0; i < interactables.Count; i++)
             {
                 int percents = isOneForAll ? Int32.Parse(stringsOfPercent[0]) : Int32.Parse(stringsOfPercent[i]);
                 interactables[i].GenerateBreakdown(percents);
