@@ -9,6 +9,7 @@ namespace PixoVR.Event
         public static ScoreState ScoreState { private set; get; }
         public static StepsData StepsData { private set; get; }
         public static QuizData QuizData { private set; get; }
+        public static Scenario CurrentScenario { private set; get; }
         
         public static VoiceOverData VoiceOverData { private set; get; }
 
@@ -30,6 +31,11 @@ namespace PixoVR.Event
         public static void UpdateVoiceOverData(VoiceOverData voiceOverData)
         {
             VoiceOverData = voiceOverData;
+        }
+
+        public static void UpdateCurrentScenario(Scenario scenario)
+        {
+            CurrentScenario = scenario;
         }
     }
 

@@ -32,18 +32,33 @@ namespace PixoVR.Event
             });
         }
 
-        IEnumerator PrepareLoad()
+        public void LoadScene(string sceneName)
+        {
+            nextScene = sceneName;
+            lastScene = sceneName;
+
+            fadeeffect.Fade(FadeAction.FadeIn, () =>
+            {
+                ServiceLocator.UnregisterAll();
+                StartCoroutine((PrepareLoad()));
+            });
+        }
+
+        private IEnumerator PrepareLoad()
         {
             yield return new WaitForSeconds(1);
+
             if (scenariosData != null)
             {
+                StatesService.UpdateCurrentScenario(scenario);
                 StatesService.UpdateStepsData(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
                 StatesService.UpdateQuizState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
                 StatesService.UpdateVoiceOverData(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
             }
 
             SceneManager.LoadScene(nextScene);
-            lastScene = "";
+
+            lastScene = string.Empty;
         }
     }
 
@@ -52,5 +67,11 @@ namespace PixoVR.Event
         CONTROLTEST = 0,
         PRACTICEMODE,
         EVALUATIONMODE
+    }
+
+    public class Scenes
+    {
+        public const string LobbyRoom = "LobbyRoom";
+        public const string Scenario00 = "Scenario00";
     }
 }

@@ -14,11 +14,10 @@ namespace PixoVR.Audio
         private readonly List<int> _playingAudiosIDs = new List<int>();
         private readonly List<int> _playingFxIDs = new List<int>();
 
-        private Hellmade.Sound.Audio _repeatableAudio;
+        public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
 
         private const float _soundRepeatDelay = 30;
 
-        private string _lastVoiceName;
         private Coroutine _playRepeatableCoroutine;
 
         public event Action RepeatableAudioStopped;
@@ -58,7 +57,7 @@ namespace PixoVR.Audio
             var soundId = EazySoundManager.PlaySound(clip);
             _playingFxIDs.Add(soundId);
         }
-        
+
         public void PlayOnlyOneFX(AudioClip clip)
         {
             _playingFxIDs.Clear();
@@ -85,29 +84,26 @@ namespace PixoVR.Audio
 
         public void PlayVoice(AudioClip clip)
         {
-            var soundId = MusicWithSetParams(clip);
+            var soundId = PlayMusicWithParams(clip);
 
             _playingAudiosIDs.Add(soundId);
-        }
-        
-        public int  MusicWithSetParams(AudioClip clip)
-        {
-            return EazySoundManager.PlayMusic(clip,1f,false,false,0f,0f);
         }
 
         public void PlayRepeatable(string voiceOverName, bool isGuided = false)
         {
-            if (_lastVoiceName == voiceOverName)
+            if (LastPlayedRepeatableAudio != null)
             {
-                return;
+                if (LastPlayedRepeatableAudio.Name == voiceOverName)
+                {
+                    return;
+                }
             }
 
-            _lastVoiceName = voiceOverName;
             StopRepeatable();
-            PlayRepeatable(voices.GetAudioClipVO(voiceOverName));
+            PlayRepeatable(voices.GetAudioClipVO(voiceOverName),voiceOverName);
         }
 
-        public void PlayRepeatable(AudioClip clip)
+        public void PlayRepeatable(AudioClip clip,string voiceOverName)
         {
             if (clip == null)
             {
@@ -116,40 +112,70 @@ namespace PixoVR.Audio
                 return;
             }
 
-            _lastVoiceName = string.Empty;
+            LastPlayedRepeatableAudio = new RepeatableAudio()
+            {
+                Name = voiceOverName,
+                Volume = 1f
+            };
 
-            var soundId = MusicWithSetParams(clip);
+            var soundId = PlayMusicWithParams(clip);
 
-            _repeatableAudio = EazySoundManager.GetAudio(soundId);
+            LastPlayedRepeatableAudio.Audio = EazySoundManager.GetAudio(soundId);
 
-            _repeatableAudio.AudioStopped += OnRepeatableAudioStopped;
+            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
         private void OnRepeatableAudioStopped(Hellmade.Sound.Audio audio)
         {
-            RepeatableAudioStopped.Invoke();
-            _repeatableAudio.AudioStopped -= OnRepeatableAudioStopped;
+            RepeatableAudioStopped?.Invoke();
+            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
 
             _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
         }
 
+        public void PlayLastRepeatable()
+        {
+            LastPlayedRepeatableAudio.Audio.Play();
+            LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume);
+
+            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
+        }
+
         public void StopRepeatable()
         {
-            if (_repeatableAudio == null)
+            if (LastPlayedRepeatableAudio == null)
             {
                 Debug.LogWarning("Repeatable sound is not exist");
                 return;
             }
 
-            _repeatableAudio.Stop();
+            LastPlayedRepeatableAudio.Audio.Stop();
 
             if (_playRepeatableCoroutine != null)
             {
                 StopCoroutine(_playRepeatableCoroutine);
             }
 
-            _repeatableAudio.AudioStopped -= OnRepeatableAudioStopped;
-            _repeatableAudio = null;
+            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
+            LastPlayedRepeatableAudio = null;
+        }
+
+        public void StopRepeatableTemporarily()
+        {
+            if (LastPlayedRepeatableAudio == null)
+            {
+                Debug.LogWarning("Repeatable sound is not exist");
+                return;
+            }
+
+            LastPlayedRepeatableAudio.Audio.Stop();
+
+            if (_playRepeatableCoroutine != null)
+            {
+                StopCoroutine(_playRepeatableCoroutine);
+            }
+
+            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
         public void StopAllVoiceOvers()
@@ -158,12 +184,19 @@ namespace PixoVR.Audio
 
             _playingAudiosIDs.Clear();
         }
-        
+
         public void StopAllFx()
         {
             EazySoundManager.StopAllSounds();
 
             _playingFxIDs.Clear();
+        }
+
+        public void SetRepeatableSoundVolume(float volume)
+        {
+            LastPlayedRepeatableAudio.Volume = volume;
+
+            LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume, 0, 0);
         }
 
         private IEnumerator PlayRepeatableCoroutine()
@@ -172,8 +205,19 @@ namespace PixoVR.Audio
             {
                 yield return new WaitForSeconds(_soundRepeatDelay);
 
-                _repeatableAudio.Play();
+                LastPlayedRepeatableAudio.Audio.Play();
             }
         }
+
+        private int PlayMusicWithParams(AudioClip clip)
+        {
+            return EazySoundManager.PlayMusic(clip, 1f, false, false, 0f, 0f);
+        }
+    }
+    public class RepeatableAudio
+    {
+        public string Name { get; set; }
+        public float Volume { get; set; }
+        public Hellmade.Sound.Audio Audio { get; set; }
     }
 }
