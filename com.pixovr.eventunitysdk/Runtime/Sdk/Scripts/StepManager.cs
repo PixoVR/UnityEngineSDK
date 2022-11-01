@@ -305,7 +305,10 @@ namespace PixoVR.Event
             }
             else
             {
-                _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                if (stepItem.voiceOverIDWrongAction != string.Empty)
+                {
+                    _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                }
             }
 
             listOfTrigeredItems.Add(item);

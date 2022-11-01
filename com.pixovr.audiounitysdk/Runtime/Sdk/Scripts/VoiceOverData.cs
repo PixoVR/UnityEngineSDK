@@ -11,8 +11,14 @@ namespace PixoVR.Audio
 
         public AudioClip GetAudioClipVO(string voID)
         {
-            AudioClip audioClip = _voiceOverInfos.SingleOrDefault(x => x.id == voID).voiceOver;
-            return audioClip;
+            var voiceOverInfo = _voiceOverInfos.SingleOrDefault(x => x.id == voID);
+            if (voiceOverInfo == null)
+            {
+                Debug.LogError("AudioClip GetAudioClipVO is NULL");
+                return null;
+            }
+
+            return voiceOverInfo.voiceOver;
         }
         
         public VoiceOverInfo GetDataVO(string voID)
@@ -23,7 +29,7 @@ namespace PixoVR.Audio
 
 
         [System.Serializable]
-       public struct VoiceOverInfo
+       public class VoiceOverInfo
         {
             public string id;
             public AudioClip voiceOver;
