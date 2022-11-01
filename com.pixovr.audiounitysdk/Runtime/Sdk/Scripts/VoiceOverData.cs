@@ -21,6 +21,7 @@ namespace PixoVR.Audio
             return voiceOverInfo;
         }
 
+
         [System.Serializable]
        public struct VoiceOverInfo
         {
