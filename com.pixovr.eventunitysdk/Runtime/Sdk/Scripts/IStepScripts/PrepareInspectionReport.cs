@@ -11,9 +11,7 @@ namespace PixoVR.Event
         
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
-            var listOfItems = interactables;
-            listOfItems.RemoveAt(0);
-            interactables?[0].PrepareInspectionReport(listOfItems);
+            interactables?[0].PrepareInspectionReport(interactables);
             FunctionFinished();
         }
 
