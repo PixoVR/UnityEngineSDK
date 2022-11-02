@@ -8,7 +8,7 @@ namespace PixoVR.Event
 {
     public class PlayVoiceOver : IStep
     {
-        public event Action OnStepFinished;
+        public event Action OnFunctionFinished;
 
         private readonly AudioService _audioService;
 
@@ -33,7 +33,7 @@ namespace PixoVR.Event
 
         public void FunctionFinished()
         {
-            OnStepFinished?.Invoke();
+            OnFunctionFinished?.Invoke();
 
             _audioService.RepeatableAudioStopped -= FunctionFinished;
         }

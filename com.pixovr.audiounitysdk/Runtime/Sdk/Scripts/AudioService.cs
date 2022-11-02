@@ -58,6 +58,13 @@ namespace PixoVR.Audio
             _playingFxIDs.Add(soundId);
         }
 
+        public void StopPlaying()
+        {
+            _playingFxIDs.Clear();
+
+            StopAllFx();
+        }
+
         public void PlayOnlyOneFX(AudioClip clip)
         {
             _playingFxIDs.Clear();
@@ -67,7 +74,7 @@ namespace PixoVR.Audio
             var soundId = EazySoundManager.PlaySound(clip);
             _playingFxIDs.Add(soundId);
         }
-
+        
         public void PlayVoice(string voiceOver)
         {
             var clip = voices.GetAudioClipVO(voiceOver);
@@ -176,6 +183,7 @@ namespace PixoVR.Audio
             }
 
             LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
+            RepeatableAudioStopped?.Invoke();
         }
 
         public void StopAllVoiceOvers()

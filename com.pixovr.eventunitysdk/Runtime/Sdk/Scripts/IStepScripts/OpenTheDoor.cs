@@ -7,7 +7,7 @@ namespace PixoVR.Event
 {
     public class OpenTheDoor : IStep
     {
-        public event Action OnStepFinished;
+        public event Action OnFunctionFinished;
 
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
         {
@@ -26,7 +26,7 @@ namespace PixoVR.Event
 
         public void FunctionFinished()
         {
-            OnStepFinished?.Invoke();
+            OnFunctionFinished?.Invoke();
             // EventBetter.Raise(new FunctionStatus()
             // {
             //     IsDone = true,
