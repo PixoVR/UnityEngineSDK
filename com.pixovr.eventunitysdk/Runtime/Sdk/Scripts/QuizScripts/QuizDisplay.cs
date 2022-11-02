@@ -46,6 +46,7 @@ namespace PixoVR.Event
         private bool isSelectedCorrectAnswer;
         private AudioService _audioService;
         private bool _isAlreadySubscribed = false;
+        private bool answerSaved = false;
 
         private void Start()
         {
@@ -94,21 +95,29 @@ namespace PixoVR.Event
         private void OnConfirmButtonClick()
         {
             PlayVoiceOverOrSFXOnContinue();
-
-            StartCoroutine(OnConfirmButtonAfterPlayMusic());
+            // StartCoroutine(OnConfirmButtonAfterPlayMusic());
+            OnConfirmButtonAfterPlayMusic();
         }
 
-        IEnumerator OnConfirmButtonAfterPlayMusic()
+        // IEnumerator OnConfirmButtonAfterPlayMusic()
+        private void OnConfirmButtonAfterPlayMusic()
         {
+            _confirmButton.interactable = false;
             // _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
-            yield return new WaitForSeconds(1f);
+            // yield return new WaitForSeconds(0f);
 
             if (currentQuestion < currentQuiz.Questions.Count -1)
             {
-                currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
+                if (!answerSaved)
+                {   
+                    answerSaved = true;
+                    currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
+                }
+
 
                 if (isSelectedCorrectAnswer)
                 {
+                    answerSaved = false;
                     currentQuestion += 1;
                     SetQuestionInformation();
                 }
@@ -117,11 +126,17 @@ namespace PixoVR.Event
                     EventSystem.current.SetSelectedGameObject(null);
                 }
             }
-            else if (currentQuestion == currentQuiz.Questions.Count-1)
+            else if (currentQuestion == currentQuiz.Questions.Count - 1)
             {
-                currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
+                if (!answerSaved)
+                {
+                    answerSaved = true;
+                    currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
+                }
+
                 if (isSelectedCorrectAnswer)
                 {
+                    answerSaved = false;
                     EventBetter.Raise(new TriggeredItemEvent()
                     {
                         item = ItemId
@@ -140,6 +155,7 @@ namespace PixoVR.Event
         {
             selectedAnswer = selected;
             isSelectedCorrectAnswer = isCorrect;
+            _confirmButton.interactable = true;
         }
 
         //instantiate needed quiz
@@ -147,6 +163,7 @@ namespace PixoVR.Event
         {
             SetQuestionText(currentQuiz.Questions[currentQuestion].Question);
             SetAnswersOptions(currentQuiz.Questions[currentQuestion]);
+            _confirmButton.interactable = false;
         }
 
         private void SetAnswersOptions(QuestionInformation questionInformation)
@@ -204,12 +221,14 @@ namespace PixoVR.Event
                 _audioService = ServiceLocator.Resolve<AudioService>();
             }
 
+            _audioService.StopPlaying();
+
             QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion];
             if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
             {
                 if (isSelectedCorrectAnswer) //TODO
                 {
-                    if (questionInformation.VO_ID_RightAnswer_NotBroken == "")
+                    if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty)
                     {
                         if (sfxCorrectAnswer != null)
                         {
@@ -223,7 +242,7 @@ namespace PixoVR.Event
                 }
                 else
                 {
-                    if (questionInformation.VO_ID_Incorrect_NotBroken == "")
+                    if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty)
                     {
                         if (sfxCorrectAnswer != null)
                         {
@@ -242,11 +261,9 @@ namespace PixoVR.Event
                 {
                     if (isSelectedCorrectAnswer)
                     {
-                        if (questionInformation.VO_ID_RightAnswerBroken == "")
+                        if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
                             _audioService.PlayOnlyOneFX(sfxCorrectAnswer);
-                            //add delay
-                            // _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
                         }
                         else
                         {
@@ -255,7 +272,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        if (questionInformation.VO_ID_Incorrect_Broken == "")
+                        if (questionInformation.VO_ID_Incorrect_Broken == string.Empty)
                         {
                             _audioService.PlayOnlyOneFX(sfxIncorrectAnswer);
                         }
@@ -269,11 +286,10 @@ namespace PixoVR.Event
                 {
                     if (isSelectedCorrectAnswer)
                     {
-                        if (questionInformation.VO_ID_RightAnswer_NotBroken == "")
+                        if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty)
                         {
                             _audioService.PlayOnlyOneFX(sfxCorrectAnswer);
-                            //add delay
-                            // _audioService.PlayOnlyOneVoiceFX(sfxFixBrokenItem);
+     
                         }
                         else
                         {
@@ -282,7 +298,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        if (questionInformation.VO_ID_Incorrect_NotBroken == "")
+                        if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty)
                         {
                             _audioService.PlayOnlyOneFX(sfxIncorrectAnswer);
                         }
@@ -337,7 +353,7 @@ namespace PixoVR.Event
             _canvasGroup.alpha = state ? 1 : 0;
             _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
-
+            _confirmButton.interactable = false;
             if (state)
             {
                 _nearWaypoint.CheckNearestPoint();

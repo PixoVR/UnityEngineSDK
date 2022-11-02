@@ -15,7 +15,7 @@ namespace PixoVR.Event
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private string _currentStepID;
         [SerializeField] private int _currentFunctionID;
-        
+
         private bool _isLastFunctionInStep;
         private bool isWaitForUserChoice;
 
@@ -25,9 +25,9 @@ namespace PixoVR.Event
         private readonly List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
 
         private AudioService _audioService;
-        
+
         private VoiceOverData _voData;
-        
+
         private void Awake()
         {
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.Item, msg.InteractableClass));
@@ -48,7 +48,12 @@ namespace PixoVR.Event
             }
         }
 
-        IEnumerator Start()
+        private void Start()
+        {
+            StartCoroutine(PreparingForStart());
+        }
+
+        IEnumerator PreparingForStart()
         {
             yield return new WaitForSeconds(1);
             _audioService = ServiceLocator.Resolve<AudioService>();
@@ -56,6 +61,7 @@ namespace PixoVR.Event
             {
                 _audioService.InitCurrentVoiceOverdata(StatesService.VoiceOverData);
             }
+
             StartScenario();
         }
 
@@ -66,172 +72,126 @@ namespace PixoVR.Event
 
         private void StartScenario()
         {
-            StartFunction(_stepsData.GetStepItem());
+            StartStep_Function(_stepsData.GetStepItem());
         }
 
-        private void StartFunction(StepItem stepItem)
+        private void StartStep_Function(StepItem stepItem) //StartStep
         {
-            StartCoroutine(StartFunctionEnumerator(stepItem));
-            
-            // if (stepItem.waitForUserAction)
-            // {
-            //     for (int i = 0; i < stepItem.nextSteps.Count; i++)
-            //     {
-            //         EventBetter.Unlisten<TriggeredItemEvent>(this);
-            //     }   
-            // }
-            //
-            // ServiceLocator.Resolve<AudioService>().StopRepeatable();
-            //
-            // _currentStepID = stepItem.stepID;
-            // isWaitForUserChoice = false;
-            // _isLastFunctionInStep = false;
-            //
-            // ExecuteFunction(stepItem, 0);
-            //
-            // if (stepItem.waitForUserAction)
-            // {
-            //     if (isWaitForUserChoice)
-            //     {
-            //         EventBetter.Listen(this,
-            //             (TriggeredItemEvent msg) => SelectByUserAnswer(msg.item, msg.variantState));
-            //     }
-            //     else
-            //     {
-            //         EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
-            //     }
-            // }
+            StartCoroutine(StartStep_FunctionEnumerator(stepItem)); //StartStepEnumerator
         }
-        
-        IEnumerator StartFunctionEnumerator(StepItem stepItem)
+
+        IEnumerator StartStep_FunctionEnumerator(StepItem stepItem)
         {
             yield return new WaitForSeconds(0.5f);
 
             if (stepItem.waitForUserAction)
             {
-                for (int i = 0; i < stepItem.nextSteps.Count; i++)
-                {
-                    EventBetter.Unlisten<TriggeredItemEvent>(this);
-                }
+                EventBetter.Unlisten<TriggeredItemEvent>(this);
             }
 
             _audioService.StopRepeatable();
-            //ServiceLocator.Resolve<AudioService>().StopRepeatable();
 
             _currentStepID = stepItem.stepID;
             isWaitForUserChoice = false;
             _isLastFunctionInStep = false;
 
-            ExecuteFunction(stepItem, 0);
-
-            if (stepItem.waitForUserAction)
-            {
-                if (isWaitForUserChoice)
-                {
-                    EventBetter.Listen(this,
-                        (TriggeredItemEvent msg) => SelectByUserAnswer(msg.item, msg.variantState));
-                }
-                else
-                {
-                    EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
-                }
-            }
+            _currentFunctionID = 0;
+            StartFunction(stepItem);
         }
 
 
-        private void ExecuteFunction(StepItem stepItem, int numOfFunction)
+        private void StartFunction(StepItem stepItem)
         {
-            _currentFunctionID = numOfFunction;
-            StepFunction stepFunction = stepItem.functionsStep[numOfFunction];
-            _isLastFunctionInStep = (stepItem.functionsStep.Count - numOfFunction) == 1;
-            isWaitForUserChoice = false;
+            StepFunction stepFunction = stepItem.functionsStep[_currentFunctionID];
+            _isLastFunctionInStep = (stepItem.functionsStep.Count - _currentFunctionID) == 1;
+            isWaitForUserChoice = false; //not used yet
 
             switch (stepFunction.function)
             {
                 case Function.ActivateObject:
                     Debug.Log("case Function.ActivateObject");
-                    PlayStep(new ActivateObject(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new ActivateObject(), stepItem, stepFunction);
                     break;
                 case Function.DeactivateObject:
                     Debug.Log("case Function.DeactivateObject");
-                    PlayStep(new DeactivateObject(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new DeactivateObject(), stepItem, stepFunction);
                     break;
                 case Function.HighlightObjects:
                     Debug.Log("case Function.HighlightObjects");
-                    PlayStep(new HighlightObject(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new HighlightObject(), stepItem, stepFunction);
                     break;
                 case Function.TurnOffHighlightObject:
                     Debug.Log("case Function.TurnOffHighlightObject");
-                    PlayStep(new TurnOffHighlightObject(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new TurnOffHighlightObject(), stepItem, stepFunction);
                     break;
                 case Function.ActivateAndHighlight:
                     Debug.Log("case Function.ActivateAndHighlight");
-                    PlayStep(new ActivateAndHighlight(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new ActivateAndHighlight(), stepItem, stepFunction);
                     break;
                 case Function.DeactivateAndHighlightOff:
                     Debug.Log("case Function.DeactivateAndHighlightOff");
-                    PlayStep(new DeactivateAndHighlightOff(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new DeactivateAndHighlightOff(), stepItem, stepFunction);
                     break;
                 case Function.PlayVoiceOver:
                     Debug.Log("case Function.PlayVoiceOver");
-                    PlayStep(new PlayVoiceOver(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new PlayVoiceOver(), stepItem, stepFunction);
                     break;
                 case Function.OpenTheDoor:
                     Debug.Log("case Function.OpenTheDoor");
-                    PlayStep(new OpenTheDoor(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new OpenTheDoor(), stepItem, stepFunction);
                     break;
                 case Function.GrableOrInteractObject:
                     Debug.Log("case Function.GrableOrInteractObject");
-                    PlayStep(new GrableOrInteractObject(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new GrableOrInteractObject(), stepItem, stepFunction);
                     break;
                 case Function.TeleportToPosition:
                     Debug.Log("case Function.TeleportToPosition");
-                    PlayStep(new TeleportToPosition(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new TeleportToPosition(), stepItem, stepFunction);
                     break;
                 case Function.TransitToScene:
                     Debug.Log("case Function.TransitToScene");
-                    PlayStep(new TransitToScene(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new TransitToScene(), stepItem, stepFunction);
                     break;
                 case Function.StartPlayAnimation:
                     Debug.Log("case Function:StartPlayAnimation");
-                    PlayStep(new StartPlayAnimation(), stepItem, stepFunction, numOfFunction);
-                    break;                
+                    ExecuteFunction(new StartPlayAnimation(), stepItem, stepFunction);
+                    break;
                 case Function.StartReverseAnimation:
                     Debug.Log("case Function:StartReverseAnimation");
-                    PlayStep(new StartReverseAnimation(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new StartReverseAnimation(), stepItem, stepFunction);
                     break;
                 case Function.OpenInspectionMenuForItem:
                     Debug.Log("case Function:OpenInspectionMenuForItem");
-                    PlayStep(new OpenInspectionMenuForItem(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new OpenInspectionMenuForItem(), stepItem, stepFunction);
                     break;
                 case Function.PrepareInspectionReport:
                     Debug.Log("case Function:PrepareInspectionReport");
-                    PlayStep(new PrepareInspectionReport(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new PrepareInspectionReport(), stepItem, stepFunction);
                     break;
                 case Function.OpenInformationMenuAboutItem:
                     Debug.Log("case Function:OpenInformationMenuAboutItem");
-                    PlayStep(new OpenInformationMenuAboutItem(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new OpenInformationMenuAboutItem(), stepItem, stepFunction);
                     break;
                 case Function.GenerateBreakdown:
                     Debug.Log("case Function:GenerateBreakdown");
-                    PlayStep(new GenerateBreakdown(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new GenerateBreakdown(), stepItem, stepFunction);
                     break;
                 case Function.SetDefaultState:
                     Debug.Log("case Function:SetDefaultStateForItem");
-                    PlayStep(new SetDefaultStateForItem(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new SetDefaultStateForItem(), stepItem, stepFunction);
                     break;
                 case Function.TurnOnObjects:
                     Debug.Log("case Function.ActivateObject");
-                    PlayStep(new TurnOnObjects(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new TurnOnObjects(), stepItem, stepFunction);
                     break;
                 case Function.TurnOffObjects:
                     Debug.Log("case Function.DeactivateObject");
-                    PlayStep(new TurnOffObjects(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
                     break;
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
-                    PlayStep(new WaitingForChoice(), stepItem, stepFunction, numOfFunction);
+                    ExecuteFunction(new WaitingForChoice(), stepItem, stepFunction);
                     break;
                 default:
                     Debug.Log("");
@@ -239,69 +199,82 @@ namespace PixoVR.Event
             }
         }
 
-        private void PlayStep(IStep step, StepItem stepItem, StepFunction function, int numOfFunction)
+        private void ExecuteFunction(IStep step, StepItem stepItem, StepFunction function)
         {
             List<InteractableClass> listGameObjects = new List<InteractableClass>();
-            
+
             foreach (var item in function.itemsForAction)
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
             }
-            
+
+            EventBetter.Unlisten<TriggeredItemEvent>(this);
+
+            if (function.waitForDone && !_isLastFunctionInStep)
+            {
+                step.OnFunctionFinished += () =>
+                {
+                    _currentFunctionID += 1;
+                    StartFunction(stepItem);
+                };
+            }
+            else if (stepItem.waitForUserAction && stepItem.nextSteps.Count != 0)
+            {
+                EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+            }
 
             step.StartStep(stepItem, function, listGameObjects);
-            
-            if (_isLastFunctionInStep)
-            {
-                if (!stepItem.waitForUserAction)
-                {
-                    if (stepItem.nextSteps.Count != 0)
-                    {
-                        if (function.waitForDone)
-                        {
-                            step.OnStepFinished += () => { StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
-                        }
-                        else
-                        {
-                            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[0]));
-                        }
 
-                    }
-                }
-            }
-            else 
+            if (_isLastFunctionInStep && stepItem.nextSteps.Count != 0)
             {
-                if (function.waitForDone)
+                // if (function.waitForDone || stepItem.waitForUserAction)
+                if (function.waitForDone && !stepItem.waitForUserAction)
                 {
-                    step.OnStepFinished += () => { ExecuteFunction(stepItem, numOfFunction + 1); };
-                    // EventBetter.Listen(this,
-                    //     (FunctionStatus msg) => ExecuteFunction(stepItem, numOfFunction + 1));
+                    step.OnFunctionFinished += () => { StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
                 }
-                else
-                { 
-                    ExecuteFunction(stepItem, numOfFunction + 1);
+                else if(!stepItem.waitForUserAction)
+                {
+                    StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                 }
             }
+            else if (!_isLastFunctionInStep && !function.waitForDone)
+            {
+                _currentFunctionID += 1;
+                StartFunction(stepItem);
+            }
+
+            // var presentedItem = listGameObjects.SingleOrDefault(x => x.ItemId == listOfTrigeredItems.Last());
+            // if (presentedItem == null)
+            // {
+            //     
+            // }
+            // foreach (var item in listGameObjects)
+            // {
+            //     if (item.ItemId == listOfTrigeredItems.Last())
+            
         }
+
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
-            Debug.Log("Registered item : X"+(int)item+"  " + item.ToString(), interactableClass.gameObject);
-            
+            Debug.Log("Registered item : X" + (int)item + "  " + item.ToString(), interactableClass.gameObject);
+
             dictionaryOfItems.Add(item, interactableClass);
         }
 
         private void RegisterTriggeredItems(ItemsEnum item)
         {
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
-            
+
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var items = stepItem.functionsStep.Last().itemsForAction;
             var isItemCorrect = items.Any(s => s == item);
 
             if (isItemCorrect)
             {
-                StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[items.IndexOf(item)]));
+                var stepId = stepItem.nextSteps[items.IndexOf(item)];
+                var nextStep = _stepsData.GetStepItem(stepId);
+                StartStep_Function(nextStep);
             }
             else
             {
@@ -312,13 +285,15 @@ namespace PixoVR.Event
             }
 
             listOfTrigeredItems.Add(item);
+
+
         }
 
         private void SelectByUserAnswer(ItemsEnum item, int variantState)
         {
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var items = stepItem.functionsStep.Last().itemsForAction.First();
-            StartFunction(_stepsData.GetStepItem(stepItem.nextSteps[variantState]));
+            StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[variantState]));
         }
 
         public Dictionary<ItemsEnum, InteractableClass> ReturnItemsDictionary(ItemsEnum item,
@@ -331,9 +306,9 @@ namespace PixoVR.Event
         {
             return dictionaryOfItems[itemID];
         }
-        
+
         [ContextMenu("CheckAvailabilityItemsFromScenario")]
-        public  void CheckAvailability()
+        public void CheckAvailability()
         {
             foreach (var step in _stepsData.listOfSteps)
             {
@@ -343,7 +318,7 @@ namespace PixoVR.Event
                     {
                         if (!dictionaryOfItems.ContainsKey(item))
                         {
-                            Debug.Log("Item: " +(int)item+ "    "+ item.ToString() + " - not registered!");
+                            Debug.Log("Item: " + (int)item + "    " + item.ToString() + " - not registered!");
                         }
                     }
                 }
@@ -354,17 +329,19 @@ namespace PixoVR.Event
     [System.Serializable]
     public enum ItemsEnum
     {
-        None =-1,
+        None = -1,
         StartPosition = 0,
         TeleportMarkerDoor01 = 3,
         DoorCabin = 29,
         Door01HandleOutside = 4,
         Door01HandleInside = 6,
+
         //---//
         LeverTurnSignal = 5,
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
         LeverTurnSignalTOWARDS = 33,
+
         //---//
         TeleportInsideCabine = 26,
         TeleportMarkerTruckLB = 7, //Left Back
@@ -373,47 +350,55 @@ namespace PixoVR.Event
         TeleportMarkerTruckRF = 43, //Right Forward
         TeleportMarkerTrailerLB = 59, //Trailer Left Back
         TeleportMarkerTrailerRB = 60, //Trailer Right Back
+
         //----//
         RightHighBeamIndicator = 14,
         LampTowardsHighBeamLeft = 15,
         LampTowardsHighBeamRight = 16,
-        BulbLampTowardsHighBeamLeft =  51,
-        BulbLampTowardsHighBeamRight =  52,
+        BulbLampTowardsHighBeamLeft = 51,
+        BulbLampTowardsHighBeamRight = 52,
+
         // ----- //
         LeftTurnSignalIndicator = 8,
         LeftTurnSignalLampFront = 9,
-        BulbLeftTurnSignalLampFront =  47,
+        BulbLeftTurnSignalLampFront = 47,
         LeftTurnSignalTruckLampBack = 10, //Truck
-        BulbLeftTurnSignalTruckLampBack =  49,
+        BulbLeftTurnSignalTruckLampBack = 49,
         LeftTurnSignalTrailerLampBack = 74, //Trailer
-        BulbLeftTurnSignalTrailerLampBack =  61,
+        BulbLeftTurnSignalTrailerLampBack = 61,
+
         // ----- //
         RightTurnSignalIndicator = 11,
         RightTurnSignalLampFront = 12,
-        BulbRightTurnSignalLampFront =  48,        
+        BulbRightTurnSignalLampFront = 48,
         RightTurnSignalTruckLampBack = 13, //Truck
-        BulbRightTurnSignalTruckLampBack =  50,
+        BulbRightTurnSignalTruckLampBack = 50,
         RightTurnSignalTrailerLampBack = 73, //Trailer
-        BulbRightTurnSignalTrailerLampBack =  62,
+        BulbRightTurnSignalTrailerLampBack = 62,
+
         // --- //
         BrakeHandle = 19,
         BrakeHandleOn = 38,
         BrakeHandleOff = 39,
         BrakeHandleInndicator = 77,
         BrakeTruckLightLeft = 20,
-        BulbBrakeTruckLightLeft =  55,
+        BulbBrakeTruckLightLeft = 55,
         BrakeTruckLightRight = 21,
-        BulbBrakeTruckLightRight =  56,
+        BulbBrakeTruckLightRight = 56,
         BrakeLightTrailerLeft = 75,
         BrakeLightTrailerRight = 76,
-        BulbBrakeLightTrailerLeft =  63,
-        BulbBrakeLightTrailerRight =  64,
+        BulbBrakeLightTrailerLeft = 63,
+        BulbBrakeLightTrailerRight = 64,
         BrakePanel = 40,
+
         // --- //
+        FrontLightLeft = 79,
+        FrontLightRight = 80,
         SideLightLeft = 17,
         SideLightRight = 18,
-        BulbSideLightLeft =  53,
-        BulbSideLightRight =  54,
+        TrailerSideLightLeft = 53,
+        TrailerSideLightRight = 54,
+
         // -- --
         ScoreUI = 22,
         CheckmarkHeadLight = 24,
@@ -425,20 +410,21 @@ namespace PixoVR.Event
         Nothing = 35,
         UserSatDown = 45,
         UserGotUp = 46,
-        AnimationLeftTurnSignalLampFront =  65,
-        AnimationRightTurnSignalLampFront =  66,
-        AnimationLeftTurnSignalTruckLampBack =  67,
-        AnimationRightTurnSignalTruckLampBack =  68,
-        AnimationLeftTurnSignalTrailerLampBack =  69,
-        AnimationRightTurnSignalTrailerLampBack =  70,
+        AnimationLeftTurnSignalLampFront = 65,
+        AnimationRightTurnSignalLampFront = 66,
+        AnimationLeftTurnSignalTruckLampBack = 67,
+        AnimationRightTurnSignalTruckLampBack = 68,
+        AnimationLeftTurnSignalTrailerLampBack = 69,
+        AnimationRightTurnSignalTrailerLampBack = 70,
         AngleHighBeamLampLeft = 71,
         AngleHighBeamLampRight = 72,
-        RightAnswer =  57,
-        WrongAnswer =  58,
+        RightAnswer = 57,
+        WrongAnswer = 58,
         LaserToolRh = 1, //right hand
         LaserToolLh = 2,
         DoorOpened = 36,
         UIHideIndicators = 34,
+
         // TeleportLB = 37,
         Item16 = 78
     }
