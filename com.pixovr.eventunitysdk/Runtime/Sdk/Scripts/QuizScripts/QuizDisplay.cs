@@ -36,7 +36,7 @@ namespace PixoVR.Event
         private Color32 selectedCurrent = new Color32(112, 156, 0, 255); //green
 
         private Quiz currentQuiz;
-        private int currentQuestion;
+        [SerializeField] private int currentQuestion;
         private string selectedAnswer;
         private string correctAnswer;
         private InteractableClass itemInQuestion;
@@ -161,9 +161,9 @@ namespace PixoVR.Event
         //instantiate needed quiz
         private void SetQuestionInformation()
         {
+            _confirmButton.interactable = false;
             SetQuestionText(currentQuiz.Questions[currentQuestion].Question);
             SetAnswersOptions(currentQuiz.Questions[currentQuestion]);
-            _confirmButton.interactable = false;
         }
 
         private void SetAnswersOptions(QuestionInformation questionInformation)
@@ -324,6 +324,7 @@ namespace PixoVR.Event
 
         private void Hide()
         {
+            _confirmButton.interactable = false;
             Interactive(false);
         }
 
@@ -334,7 +335,9 @@ namespace PixoVR.Event
 
         public override void OpenInspectionMenu(string quizID)
         {
+            _confirmButton.interactable = false;
             Interactive(true);
+            currentQuestion = 0;
 
             for (int i = 0; i < _answerOptions.Length; i++)
             {
@@ -344,7 +347,6 @@ namespace PixoVR.Event
 
             SetQuestionText(currentQuiz.Questions[0].Question);
             SetAnswersOptions(currentQuiz.Questions[0]);
-            currentQuestion = 0;
         }
 
         public override void Interactive(bool state)

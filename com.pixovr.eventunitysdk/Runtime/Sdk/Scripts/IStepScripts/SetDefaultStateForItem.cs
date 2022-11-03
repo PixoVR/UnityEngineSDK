@@ -23,7 +23,6 @@ namespace PixoVR.Event
 
         public void FunctionFinished()
         {
-            throw new NotImplementedException();
         }
     }
 }
