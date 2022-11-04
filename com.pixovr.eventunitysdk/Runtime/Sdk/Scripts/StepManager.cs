@@ -401,6 +401,8 @@ namespace PixoVR.Event
 
         // -- --
         ScoreUI = 22,
+        ScoringPass = 81,
+        ScoringFail = 82,
         CheckmarkHeadLight = 24,
         ReportUI = 23,
         InspectionUI = 44,
