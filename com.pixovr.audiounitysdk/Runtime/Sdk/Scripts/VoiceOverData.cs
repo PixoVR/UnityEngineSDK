@@ -34,6 +34,7 @@ namespace PixoVR.Audio
             public string id;
             public AudioClip voiceOver;
             public string voiceOverText;
+            public bool isGuided = true;
         }
     }
 }
