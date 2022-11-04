@@ -13138,6 +13138,43 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6638558354071175344, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638558354114785059, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638558354114785061, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a64c4439437b9b54cb743fa5e363aef5,
+        type: 3}
+    - target: {fileID: 6638558354681858597, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638558354808118257, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638558354808118259, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 9dade3df4551b214d8091cab70de7c0b,
+        type: 3}
+    - target: {fileID: 6638558354946244541, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6638558355003852999, guid: a08be210a8c22d449be71eeac128e4f2,
         type: 3}
       propertyPath: m_Name
@@ -13248,6 +13285,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6638558355312442261, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638558355312442263, guid: a08be210a8c22d449be71eeac128e4f2,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 6bd0dfd5b2b5c4e4486a4c738d2f29aa,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a08be210a8c22d449be71eeac128e4f2, type: 3}
 --- !u!1001 &8747833940434340610

@@ -182,7 +182,7 @@ namespace PixoVR.Audio
                 StopCoroutine(_playRepeatableCoroutine);
             }
 
-            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
+            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
             RepeatableAudioStopped?.Invoke();
         }
 
