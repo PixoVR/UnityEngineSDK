@@ -81,8 +81,8 @@ namespace PixoVR.Event
             {
                 foreach (var question in quiz.Questions)
                 {
-                    question.SetCorrectAnswer("");
-                    question.SetSelectedAnswer("");
+                    question.SetCorrectAnswer(string.Empty);
+                    question.SetSelectedAnswer(string.Empty);
                     question.SetCorrectnessSelectedAnswer(false);
                 }
             }
@@ -96,16 +96,12 @@ namespace PixoVR.Event
         private void OnConfirmButtonClick()
         {
             PlayVoiceOverOrSFXOnContinue();
-            // StartCoroutine(OnConfirmButtonAfterPlayMusic());
             OnConfirmButtonAfterPlayMusic();
         }
-
-        // IEnumerator OnConfirmButtonAfterPlayMusic()
+        
         private void OnConfirmButtonAfterPlayMusic()
         {
             _confirmButton.interactable = false;
-            // _audioService.PlayOnlyOneVoiceFX(sfxCorrectAnswer);
-            // yield return new WaitForSeconds(0f);
 
             if (currentQuestion < currentQuiz.Questions.Count -1)
             {
@@ -151,16 +147,14 @@ namespace PixoVR.Event
                 }
             }
         }
-
-        //when changed selected answer
+        
         private void OnToggleChanged(Toggle toggle,string selected, bool isCorrect)
         {
             selectedAnswer = selected;
             isSelectedCorrectAnswer = isCorrect;
             _confirmButton.interactable = true;
         }
-
-        //instantiate needed quiz
+        
         private void SetQuestionInformation()
         {
             _confirmButton.interactable = false;
@@ -207,8 +201,6 @@ namespace PixoVR.Event
                 currentQuiz.Questions[currentQuestion].SetCorrectAnswer(answers[answer]);
                 _answerOptions[answer].SetCorrectOnNot(true);
             }
-
-            // Shuffle();
         }
 
         private void SetQuestionText(string questionText)
