@@ -51,7 +51,7 @@ namespace PixoVR.Event
         public string VO_ID_Incorrect_Broken;
         private string CorrectAnswer;
         private string SelectedAnswer;
-        private bool IsAnswerCorrect;
+        private bool IsAnswerCorrect = false;
 
         public string GetSelectedAnswer()
         {
@@ -83,10 +83,9 @@ namespace PixoVR.Event
             SelectedAnswer = userAnswer;
         }
         
-        // public void SetSelectedAnswer(string userAnswer, bool isCorrect)
-        // {
-        //     SelectedAnswer = userAnswer;
-        //     IsAnswerCorrect = isCorrect;
-        // }
+        public void SetCorrectnessSelectedAnswer(bool isCorrect)
+        {
+            IsAnswerCorrect = isCorrect;
+        }
     }
 }

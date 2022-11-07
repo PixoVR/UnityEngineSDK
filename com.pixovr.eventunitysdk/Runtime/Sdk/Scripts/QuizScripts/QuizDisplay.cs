@@ -83,6 +83,7 @@ namespace PixoVR.Event
                 {
                     question.SetCorrectAnswer("");
                     question.SetSelectedAnswer("");
+                    question.SetCorrectnessSelectedAnswer(false);
                 }
             }
         }
@@ -112,6 +113,7 @@ namespace PixoVR.Event
                 {   
                     answerSaved = true;
                     currentQuiz.Questions[currentQuestion].SetSelectedAnswer(selectedAnswer);
+                    currentQuiz.Questions[currentQuestion].SetCorrectnessSelectedAnswer(isSelectedCorrectAnswer);
                 }
 
 
