@@ -26,6 +26,5 @@ namespace PixoVR.Event
         public StepsData StepsDataLink;
         public VoiceOverData VoiceOverData;
         public QuizData QuizData;
-        public int MaxScore;
     }
 }
