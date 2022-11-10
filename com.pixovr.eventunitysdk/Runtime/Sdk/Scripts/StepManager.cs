@@ -262,7 +262,8 @@ namespace PixoVR.Event
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
 
             var stepItem = _stepsData.GetStepItem(_currentStepID);
-            var items = stepItem.functionsStep.Last().itemsForAction;
+            var function = stepItem.functionsStep.Last();
+            var items = function.itemsForAction;
             var isItemCorrect = items.Any(s => s == item);
             listOfTrigeredItems.Add(item);
 
@@ -309,6 +310,23 @@ namespace PixoVR.Event
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
                         _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                    }
+                }
+                else if (!isChoiceGood && presentedItem != null && function.voiceOver != String.Empty)
+                {
+                    var voiceOvers = function.voiceOver.Split(new char[] { '#' });
+
+                    if (voiceOvers.Length < items.Count)
+                    {
+                        Debug.Log("You don't have enough parameters, the first one will be used for all!");
+                    }
+
+                    for (int i = 0; i < items.Count; i++)
+                    {
+                        if (items[i] == listOfTrigeredItems.Last())
+                        {
+                            _audioService.PlayVoice(voiceOvers[i]);
+                        }
                     }
                 }
             }
@@ -410,6 +428,7 @@ namespace PixoVR.Event
         ScoreUI = 22,
         ScoringPass = 81,
         ScoringFail = 82,
+        ScoringNotFull = 83,
         CheckmarkHeadLight = 24,
         ReportUI = 23,
         InspectionUI = 44,
@@ -436,6 +455,6 @@ namespace PixoVR.Event
         WORKER = 78,
 
         // TeleportLB = 37,
-        Item16 = 83
+        Item16 = 84
     }
 }
