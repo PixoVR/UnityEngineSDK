@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Autohand;
 using JJKeller;
 using PixoVR.Core;
 using UnityEngine;
@@ -18,7 +19,8 @@ namespace PixoVR.Event
         [SerializeField] protected GameObject[] correctModels;
         [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
-
+        [SerializeField] private DistanceGrabbable _distanceGrabbable;
+    
         public virtual void Interactive(bool state)
         {
             IsActive = state;
@@ -58,6 +60,29 @@ namespace PixoVR.Event
             }
             
             _outline.enabled = state;
+        }
+        
+        public void WaitForSelection()
+        {
+            if (_distanceGrabbable == null)
+            {
+                Debug.LogWarning("Grabbable is not exist");
+                return;
+            }
+
+            _distanceGrabbable.StartTargeting.AddListener(OnStartTargeting);
+
+            _distanceGrabbable.StopTargeting.AddListener(OnStopTargeting);
+        }
+
+        private void OnStartTargeting(Hand hand, Grabbable grabbable)
+        {
+            Highlight(true);
+        }
+
+        private void OnStopTargeting(Hand hand, Grabbable grabbable)
+        {
+            Highlight(false);
         }
 
         public virtual void OpenInspectionMenu(string quizId)

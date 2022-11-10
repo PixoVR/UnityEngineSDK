@@ -34,7 +34,7 @@ namespace PixoVR.Event
     {
         [SerializeField] public string stepID;
         [Space]
-        [SerializeField]public List<StepFunction> functionsStep;
+        [SerializeField] public List<StepFunction> functionsStep;
         [SerializeField] public bool waitForUserAction;
         [SerializeField] public List<string> nextSteps;
         [SerializeField] public string voiceOverIDWrongAction;
@@ -71,15 +71,16 @@ namespace PixoVR.Event
         GrableOrInteractObject = 6,
         TeleportToPosition = 9,
         TransitToScene = 10,
-        WaitingForChoice =11, //function which waiting for result of user action with item state after action
+        WaitingForChoice = 11, //function which waiting for result of user action with item state after action
         StartPlayAnimation = 13,
-        StartReverseAnimation =14,
-        OpenInspectionMenuForItem =15,
+        StartReverseAnimation = 14,
+        OpenInspectionMenuForItem = 15,
         PrepareInspectionReport = 20,
-        OpenInformationMenuAboutItem =16,
+        OpenInformationMenuAboutItem = 16,
         GenerateBreakdown = 17,
         TurnOffObjects = 18,
         TurnOnObjects = 19,
-        SetDefaultState = 21
+        SetDefaultState = 21,
+        HighlightOnSelection = 22
     }
 }

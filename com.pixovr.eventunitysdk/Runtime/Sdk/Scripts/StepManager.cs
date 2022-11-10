@@ -193,8 +193,11 @@ namespace PixoVR.Event
                     isWaitForUserChoice = true;
                     ExecuteFunction(new WaitingForChoice(), stepItem, stepFunction);
                     break;
+                case Function.HighlightOnSelection:
+                    Debug.Log("case Function.HighlightOnSelection");
+                    ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
+                    break;
                 default:
-                    Debug.Log("");
                     break;
             }
         }
