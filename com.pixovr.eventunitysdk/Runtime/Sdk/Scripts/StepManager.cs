@@ -250,17 +250,6 @@ namespace PixoVR.Event
             }
         }
 
-        private void ExecutePreparingFunction(IStep step, StepItem stepItem, StepFunction function)
-        {
-            EventBetter.Unlisten<TriggeredItemEvent>(this);
-
-            if (isWaitForUserChoice)
-            {
-                EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
-            }
-        }
-
-
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
             Debug.Log("Registered item : X" + (int)item + "  " + item.ToString(), interactableClass.gameObject);
@@ -323,25 +312,6 @@ namespace PixoVR.Event
                     }
                 }
             }
-        }
-
-
-        private void SelectByUserAnswer(ItemsEnum item, int variantState)
-        {
-            var stepItem = _stepsData.GetStepItem(_currentStepID);
-            var items = stepItem.functionsStep.Last().itemsForAction.First();
-            StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[variantState]));
-        }
-
-        public Dictionary<ItemsEnum, InteractableClass> ReturnItemsDictionary(ItemsEnum item,
-            InteractableClass gameObject)
-        {
-            return new Dictionary<ItemsEnum, InteractableClass>();
-        }
-
-        public InteractableClass GetGameObjectByItemID(ItemsEnum itemID)
-        {
-            return dictionaryOfItems[itemID];
         }
 
         [ContextMenu("CheckAvailabilityItemsFromScenario")]
