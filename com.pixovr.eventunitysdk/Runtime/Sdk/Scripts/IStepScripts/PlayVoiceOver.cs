@@ -26,7 +26,7 @@ namespace PixoVR.Event
                 VoiceOverName = function.voiceOver
             });
 
-            _audioService.PlayRepeatable(function.voiceOver, function.isGuidelineVO);
+            _audioService.PlayRepeatable(function.voiceOver);
 
             _audioService.RepeatableAudioStopped += FunctionFinished;
         }

@@ -104,7 +104,7 @@ namespace PixoVR.Event
         {
             StepFunction stepFunction = stepItem.functionsStep[_currentFunctionID];
             _isLastFunctionInStep = (stepItem.functionsStep.Count - _currentFunctionID) == 1;
-            isWaitForUserChoice = false; //not used yet
+            isWaitForUserChoice = false;
 
             switch (stepFunction.function)
             {
@@ -191,10 +191,10 @@ namespace PixoVR.Event
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
-                    ExecuteFunction(new WaitingForChoice(), stepItem, stepFunction);
+                    ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
+                    // ExecutePreparingFunction(new WaitingForChoice(), stepItem, stepFunction);
                     break;
                 default:
-                    Debug.Log("");
                     break;
             }
         }
@@ -210,7 +210,11 @@ namespace PixoVR.Event
 
             EventBetter.Unlisten<TriggeredItemEvent>(this);
 
-            if (function.waitForDone && !_isLastFunctionInStep)
+            if (isWaitForUserChoice)
+            {
+                EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
+            }
+            else if (function.waitForDone && !_isLastFunctionInStep)
             {
                 step.OnFunctionFinished += () =>
                 {
@@ -225,35 +229,26 @@ namespace PixoVR.Event
 
             step.StartStep(stepItem, function, listGameObjects);
 
-            if (_isLastFunctionInStep && stepItem.nextSteps.Count != 0)
+            if (_isLastFunctionInStep && stepItem.nextSteps.Count != 0 && !isWaitForUserChoice)
             {
-                // if (function.waitForDone || stepItem.waitForUserAction)
                 if (function.waitForDone && !stepItem.waitForUserAction)
                 {
-                    step.OnFunctionFinished += () => { StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0])); };
+                    step.OnFunctionFinished += () =>
+                    {
+                        StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+                    };
                 }
-                else if(!stepItem.waitForUserAction)
+                else if (!stepItem.waitForUserAction)
                 {
                     StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                 }
             }
-            else if (!_isLastFunctionInStep && !function.waitForDone)
+            else if (!_isLastFunctionInStep && !function.waitForDone && !isWaitForUserChoice)
             {
                 _currentFunctionID += 1;
                 StartFunction(stepItem);
             }
-
-            // var presentedItem = listGameObjects.SingleOrDefault(x => x.ItemId == listOfTrigeredItems.Last());
-            // if (presentedItem == null)
-            // {
-            //     
-            // }
-            // foreach (var item in listGameObjects)
-            // {
-            //     if (item.ItemId == listOfTrigeredItems.Last())
-            
         }
-
 
         private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
         {
@@ -267,44 +262,74 @@ namespace PixoVR.Event
             Debug.Log("RegisterClickOnItems  item : " + item.ToString());
 
             var stepItem = _stepsData.GetStepItem(_currentStepID);
-            var items = stepItem.functionsStep.Last().itemsForAction;
+            var function = stepItem.functionsStep.Last();
+            var items = function.itemsForAction;
             var isItemCorrect = items.Any(s => s == item);
+            listOfTrigeredItems.Add(item);
 
-            if (isItemCorrect)
+            if (!isWaitForUserChoice)
             {
-                var stepId = stepItem.nextSteps[items.IndexOf(item)];
-                var nextStep = _stepsData.GetStepItem(stepId);
-                StartStep_Function(nextStep);
+                if (isItemCorrect)
+                {
+                    var stepId = stepItem.nextSteps[items.IndexOf(item)];
+                    var nextStep = _stepsData.GetStepItem(stepId);
+                    StartStep_Function(nextStep);
+                }
+                else
+                {
+                    if (stepItem.voiceOverIDWrongAction != string.Empty)
+                    {
+                        _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                    }
+                }
             }
             else
             {
-                if (stepItem.voiceOverIDWrongAction != string.Empty)
+                var presentedItem = items.SingleOrDefault(x => x == listOfTrigeredItems.Last());
+                bool isChoiceGood = false;
+                
+                if (presentedItem != null)
                 {
-                    _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                    if (items[0] == listOfTrigeredItems.Last() && listOfTrigeredItems.Count >= 2)
+                    {
+                        for (int i = 1; i < items.Count; i++)
+                        {
+                            if (items[i] == listOfTrigeredItems[^2])
+                            {
+                                isChoiceGood = true;
+                                var stepId = stepItem.nextSteps[i - 1];
+                                var nextStep = _stepsData.GetStepItem(stepId);
+                                StartStep_Function(nextStep);
+                            }
+                        }
+                    }
+                }
+
+                if (!isChoiceGood && items[0] == listOfTrigeredItems.Last())
+                {
+                    if (stepItem.voiceOverIDWrongAction != string.Empty)
+                    {
+                        _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                    }
+                }
+                else if (!isChoiceGood && presentedItem != null && function.voiceOver != String.Empty)
+                {
+                    var voiceOvers = function.voiceOver.Split(new char[] { '#' });
+
+                    if (voiceOvers.Length < items.Count)
+                    {
+                        Debug.Log("You don't have enough parameters, the first one will be used for all!");
+                    }
+
+                    for (int i = 0; i < items.Count; i++)
+                    {
+                        if (items[i] == listOfTrigeredItems.Last())
+                        {
+                            _audioService.PlayVoice(voiceOvers[i]);
+                        }
+                    }
                 }
             }
-
-            listOfTrigeredItems.Add(item);
-
-
-        }
-
-        private void SelectByUserAnswer(ItemsEnum item, int variantState)
-        {
-            var stepItem = _stepsData.GetStepItem(_currentStepID);
-            var items = stepItem.functionsStep.Last().itemsForAction.First();
-            StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[variantState]));
-        }
-
-        public Dictionary<ItemsEnum, InteractableClass> ReturnItemsDictionary(ItemsEnum item,
-            InteractableClass gameObject)
-        {
-            return new Dictionary<ItemsEnum, InteractableClass>();
-        }
-
-        public InteractableClass GetGameObjectByItemID(ItemsEnum itemID)
-        {
-            return dictionaryOfItems[itemID];
         }
 
         [ContextMenu("CheckAvailabilityItemsFromScenario")]
@@ -403,6 +428,7 @@ namespace PixoVR.Event
         ScoreUI = 22,
         ScoringPass = 81,
         ScoringFail = 82,
+        ScoringNotFull = 83,
         CheckmarkHeadLight = 24,
         ReportUI = 23,
         InspectionUI = 44,
@@ -429,6 +455,6 @@ namespace PixoVR.Event
         WORKER = 78,
 
         // TeleportLB = 37,
-        Item16 = 83
+        Item16 = 84
     }
 }

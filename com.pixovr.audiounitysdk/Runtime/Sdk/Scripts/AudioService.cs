@@ -96,7 +96,7 @@ namespace PixoVR.Audio
             _playingAudiosIDs.Add(soundId);
         }
 
-        public void PlayRepeatable(string voiceOverName, bool isGuided = false)
+        public void PlayRepeatable(string voiceOverName)
         {
             if (LastPlayedRepeatableAudio != null)
             {

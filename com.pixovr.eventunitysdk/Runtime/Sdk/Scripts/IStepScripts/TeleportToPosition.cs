@@ -20,11 +20,6 @@ namespace PixoVR.Event
         public void FunctionFinished()
         {
             OnFunctionFinished?.Invoke();
-            // EventBetter.Raise(new FunctionStatus()
-            // {
-            //     IsDone = true,
-            //     TypeOfFunction = Function.TeleportToPosition
-            // });
         }
     }
 }

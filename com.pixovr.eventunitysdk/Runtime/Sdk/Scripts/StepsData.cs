@@ -46,7 +46,6 @@ namespace PixoVR.Event
         [SerializeField] public Function function;
         [Space]
         [SerializeField] public string voiceOver;
-        [SerializeField] public bool isGuidelineVO = true;
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
 
