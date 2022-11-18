@@ -2336,6 +2336,7 @@ MonoBehaviour:
   correctModels: []
   brokenModels: []
   _outline: {fileID: 0}
+  _distanceGrabbable: {fileID: 0}
   startScene: 1
   delay: 1
 --- !u!4 &349959570
@@ -5970,8 +5971,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128342471}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2264, y: 0.01, z: 0.0379}
-  m_LocalScale: {x: 7.2906466, y: 0, z: 8.53423}
+  m_LocalPosition: {x: 0.2975, y: 0.01, z: 0.0693}
+  m_LocalScale: {x: 7.148289, y: 0, z: 8.247264}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
