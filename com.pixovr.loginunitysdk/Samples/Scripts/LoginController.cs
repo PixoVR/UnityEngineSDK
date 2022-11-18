@@ -12,7 +12,6 @@ namespace PixoVR.Login.Samples
         [SerializeField] private LoginScreen _loginScreen;
         private SceneLoader _sceneLoader;
 
-        private long timeDuration;
         private bool isRememberCredentials;
 
         private void OnEnable()
@@ -69,25 +68,9 @@ namespace PixoVR.Login.Samples
             ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
             ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
 
-            timeDuration = DateTime.Now.ToFileTime();
             Extension contextExtension = new Extension();
             contextExtension.AddSimple("TimeJoined", DateTime.Now.ToString());
             ApexSystem.JoinSession();
-        }
-
-        public void CompleteSession(float score, float minScore, float maxScore, bool isComplete, bool isSuccess)
-        {
-            float scaled = 100;
-
-            TimeSpan finalTiming = DateTime.Now - DateTime.FromFileTime(timeDuration);
-            int duration = finalTiming.Hours * 360 + finalTiming.Minutes * 60 + finalTiming.Seconds;
-
-            var resultExtension = new Extension();
-            resultExtension.Add("https://apexurldemo.com/xapi/extension/score_average", "99.99");
-            resultExtension.AddSimple("expected_score_prediction", score.ToString());
-            ApexSystem.CompleteSession(
-                new SessionData(score, scaled, minScore, maxScore, duration, isComplete,
-                    isSuccess));
         }
 
         private void OnLoginSuccess(LoginResponseContent info)

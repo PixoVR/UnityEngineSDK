@@ -148,9 +148,9 @@ namespace PixoVR.Event
             }
         }
         
-        private void OnToggleChanged(Toggle toggle,string selected, bool isCorrect)
+        private void OnToggleChanged(Toggle toggle,string selectedAns, bool isCorrect)
         {
-            selectedAnswer = selected;
+            selectedAnswer = selectedAns;
             isSelectedCorrectAnswer = isCorrect;
             _confirmButton.interactable = true;
         }

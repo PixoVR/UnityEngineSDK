@@ -49,9 +49,9 @@ namespace PixoVR.Event
         public string VO_ID_Incorrect_NotBroken;
         public string VO_ID_RightAnswerBroken;
         public string VO_ID_Incorrect_Broken;
-        private string CorrectAnswer;
-        private string SelectedAnswer;
-        private bool IsAnswerCorrect = false;
+        [SerializeField] private string CorrectAnswer;
+        [SerializeField] private string SelectedAnswer;
+        [SerializeField] private bool IsAnswerCorrect = false;
 
         public string GetSelectedAnswer()
         {
