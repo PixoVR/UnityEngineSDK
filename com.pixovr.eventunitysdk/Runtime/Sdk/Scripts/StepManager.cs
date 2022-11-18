@@ -457,8 +457,8 @@ namespace PixoVR.Event
         DoorOpened = 36,
         UIHideIndicators = 34,
         WORKER = 78,
-
+        GameMenu = 84,
         // TeleportLB = 37,
-        Item16 = 84
+        Item16 = 85
     }
 }
