@@ -11,9 +11,9 @@ namespace PixoVR.Event
         public static StepsData StepsData { private set; get; }
         public static QuizData QuizData { private set; get; }
         public static Scenario CurrentScenario { private set; get; }
-        
+
         public static VoiceOverData VoiceOverData { private set; get; }
-        
+
         public static SessionState SessionState { private set; get; }
 
         public static void UpdateScoreState(ScoreState scoreState)
@@ -30,7 +30,7 @@ namespace PixoVR.Event
         {
             QuizData = quizState;
         }
-        
+
         public static void UpdateVoiceOverData(VoiceOverData voiceOverData)
         {
             VoiceOverData = voiceOverData;
@@ -39,11 +39,6 @@ namespace PixoVR.Event
         public static void UpdateCurrentScenario(Scenario scenario)
         {
             CurrentScenario = scenario;
-        }
-        
-        public static void UpdateSessionState(SessionState sessionState)
-        {
-            SessionState = sessionState;
         }
     }
 
@@ -55,8 +50,14 @@ namespace PixoVR.Event
 
     public class SessionState
     {
-        public  string UserName { get; set; }
-        
-        public  DateTime StartTime { get; set; }
+        public string UserName { get; set; }
+
+        public string Email { get; set; }
+
+        public DateTime StartTime { get; set; }
+
+        public bool IsPass { get; set; }
+
+        public int Score { get; set; }
     }
 }

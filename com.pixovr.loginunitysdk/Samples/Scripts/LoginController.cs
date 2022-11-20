@@ -10,7 +10,6 @@ namespace PixoVR.Login.Samples
     public class LoginController : MonoBehaviour
     {
         [SerializeField] private LoginScreen _loginScreen;
-        private SceneLoader _sceneLoader;
 
         private bool isRememberCredentials;
 
@@ -28,8 +27,6 @@ namespace PixoVR.Login.Samples
 
         private void Start()
         {
-            _sceneLoader = GetComponent<SceneLoader>();
-
             TryGetRememberedCredentials();
         }
 
@@ -60,17 +57,15 @@ namespace PixoVR.Login.Samples
                 PlayerPrefs.SetString("password", password);
             }
 
-            StatesService.UpdateSessionState(new SessionState()
-            {
-                UserName = login,
-            });
-
-            ApexSystem.Login(login,password);
+            ApexSystem.Login(login, password);
         }
 
         private void OnLoginSuccess(LoginResponseContent info)
         {
             Debug.Log("OnLoginSuccess " + info);
+
+            StatesService.SessionState.Email = info.Email;
+            StatesService.SessionState.UserName = info.First + " " + info.Last;
         }
 
         private void OnLoginError(FailureResponse info)
@@ -78,20 +73,6 @@ namespace PixoVR.Login.Samples
             Debug.Log("OnLoginError " + info.Message);
 
             _loginScreen.ShowErrorMessage(info.Message);
-        }
-
-        private void OnJoinSessionFailed(FailureResponse failureResponse)
-        {
-            Debug.Log("OnJoinSessionFailed " + failureResponse.Message);
-
-            _loginScreen.ShowErrorMessage(failureResponse.Message);
-        }
-
-        private void OnJoinSessionSuccess(HttpResponseMessage httpResponseMessage)
-        {
-            Debug.Log("OnJoinSessionSuccess ");
-
-            _sceneLoader.LoadNextScene();
         }
     }
 }

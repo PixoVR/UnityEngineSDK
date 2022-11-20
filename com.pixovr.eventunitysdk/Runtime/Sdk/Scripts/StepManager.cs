@@ -41,20 +41,17 @@ namespace PixoVR.Event
             {
                 IsStart = true,
             });
-            
+
             ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
             ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
 
             var contextExtension = new Extension();
-            contextExtension.AddSimple("Session Start Time", $"{DateTime.Now}");
+            contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
             contextExtension.AddSimple("UserName", $"{StatesService.SessionState.UserName}");
-            
-            StatesService.UpdateSessionState(new SessionState()
-            {
-                UserName = StatesService.SessionState.UserName,
-                StartTime = DateTime.Now
-            });
-            
+            contextExtension.AddSimple("Mode", $"{StatesService.CurrentScenario}");
+
+            StatesService.SessionState.StartTime = DateTime.UtcNow;
+
             ApexSystem.JoinSession($"{StatesService.CurrentScenario}", contextExtension);
         }
 
@@ -67,7 +64,7 @@ namespace PixoVR.Event
         {
             Debug.Log("Apex OnJoinSessionSuccess");
         }
-        
+
         private void OnEnable()
         {
             if (StatesService.StepsData != null)
@@ -319,7 +316,7 @@ namespace PixoVR.Event
             {
                 var presentedItem = items.SingleOrDefault(x => x == listOfTrigeredItems.Last());
                 bool isChoiceGood = false;
-                
+
                 if (presentedItem != null)
                 {
                     if (items[0] == listOfTrigeredItems.Last() && listOfTrigeredItems.Count >= 2)
