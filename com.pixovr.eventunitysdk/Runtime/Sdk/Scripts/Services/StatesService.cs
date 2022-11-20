@@ -1,3 +1,4 @@
+using System;
 using PixoVR.Event;
 using PixoVR.Audio;
 
@@ -12,6 +13,8 @@ namespace PixoVR.Event
         public static Scenario CurrentScenario { private set; get; }
         
         public static VoiceOverData VoiceOverData { private set; get; }
+        
+        public static SessionState SessionState { private set; get; }
 
         public static void UpdateScoreState(ScoreState scoreState)
         {
@@ -37,11 +40,23 @@ namespace PixoVR.Event
         {
             CurrentScenario = scenario;
         }
+        
+        public static void UpdateSessionState(SessionState sessionState)
+        {
+            SessionState = sessionState;
+        }
     }
 
     public class ScoreState
     {
         public int MaxScore { get; set; }
         public int CurrentScore { get; set; }
+    }
+
+    public class SessionState
+    {
+        public  string UserName { get; set; }
+        
+        public  DateTime StartTime { get; set; }
     }
 }

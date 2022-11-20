@@ -2,6 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
+using PixoVR.Apex;
+using PixoVR.Apex.XAPI;
 using PixoVR.Event;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -38,8 +41,33 @@ namespace PixoVR.Event
             {
                 IsStart = true,
             });
+            
+            ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
+            ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
+
+            var contextExtension = new Extension();
+            contextExtension.AddSimple("Session Start Time", $"{DateTime.Now}");
+            contextExtension.AddSimple("UserName", $"{StatesService.SessionState.UserName}");
+            
+            StatesService.UpdateSessionState(new SessionState()
+            {
+                UserName = StatesService.SessionState.UserName,
+                StartTime = DateTime.Now
+            });
+            
+            ApexSystem.JoinSession($"{StatesService.CurrentScenario}", contextExtension);
         }
 
+        private void OnJoinSessionFailed(FailureResponse failureResponse)
+        {
+            Debug.Log("Apex OnJoinSessionFailed");
+        }
+
+        private void OnJoinSessionSuccess(HttpResponseMessage httpResponseMessage)
+        {
+            Debug.Log("Apex OnJoinSessionSuccess");
+        }
+        
         private void OnEnable()
         {
             if (StatesService.StepsData != null)

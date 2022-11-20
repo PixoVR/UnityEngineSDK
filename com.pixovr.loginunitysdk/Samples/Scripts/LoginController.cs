@@ -60,24 +60,17 @@ namespace PixoVR.Login.Samples
                 PlayerPrefs.SetString("password", password);
             }
 
+            StatesService.UpdateSessionState(new SessionState()
+            {
+                UserName = login,
+            });
+
             ApexSystem.Login(login,password);
-        }
-
-        public void JoinSession()
-        {
-            ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
-            ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
-
-            Extension contextExtension = new Extension();
-            contextExtension.AddSimple("TimeJoined", DateTime.Now.ToString());
-            ApexSystem.JoinSession();
         }
 
         private void OnLoginSuccess(LoginResponseContent info)
         {
             Debug.Log("OnLoginSuccess " + info);
-
-            JoinSession();
         }
 
         private void OnLoginError(FailureResponse info)
