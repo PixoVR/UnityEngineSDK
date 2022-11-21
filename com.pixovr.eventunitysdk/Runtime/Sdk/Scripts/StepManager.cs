@@ -45,14 +45,17 @@ namespace PixoVR.Event
             ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
             ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
 
-            var contextExtension = new Extension();
-            contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
-            contextExtension.AddSimple("UserName", $"{StatesService.SessionState.UserName}");
-            contextExtension.AddSimple("Mode", $"{StatesService.CurrentScenario}");
+            if (StatesService.ApexSessionState.IsLoggedIn)
+            {
+                var contextExtension = new Extension();
+                contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
+                contextExtension.AddSimple("UserName", $"{StatesService.ApexSessionState.UserName}");
+                contextExtension.AddSimple("Mode", $"{StatesService.CurrentScenario}");
 
-            StatesService.SessionState.StartTime = DateTime.UtcNow;
+                StatesService.ApexSessionState.StartTime = DateTime.UtcNow;
 
-            ApexSystem.JoinSession($"{StatesService.CurrentScenario}", contextExtension);
+                ApexSystem.JoinSession($"{StatesService.CurrentScenario}", contextExtension);
+            }
         }
 
         private void OnJoinSessionFailed(FailureResponse failureResponse)
