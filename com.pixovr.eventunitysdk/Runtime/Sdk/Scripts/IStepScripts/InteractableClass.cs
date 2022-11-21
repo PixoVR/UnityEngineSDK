@@ -125,6 +125,12 @@ namespace PixoVR.Event
         public virtual void TurnOnOffState(bool turnOn)
         {
         }
+
+        public virtual void RepairElement()
+        {
+            IsBroken = false;
+            ShowModels();
+        }
     }
 
     public enum ModelState

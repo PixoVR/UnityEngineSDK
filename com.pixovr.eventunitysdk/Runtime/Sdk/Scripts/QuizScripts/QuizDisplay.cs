@@ -118,6 +118,10 @@ namespace PixoVR.Event
                     answerSaved = false;
                     currentQuestion += 1;
                     SetQuestionInformation();
+                    if (itemIdInQuestion != ItemsEnum.None)
+                    {
+                        RepairObject(currentQuiz.Questions[currentQuestion].BreakableObjectID);
+                    }
                 }
                 else
                 {
@@ -135,6 +139,10 @@ namespace PixoVR.Event
                 if (isSelectedCorrectAnswer)
                 {
                     answerSaved = false;
+                    if (itemIdInQuestion != ItemsEnum.None)
+                    {
+                        RepairObject(currentQuiz.Questions[currentQuestion].BreakableObjectID);
+                    }
                     EventBetter.Raise(new TriggeredItemEvent()
                     {
                         item = ItemId
@@ -154,7 +162,12 @@ namespace PixoVR.Event
             isSelectedCorrectAnswer = isCorrect;
             _confirmButton.interactable = true;
         }
-        
+
+        private void RepairObject(ItemsEnum itemId)
+        {
+            _stepManager.GetGameObjectByID(itemId).RepairElement();
+        }
+
         private void SetQuestionInformation()
         {
             _confirmButton.interactable = false;
