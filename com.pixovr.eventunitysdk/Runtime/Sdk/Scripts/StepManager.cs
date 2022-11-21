@@ -2,6 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
+using PixoVR.Apex;
+using PixoVR.Apex.XAPI;
 using PixoVR.Event;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -38,6 +41,28 @@ namespace PixoVR.Event
             {
                 IsStart = true,
             });
+
+            ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
+            ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
+
+            var contextExtension = new Extension();
+            contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
+            contextExtension.AddSimple("UserName", $"{StatesService.SessionState.UserName}");
+            contextExtension.AddSimple("Mode", $"{StatesService.CurrentScenario}");
+
+            StatesService.SessionState.StartTime = DateTime.UtcNow;
+
+            ApexSystem.JoinSession($"{StatesService.CurrentScenario}", contextExtension);
+        }
+
+        private void OnJoinSessionFailed(FailureResponse failureResponse)
+        {
+            Debug.Log("Apex OnJoinSessionFailed");
+        }
+
+        private void OnJoinSessionSuccess(HttpResponseMessage httpResponseMessage)
+        {
+            Debug.Log("Apex OnJoinSessionSuccess");
         }
 
         private void OnEnable()
@@ -291,7 +316,7 @@ namespace PixoVR.Event
             {
                 var presentedItem = items.SingleOrDefault(x => x == listOfTrigeredItems.Last());
                 bool isChoiceGood = false;
-                
+
                 if (presentedItem != null)
                 {
                     if (items[0] == listOfTrigeredItems.Last() && listOfTrigeredItems.Count >= 2)
