@@ -64,8 +64,9 @@ namespace PixoVR.Login.Samples
         {
             Debug.Log("OnLoginSuccess " + info);
 
-            StatesService.SessionState.Email = info.Email;
-            StatesService.SessionState.UserName = info.First + " " + info.Last;
+            StatesService.ApexSessionState.IsLoggedIn = true;
+            StatesService.ApexSessionState.Email = info.Email;
+            StatesService.ApexSessionState.UserName = info.First + " " + info.Last;
         }
 
         private void OnLoginError(FailureResponse info)
