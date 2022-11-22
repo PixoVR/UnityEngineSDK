@@ -13,6 +13,8 @@ namespace PixoVR.Login.Samples
 
         private bool isRememberCredentials;
 
+        private SceneLoader _sceneLoader;
+
         private void OnEnable()
         {
             _loginScreen.LoginButtonClicked += OnLoginButtonClicked;
@@ -28,6 +30,8 @@ namespace PixoVR.Login.Samples
         private void Start()
         {
             TryGetRememberedCredentials();
+
+            _sceneLoader = GetComponent<SceneLoader>();
         }
 
         private void TryGetRememberedCredentials()
@@ -64,8 +68,11 @@ namespace PixoVR.Login.Samples
         {
             Debug.Log("OnLoginSuccess " + info);
 
-            StatesService.SessionState.Email = info.Email;
-            StatesService.SessionState.UserName = info.First + " " + info.Last;
+            StatesService.ApexSessionState.IsLoggedIn = true;
+            StatesService.ApexSessionState.Email = info.Email;
+            StatesService.ApexSessionState.UserName = info.First + " " + info.Last;
+
+            _sceneLoader.LoadNextScene();
         }
 
         private void OnLoginError(FailureResponse info)

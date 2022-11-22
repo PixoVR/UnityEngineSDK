@@ -14,7 +14,7 @@ namespace PixoVR.Event
 
         public static VoiceOverData VoiceOverData { private set; get; }
 
-        public static SessionState SessionState { private set; get; }
+        public static ApexSessionState ApexSessionState  = new ApexSessionState();
 
         public static void UpdateScoreState(ScoreState scoreState)
         {
@@ -48,8 +48,10 @@ namespace PixoVR.Event
         public int CurrentScore { get; set; }
     }
 
-    public class SessionState
+    public class ApexSessionState
     {
+        public bool IsLoggedIn { get; set; }
+
         public string UserName { get; set; }
 
         public string Email { get; set; }

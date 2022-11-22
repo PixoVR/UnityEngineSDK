@@ -3626,6 +3626,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4813017868906913140, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
+      propertyPath: m_Size.y
+      value: 1.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4813017868906913140, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
+      propertyPath: m_Center.x
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 4813017868906913140, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
+      propertyPath: m_Center.y
+      value: -0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4813017868906913140, guid: a289ea6c8b452ee49862533101ac4ca2,
+        type: 3}
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
