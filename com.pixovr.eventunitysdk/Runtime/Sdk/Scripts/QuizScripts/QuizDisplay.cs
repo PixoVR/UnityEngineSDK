@@ -115,13 +115,13 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    answerSaved = false;
-                    currentQuestion += 1;
-                    SetQuestionInformation();
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
                         RepairObject(currentQuiz.Questions[currentQuestion].BreakableObjectID);
                     }
+                    answerSaved = false;
+                    currentQuestion += 1;
+                    SetQuestionInformation();
                 }
                 else
                 {
@@ -138,11 +138,11 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    answerSaved = false;
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
                         RepairObject(currentQuiz.Questions[currentQuestion].BreakableObjectID);
                     }
+                    answerSaved = false;
                     EventBetter.Raise(new TriggeredItemEvent()
                     {
                         item = ItemId

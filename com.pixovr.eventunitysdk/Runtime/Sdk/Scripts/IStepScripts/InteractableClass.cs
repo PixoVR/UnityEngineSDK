@@ -115,7 +115,6 @@ namespace PixoVR.Event
                 item = ItemId
             });
         }
-
         
         //should be delete
         public virtual void ActivateSetCallback(Action callback)
