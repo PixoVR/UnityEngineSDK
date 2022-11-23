@@ -27,6 +27,7 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxCorrectAnswer;
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
+        [SerializeField] private AudioClip sfxClick;
         
         [Space] [SerializeField] private bool multiple;
         private Color32 normal = new Color32(230, 144, 18, 255); //orange
@@ -115,6 +116,10 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
+                    if (itemIdInQuestion != ItemsEnum.None)
+                    {
+                        RepairObject(currentQuiz.Questions[currentQuestion].BreakableObjectID);
+                    }
                     answerSaved = false;
                     currentQuestion += 1;
                     SetQuestionInformation();
@@ -134,6 +139,10 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
+                    if (itemIdInQuestion != ItemsEnum.None)
+                    {
+                        RepairObject(currentQuiz.Questions[currentQuestion].BreakableObjectID);
+                    }
                     answerSaved = false;
                     EventBetter.Raise(new TriggeredItemEvent()
                     {
@@ -154,7 +163,12 @@ namespace PixoVR.Event
             isSelectedCorrectAnswer = isCorrect;
             _confirmButton.interactable = true;
         }
-        
+
+        private void RepairObject(ItemsEnum itemId)
+        {
+            _stepManager.GetGameObjectByID(itemId).RepairElement();
+        }
+
         private void SetQuestionInformation()
         {
             _confirmButton.interactable = false;
@@ -257,11 +271,14 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
-                            _audioService.PlayOnlyOneFX(sfxCorrectAnswer);
+                            _audioService.PlayFX(sfxCorrectAnswer);
+                            _audioService.PlayFX(sfxFixBrokenItem);
                         }
                         else
                         {
                             _audioService.PlayVoice(questionInformation.VO_ID_RightAnswerBroken);
+                            _audioService.PlayFX(sfxFixBrokenItem);
+                            
                         }
                     }
                     else

@@ -115,7 +115,6 @@ namespace PixoVR.Event
                 item = ItemId
             });
         }
-
         
         //should be delete
         public virtual void ActivateSetCallback(Action callback)
@@ -124,6 +123,12 @@ namespace PixoVR.Event
 
         public virtual void TurnOnOffState(bool turnOn)
         {
+        }
+
+        public virtual void RepairElement()
+        {
+            IsBroken = false;
+            ShowModels();
         }
     }
 

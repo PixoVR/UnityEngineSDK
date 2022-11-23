@@ -41,6 +41,17 @@ namespace PixoVR.Audio
 
             _playingFxIDs.Add(soundId);
         }
+        
+        public void PlayFX(AudioClip clip)
+        {
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found ");
+            }
+
+            var soundId = EazySoundManager.PlaySound(clip);
+            _playingFxIDs.Add(soundId);
+        }
 
         public void PlayOnlyOneFX(string fxName)
         {
