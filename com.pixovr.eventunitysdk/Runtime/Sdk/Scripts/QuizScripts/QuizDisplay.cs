@@ -27,6 +27,7 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxCorrectAnswer;
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
+        [SerializeField] private AudioClip sfxClick;
         
         [Space] [SerializeField] private bool multiple;
         private Color32 normal = new Color32(230, 144, 18, 255); //orange
@@ -270,11 +271,14 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
-                            _audioService.PlayOnlyOneFX(sfxCorrectAnswer);
+                            _audioService.PlayFX(sfxCorrectAnswer);
+                            _audioService.PlayFX(sfxFixBrokenItem);
                         }
                         else
                         {
                             _audioService.PlayVoice(questionInformation.VO_ID_RightAnswerBroken);
+                            _audioService.PlayFX(sfxFixBrokenItem);
+                            
                         }
                     }
                     else
