@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3464576116784493054}
   - component: {fileID: 1094285987350606947}
+  - component: {fileID: 2518597412344068074}
   m_Layer: 0
   m_Name: AudioService
   m_TagString: Untagged
@@ -44,5 +45,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f52c6fac532fc247885a2f70912c2f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  voices: {fileID: 0}
-  soundsFx: {fileID: 0}
+  voices: {fileID: 11400000, guid: 08c472c0799d3fc45bba50b6a52647fc, type: 2}
+  soundsFx: {fileID: 11400000, guid: d886c6ac068489340a8f192a23d49c30, type: 2}
+--- !u!114 &2518597412344068074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3035058626533270131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2843dfe7fca5e840b359dbaa7f3dd5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  service: {fileID: 1094285987350606947}
