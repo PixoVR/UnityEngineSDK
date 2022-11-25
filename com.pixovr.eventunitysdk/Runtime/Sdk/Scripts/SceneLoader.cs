@@ -10,7 +10,7 @@ namespace PixoVR.Event
     public class SceneLoader : MonoBehaviour
     {
         [SerializeField] private string nextScene;
-        [SerializeField] private bool reloadCurrentScene = false;
+
         private string lastScene;
         [SerializeField] private Scenario scenario;
         [SerializeField] private ScenariosData scenariosData;
