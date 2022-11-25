@@ -180,6 +180,12 @@ namespace PixoVR.Event
         {
             var optionsAnswers = questionInformation.OptionsAnswers;
             itemIdInQuestion = questionInformation.BreakableObjectID;
+            var VO_Description = questionInformation.VO_ID_DescriptionForAnswer;
+            if (VO_Description != String.Empty)
+            {
+                _audioService.PlayVoice(VO_Description);
+            }
+
             isItemBroken = false;
             if (itemIdInQuestion != ItemsEnum.None)
             {

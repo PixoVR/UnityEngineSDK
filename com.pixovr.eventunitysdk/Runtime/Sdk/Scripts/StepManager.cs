@@ -484,9 +484,10 @@ namespace PixoVR.Event
         LaserToolLh = 2,
         DoorOpened = 36,
         UIHideIndicators = 34,
-        WORKER = 78,
+        WORKER_LEFT = 78,
+        WORKER_RIGHT = 85,
         GameMenu = 84,
         // TeleportLB = 37,
-        Item16 = 85
+        Item16 = 86
     }
 }
