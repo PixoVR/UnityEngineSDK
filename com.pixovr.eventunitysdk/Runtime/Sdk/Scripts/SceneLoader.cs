@@ -10,7 +10,7 @@ namespace PixoVR.Event
     public class SceneLoader : MonoBehaviour
     {
         [SerializeField] private string nextScene;
-
+        [SerializeField] private bool reloadCurrentScene = false;
         private string lastScene;
         [SerializeField] private Scenario scenario;
         [SerializeField] private ScenariosData scenariosData;
@@ -43,6 +43,15 @@ namespace PixoVR.Event
                 StartCoroutine((PrepareLoad()));
             });
         }
+        
+        public void RestartCurrentScene()
+        {
+            fadeeffect.Fade(FadeAction.FadeIn, () =>
+            {
+                ServiceLocator.UnregisterAll();
+                StartCoroutine((PrepareLoad()));
+            });
+        }
 
         private IEnumerator PrepareLoad()
         {
@@ -57,7 +66,22 @@ namespace PixoVR.Event
             }
 
             SceneManager.LoadScene(nextScene);
+            lastScene = string.Empty;
+        }
+        
+        private IEnumerator ReloadRestart()
+        {
+            yield return new WaitForSeconds(1);
 
+            if (scenariosData != null)
+            {
+                StatesService.UpdateCurrentScenario(scenario);
+                StatesService.UpdateStepsData(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
+                StatesService.UpdateQuizState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
+                StatesService.UpdateVoiceOverData(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
+            }
+
+            SceneManager.LoadScene(lastScene);
             lastScene = string.Empty;
         }
     }
