@@ -15,6 +15,7 @@ namespace PixoVR.Event
         [SerializeField] private Scenario scenario;
         [SerializeField] private ScenariosData scenariosData;
         private FadeEffect fadeeffect;
+        
         private void Start()
         {
             fadeeffect = ServiceLocator.Resolve<FadeEffect>();
@@ -49,7 +50,7 @@ namespace PixoVR.Event
             fadeeffect.Fade(FadeAction.FadeIn, () =>
             {
                 ServiceLocator.UnregisterAll();
-                StartCoroutine((PrepareLoad()));
+                StartCoroutine((ReloadRestart()));
             });
         }
 
@@ -72,17 +73,7 @@ namespace PixoVR.Event
         private IEnumerator ReloadRestart()
         {
             yield return new WaitForSeconds(1);
-
-            if (scenariosData != null)
-            {
-                StatesService.UpdateCurrentScenario(scenario);
-                StatesService.UpdateStepsData(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
-                StatesService.UpdateQuizState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
-                StatesService.UpdateVoiceOverData(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
-            }
-
-            SceneManager.LoadScene(lastScene);
-            lastScene = string.Empty;
+            SceneManager.LoadScene(Scenes.Scenario00);
         }
     }
 
