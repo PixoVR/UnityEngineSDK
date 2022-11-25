@@ -39,10 +39,10 @@ namespace PixoVR.Event
     {
         public string Question;
         [Space]
-        [FormerlySerializedAs("ItemIDOnScene")]
         [SerializeField] public ItemsEnum BreakableObjectID;
         public List<string> OptionsAnswers;
         public int Scoring;
+        public string VO_ID_DescriptionForAnswer;
         public List<int> CorrectAnswerID_IfNotBroken;
         public List<int> CorrectAnswerID_Broken;
         public string VO_ID_RightAnswer_NotBroken;
