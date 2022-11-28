@@ -27,6 +27,18 @@ namespace PixoVR.Audio
             voices = voData;
         }
 
+        public VoiceOverInfo GetOverOverData(string voiceOverName)
+        {
+            var voiceOverData = voices.GetDataVO(voiceOverName);
+
+            if(voiceOverData == null)
+            {
+                Debug.LogError("Voice over data is not exist");
+            }
+
+            return voiceOverData;
+        }
+
         public void PlayFX(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
@@ -41,7 +53,7 @@ namespace PixoVR.Audio
 
             _playingFxIDs.Add(soundId);
         }
-        
+
         public void PlayFX(AudioClip clip)
         {
             if (clip == null)
@@ -85,7 +97,7 @@ namespace PixoVR.Audio
             var soundId = EazySoundManager.PlaySound(clip);
             _playingFxIDs.Add(soundId);
         }
-        
+
         public void PlayVoice(string voiceOver)
         {
             var clip = voices.GetAudioClipVO(voiceOver);
@@ -117,11 +129,13 @@ namespace PixoVR.Audio
                 }
             }
 
+            var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
+
             StopRepeatable();
-            PlayRepeatable(voices.GetAudioClipVO(voiceOverName),voiceOverName);
+            PlayRepeatable(voiceOverAudioClip, voiceOverName);
         }
 
-        public void PlayRepeatable(AudioClip clip,string voiceOverName)
+        public void PlayRepeatable(AudioClip clip, string voiceOverName)
         {
             if (clip == null)
             {

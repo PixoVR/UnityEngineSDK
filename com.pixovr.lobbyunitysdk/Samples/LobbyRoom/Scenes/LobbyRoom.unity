@@ -10283,6 +10283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8987145611176564905, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
+    - {fileID: 1103438318415992448, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
 --- !u!65 &1678475911 stripped
 BoxCollider:
@@ -15393,6 +15394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3299427399809003961, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
+    - {fileID: 1103438318415992448, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
 --- !u!65 &4919718990341619077 stripped
 BoxCollider:

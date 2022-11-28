@@ -16,6 +16,8 @@ namespace PixoVR.Event
 
         public static ApexSessionState ApexSessionState  = new ApexSessionState();
 
+        public static GuideModeState GuideModeState = new GuideModeState();
+
         public static void UpdateScoreState(ScoreState scoreState)
         {
             ScoreState = scoreState;
@@ -61,5 +63,10 @@ namespace PixoVR.Event
         public bool IsPass { get; set; }
 
         public int Score { get; set; }
+    }
+
+    public class GuideModeState
+    {
+        public bool IsModeActive { get; set; } = true;
     }
 }
