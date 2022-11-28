@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using PixoVR.Vrinput;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -29,13 +27,6 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxFixBrokenItem;
         [SerializeField] private AudioClip sfxClick;
         
-        [Space] [SerializeField] private bool multiple;
-        private Color32 normal = new Color32(230, 144, 18, 255); //orange
-        private Color32 selected = new Color32(149, 205, 6, 255); //green
-
-        private Color32 normalCurrent = new Color32(230, 100, 18, 255); //orange
-        private Color32 selectedCurrent = new Color32(112, 156, 0, 255); //green
-
         private Quiz currentQuiz;
         [SerializeField] private int currentQuestion;
         private string selectedAnswer;
@@ -48,6 +39,7 @@ namespace PixoVR.Event
         private AudioService _audioService;
         private bool _isAlreadySubscribed = false;
         private bool answerSaved = false;
+        public int selectedAnswerOptionID = 5;
 
         private void Start()
         {
@@ -60,7 +52,7 @@ namespace PixoVR.Event
             {
                 _quizData = StatesService.QuizData;
             }
-
+            _confirmButton.interactable = false;
             ClearAnswersHistory();
             SubscribeOnButtons();
         }
@@ -71,9 +63,11 @@ namespace PixoVR.Event
             for (int i = 0; i < _answerOptions.Length; i++)
             {
                 _answerOptions[i].ToggleChanged += OnToggleChanged;
+                _answerOptions[i].toggleID = i;
             }
 
             _confirmButton.onClick.AddListener(OnConfirmButtonClick);
+            _confirmButton.interactable = false;
         }
 
         private void ClearAnswersHistory()
@@ -96,6 +90,7 @@ namespace PixoVR.Event
 
         private void OnConfirmButtonClick()
         {
+            if(selectedAnswerOptionID == 5) return;
             PlayVoiceOverOrSFXOnContinue();
             OnConfirmButtonAfterPlayMusic();
         }
@@ -155,12 +150,18 @@ namespace PixoVR.Event
                     EventSystem.current.SetSelectedGameObject(null);
                 }
             }
+
+            selectedAnswerOptionID = 5;
         }
         
-        private void OnToggleChanged(Toggle toggle,string selectedAns, bool isCorrect)
+        private void OnToggleChanged(Toggle toggle, string selectedAns, bool isCorrect, int optionID)
         {
+            
+            Debug.Log("OnToggleChanged   " + optionID);
+            _audioService.PlayFX(sfxClick);
             selectedAnswer = selectedAns;
             isSelectedCorrectAnswer = isCorrect;
+            selectedAnswerOptionID = optionID;
             _confirmButton.interactable = true;
         }
 
@@ -236,6 +237,7 @@ namespace PixoVR.Event
             }
 
             _audioService.StopPlaying();
+            _audioService.StopAllVoiceOvers();
 
             QuestionInformation questionInformation = currentQuiz.Questions[currentQuestion];
             if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
@@ -260,7 +262,7 @@ namespace PixoVR.Event
                     {
                         if (sfxCorrectAnswer != null)
                         {
-                            _audioService.PlayOnlyOneFX(sfxIncorrectAnswer);
+                            _audioService.PlayFX(sfxIncorrectAnswer);
                         }
                     }
                     else
@@ -305,8 +307,7 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty)
                         {
-                            _audioService.PlayOnlyOneFX(sfxCorrectAnswer);
-     
+                            _audioService.PlayFX(sfxCorrectAnswer);
                         }
                         else
                         {
@@ -317,7 +318,7 @@ namespace PixoVR.Event
                     {
                         if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty)
                         {
-                            _audioService.PlayOnlyOneFX(sfxIncorrectAnswer);
+                            _audioService.PlayFX(sfxIncorrectAnswer);
                         }
                         else
                         {
@@ -327,17 +328,6 @@ namespace PixoVR.Event
                 }
             }
         }
-
-
-        private void ColorOnClick(Toggle _toggle, bool state)
-        {
-            ColorBlock cb = _toggle.colors;
-            cb.normalColor = ((_toggle.isOn) ? selected : normal);
-            cb.selectedColor = ((_toggle.isOn) ? selectedCurrent : normalCurrent);
-            cb.highlightedColor = ((_toggle.isOn) ? selected : normal);
-            _toggle.colors = cb;
-        }
-
 
         private void Hide()
         {

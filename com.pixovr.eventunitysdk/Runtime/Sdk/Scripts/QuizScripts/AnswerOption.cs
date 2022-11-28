@@ -12,8 +12,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private TMP_Text answerOption;
         [SerializeField] private Toggle toggle;
         [SerializeField] private bool isAnswerCorrect;
+        public int toggleID;
 
-        public event Action<Toggle,string, bool> ToggleChanged;
+        public event Action<Toggle,string, bool, int> ToggleChanged;
 
         private void Start()
         {
@@ -22,17 +23,17 @@ namespace PixoVR.Vrinput
 
         private void OnEnable()
         {
-            toggle.onValueChanged.AddListener(arg0 => { Changed(toggle); });
+            toggle.onValueChanged.AddListener((value) => { Changed(toggle); });
         }
 
         private void OnDisable()
         {
-            toggle.onValueChanged.RemoveListener(arg0 => { Changed(toggle); });
+            toggle.onValueChanged.RemoveListener((value) => { Changed(toggle); });
         }
 
         public void Changed(Toggle toggle)
         {
-            ToggleChanged?.Invoke(toggle, answerOption.text ,isAnswerCorrect);
+            ToggleChanged?.Invoke(toggle, answerOption.text ,isAnswerCorrect, toggleID);
         }
 
         public void SetText(string option)
