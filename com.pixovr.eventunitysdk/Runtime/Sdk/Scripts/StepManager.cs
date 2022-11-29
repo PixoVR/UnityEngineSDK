@@ -246,6 +246,7 @@ namespace PixoVR.Event
             {
                 EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
             }
+
             else if (function.waitForDone && !_isLastFunctionInStep)
             {
                 step.OnFunctionFinished += () =>
@@ -254,10 +255,20 @@ namespace PixoVR.Event
                     StartFunction(stepItem);
                 };
             }
+
             else if (stepItem.waitForUserAction && stepItem.nextSteps.Count != 0)
             {
                 EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
             }
+
+            step.OnFunctionFinished += () =>
+            {
+                StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
+
+                _currentFunctionID += 1;
+
+                return;
+            };
 
             step.StartStep(stepItem, function, listGameObjects);
 
@@ -270,11 +281,13 @@ namespace PixoVR.Event
                         StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                     };
                 }
+
                 else if (!stepItem.waitForUserAction)
                 {
                     StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
                 }
             }
+
             else if (!_isLastFunctionInStep && !function.waitForDone && !isWaitForUserChoice)
             {
                 _currentFunctionID += 1;
