@@ -29,6 +29,13 @@ namespace PixoVR.Event
                 {
                     FunctionFinished();
                 }
+
+                else
+                {
+                    _audioService.PlayRepeatable(function.voiceOver);
+
+                    _audioService.RepeatableAudioStopped += FunctionFinished;
+                }
             }
 
             else
