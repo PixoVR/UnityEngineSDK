@@ -40,13 +40,11 @@ namespace PixoVR.Event
 
             else
             {
-                if (voiceOverData.isGuided)
+                EventBetter.Raise(new GuideVoiceOverPlayEvent()
                 {
-                    EventBetter.Raise(new GuideVoiceOverPlayEvent()
-                    {
-                        VoiceOverName = function.voiceOver
-                    });
-                }
+                    VoiceOverName = function.voiceOver
+                });
+
 
                 _audioService.PlayRepeatable(function.voiceOver);
 
