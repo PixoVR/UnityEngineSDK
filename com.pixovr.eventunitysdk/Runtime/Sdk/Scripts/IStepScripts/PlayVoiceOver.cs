@@ -27,6 +27,7 @@ namespace PixoVR.Event
             {
                 if (voiceOverData.isGuided)
                 {
+                    _audioService.UpdateLastRepeatable(function.voiceOver);
                     FunctionFinished();
 
                     onStepSkipped.Invoke();

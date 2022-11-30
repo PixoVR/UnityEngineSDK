@@ -135,6 +135,20 @@ namespace PixoVR.Audio
             PlayRepeatable(voiceOverAudioClip, voiceOverName);
         }
 
+        public void UpdateLastRepeatable(string voiceOverName)
+        {
+            var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
+            var soundId = EazySoundManager.PlayMusic(voiceOverAudioClip, 0.001f, false, false, 0f, 0f);
+            var audio = EazySoundManager.GetAudio(soundId);
+            
+            LastPlayedRepeatableAudio = new RepeatableAudio()
+            {
+                Name = voiceOverName,
+                Volume = 1f,
+                Audio = audio
+            };
+        }
+        
         public void PlayRepeatable(AudioClip clip, string voiceOverName)
         {
             if (clip == null)
