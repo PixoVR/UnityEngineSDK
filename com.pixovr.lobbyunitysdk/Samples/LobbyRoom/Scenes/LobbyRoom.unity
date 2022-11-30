@@ -3938,7 +3938,7 @@ PrefabInstance:
     - target: {fileID: 4441568193556360723, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
       propertyPath: cols2.Array.size
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4441568193556360723, guid: a289ea6c8b452ee49862533101ac4ca2,
         type: 3}
@@ -4160,8 +4160,7 @@ PrefabInstance:
       propertyPath: m_Spring.damper
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 4441568193556360723, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
 --- !u!65 &631323537 stripped
 BoxCollider:
@@ -15212,8 +15211,7 @@ PrefabInstance:
       propertyPath: m_Spring.targetPosition
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 4441568193556360723, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+    m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
 --- !u!65 &6155235506160972846 stripped
 BoxCollider:
