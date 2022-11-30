@@ -10,7 +10,7 @@ namespace PixoVR.Event
     {
         public event Action OnFunctionFinished;
 
-        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables, Action onStepSkipped = null)
         {
             foreach (var item in interactables)
             {

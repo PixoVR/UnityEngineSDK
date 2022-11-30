@@ -235,6 +235,8 @@ namespace PixoVR.Event
         {
             List<InteractableClass> listGameObjects = new List<InteractableClass>();
 
+            bool isWaitForDone = function.waitForDone;
+
             foreach (var item in function.itemsForAction)
             {
                 listGameObjects.Add(dictionaryOfItems[item]);
@@ -247,7 +249,7 @@ namespace PixoVR.Event
                 EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
             }
 
-            else if (function.waitForDone && !_isLastFunctionInStep)
+            else if (isWaitForDone && !_isLastFunctionInStep)
             {
                 step.OnFunctionFinished += () =>
                 {
@@ -261,20 +263,14 @@ namespace PixoVR.Event
                 EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
             }
 
-            step.OnFunctionFinished += () =>
+            step.StartStep(stepItem, function, listGameObjects, () => 
             {
-                StartStep_Function(_stepsData.GetStepItem(stepItem.nextSteps[0]));
-
-                _currentFunctionID += 1;
-
-                return;
-            };
-
-            step.StartStep(stepItem, function, listGameObjects);
+                isWaitForDone = false; 
+            });
 
             if (_isLastFunctionInStep && stepItem.nextSteps.Count != 0 && !isWaitForUserChoice)
             {
-                if (function.waitForDone && !stepItem.waitForUserAction)
+                if (isWaitForDone && !stepItem.waitForUserAction)
                 {
                     step.OnFunctionFinished += () =>
                     {
@@ -288,7 +284,7 @@ namespace PixoVR.Event
                 }
             }
 
-            else if (!_isLastFunctionInStep && !function.waitForDone && !isWaitForUserChoice)
+            else if (!_isLastFunctionInStep && !isWaitForDone && !isWaitForUserChoice)
             {
                 _currentFunctionID += 1;
                 StartFunction(stepItem);

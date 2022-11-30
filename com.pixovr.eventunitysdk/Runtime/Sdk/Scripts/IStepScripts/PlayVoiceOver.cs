@@ -17,7 +17,7 @@ namespace PixoVR.Event
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
 
-        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables, Action onStepSkipped = null)
         {
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
 
@@ -28,6 +28,8 @@ namespace PixoVR.Event
                 if (voiceOverData.isGuided)
                 {
                     FunctionFinished();
+
+                    onStepSkipped.Invoke();
                 }
 
                 else
