@@ -26,15 +26,14 @@ namespace PixoVR.Audio
             VoiceOverInfo voiceOverInfo = _voiceOverInfos.SingleOrDefault(x => x.id == voID);
             return voiceOverInfo;
         }
+    }
 
-
-        [System.Serializable]
-       public class VoiceOverInfo
-        {
-            public string id;
-            public AudioClip voiceOver;
-            public string voiceOverText;
-            public bool isGuided = true;
-        }
+    [System.Serializable]
+    public class VoiceOverInfo
+    {
+        public string id;
+        public AudioClip voiceOver;
+        public string voiceOverText;
+        public bool isGuided = true;
     }
 }

@@ -17,18 +17,41 @@ namespace PixoVR.Event
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
 
-        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables, Action onStepSkipped = null)
         {
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
 
-            EventBetter.Raise(new GuideVoiceOverPlayEvent()
+            var voiceOverData = _audioService.GetOverOverData(function.voiceOver);
+
+            if (!StatesService.GuideModeState.IsModeActive)
             {
-                VoiceOverName = function.voiceOver
-            });
+                if (voiceOverData.isGuided)
+                {
+                    FunctionFinished();
 
-            _audioService.PlayRepeatable(function.voiceOver);
+                    onStepSkipped.Invoke();
+                }
 
-            _audioService.RepeatableAudioStopped += FunctionFinished;
+                else
+                {
+                    _audioService.PlayRepeatable(function.voiceOver);
+
+                    _audioService.RepeatableAudioStopped += FunctionFinished;
+                }
+            }
+
+            else
+            {
+                EventBetter.Raise(new GuideVoiceOverPlayEvent()
+                {
+                    VoiceOverName = function.voiceOver
+                });
+
+
+                _audioService.PlayRepeatable(function.voiceOver);
+
+                _audioService.RepeatableAudioStopped += FunctionFinished;
+            }
         }
 
         public void FunctionFinished()
