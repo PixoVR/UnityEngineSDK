@@ -219,6 +219,7 @@ MonoBehaviour:
   answerOption: {fileID: 8403388157140319713}
   toggle: {fileID: 7195982875365715780}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &3249186404492690140
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,7 +571,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_AllowSwitchOff: 0
+  m_AllowSwitchOff: 1
 --- !u!1 &4578684888059286915
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,6 +849,7 @@ MonoBehaviour:
   answerOption: {fileID: 2470556345941018945}
   toggle: {fileID: 9196716666371202092}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &5216533330651763396
 GameObject:
   m_ObjectHideFlags: 0
@@ -1143,8 +1145,8 @@ MonoBehaviour:
   sfxIncorrectAnswer: {fileID: 8300000, guid: fb62181b69506354ba75ac25565b38fe, type: 3}
   sfxFixBrokenItem: {fileID: 8300000, guid: 12f22c4f730c1f84d90d9b78ca457024, type: 3}
   sfxClick: {fileID: 8300000, guid: fee71802ef98b894ca08b2af8dabb40f, type: 3}
-  multiple: 0
   currentQuestion: 0
+  selectedAnswerOptionID: 5
 --- !u!114 &1179362891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1557,6 +1559,7 @@ MonoBehaviour:
   answerOption: {fileID: 546756185425757729}
   toggle: {fileID: 225692152411652279}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &6419217979253264497
 GameObject:
   m_ObjectHideFlags: 0
@@ -2024,6 +2027,7 @@ MonoBehaviour:
   answerOption: {fileID: 4797839352185335989}
   toggle: {fileID: 2749486425574162469}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &8197958899527144064
 GameObject:
   m_ObjectHideFlags: 0
