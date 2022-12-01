@@ -156,7 +156,6 @@ namespace PixoVR.Event
         
         private void OnToggleChanged(Toggle toggle, string selectedAns, bool isCorrect, int optionID)
         {
-            
             _audioService.PlayFX(sfxClick);
             selectedAnswer = selectedAns;
             isSelectedCorrectAnswer = isCorrect;
