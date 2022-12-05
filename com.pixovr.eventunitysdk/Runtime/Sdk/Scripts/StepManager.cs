@@ -497,7 +497,7 @@ namespace PixoVR.Event
         WORKER_RIGHT = 85,
         GameMenu = 84,
         TeleportMarkerNearGameMenu = 86,
-        // TeleportLB = 37,
-        ItemLAST = 87
+        ALREADY_INSPECTED = 87,
+        ItemLAST = 88
     }
 }
