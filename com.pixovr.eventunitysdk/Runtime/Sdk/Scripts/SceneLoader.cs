@@ -26,9 +26,11 @@ namespace PixoVR.Event
             if (lastScene == nextScene)
                 return;
             lastScene = nextScene;
+
+            ServiceLocator.UnregisterAll();
+
             fadeeffect.Fade(FadeAction.FadeIn, () =>
             {
-                ServiceLocator.UnregisterAll();
                 StartCoroutine((PrepareLoad()));
             });
         }
@@ -38,18 +40,20 @@ namespace PixoVR.Event
             nextScene = sceneName;
             lastScene = sceneName;
 
+            ServiceLocator.UnregisterAll();
+
             fadeeffect.Fade(FadeAction.FadeIn, () =>
             {
-                ServiceLocator.UnregisterAll();
                 StartCoroutine((PrepareLoad()));
             });
         }
         
         public void RestartCurrentScene()
         {
+            ServiceLocator.UnregisterAll();
+
             fadeeffect.Fade(FadeAction.FadeIn, () =>
             {
-                ServiceLocator.UnregisterAll();
                 StartCoroutine((ReloadRestart()));
             });
         }
