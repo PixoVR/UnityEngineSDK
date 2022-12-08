@@ -4,7 +4,6 @@ using Autohand;
 using JJKeller;
 using PixoVR.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
