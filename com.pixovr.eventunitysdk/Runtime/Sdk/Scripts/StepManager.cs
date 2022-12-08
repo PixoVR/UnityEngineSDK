@@ -5,7 +5,6 @@ using System.Linq;
 using System.Net.Http;
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
-using PixoVR.Event;
 using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;

@@ -1,7 +1,6 @@
 using System;
 using PixoVR.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
@@ -50,7 +49,7 @@ namespace PixoVR.Event
             {
                 return;
             }
-            Debug.Log("ItemInformation X"+(int)itemId +" "+itemId, this);
+            // Debug.Log("ItemInformation X"+(int)itemId +" "+itemId, this);
             EventBetter.Raise(new ItemInformation()
             {
                 Item = itemId,
