@@ -14,12 +14,13 @@ namespace PixoVR.Event
         public ItemsEnum ItemId; 
         public bool IsActive;
         public bool IsBroken;
+        public bool isInspected = false;
         public ItemsEnum[] StepsId;
-        [FormerlySerializedAs("models")] 
         [SerializeField] protected GameObject[] correctModels;
         [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
         [SerializeField] private DistanceGrabbable _distanceGrabbable;
+
     
         public virtual void Interactive(bool state)
         {
@@ -109,7 +110,7 @@ namespace PixoVR.Event
 
         public virtual void Execute()
         {
-            Debug.Log("Execute Raise X" + (int)ItemId + " " + ItemId);
+            // Debug.Log("Execute Raise X" + (int)ItemId + " " + ItemId);
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
@@ -128,6 +129,7 @@ namespace PixoVR.Event
         public virtual void RepairElement()
         {
             IsBroken = false;
+            isInspected = true;
             ShowModels();
         }
     }
