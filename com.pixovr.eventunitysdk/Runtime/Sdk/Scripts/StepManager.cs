@@ -319,7 +319,8 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
-                        _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                        // _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                        PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
             }
@@ -349,7 +350,8 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
-                        _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                        // _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
+                        PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
                 else if (!isChoiceGood && presentedItem != null && function.voiceOver != String.Empty)
@@ -365,13 +367,41 @@ namespace PixoVR.Event
                     {
                         if (items[i] == listOfTrigeredItems.Last())
                         {
-                            _audioService.PlayVoice(voiceOvers[i]);
+                            PlayVoiceOver(voiceOvers[i]);
+                            // _audioService.PlayVoice(voiceOvers[i]);
                         }
                     }
                 }
             }
         }
 
+        private void PlayVoiceOver(string idVo)
+        {
+            var voiceOverData = _audioService.GetOverOverData(idVo);
+
+            if (!StatesService.GuideModeState.IsModeActive)
+            {
+                if (voiceOverData.isGuided)
+                {
+                    _audioService.UpdateLastRepeatable(idVo);
+                }
+                else
+                {
+                    _audioService.PlayRepeatable(idVo);
+                }
+            }
+
+            else
+            {
+                EventBetter.Raise(new GuideVoiceOverPlayEvent()
+                {
+                    VoiceOverName = idVo
+                });
+                
+                _audioService.PlayRepeatable(idVo);
+            }
+        }
+        
         [ContextMenu("CheckAvailabilityItemsFromScenario")]
         public void CheckAvailability()
         {
