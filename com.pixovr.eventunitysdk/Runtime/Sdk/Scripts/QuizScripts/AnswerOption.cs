@@ -12,7 +12,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private bool isAnswerCorrect;
         public int toggleID;
 
-        public event Action<Toggle,string, bool, int> ToggleChanged;
+        public event Action<Toggle, string, bool, int> ToggleChanged;
 
         private void Start()
         {
@@ -21,17 +21,22 @@ namespace PixoVR.Vrinput
 
         private void OnEnable()
         {
-            toggle.onValueChanged.AddListener((value) => { Changed(toggle); });
+            toggle.onValueChanged.AddListener((isToggleSelected) =>
+            {
+                answerOption.color = isToggleSelected ? Color.white : Color.black;
+
+                Changed(toggle);
+            });
         }
 
         private void OnDisable()
         {
-            toggle.onValueChanged.RemoveListener((value) => { Changed(toggle); });
+            toggle.onValueChanged.RemoveListener((isToggleSelected) => { Changed(toggle); });
         }
 
         public void Changed(Toggle toggle)
         {
-            ToggleChanged?.Invoke(toggle, answerOption.text ,isAnswerCorrect, toggleID);
+            ToggleChanged?.Invoke(toggle, answerOption.text, isAnswerCorrect, toggleID);
         }
 
         public void SetText(string option)
