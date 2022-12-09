@@ -182,7 +182,8 @@ namespace PixoVR.Event
             var VO_Description = questionInformation.VO_ID_DescriptionForAnswer;
             if (VO_Description != String.Empty)
             {
-                _audioService.PlayVoice(VO_Description);
+                // _audioService.PlayVoice(VO_Description);
+                PlayVoiceOver(VO_Description);
             }
 
             isItemBroken = false;
@@ -219,6 +220,33 @@ namespace PixoVR.Event
                 var answers = questionInformation.OptionsAnswers;
                 currentQuiz.Questions[currentQuestion].SetCorrectAnswer(answers[answer]);
                 _answerOptions[answer].SetCorrectOnNot(true);
+            }
+        }
+
+        private void PlayVoiceOver(string idVo)
+        {
+            var voiceOverData = _audioService.GetOverOverData(idVo);
+
+            if (!StatesService.GuideModeState.IsModeActive)
+            {
+                if (voiceOverData.isGuided)
+                {
+                    _audioService.UpdateLastRepeatable(idVo);
+                }
+                else
+                {
+                    _audioService.PlayRepeatable(idVo);
+                }
+            }
+
+            else
+            {
+                EventBetter.Raise(new GuideVoiceOverPlayEvent()
+                {
+                    VoiceOverName = idVo
+                });
+                
+                _audioService.PlayRepeatable(idVo);
             }
         }
 
