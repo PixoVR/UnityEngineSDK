@@ -329,19 +329,16 @@ namespace PixoVR.Event
                 var presentedItem = items.SingleOrDefault(x => x == listOfTrigeredItems.Last());
                 bool isChoiceGood = false;
 
-                if (presentedItem != null)
+                if (items[0] == listOfTrigeredItems.Last() && listOfTrigeredItems.Count >= 2)
                 {
-                    if (items[0] == listOfTrigeredItems.Last() && listOfTrigeredItems.Count >= 2)
+                    for (int i = 1; i < items.Count; i++)
                     {
-                        for (int i = 1; i < items.Count; i++)
+                        if (items[i] == listOfTrigeredItems[^2])
                         {
-                            if (items[i] == listOfTrigeredItems[^2])
-                            {
-                                isChoiceGood = true;
-                                var stepId = stepItem.nextSteps[i - 1];
-                                var nextStep = _stepsData.GetStepItem(stepId);
-                                StartStep_Function(nextStep);
-                            }
+                            isChoiceGood = true;
+                            var stepId = stepItem.nextSteps[i - 1];
+                            var nextStep = _stepsData.GetStepItem(stepId);
+                            StartStep_Function(nextStep);
                         }
                     }
                 }
@@ -354,7 +351,7 @@ namespace PixoVR.Event
                         PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
-                else if (!isChoiceGood && presentedItem != null && function.voiceOver != String.Empty)
+                else if (!isChoiceGood && function.voiceOver != String.Empty)
                 {
                     var voiceOvers = function.voiceOver.Split(new char[] { '#' });
 

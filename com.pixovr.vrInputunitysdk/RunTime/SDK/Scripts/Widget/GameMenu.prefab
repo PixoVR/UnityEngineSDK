@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 139223485}
   - component: {fileID: 139223484}
   - component: {fileID: 139223483}
-  - component: {fileID: 139223482}
+  - component: {fileID: 5070887802652211717}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -103,7 +103,7 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &139223482
+--- !u!114 &5070887802652211717
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 139223480}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Script: {fileID: 11500000, guid: 67bb0d89971e160429a54de466cd6aa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   outlineMode: 0
@@ -517,7 +517,7 @@ MonoBehaviour:
   correctModels:
   - {fileID: 139223480}
   brokenModels: []
-  _outline: {fileID: 139223482}
+  _outline: {fileID: 5070887802652211717}
   _distanceGrabbable: {fileID: 0}
 --- !u!1 &3185877744159976864
 GameObject:
