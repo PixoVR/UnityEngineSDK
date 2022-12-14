@@ -37,5 +37,4 @@ mklink /d ".\Net Unity Sdk"  "C:\Work\UnityEngineSDK\com.pixovr.netunitysdk"
 mklink /d ".\VrInput Unity Sdk"  "C:\Work\UnityEngineSDK\com.pixovr.vrinputunitysdk"
 mklink /d ".\Fade Unity Sdk"  "C:\Work\UnityEngineSDK\com.pixovr.fadeunitysdk"
 mklink /d ".\Audio Unity Sdk"  "C:\Work\UnityEngineSDK\com.pixovr.audiounitysdk"
-mklink /d ".\Quiz Unity Sdk"  "C:\Work\UnityEngineSDK\com.pixovr.quizunitysdk"
 pause
