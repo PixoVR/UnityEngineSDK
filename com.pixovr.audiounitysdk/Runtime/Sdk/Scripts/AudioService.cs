@@ -22,6 +22,8 @@ namespace PixoVR.Audio
 
         public event Action RepeatableAudioStopped;
 
+        private Hellmade.Sound.Audio _lastStartedVO;
+
         public void InitCurrentVoiceOverdata(VoiceOverData voData)
         {
             voices = voData;
@@ -115,6 +117,8 @@ namespace PixoVR.Audio
         public void PlayVoice(AudioClip clip)
         {
             var soundId = PlayMusicWithParams(clip);
+            
+            _lastStartedVO = EazySoundManager.GetAudio(soundId);
 
             _playingAudiosIDs.Add(soundId);
         }
@@ -167,6 +171,7 @@ namespace PixoVR.Audio
             var soundId = PlayMusicWithParams(clip);
 
             LastPlayedRepeatableAudio.Audio = EazySoundManager.GetAudio(soundId);
+            
 
             LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
@@ -181,9 +186,15 @@ namespace PixoVR.Audio
 
         public void PlayLastRepeatable()
         {
+            if (_lastStartedVO != null && _lastStartedVO.IsPlaying)
+            {
+                _lastStartedVO.Stop();
+            }
+
             LastPlayedRepeatableAudio.Audio.Play();
             LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume);
 
+            
             LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
@@ -252,6 +263,20 @@ namespace PixoVR.Audio
             {
                 yield return new WaitForSeconds(_soundRepeatDelay);
 
+                if(_lastStartedVO != null && _lastStartedVO.IsPlaying)
+                 {
+                     
+                     if (_playRepeatableCoroutine != null)
+                     {
+                         StopCoroutine(_playRepeatableCoroutine);
+                         _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
+                     }
+                         
+                 }
+                else
+                {
+                    _lastStartedVO = null;
+                }
                 LastPlayedRepeatableAudio.Audio.Play();
             }
         }

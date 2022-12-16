@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
-using static UnityEditor.ShaderData;
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
 using TinCan;
@@ -222,7 +221,6 @@ namespace PixoVR.Event
             var VO_Description = questionInformation.VO_ID_DescriptionForAnswer;
             if (VO_Description != String.Empty)
             {
-                // _audioService.PlayVoice(VO_Description);
                 PlayVoiceOver(VO_Description);
             }
 
@@ -278,7 +276,6 @@ namespace PixoVR.Event
                     _audioService.PlayRepeatable(idVo);
                 }
             }
-
             else
             {
                 EventBetter.Raise(new GuideVoiceOverPlayEvent()
@@ -319,7 +316,8 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
+                        PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
+                        // _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
                     }
                 }
                 else
@@ -333,7 +331,8 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
+                        PlayVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
+                        // _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
                     }
                 }
             }
@@ -363,7 +362,8 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_Broken);
+                            PlayVoiceOver(questionInformation.VO_ID_Incorrect_Broken);
+                            // _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_Broken);
                         }
                     }
                 }
@@ -377,7 +377,8 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
+                            PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
+                            // _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
                         }
                     }
                     else
@@ -388,7 +389,8 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
+                            PlayVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
+                            // _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
                         }
                     }
                 }
