@@ -219,6 +219,8 @@ namespace PixoVR.Event
                 case Function.WaitingForChoice:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
+                    ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
+                    // ExecutePreparingFunction(new WaitingForChoice(), stepItem, stepFunction);
                     break;
                 case Function.HighlightOnSelection:
                     Debug.Log("case Function.HighlightOnSelection");
@@ -318,6 +320,7 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
+                        // _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
                         PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
@@ -348,6 +351,7 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
+                        // _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
                         PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
@@ -365,6 +369,7 @@ namespace PixoVR.Event
                         if (items[i] == listOfTrigeredItems.Last())
                         {
                             PlayVoiceOver(voiceOvers[i]);
+                            // _audioService.PlayVoice(voiceOvers[i]);
                         }
                     }
                 }
