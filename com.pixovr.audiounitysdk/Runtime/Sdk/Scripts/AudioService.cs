@@ -33,7 +33,7 @@ namespace PixoVR.Audio
         {
             var voiceOverData = voices.GetDataVO(voiceOverName);
 
-            if(voiceOverData == null)
+            if (voiceOverData == null)
             {
                 Debug.LogError("Voice over data is not exist");
             }
@@ -117,7 +117,7 @@ namespace PixoVR.Audio
         public void PlayVoice(AudioClip clip)
         {
             var soundId = PlayMusicWithParams(clip);
-            
+
             _lastStartedVO = EazySoundManager.GetAudio(soundId);
 
             _playingAudiosIDs.Add(soundId);
@@ -144,7 +144,7 @@ namespace PixoVR.Audio
             var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
             var soundId = EazySoundManager.PlayMusic(voiceOverAudioClip, 0.001f, false, false, 0f, 0f);
             var audio = EazySoundManager.GetAudio(soundId);
-            
+
             LastPlayedRepeatableAudio = new RepeatableAudio()
             {
                 Name = voiceOverName,
@@ -152,7 +152,7 @@ namespace PixoVR.Audio
                 Audio = audio
             };
         }
-        
+
         public void PlayRepeatable(AudioClip clip, string voiceOverName)
         {
             if (clip == null)
@@ -171,7 +171,6 @@ namespace PixoVR.Audio
             var soundId = PlayMusicWithParams(clip);
 
             LastPlayedRepeatableAudio.Audio = EazySoundManager.GetAudio(soundId);
-            
 
             LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
@@ -194,7 +193,6 @@ namespace PixoVR.Audio
             LastPlayedRepeatableAudio.Audio.Play();
             LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume);
 
-            
             LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
@@ -263,20 +261,19 @@ namespace PixoVR.Audio
             {
                 yield return new WaitForSeconds(_soundRepeatDelay);
 
-                if(_lastStartedVO != null && _lastStartedVO.IsPlaying)
-                 {
-                     
-                     if (_playRepeatableCoroutine != null)
-                     {
-                         StopCoroutine(_playRepeatableCoroutine);
-                         _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
-                     }
-                         
-                 }
+                if (_lastStartedVO is { IsPlaying: true })
+                {
+                    if (_playRepeatableCoroutine != null)
+                    {
+                        StopCoroutine(_playRepeatableCoroutine);
+                        _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
+                    }
+                }
                 else
                 {
                     _lastStartedVO = null;
                 }
+
                 LastPlayedRepeatableAudio.Audio.Play();
             }
         }
@@ -286,6 +283,7 @@ namespace PixoVR.Audio
             return EazySoundManager.PlayMusic(clip, 1f, false, false, 0f, 0f);
         }
     }
+
     public class RepeatableAudio
     {
         public string Name { get; set; }

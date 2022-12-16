@@ -317,7 +317,6 @@ namespace PixoVR.Event
                     else
                     {
                         PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
-                        // _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
                     }
                 }
                 else
@@ -332,7 +331,6 @@ namespace PixoVR.Event
                     else
                     {
                         PlayVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
-                        // _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
                     }
                 }
             }
@@ -349,9 +347,8 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            _audioService.PlayVoice(questionInformation.VO_ID_RightAnswerBroken);
+                            PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken);
                             _audioService.PlayFX(sfxFixBrokenItem);
-
                         }
                     }
                     else
@@ -363,7 +360,6 @@ namespace PixoVR.Event
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_Incorrect_Broken);
-                            // _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_Broken);
                         }
                     }
                 }
@@ -378,7 +374,6 @@ namespace PixoVR.Event
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
-                            // _audioService.PlayVoice(questionInformation.VO_ID_RightAnswer_NotBroken);
                         }
                     }
                     else
@@ -390,7 +385,6 @@ namespace PixoVR.Event
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
-                            // _audioService.PlayVoice(questionInformation.VO_ID_Incorrect_NotBroken);
                         }
                     }
                 }
