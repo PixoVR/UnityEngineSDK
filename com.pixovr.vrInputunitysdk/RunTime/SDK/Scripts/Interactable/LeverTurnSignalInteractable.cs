@@ -124,12 +124,38 @@ namespace PixoVR.Vrinput
                             item = ItemsEnum.ALREADY_INSPECTED
                         });
                         
-                        audioService.PlayVoice(clipAlreadyInspected);
+                        PlayVoiceOver(clipAlreadyInspected);
                     }
                 }
             }
         }
 
+        private void PlayVoiceOver(string idVo)
+        {
+            var voiceOverData = audioService.GetOverOverData(idVo);
+
+            if (!StatesService.GuideModeState.IsModeActive)
+            {
+                if (voiceOverData.isGuided)
+                {
+                    audioService.UpdateLastRepeatable(idVo);
+                }
+                else
+                {
+                    audioService.PlayRepeatable(idVo);
+                }
+            }
+            else
+            {
+                EventBetter.Raise(new GuideVoiceOverPlayEvent()
+                {
+                    VoiceOverName = idVo
+                });
+
+                audioService.PlayRepeatable(idVo);
+            }
+        }
+        
         public override void Interactive(bool state)
         {
             IsActive = state;

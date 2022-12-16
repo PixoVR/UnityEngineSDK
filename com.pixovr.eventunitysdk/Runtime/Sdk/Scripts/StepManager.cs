@@ -87,7 +87,7 @@ namespace PixoVR.Event
             _audioService = ServiceLocator.Resolve<AudioService>();
             if (StatesService.VoiceOverData != null)
             {
-                _audioService.InitCurrentVoiceOverdata(StatesService.VoiceOverData);
+                _audioService.InitCurrentVoiceOverData(StatesService.VoiceOverData);
             }
 
             StartScenario();

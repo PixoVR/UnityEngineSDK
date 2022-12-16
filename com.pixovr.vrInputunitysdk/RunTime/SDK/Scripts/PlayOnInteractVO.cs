@@ -1,5 +1,6 @@
 using PixoVR.Audio;
 using PixoVR.Core;
+using PixoVR.Event;
 using UnityEngine;
 
 namespace PixoVR.Vrinput
@@ -16,6 +17,11 @@ namespace PixoVR.Vrinput
 
         public void PlayVoiceOver()
         {
+            EventBetter.Raise(new GuideVoiceOverPlayEvent()
+            {
+                VoiceOverName = _audioClip
+            });
+
             _audioService.PlayVoice(_audioClip);
         }
 
