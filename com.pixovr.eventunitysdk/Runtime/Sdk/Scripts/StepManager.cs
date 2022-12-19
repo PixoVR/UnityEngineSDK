@@ -44,17 +44,20 @@ namespace PixoVR.Event
             ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
             ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
 
-            if (StatesService.ApexSessionState.IsLoggedIn)
+            var apexSessionState = StatesServiceNew<ApexSessionState>.GetState(true);
+            var scenarioState = StatesServiceNew<ScenarioState>.GetState();
+
+            if (apexSessionState.IsLoggedIn)
             {
                 var contextExtension = new Extension();
                 contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
-                contextExtension.AddSimple("UserName", $"{StatesService.ApexSessionState.UserName}");
-                contextExtension.AddSimple("Mode", $"{StatesService.CurrentScenario}");
+                contextExtension.AddSimple("UserName", $"{apexSessionState.UserName}");
+                contextExtension.AddSimple("Mode", $"{scenarioState.CurrentScenario}");
                 contextExtension.AddSimple("Truck model", $"Freightliner Cascadia (2016-2020))");
 
-                StatesService.ApexSessionState.StartTime = DateTime.UtcNow;
+                apexSessionState.StartTime = DateTime.UtcNow;
 
-                ApexSystem.JoinSession($"{StatesService.CurrentScenario}", contextExtension);
+                ApexSystem.JoinSession($"{scenarioState.CurrentScenario}", contextExtension);
             }
         }
 
@@ -70,9 +73,11 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            if (StatesService.StepsData != null)
+            var stepsData = StatesServiceNew<StepsData>.GetState();
+
+            if (stepsData != null)
             {
-                _stepsData = StatesService.StepsData;
+                _stepsData = stepsData;
             }
         }
 
@@ -85,10 +90,6 @@ namespace PixoVR.Event
         {
             yield return new WaitForSeconds(1);
             _audioService = ServiceLocator.Resolve<AudioService>();
-            if (StatesService.VoiceOverData != null)
-            {
-                _audioService.InitCurrentVoiceOverdata(StatesService.VoiceOverData);
-            }
 
             StartScenario();
         }
@@ -379,8 +380,9 @@ namespace PixoVR.Event
         private void PlayVoiceOver(string idVo)
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
+            var guideModeState = StatesServiceNew<GuideModeState>.GetState();
 
-            if (!StatesService.GuideModeState.IsModeActive)
+            if (!guideModeState.IsModeActive)
             {
                 if (voiceOverData.isGuided)
                 {

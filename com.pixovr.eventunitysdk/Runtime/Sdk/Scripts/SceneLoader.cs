@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Core.Fade;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace PixoVR.Event
         [SerializeField] private Scenario scenario;
         [SerializeField] private ScenariosData scenariosData;
         private FadeEffect fadeeffect;
-        
+
         private void Start()
         {
             fadeeffect = ServiceLocator.Resolve<FadeEffect>();
@@ -47,7 +48,7 @@ namespace PixoVR.Event
                 StartCoroutine((PrepareLoad()));
             });
         }
-        
+
         public void RestartCurrentScene()
         {
             ServiceLocator.UnregisterAll();
@@ -64,16 +65,20 @@ namespace PixoVR.Event
 
             if (scenariosData != null)
             {
-                StatesService.UpdateCurrentScenario(scenario);
-                StatesService.UpdateStepsData(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
-                StatesService.UpdateQuizState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
-                StatesService.UpdateVoiceOverData(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
+                StatesServiceNew<ScenarioState>.SaveState(new ScenarioState()
+                {
+                    CurrentScenario = scenario
+                });
+
+                StatesServiceNew<StepsData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
+                StatesServiceNew<QuizData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
+                StatesServiceNew<VoiceOverData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
             }
 
             SceneManager.LoadScene(nextScene);
             lastScene = string.Empty;
         }
-        
+
         private IEnumerator ReloadRestart()
         {
             yield return new WaitForSeconds(1);

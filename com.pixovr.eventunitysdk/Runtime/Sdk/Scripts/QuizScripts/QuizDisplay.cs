@@ -51,10 +51,13 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            if (StatesService.QuizData != null)
+            var quizData = StatesServiceNew<QuizData>.GetState();
+
+            if (quizData != null)
             {
-                _quizData = StatesService.QuizData;
+                _quizData = quizData;
             }
+
             _confirmButton.interactable = false;
             ClearAnswersHistory();
             SubscribeOnButtons();
@@ -103,6 +106,8 @@ namespace PixoVR.Event
             _confirmButton.interactable = false;
 
             var questionInformation = currentQuiz.Questions[currentQuestionIndex];
+
+            var apexSessionState = StatesServiceNew<ApexSessionState>.GetState(true);
 
             if (!IsLastQuestion())
             {
@@ -158,7 +163,7 @@ namespace PixoVR.Event
                 }
             }
 
-            if (StatesService.ApexSessionState.IsLoggedIn)
+            if (apexSessionState.IsLoggedIn)
             {
                 var contextExtension = new Extension();
                 contextExtension.AddSimple("CompletedSessionTime", $"{DateTime.UtcNow}");
@@ -183,7 +188,7 @@ namespace PixoVR.Event
 
                 customSessionStatement.context.extensions = new Extensions(extension.ToJObject());
 
-                ApexSystem. SendSessionEvent(customSessionStatement);
+                ApexSystem.SendSessionEvent(customSessionStatement);
             }
 
             selectedAnswerOptionID = 5;
@@ -267,7 +272,9 @@ namespace PixoVR.Event
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
-            if (!StatesService.GuideModeState.IsModeActive)
+            var guideModeState = StatesServiceNew<GuideModeState>.GetState();
+
+            if (!guideModeState.IsModeActive)
             {
                 if (voiceOverData.isGuided)
                 {
