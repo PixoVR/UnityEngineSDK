@@ -44,30 +44,4 @@ namespace PixoVR.Event
             return null;
         }
     }
-
-    public class ScenarioState
-    {
-        public Scenario CurrentScenario { get; set; }
-    }
-
-    public class ApexSessionState
-    {
-        public bool IsLoggedIn { get; set; }
-
-        public string UserName { get; set; }
-
-        public string Email { get; set; }
-
-        public DateTime StartTime { get; set; }
-
-        public bool IsPass { get; set; }
-
-        public int Score { get; set; }
-    }
-
-    public class GuideModeState
-    {
-        public bool IsModeActive { get; set; } = true;
-
-    }
 }
