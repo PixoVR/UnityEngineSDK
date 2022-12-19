@@ -3856,14 +3856,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1913948649}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 366055987}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
@@ -3871,15 +3879,31 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PauseIntroVideo
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: LoadNextScene
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts.LobbyController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
@@ -4351,6 +4375,19 @@ MonoBehaviour:
       - m_Target: {fileID: 1101264584}
         m_TargetAssemblyTypeName: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
         m_MethodName: LoadNextScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1913948649}
+        m_TargetAssemblyTypeName: Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts.LobbyController,
+          Assembly-CSharp
+        m_MethodName: PauseIntroVideo
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6420,6 +6457,19 @@ MonoBehaviour:
       - m_Target: {fileID: 1101264584}
         m_TargetAssemblyTypeName: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
         m_MethodName: LoadNextScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1913948649}
+        m_TargetAssemblyTypeName: Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts.LobbyController,
+          Assembly-CSharp
+        m_MethodName: PauseIntroVideo
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -14660,14 +14710,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1913948649}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 2067259543}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
@@ -14675,15 +14733,31 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PauseIntroVideo
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: LoadNextScene
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts.LobbyController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: PixoVR.Event.SceneLoader, PixoVR.EventUnitySDK
       objectReference: {fileID: 0}
     - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
       propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067259542, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}
+      propertyPath: OnOpen.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2067259543, guid: a289ea6c8b452ee49862533101ac4ca2, type: 3}

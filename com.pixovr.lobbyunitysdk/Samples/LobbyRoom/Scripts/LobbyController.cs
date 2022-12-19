@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
@@ -10,7 +9,7 @@ namespace Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts
         [SerializeField] private Button play;
         [SerializeField] private Button rewind;
         [SerializeField] private VideoPlayer videoPlayer;
-
+        
         void Start()
         {
             play.onClick.AddListener(() =>
@@ -21,6 +20,11 @@ namespace Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts
                     videoPlayer.Play();
             });
             rewind.onClick.AddListener(() => { videoPlayer.frame = 0; });
+        }
+
+        public void PauseIntroVideo()
+        {
+            videoPlayer.Pause();
         }
     }
 }
