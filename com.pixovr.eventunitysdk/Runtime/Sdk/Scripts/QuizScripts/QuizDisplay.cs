@@ -50,7 +50,7 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            var quizData = StatesServiceNew<QuizData>.GetState();
+            var quizData = StatesService<QuizData>.GetState();
 
             if (quizData != null)
             {
@@ -106,7 +106,7 @@ namespace PixoVR.Event
 
             var questionInformation = currentQuiz.Questions[currentQuestionIndex];
 
-            var apexSessionState = StatesServiceNew<ApexSessionState>.GetState(true);
+            var apexSessionState = StatesService<ApexSessionState>.GetState(true);
 
             if (!IsLastQuestion())
             {
@@ -270,7 +270,7 @@ namespace PixoVR.Event
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
-            var guideModeState = StatesServiceNew<GuideModeState>.GetState();
+            var guideModeState = StatesService<GuideModeState>.GetState();
 
             if (!guideModeState.IsModeActive)
             {

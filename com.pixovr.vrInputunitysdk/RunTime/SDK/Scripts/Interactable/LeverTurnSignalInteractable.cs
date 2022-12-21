@@ -133,7 +133,7 @@ namespace PixoVR.Vrinput
         private void PlayVoiceOver(string idVo)
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
-            var guideModeState = StatesServiceNew<GuideModeState>.GetState();
+            var guideModeState = StatesService<GuideModeState>.GetState();
 
             if (!guideModeState.IsModeActive)
             {

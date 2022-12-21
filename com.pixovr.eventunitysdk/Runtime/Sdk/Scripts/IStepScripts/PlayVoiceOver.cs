@@ -23,7 +23,7 @@ namespace PixoVR.Event
 
             var voiceOverData = _audioService.GetOverOverData(function.voiceOver);
 
-            var guideModeState = StatesServiceNew<GuideModeState>.GetState();
+            var guideModeState = StatesService<GuideModeState>.GetState();
 
             if (!guideModeState.IsModeActive)
             {

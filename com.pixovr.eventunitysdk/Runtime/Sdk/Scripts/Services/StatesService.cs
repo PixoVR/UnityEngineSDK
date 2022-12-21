@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
-    public static class StatesServiceNew<T> where T : class,new()
+    public static class StatesService<T> where T : class,new()
     {
         private readonly static Dictionary<Type, T> _states = new Dictionary<Type, T>();
 

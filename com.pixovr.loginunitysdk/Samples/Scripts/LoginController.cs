@@ -61,7 +61,7 @@ namespace PixoVR.Login.Samples
                 PlayerPrefs.SetString("password", password);
             }
 
-            StatesServiceNew<ApexSessionState>.SaveState(new ApexSessionState());
+            StatesService<ApexSessionState>.SaveState(new ApexSessionState());
 
             ApexSystem.Login(login, password);
         }
@@ -70,13 +70,13 @@ namespace PixoVR.Login.Samples
         {
             Debug.Log("OnLoginSuccess " + info);
 
-            var apexSessionState = StatesServiceNew<ApexSessionState>.GetState();
+            var apexSessionState = StatesService<ApexSessionState>.GetState();
 
             apexSessionState.IsLoggedIn = true;
             apexSessionState.Email = info.Email;
             apexSessionState.UserName = info.First + " " + info.Last;
 
-            StatesServiceNew<ApexSessionState>.SaveState(apexSessionState);
+            StatesService<ApexSessionState>.SaveState(apexSessionState);
 
             _sceneLoader.LoadNextScene();
         }

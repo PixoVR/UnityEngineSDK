@@ -44,8 +44,8 @@ namespace PixoVR.Event
             ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
             ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
 
-            var apexSessionState = StatesServiceNew<ApexSessionState>.GetState(true);
-            var scenarioState = StatesServiceNew<ScenarioState>.GetState();
+            var apexSessionState = StatesService<ApexSessionState>.GetState(true);
+            var scenarioState = StatesService<ScenarioState>.GetState();
 
             if (apexSessionState.IsLoggedIn)
             {
@@ -73,7 +73,7 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            var stepsData = StatesServiceNew<StepsData>.GetState();
+            var stepsData = StatesService<StepsData>.GetState();
 
             if (stepsData != null)
             {
@@ -380,7 +380,7 @@ namespace PixoVR.Event
         private void PlayVoiceOver(string idVo)
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
-            var guideModeState = StatesServiceNew<GuideModeState>.GetState();
+            var guideModeState = StatesService<GuideModeState>.GetState();
 
             if (!guideModeState.IsModeActive)
             {

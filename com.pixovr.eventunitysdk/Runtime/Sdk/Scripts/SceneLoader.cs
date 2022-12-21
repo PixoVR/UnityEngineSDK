@@ -65,14 +65,14 @@ namespace PixoVR.Event
 
             if (scenariosData != null)
             {
-                StatesServiceNew<ScenarioState>.SaveState(new ScenarioState()
+                StatesService<ScenarioState>.SaveState(new ScenarioState()
                 {
                     CurrentScenario = scenario
                 });
 
-                StatesServiceNew<StepsData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
-                StatesServiceNew<QuizData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
-                StatesServiceNew<VoiceOverData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
+                StatesService<StepsData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
+                StatesService<QuizData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
+                StatesService<VoiceOverData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
             }
 
             SceneManager.LoadScene(nextScene);
