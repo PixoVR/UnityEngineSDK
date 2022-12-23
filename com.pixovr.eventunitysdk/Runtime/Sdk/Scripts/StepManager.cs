@@ -197,9 +197,9 @@ namespace PixoVR.Event
                     Debug.Log("case Function:PrepareInspectionReport");
                     ExecuteFunction(new PrepareInspectionReport(), stepItem, stepFunction);
                     break;
-                case Function.OpenInformationMenuAboutItem:
+                case Function.OpenInteractionMenuForItem:
                     Debug.Log("case Function:OpenInformationMenuAboutItem");
-                    ExecuteFunction(new OpenInformationMenuAboutItem(), stepItem, stepFunction);
+                    ExecuteFunction(new OpenInteractionMenuForItem(), stepItem, stepFunction);
                     break;
                 case Function.GenerateBreakdown:
                     Debug.Log("case Function:GenerateBreakdown");
