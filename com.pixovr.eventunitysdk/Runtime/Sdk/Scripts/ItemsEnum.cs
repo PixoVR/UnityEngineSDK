@@ -15,16 +15,20 @@
         WHEEL_CHOCK_2 = 102,
         WHEEL_CHOCK_1_CORRECT = 103,
         WHEEL_CHOCK_2_CORRECT = 104,
+        
         TRAILER_SUPPLY = 105,
         TRAILER_SUPPLY_IN = 106,
         TRAILER_SUPPLY_OUT = 107,
+        
         PARKING_BRAKE = 108,
         PARKING_BRAKE_IN = 109,
         PARKING_BRAKE_OUT = 110,
+        
         KEY_SWITCH = 111,
         KEY_SWITCH_OF = 112,
         KEY_SWITCH_ON = 113,
         KEY_SWITCH_ENGINE_ON = 114,
+        
         SERVICE_BRAKE_FOOT_PEDAL = 115,
         SERVICE_BRAKE_FOOT_PEDAL_PUSH_IN = 116,
         SERVICE_BRAKE_FOOT_PEDAL_PUMP = 117,

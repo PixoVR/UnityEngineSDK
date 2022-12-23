@@ -10,7 +10,8 @@
         "PixoVR.AudioUnitySDK",
         "AutoHands",
         "PixoVR.FadeUnitySDK",
-        "DoTweenModules"
+        "DoTweenModules",
+        "OutlineAssembly"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
