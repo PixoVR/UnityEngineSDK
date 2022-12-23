@@ -31,6 +31,7 @@ namespace PixoVR.Vrinput
             _buttonIN.interactable = true;
             _buttonOUT.interactable = false;
             _UI.SetActive(false);
+            _currentState = ItemsEnum.TRAILER_SUPPLY_OUT;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemsEnum.TRAILER_SUPPLY_OUT
@@ -42,6 +43,7 @@ namespace PixoVR.Vrinput
             _buttonIN.interactable = false;
             _buttonOUT.interactable = true;
             _UI.SetActive(false);
+            _currentState = ItemsEnum.TRAILER_SUPPLY_IN;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemsEnum.TRAILER_SUPPLY_IN
@@ -54,10 +56,12 @@ namespace PixoVR.Vrinput
             if (_currentState == ItemsEnum.TRAILER_SUPPLY_OUT)
             {
                 _buttonOUT.interactable = false;
+                _buttonIN.interactable = true;
             }
             else
             {
                 _buttonIN.interactable = false;
+                _buttonOUT.interactable = true;
             }
 
             

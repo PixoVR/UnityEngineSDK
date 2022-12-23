@@ -41,8 +41,11 @@ namespace PixoVR.Event
                 IsStart = true,
             });
 
-            ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
-            ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
+            if (ApexSystem.Instance)
+            {
+                ApexSystem.Instance.OnJoinSessionSuccess.AddListener(OnJoinSessionSuccess);
+                ApexSystem.Instance.OnJoinSessionFailed.AddListener(OnJoinSessionFailed);
+            }
 
             var apexSessionState = StatesService<ApexSessionState>.GetState(true);
             var scenarioState = StatesService<ScenarioState>.GetState();
@@ -90,7 +93,9 @@ namespace PixoVR.Event
         {
             yield return new WaitForSeconds(1);
             _audioService = ServiceLocator.Resolve<AudioService>();
-
+            
+            _audioService.InitCurrentVoiceOverdata(StatesService<VoiceOverData>.GetState());
+      
             StartScenario();
         }
 
