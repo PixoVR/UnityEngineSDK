@@ -1,0 +1,72 @@
+using Autohand;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class WheelChock : MonoBehaviour
+{
+    private Grabbable _grabbable;
+
+    private Rigidbody _rigidbody;
+
+    private WheelChockArea _currentWheelChockArea;
+
+    public event Action OnWheelChockReleaseOnArea;
+
+    public event Action OnWheelChockReleaseOnGround;
+
+    private Vector3 _defaultPosition;
+
+    private Vector3 _defaultRotation;
+
+    private void Awake()
+    {
+        _grabbable = GetComponent<Grabbable>();
+        _rigidbody = GetComponent<Rigidbody>();
+    }
+
+    private void Start()
+    {
+        _defaultPosition = transform.position;
+        _defaultRotation = transform.rotation.eulerAngles;
+    }
+
+    private void OnEnable()
+    {
+        _grabbable.OnReleaseEvent += OnWheelChockReleased;
+    }
+
+    private void OnDisable()
+    {
+        _grabbable.OnReleaseEvent -= OnWheelChockReleased;
+    }
+
+    private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
+    {
+        if (_currentWheelChockArea != null)
+        {
+            _currentWheelChockArea.gameObject.SetActive(false);
+
+            transform.position = _currentWheelChockArea.transform.position;
+            transform.rotation = _currentWheelChockArea.transform.rotation;
+
+            OnWheelChockReleaseOnArea?.Invoke();
+
+            _rigidbody.isKinematic = true;
+        }
+
+        else
+        {
+            OnWheelChockReleaseOnGround?.Invoke();
+
+            transform.position = _defaultPosition;
+            transform.eulerAngles = _defaultRotation;
+        }
+    }
+
+    public void SetIntersectWithArea(WheelChockArea wheelChockArea)
+    {
+        _currentWheelChockArea = wheelChockArea;
+    }
+}

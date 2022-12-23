@@ -9,6 +9,45 @@
         DoorCabin = 29,
         Door01HandleOutside = 4,
         Door01HandleInside = 6,
+        // --- //
+        
+        WHEEL_CHOCK_1 = 101,
+        WHEEL_CHOCK_2 = 102,
+        WHEEL_CHOCK_1_CORRECT = 103,
+        WHEEL_CHOCK_2_CORRECT = 104,
+        
+        TRAILER_SUPPLY = 105,
+        TRAILER_SUPPLY_IN = 106,
+        TRAILER_SUPPLY_OUT = 107,
+        
+        PARKING_BRAKE = 108,
+        PARKING_BRAKE_IN = 109,
+        PARKING_BRAKE_OUT = 110,
+        
+        KEY_SWITCH = 111,
+        KEY_SWITCH_OF = 112,
+        KEY_SWITCH_ON = 113,
+        KEY_SWITCH_ENGINE_ON = 114,
+        
+        SERVICE_BRAKE_FOOT_PEDAL = 115,
+        SERVICE_BRAKE_FOOT_PEDAL_PUSH_IN = 116,
+        SERVICE_BRAKE_FOOT_PEDAL_PUMP = 117,
+        SERVICE_BRAKE_FOOT_PEDAL_RELEASE = 118,
+        
+        FOOT_THROTTLE_PEDAL = 119,
+        FOOT_THROTTLE_PEDAL_PUSH_IN = 120,
+        FOOT_THROTTLE_PEDAL_PARTIALLY_ENGAGE = 121,
+        FOOT_THROTTLE_PEDAL_RELEASE = 122,
+        
+        GEAR_SHIFTER_AUTOMATIC = 123,
+        GEAR_SHIFTER_AUTOMATIC_DRIVE = 124,
+        GEAR_SHIFTER_AUTOMATIC_REVERSE = 125,
+        GEAR_SHIFTER_AUTOMATIC_PARKING = 126,
+        GEAR_SHIFTER_AUTOMATIC_NEUTRAL = 127,
+        
+        
+        
+        
 
         //---//
         LeverTurnSignal = 5,
@@ -107,5 +146,6 @@
         TeleportMarkerNearGameMenu = 86,
         ALREADY_INSPECTED = 87,
         ItemLAST = 88
+        
     }
 }

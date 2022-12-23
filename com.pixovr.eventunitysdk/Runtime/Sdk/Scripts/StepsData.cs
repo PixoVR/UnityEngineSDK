@@ -75,7 +75,7 @@ namespace PixoVR.Event
         StartReverseAnimation = 14,
         OpenInspectionMenuForItem = 15,
         PrepareInspectionReport = 20,
-        OpenInformationMenuAboutItem = 16,
+        OpenInteractionMenuForItem = 16,
         GenerateBreakdown = 17,
         TurnOffObjects = 18,
         TurnOnObjects = 19,
