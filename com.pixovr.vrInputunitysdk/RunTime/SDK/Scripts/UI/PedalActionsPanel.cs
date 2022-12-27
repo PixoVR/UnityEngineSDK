@@ -9,11 +9,9 @@ namespace PixoVR.Vrinput
 {
     public class PedalActionsPanel : MonoBehaviour
     {
-        [SerializeField]
-        private TextMeshProUGUI _panelHeaderText;
+        [SerializeField] private TextMeshProUGUI _panelHeaderText;
 
-        [SerializeField]
-        private ActionButton[] _actionsButtons = new ActionButton[3];
+        [SerializeField] private ActionButton[] _actionsButtons = new ActionButton[3];
 
         public event Action<PedalAction> ActionButtonClicked;
 
@@ -29,7 +27,7 @@ namespace PixoVR.Vrinput
             for (int i = 0; i < pedalsActions.Length; i++)
             {
                 _actionsButtons[i].PedalAction = pedalsActions[i];
-                _actionsButtons[i].ButtonText.text = $"{pedalsActions[i]}";
+                _actionsButtons[i].ButtonText.text = pedalsActions[i].Name;
                 _actionsButtons[i].SubscribeButton();
                 _actionsButtons[i].ButtonClicked += OnActionButtonClicked;
             }
@@ -41,22 +39,26 @@ namespace PixoVR.Vrinput
         }
     }
 
-    public enum PedalAction
+    public class PedalAction
     {
-        PushIn,
-        Release,
-        PartiallyEngage,
+        public string Name;
+        public ActionState ActionState;
+    }
+
+    public enum ActionState
+    {
+        PUSH_IN,
+        RELEASE,
+        PARTIALLY_ENGAGE,
         PUMP
     }
 
     [Serializable]
     class ActionButton
     {
-        [HideInInspector]
-        public PedalAction PedalAction;
+        [HideInInspector] public PedalAction PedalAction;
 
-        [SerializeField]
-        private Button _button;
+        [SerializeField] private Button _button;
 
         public TextMeshProUGUI ButtonText;
 

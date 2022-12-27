@@ -12,9 +12,9 @@ public class GasPedal : Pedal
 
         _pedalActionPanel.Init("THROTTLE PEDAL", new PedalAction[3]
         {
-            PedalAction.PushIn,
-            PedalAction.Release, 
-            PedalAction.PartiallyEngage 
+            new PedalAction(){Name = "PUSH IN" , ActionState = ActionState.PUSH_IN},
+            new PedalAction(){Name = "RELEASE" , ActionState = ActionState.RELEASE},
+            new PedalAction(){Name = "PARTIALLY ENGAGE" , ActionState = ActionState.PARTIALLY_ENGAGE},
         });
     }
 }

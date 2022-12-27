@@ -14,9 +14,9 @@ namespace PixoVR.Vrinput
 
             _pedalActionPanel.Init("TRANSMISION PEDAL", new PedalAction[3]
             {
-            PedalAction.PushIn,
-            PedalAction.Release,
-            PedalAction.PartiallyEngage
+            PedalAction.PUSH_IN,
+            PedalAction.RELEASE,
+            PedalAction.PARTIALLY_ENGAGE
             });           
         }
     }

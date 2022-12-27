@@ -17,6 +17,8 @@ namespace PixoVR.Vrinput
         [SerializeReference]
         protected int _pushInAngle;
 
+        public event Action PedalSelected;
+        
         public event Action PedalPressed;
 
         public event Action PedalReleased;
@@ -43,7 +45,7 @@ namespace PixoVR.Vrinput
         public virtual void OnPedalPulled(Hand hand, Grabbable grabbable)
         {
             _pedalActionPanel.gameObject.SetActive(true);
-
+            PedalSelected?.Invoke();
             _pedalActionPanel.ActionButtonClicked += OnActionButtonClicked;
         }
 
@@ -61,21 +63,21 @@ namespace PixoVR.Vrinput
                 pumpSequence.Append(transform.DORotate(Vector3.zero, 1));
             }
 
-            switch (pedalAction)
+            switch (pedalAction.ActionState)
             {
-                case PedalAction.PushIn:
+                case ActionState.PUSH_IN:
                     transform.DORotate(new Vector3(0, 0, _pushInAngle), 1);
                     PedalPressed?.Invoke();
                     break;
-                case PedalAction.Release:
+                case ActionState.RELEASE:
                     transform.DORotate(Vector3.zero, 1);
                     PedalReleased?.Invoke();
                     break;
-                case PedalAction.PartiallyEngage:
+                case ActionState.PARTIALLY_ENGAGE:
                     transform.DORotate(new Vector3(0, 0, _pushInAngle / 2), 1);
                     PedalPartiallyEngaged?.Invoke();
                     break;
-                case PedalAction.PUMP:
+                case ActionState.PUMP:
                     PedalPumped?.Invoke();
                     pumpSequence.Play();
                     break;

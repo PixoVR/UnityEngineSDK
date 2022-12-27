@@ -15,9 +15,9 @@ namespace PixoVR.Vrinput
 
             _pedalActionPanel.Init("BRAKE PEDAL", new PedalAction[3]
             {
-                PedalAction.PushIn,
-                PedalAction.Release,
-                PedalAction.PUMP
+                new PedalAction(){Name = "PUSH IN" , ActionState = ActionState.PUSH_IN},
+                new PedalAction(){Name = "RELEASE" , ActionState = ActionState.RELEASE},
+                new PedalAction(){Name = "PUMP" , ActionState = ActionState.PUMP},
             });
         }
     }
