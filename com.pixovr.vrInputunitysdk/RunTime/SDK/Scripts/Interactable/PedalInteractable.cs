@@ -10,12 +10,12 @@ namespace PixoVR.Vrinput
     {
         public Pedal _pedal;
       
-        private void Awake()
+        public void Awake()
         {
             _pedal.PedalSelected += PedalOnPedalSelected;
         }
 
-        private void OnDestroy()
+        public void OnDestroy()
         {
             _pedal.PedalSelected -= PedalOnPedalSelected;
         }

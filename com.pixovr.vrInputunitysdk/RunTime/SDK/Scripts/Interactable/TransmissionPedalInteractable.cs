@@ -1,0 +1,56 @@
+using System.Collections;
+using System.Collections.Generic;
+using PixoVR.Core;
+using PixoVR.Event;
+using UnityEngine;
+
+namespace PixoVR.Vrinput
+{
+    public class TransmissionPedalInteractable : PedalInteractable
+    {
+        [SerializeField] private ItemsEnum _transmissionPushIn;
+        [SerializeField] private ItemsEnum _transmissionReleased;
+        [SerializeField] private ItemsEnum _transmissionPartiallyEngage;
+        
+        private void Awake()
+        {
+            base.Awake();
+            _pedal.PedalPressed += PedalOnPedalPushIn;
+            _pedal.PedalReleased += PedalOnPedalReleased;
+            _pedal.PedalPartiallyEngaged += PedalOnPedalPartiallyEngage;
+        }
+
+        private void PedalOnPedalReleased()
+        {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = _transmissionReleased
+            });
+        }
+
+        private void PedalOnPedalPartiallyEngage()
+        {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = _transmissionPartiallyEngage
+            });
+        }
+
+        private void PedalOnPedalPushIn()
+        {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = _transmissionPushIn
+            });
+        }
+        
+
+        public void OnDestroy()
+        {
+            base.OnDestroy();
+            _pedal.PedalPressed -= PedalOnPedalPushIn;
+            _pedal.PedalPartiallyEngaged -= PedalOnPedalPartiallyEngage;
+            _pedal.PedalReleased -= PedalOnPedalReleased;
+        }
+    }
+}

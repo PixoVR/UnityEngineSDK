@@ -59,22 +59,23 @@ namespace PixoVR.Vrinput
 
             for (int i = 0; i < 4; i++)
             {
-                pumpSequence.Append(transform.DORotate(new Vector3(0, 0, _pushInAngle), 1));
-                pumpSequence.Append(transform.DORotate(Vector3.zero, 1));
+                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1));
+                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y,0), 1));
             }
 
             switch (pedalAction.ActionState)
             {
                 case ActionState.PUSH_IN:
-                    transform.DORotate(new Vector3(0, 0, _pushInAngle), 1);
+                    // transform.DORotate(new Vector3(0, transform.rotation.y, _pushInAngle), 1);
+                    transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1);
                     PedalPressed?.Invoke();
                     break;
                 case ActionState.RELEASE:
-                    transform.DORotate(Vector3.zero, 1);
+                    transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1);
                     PedalReleased?.Invoke();
                     break;
                 case ActionState.PARTIALLY_ENGAGE:
-                    transform.DORotate(new Vector3(0, 0, _pushInAngle / 2), 1);
+                    transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle / 2), 1);
                     PedalPartiallyEngaged?.Invoke();
                     break;
                 case ActionState.PUMP:
