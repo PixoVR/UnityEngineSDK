@@ -15,10 +15,10 @@ namespace PixoVR.Vrinput
 
             _pedalActionPanel.Init("BRAKE PEDAL", new PedalAction[3]
             {
-            PedalAction.PushIn,
-            PedalAction.Release,
-            PedalAction.PUMP
+                PedalAction.PushIn,
+                PedalAction.Release,
+                PedalAction.PUMP
             });
-        }   
+        }
     }
 }
