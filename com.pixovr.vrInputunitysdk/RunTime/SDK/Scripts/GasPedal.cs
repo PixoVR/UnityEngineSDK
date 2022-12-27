@@ -16,25 +16,5 @@ public class GasPedal : Pedal
             PedalAction.Release, 
             PedalAction.PartiallyEngage 
         });
-
-        _pedalActionPanel.ActionButtonClicked += OnActionButtonClicked;
-    }
-
-    private void OnActionButtonClicked(PedalAction pedalAction)
-    {
-        switch (pedalAction)
-        {
-            case PedalAction.PushIn:
-                transform.DORotate(new Vector3(0,0,_pushInAngle),1);
-                break;
-            case PedalAction.Release:
-                transform.DORotate(new Vector3(0, 0, 0), 1);
-                break;
-            case PedalAction.PartiallyEngage:
-                transform.DORotate(new Vector3(0, 0, _pushInAngle / 2), 1);
-                break;
-            default:
-                break;
-        }
     }
 }

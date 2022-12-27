@@ -1,4 +1,5 @@
 using Autohand;
+using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,6 +16,14 @@ namespace PixoVR.Vrinput
 
         [SerializeReference]
         protected int _pushInAngle;
+
+        public event Action PedalPressed;
+
+        public event Action PedalReleased;
+
+        public event Action PedalPartiallyEngaged;
+
+        public event Action PedalPumped;
 
         private void Awake()
         {
@@ -33,7 +42,48 @@ namespace PixoVR.Vrinput
 
         public virtual void OnPedalPulled(Hand hand, Grabbable grabbable)
         {
+            _pedalActionPanel.gameObject.SetActive(true);
+
+            _pedalActionPanel.ActionButtonClicked += OnActionButtonClicked;
+        }
+
+        public virtual void OnActionButtonClicked(PedalAction pedalAction)
+        {
             _pedalActionPanel.gameObject.SetActive(false);
+
+            var pumpSequence = DOTween.Sequence()
+                .Pause()
+                .SetAutoKill(false);
+
+            for (int i = 0; i < 4; i++)
+            {
+                pumpSequence.Append(transform.DORotate(new Vector3(0, 0, _pushInAngle), 1));
+                pumpSequence.Append(transform.DORotate(Vector3.zero, 1));
+            }
+
+            switch (pedalAction)
+            {
+                case PedalAction.PushIn:
+                    transform.DORotate(new Vector3(0, 0, _pushInAngle), 1);
+                    PedalPressed?.Invoke();
+                    break;
+                case PedalAction.Release:
+                    transform.DORotate(Vector3.zero, 1);
+                    PedalReleased?.Invoke();
+                    break;
+                case PedalAction.PartiallyEngage:
+                    transform.DORotate(new Vector3(0, 0, _pushInAngle / 2), 1);
+                    PedalPartiallyEngaged?.Invoke();
+                    break;
+                case PedalAction.PUMP:
+                    PedalPumped?.Invoke();
+                    pumpSequence.Play();
+                    break;
+                default:
+                    break;
+            }
+
+            _pedalActionPanel.ActionButtonClicked -= OnActionButtonClicked;
         }
     }
 }

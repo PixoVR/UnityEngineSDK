@@ -23,17 +23,21 @@ namespace PixoVR.Vrinput
 
             foreach (var actionButton in _actionsButtons)
             {
-                actionButton.Button.onClick.RemoveAllListeners();
+                actionButton.UnsubscribeButton();
             }
 
             for (int i = 0; i < pedalsActions.Length; i++)
             {
                 _actionsButtons[i].PedalAction = pedalsActions[i];
                 _actionsButtons[i].ButtonText.text = $"{pedalsActions[i]}";
-                _actionsButtons[i].Button.onClick.AddListener(delegate {
-                    ActionButtonClicked.Invoke(_actionsButtons[i].PedalAction);
-                });
+                _actionsButtons[i].SubscribeButton();
+                _actionsButtons[i].ButtonClicked += OnActionButtonClicked;
             }
+        }
+
+        private void OnActionButtonClicked(PedalAction pedalAction)
+        {
+            ActionButtonClicked?.Invoke(pedalAction);
         }
     }
 
@@ -51,8 +55,26 @@ namespace PixoVR.Vrinput
         [HideInInspector]
         public PedalAction PedalAction;
 
-        public Button Button;
+        [SerializeField]
+        private Button _button;
 
         public TextMeshProUGUI ButtonText;
+
+        public event Action<PedalAction> ButtonClicked;
+
+        public void SubscribeButton()
+        {
+            _button.onClick.AddListener(OnButtonClicked);
+        }
+
+        public void UnsubscribeButton()
+        {
+            _button.onClick.RemoveListener(OnButtonClicked);
+        }
+
+        private void OnButtonClicked()
+        {
+            ButtonClicked.Invoke(PedalAction);
+        }
     }
 }
