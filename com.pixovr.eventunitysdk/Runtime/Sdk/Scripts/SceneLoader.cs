@@ -1,9 +1,5 @@
-using System;
-using System.Collections;
-using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Core.Fade;
-using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
