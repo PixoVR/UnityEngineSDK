@@ -3,22 +3,24 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using PixoVR.Event;
 using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
+    [RequireComponent(typeof(DistanceGrabbable))]
+    [RequireComponent(typeof(BoxCollider))]
     public abstract class Pedal : MonoBehaviour
     {
         private DistanceGrabbable _distanceGrabbable;
+        private BoxCollider _boxCollider;
+        
+        [SerializeField] protected PedalActionsPanel _pedalActionPanel;
 
-        [SerializeField]
-        protected PedalActionsPanel _pedalActionPanel;
-
-        [SerializeReference]
-        protected int _pushInAngle;
+        [SerializeReference] protected int _pushInAngle;
 
         public event Action PedalSelected;
-        
+
         public event Action PedalPressed;
 
         public event Action PedalReleased;
@@ -29,6 +31,7 @@ namespace PixoVR.Vrinput
 
         private void Awake()
         {
+            _boxCollider = GetComponent<BoxCollider>();
             _distanceGrabbable = GetComponent<DistanceGrabbable>();
         }
 
@@ -40,6 +43,13 @@ namespace PixoVR.Vrinput
         private void OnDisable()
         {
             _distanceGrabbable.OnPull.RemoveListener(OnPedalPulled);
+        }
+
+        public void SetInteractionStatus(bool state)
+        {
+            _boxCollider.enabled = state;
+            _distanceGrabbable.enabled = state;
+            
         }
 
         public virtual void OnPedalPulled(Hand hand, Grabbable grabbable)
@@ -60,7 +70,7 @@ namespace PixoVR.Vrinput
             for (int i = 0; i < 4; i++)
             {
                 pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1));
-                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y,0), 1));
+                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1));
             }
 
             switch (pedalAction.ActionState)

@@ -15,8 +15,9 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private StarterKey _starterKey;
         [SerializeField] private AudioService _audioService;
-        [SerializeField] private string clipKeyTurnedOn;
-        [SerializeField] private string clipStartEngine;
+        [SerializeField] private string _clipKeyTurnedOn;
+        [SerializeField] private string _clipStartEngine;
+        [SerializeField] private string _clipEngineWork;
 
         private void Awake()
         {
@@ -45,6 +46,11 @@ namespace PixoVR.Vrinput
                 {
                     item = _engineStarted
                 });
+                _audioService.PlayFX(_clipEngineWork);
+            }
+            else
+            {
+                _audioService.PlayFX(_clipStartEngine);
             }
         }
 
@@ -54,6 +60,8 @@ namespace PixoVR.Vrinput
             {
                 item = _turnONState
             });
+            
+            _audioService.PlayFX(_clipKeyTurnedOn);
         }
 
         private void KeyTurnedOff()
@@ -62,6 +70,8 @@ namespace PixoVR.Vrinput
             {
                 item = _turnOffState
             });
+            
+            _audioService.PlayFX(_clipKeyTurnedOn);
         }
     }
 }

@@ -31,10 +31,10 @@ namespace PixoVR.Vrinput
             _buttonIN.interactable = true;
             _buttonOUT.interactable = false;
             _UI.SetActive(false);
-            _currentState = ItemsEnum.TRAILER_SUPPLY_OUT;
+            _currentState = ItemsEnum.TRAILER_AIR_SUPPLY_OUT;
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = ItemsEnum.TRAILER_SUPPLY_OUT
+                item = ItemsEnum.TRAILER_AIR_SUPPLY_OUT
             });
         }
 
@@ -43,17 +43,17 @@ namespace PixoVR.Vrinput
             _buttonIN.interactable = false;
             _buttonOUT.interactable = true;
             _UI.SetActive(false);
-            _currentState = ItemsEnum.TRAILER_SUPPLY_IN;
+            _currentState = ItemsEnum.TRAILER_AIR_SUPPLY_IN;
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = ItemsEnum.TRAILER_SUPPLY_IN
+                item = ItemsEnum.TRAILER_AIR_SUPPLY_IN
             });
         }
 
         private void InteractedWithButton()
         {
             _UI.SetActive(true);
-            if (_currentState == ItemsEnum.TRAILER_SUPPLY_OUT)
+            if (_currentState == ItemsEnum.TRAILER_AIR_SUPPLY_OUT)
             {
                 _buttonOUT.interactable = false;
                 _buttonIN.interactable = true;

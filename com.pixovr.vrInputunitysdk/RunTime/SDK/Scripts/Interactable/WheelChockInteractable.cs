@@ -23,7 +23,13 @@ namespace PixoVR.Vrinput
         {
             _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnArea;
         }
-        
+
+        public override void Interactive(bool state)
+        {
+            base.Interactive(state);
+            _wheelChock.SetInteractiveStatus(state);
+        }
+
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
