@@ -95,7 +95,7 @@ namespace PixoVR.Event
 
     public class Scenes
     {
-        public const string LobbyRoom = "Lobby";
-        public const string Scenario00 = "Scenario";
+        public const string LobbyRoom = "LobbyRoom";
+        public const string Scenario00 = "Scenario00";
     }
 }
