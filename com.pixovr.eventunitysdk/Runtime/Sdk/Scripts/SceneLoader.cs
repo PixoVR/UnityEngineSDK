@@ -3,6 +3,7 @@ using System.Collections;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Core.Fade;
+using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,92 +11,41 @@ namespace PixoVR.Event
 {
     public class SceneLoader : MonoBehaviour
     {
-        [SerializeField] private string nextScene;
+        private Scene _currentScene;
 
-        private string lastScene;
-        [SerializeField] private Scenario scenario;
-        [SerializeField] private ScenariosData scenariosData;
-        private FadeEffect fadeeffect;
+        private FadeEffect _fadeEffect;
 
         private void Start()
         {
-            fadeeffect = ServiceLocator.Resolve<FadeEffect>();
+            _fadeEffect = ServiceLocator.Resolve<FadeEffect>();
         }
 
-        public void LoadNextScene()
-        {
-            if (lastScene == nextScene)
-                return;
-            lastScene = nextScene;
-
-            ServiceLocator.UnregisterAll();
-
-            fadeeffect.Fade(FadeAction.FadeIn, () =>
-            {
-                StartCoroutine((PrepareLoad()));
-            });
-        }
-
-        public void LoadScene(string sceneName)
-        {
-            nextScene = sceneName;
-            lastScene = sceneName;
-
-            ServiceLocator.UnregisterAll();
-
-            fadeeffect.Fade(FadeAction.FadeIn, () =>
-            {
-                StartCoroutine((PrepareLoad()));
-            });
-        }
-
-        public void RestartCurrentScene()
+        public void LoadScene(Scene scene)
         {
             ServiceLocator.UnregisterAll();
 
-            fadeeffect.Fade(FadeAction.FadeIn, () =>
+            _fadeEffect.Fade(FadeAction.FadeIn, () =>
             {
-                StartCoroutine((ReloadRestart()));
+                SceneManager.LoadScene($"{scene}");
             });
-        }
 
-        private IEnumerator PrepareLoad()
+            _currentScene = scene;
+        }    
+
+        public void RestartScene()
         {
-            yield return new WaitForSeconds(1);
+            ServiceLocator.UnregisterAll();
 
-            if (scenariosData != null)
+            _fadeEffect.Fade(FadeAction.FadeIn, () =>
             {
-                StatesService<ScenarioState>.SaveState(new ScenarioState()
-                {
-                    CurrentScenario = scenario
-                });
-
-                StatesService<StepsData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].StepsDataLink);
-                StatesService<QuizData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].QuizData);
-                StatesService<VoiceOverData>.SaveState(scenariosData.ListOfScenarios[(int)scenario].VoiceOverData);
-            }
-
-            SceneManager.LoadScene(nextScene);
-            lastScene = string.Empty;
-        }
-
-        private IEnumerator ReloadRestart()
-        {
-            yield return new WaitForSeconds(1);
-            SceneManager.LoadScene(Scenes.Scenario00);
+                SceneManager.LoadScene($"{_currentScene}");
+            });
         }
     }
 
-    public enum Scenario
+    public enum Scene
     {
-        CONTROLTEST = 0,
-        PRACTICEMODE,
-        EVALUATIONMODE
-    }
-
-    public class Scenes
-    {
-        public const string LobbyRoom = "LobbyRoom";
-        public const string Scenario00 = "Scenario00";
+        Scenario,
+        Lobby
     }
 }

@@ -50,7 +50,7 @@ namespace PixoVR.Vrinput
                 () =>
                 {
                     _confirmationPopup.HidePopup();
-                   _sceneLoader.LoadScene(Scenes.LobbyRoom);
+                   _sceneLoader.LoadScene(Scene.Lobby);
                 },
                 () =>
                 {
@@ -64,7 +64,7 @@ namespace PixoVR.Vrinput
                 () =>
                 {
                     _confirmationPopup.HidePopup();
-                    _sceneLoader.RestartCurrentScene();
+                    _sceneLoader.RestartScene();
                 },
                 () =>
                 {
