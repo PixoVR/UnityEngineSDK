@@ -88,8 +88,7 @@ namespace PixoVR.Event
 
     public enum Scenario
     {
-        CONTROLTEST_AUTOMATIC = 0,
-        CONTROLTEST_MANUAL = 1,
+        CONTROLTEST = 0,
         PRACTICEMODE,
         EVALUATIONMODE
     }
