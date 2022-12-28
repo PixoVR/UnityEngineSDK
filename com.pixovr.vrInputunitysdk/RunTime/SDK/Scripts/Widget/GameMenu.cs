@@ -27,7 +27,7 @@ namespace PixoVR.Vrinput
 
         private void Start()
         {
-            _sceneLoader = GetComponent<SceneLoader>();
+            _sceneLoader = ServiceLocator.Resolve<SceneLoader>();
         }
 
         private void OnEnable()

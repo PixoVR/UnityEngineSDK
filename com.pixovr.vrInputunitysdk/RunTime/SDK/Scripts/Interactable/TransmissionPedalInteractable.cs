@@ -52,5 +52,13 @@ namespace PixoVR.Vrinput
             _pedal.PedalPartiallyEngaged -= PedalOnPedalPartiallyEngage;
             _pedal.PedalReleased -= PedalOnPedalReleased;
         }
+        
+        public override void TurnOnOffState(bool turnOn)
+        {
+            foreach (var model in correctModels)
+            {
+                model.SetActive(turnOn);
+            }
+        }
     }
 }
