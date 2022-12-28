@@ -49,7 +49,6 @@ namespace PixoVR.Vrinput
         {
             _boxCollider.enabled = state;
             _distanceGrabbable.enabled = state;
-            
         }
 
         public virtual void OnPedalPulled(Hand hand, Grabbable grabbable)

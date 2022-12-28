@@ -14,6 +14,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private GameObject _UI;
         [SerializeField] private Button _buttonIN;
         [SerializeField] private Button _buttonOUT;
+        [SerializeField] private BoxCollider _boxCollider;
         
         
         [SerializeField] private ItemsEnum _currentState;
@@ -24,6 +25,14 @@ namespace PixoVR.Vrinput
             _button.OnPressed.AddListener(InteractedWithButton);
             _buttonIN.onClick.AddListener(SelectedIN);
             _buttonOUT.onClick.AddListener(SelectedOUT);
+            _boxCollider.GetComponent<BoxCollider>();
+        }
+        
+        
+        public override void Interactive(bool state)
+        {
+            base.Interactive(state);
+            _boxCollider.enabled = state;
         }
 
         private void SelectedOUT()
