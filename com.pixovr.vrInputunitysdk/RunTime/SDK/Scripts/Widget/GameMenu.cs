@@ -27,7 +27,7 @@ namespace PixoVR.Vrinput
 
         private void Start()
         {
-            _sceneLoader = GetComponent<SceneLoader>();
+            _sceneLoader = ServiceLocator.Resolve<SceneLoader>();
         }
 
         private void OnEnable()
@@ -50,7 +50,7 @@ namespace PixoVR.Vrinput
                 () =>
                 {
                     _confirmationPopup.HidePopup();
-                   _sceneLoader.LoadScene(Scenes.LobbyRoom);
+                   _sceneLoader.LoadScene(Scene.Lobby);
                 },
                 () =>
                 {
@@ -64,7 +64,7 @@ namespace PixoVR.Vrinput
                 () =>
                 {
                     _confirmationPopup.HidePopup();
-                    _sceneLoader.RestartCurrentScene();
+                    _sceneLoader.RestartScene();
                 },
                 () =>
                 {

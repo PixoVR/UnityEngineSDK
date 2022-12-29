@@ -2,11 +2,13 @@ using Autohand;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using PixoVR.Event;
 using UnityEngine;
 
 public class WheelChock : MonoBehaviour
 {
     private Grabbable _grabbable;
+
 
     private Rigidbody _rigidbody;
 
@@ -68,5 +70,10 @@ public class WheelChock : MonoBehaviour
     public void SetIntersectWithArea(WheelChockArea wheelChockArea)
     {
         _currentWheelChockArea = wheelChockArea;
+    }
+
+    public void SetInteractiveStatus(bool state)
+    {
+        _rigidbody.isKinematic = !state;
     }
 }

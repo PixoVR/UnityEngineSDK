@@ -28,7 +28,7 @@ public class WheelChockArea : MonoBehaviour
 
         if (wheelChock == null) return;
 
-        ShowOutline();
+        // ShowOutline();
 
         wheelChock.SetIntersectWithArea(this);
     }

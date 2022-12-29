@@ -78,7 +78,7 @@ namespace PixoVR.Login.Samples
 
             StatesService<ApexSessionState>.SaveState(apexSessionState);
 
-            _sceneLoader.LoadNextScene();
+            _sceneLoader.LoadScene(Scene.Lobby);
         }
 
         private void OnLoginError(FailureResponse info)
