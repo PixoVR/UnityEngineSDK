@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using _Project.Scripts.InteractableObjects.ManualTransmission;
+using _Project.Scripts.InteractableObjects.Common;
 using Autohand;
 using UnityEngine;
 
@@ -16,24 +16,25 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
 
         public event Action<AutomaticTransmissionState> OnStateChange;
         
+        private const float RESET_TIME = 0.3f;
+        
         private bool _needTrackMovement;
         private Quaternion _fixedRotation;
         private AutomaticTransmissionState _transmissionPosition = AutomaticTransmissionState.Neutral;
+        
+        public void SetInteractionStatus(bool state)
+        {
+            _sphereCollider.enabled = state;
+        }
         
         private void Awake()
         {
             _rigidbody.freezeRotation = true;
             _grabbable.OnGrabEvent += ProcessOnGrab;
             _grabbable.OnReleaseEvent += ProcessOnRelease;
-            _grabbable.OnHighlightEvent += (hand, grabbable) =>
-            {
-                _transmissionUIPresenter.gameObject.SetActive(true);
-            };
-            
-            _grabbable.OnUnhighlightEvent += (hand, grabbable) =>
-            {
-                _transmissionUIPresenter.gameObject.SetActive(false);
-            };
+
+            _grabbable.OnHighlightEvent += ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
 
         private void Update()
@@ -56,17 +57,17 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
 
         public AutomaticTransmissionState? GetTransmissionState(float currentMovement)
         {
-            if (Mathf.Abs(currentMovement) < 0.01f)
+            if (Mathf.Abs(currentMovement) < GrabableConstans.ACCURACY)
                 return AutomaticTransmissionState.Neutral;
 
-            if (currentMovement > 0)
+            if (currentMovement > GrabableConstans.MIDDLE_MOVING_VALUE)
             {
-                if (Mathf.Abs(1 - currentMovement) < 0.01)
+                if (Mathf.Abs(GrabableConstans.MAX_MOVING_VALUE - currentMovement) < GrabableConstans.ACCURACY)
                     return AutomaticTransmissionState.Reverse;
             }
             else
             {
-                if (Mathf.Abs(1 + currentMovement) < 0.01)
+                if (Mathf.Abs(GrabableConstans.MAX_MOVING_VALUE + currentMovement) < GrabableConstans.ACCURACY)
                     return AutomaticTransmissionState.Drive;        
             }
 
@@ -88,7 +89,7 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
             
             if (!newManualTransmissionPosition.HasValue)
             {
-                await Task.Delay(TimeSpan.FromSeconds(0.5));
+                await Task.Delay(TimeSpan.FromSeconds(RESET_TIME));
                 _transmissionPosition = AutomaticTransmissionState.Neutral;
             }
             
@@ -97,27 +98,38 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
             _transmissionUIPresenter.gameObject.SetActive(false);
         }
 
-        public void SetInteractionStatus(bool state)
+        private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
         {
-            _sphereCollider.enabled = state;
+            _transmissionUIPresenter.gameObject.SetActive(true);
+        }
+        
+        private void ProcessOnUnhighlight(Hand hand, Grabbable grabbable)
+        {
+            _transmissionUIPresenter.gameObject.SetActive(false);
         }
 
         private void OnEnable()
         {
             _grabbable.OnGrabEvent += ProcessOnGrab;
             _grabbable.OnReleaseEvent += ProcessOnRelease;
+            _grabbable.OnHighlightEvent += ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
         
         private void OnDisable()
         {
             _grabbable.OnGrabEvent -= ProcessOnGrab;
             _grabbable.OnReleaseEvent -= ProcessOnRelease;
+            _grabbable.OnHighlightEvent -= ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
         }
         
         private void OnDestroy()
         {
             _grabbable.OnGrabEvent -= ProcessOnGrab;
             _grabbable.OnReleaseEvent -= ProcessOnRelease;
+            _grabbable.OnHighlightEvent -= ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
         }
     }
 }

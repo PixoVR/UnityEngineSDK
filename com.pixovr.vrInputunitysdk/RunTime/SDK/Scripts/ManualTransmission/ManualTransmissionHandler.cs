@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using _Project.Scripts.InteractableObjects.Common;
 using Autohand;
 using UnityEngine;
 
@@ -16,16 +17,24 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         public event Action<ManualTransmissionState> OnStateChange;
         
         private const float MAX_RANGE = 0.85f;
+        private const float RESET_TIME = 0.3f;
         private bool _needTrackMovement;
         private Quaternion _fixedRotation;
         private ManualTransmissionPosition _previousManualTransmissionPosition = ManualTransmissionPosition.Neutral;
         private ManualTransmissionPosition _manualTransmissionPosition = ManualTransmissionPosition.Neutral;
+        
+        public void SetInteractionStatus(bool state)
+        {
+            _sphereCollider.enabled = state;
+        }
         
         private void Awake()
         {
             _rigidbody.freezeRotation = true;
             _grabbable.OnGrabEvent += ProcessOnGrab;
             _grabbable.OnReleaseEvent += ProcessOnRelease;
+            _grabbable.OnHighlightEvent += ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
 
         private void Update()
@@ -47,11 +56,6 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
             _transmissionUIPresenter.SetPosition(trajectory);
         }
 
-        public void SetInteractionStatus(bool state)
-        {
-            _sphereCollider.enabled = state;
-        }
-        
         private float GetRestrictedValue(float value, float restriction)
         {
             var absValue = Mathf.Abs(value);
@@ -63,59 +67,78 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         {
             return new Vector2(GetRestrictedValue(value.x, restriction), GetRestrictedValue(value.y, restriction));
         }
+        
+        private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
+        {
+            _transmissionUIPresenter.gameObject.SetActive(true);
+        }
+        
+        private void ProcessOnUnhighlight(Hand hand, Grabbable grabbable)
+        {
+            _transmissionUIPresenter.gameObject.SetActive(false);
+        }
 
-        public Vector2 GetTrajectory(Vector2 movement)
+        private Vector2 GetTrajectory(Vector2 movement)
         {
             switch (_manualTransmissionPosition)
             {
                 case ManualTransmissionPosition.Neutral: 
-                    return Mathf.Abs(movement.x) > Mathf.Abs(movement.y) ? new Vector2(movement.x, 0) : new Vector2(0, movement.y);
+                    return Mathf.Abs(movement.x) > Mathf.Abs(movement.y) 
+                        ? new Vector2(movement.x, GrabableConstans.MIDDLE_MOVING_VALUE) 
+                        : new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, movement.y);
+                
                 case ManualTransmissionPosition.NeutralLeft:
-                    return Mathf.Abs(movement.x + 1) > Mathf.Abs(movement.y) ? new Vector2(movement.x, 0) : new Vector2(-1, movement.y);
+                    return Mathf.Abs(movement.x + GrabableConstans.MAX_MOVING_VALUE) > Mathf.Abs(movement.y)
+                        ? new Vector2(movement.x, GrabableConstans.MIDDLE_MOVING_VALUE)
+                        : new Vector2(GrabableConstans.MIN_MOVING_VALUE, movement.y);
+                
                 case ManualTransmissionPosition.NeutralRight:
-                    return Mathf.Abs(movement.x - 1) > Mathf.Abs(movement.y) ? new Vector2(movement.x, 0) : new Vector2(1, movement.y);
-                case ManualTransmissionPosition.Reverse: return new Vector2(-1, movement.y);
-                case ManualTransmissionPosition.First: return new Vector2(-1, movement.y);
-                case ManualTransmissionPosition.Second: return new Vector2(0, movement.y);
-                case ManualTransmissionPosition.Third: return new Vector2(0, movement.y);
-                case ManualTransmissionPosition.Fours: return new Vector2(1, movement.y);
-                case ManualTransmissionPosition.Fives: return new Vector2(1, movement.y);
+                    return Mathf.Abs(movement.x - GrabableConstans.MAX_MOVING_VALUE) > Mathf.Abs(movement.y)
+                        ? new Vector2(movement.x, GrabableConstans.MIDDLE_MOVING_VALUE) 
+                        : new Vector2(GrabableConstans.MAX_MOVING_VALUE, movement.y);
+                
+                case ManualTransmissionPosition.Reverse: return new Vector2(GrabableConstans.MIN_MOVING_VALUE, movement.y);
+                case ManualTransmissionPosition.First: return new Vector2(GrabableConstans.MIN_MOVING_VALUE, movement.y);
+                case ManualTransmissionPosition.Second: return new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, movement.y);
+                case ManualTransmissionPosition.Third: return new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, movement.y);
+                case ManualTransmissionPosition.Fours: return new Vector2(GrabableConstans.MAX_MOVING_VALUE, movement.y);
+                case ManualTransmissionPosition.Fives: return new Vector2(GrabableConstans.MAX_MOVING_VALUE, movement.y);
                 default:
-                    return Mathf.Abs(movement.x) > Mathf.Abs(movement.y) ? new Vector2(movement.x, 0) : new Vector2(0, movement.y);
+                    return Mathf.Abs(movement.x) > Mathf.Abs(movement.y) 
+                        ? new Vector2(movement.x, GrabableConstans.MIDDLE_MOVING_VALUE)
+                        : new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, movement.y);
             }
         }
 
-        public ManualTransmissionPosition GetTransmissionPosition(Vector2 currentMovement)
+        private ManualTransmissionPosition GetTransmissionPosition(Vector2 currentMovement)
         {
             var newManualTransmissionPosition = ManualTransmissionPosition.Unassigned;
 
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(0, 0))) < 0.01f)
-            {
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, GrabableConstans.MIDDLE_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.Neutral;
-            }
 
-            if (Mathf.Abs(Vector2.Distance(currentMovement,new Vector2(-1, 0))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement,new Vector2(GrabableConstans.MIN_MOVING_VALUE, GrabableConstans.MIDDLE_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.NeutralLeft;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(1, 0))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MAX_MOVING_VALUE, GrabableConstans.MIDDLE_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.NeutralRight;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(-1, 1))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MIN_MOVING_VALUE, GrabableConstans.MAX_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.Reverse;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(-1, -1))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MIN_MOVING_VALUE, GrabableConstans.MIN_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.First;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(0, 1))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, GrabableConstans.MAX_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.Second;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(0, -1))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MIDDLE_MOVING_VALUE, GrabableConstans.MIN_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.Third;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(1, 1))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MAX_MOVING_VALUE, GrabableConstans.MAX_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.Fours;
             
-            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(1, -1))) < 0.01)
+            if (Mathf.Abs(Vector2.Distance(currentMovement, new Vector2(GrabableConstans.MAX_MOVING_VALUE, GrabableConstans.MIN_MOVING_VALUE))) < GrabableConstans.ACCURACY)
                 newManualTransmissionPosition = ManualTransmissionPosition.Fives;
 
             return newManualTransmissionPosition;
@@ -148,7 +171,7 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
                 || newManualTransmissionPosition == ManualTransmissionPosition.NeutralLeft
                 || newManualTransmissionPosition == ManualTransmissionPosition.NeutralRight)
             {
-                await Task.Delay(TimeSpan.FromSeconds(0.5));
+                await Task.Delay(TimeSpan.FromSeconds(RESET_TIME));
                 _previousManualTransmissionPosition = ManualTransmissionPosition.Neutral;
                 _manualTransmissionPosition = ManualTransmissionPosition.Neutral;
             }
@@ -162,18 +185,24 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         {
             _grabbable.OnGrabEvent += ProcessOnGrab;
             _grabbable.OnReleaseEvent += ProcessOnRelease;
+            _grabbable.OnHighlightEvent += ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
         
         private void OnDisable()
         {
             _grabbable.OnGrabEvent -= ProcessOnGrab;
             _grabbable.OnReleaseEvent -= ProcessOnRelease;
+            _grabbable.OnHighlightEvent -= ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
         }
         
         private void OnDestroy()
         {
             _grabbable.OnGrabEvent -= ProcessOnGrab;
             _grabbable.OnReleaseEvent -= ProcessOnRelease;
+            _grabbable.OnHighlightEvent -= ProcessOnHighlight;
+            _grabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
         }
     }
 }

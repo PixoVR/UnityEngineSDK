@@ -14,7 +14,6 @@ namespace _Project.Scripts.InteractableObjects
 
         public void SetPosition(Vector2 position)
         {
-            
             _selectionTransform.anchoredPosition = new Vector2(
                 MathHelper.BidirectionalLerpWithZeroCenter(_minX, _maxX, position.x),
                 MathHelper.BidirectionalLerpWithZeroCenter(_minY, _maxY, position.y));
