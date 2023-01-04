@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using Autohand;
+using PixoVR.Vrinput;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects.ManualTransmission
@@ -9,7 +10,7 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
     public class ManualTransmissionHandler : MonoBehaviour
     {
         [SerializeField] private Grabbable _grabbable;
-        [SerializeField] private PhysicsGadgetJoystick _physicsGadgetJoystick;
+        [SerializeField] private JoystickInput _physicsGadgetJoystick;
         [SerializeField] private ManualTransmissionUIPresenter _transmissionUIPresenter;
         [SerializeField] private Rigidbody _rigidbody;
         [SerializeField] private SphereCollider _sphereCollider;
@@ -17,7 +18,7 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         public event Action<ManualTransmissionState> OnStateChange;
         
         private const float MAX_RANGE = 0.85f;
-        private const float RESET_TIME = 0.3f;
+        private const float RESET_TIME = 1f;
         private bool _needTrackMovement;
         private Quaternion _fixedRotation;
         private ManualTransmissionPosition _previousManualTransmissionPosition = ManualTransmissionPosition.Neutral;
@@ -166,7 +167,7 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
             var restrictedValue = GetRestrictedValue(_physicsGadgetJoystick.GetValue(), MAX_RANGE);
             var trajectory = GetTrajectory(restrictedValue);
             var newManualTransmissionPosition = GetTransmissionPosition(trajectory);
-            
+
             if (newManualTransmissionPosition == ManualTransmissionPosition.Unassigned 
                 || newManualTransmissionPosition == ManualTransmissionPosition.NeutralLeft
                 || newManualTransmissionPosition == ManualTransmissionPosition.NeutralRight)
