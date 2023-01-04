@@ -19,6 +19,11 @@ namespace PixoVR.Vrinput
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
         }
         
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+        
         private void OnDestroy()
         {
             _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnArea;
@@ -30,11 +35,26 @@ namespace PixoVR.Vrinput
             _wheelChock.SetInteractiveStatus(state);
         }
 
-        private void Start()
+        public override void GenerateBreakdown(int percentBroke)
         {
-            _audioService = ServiceLocator.Resolve<AudioService>();
+            IsBroken = Random.Range(0, 100) >= percentBroke;
+            if (IsBroken)
+            {
+                _wheelChock.SetBrokenPosition();
+            }
+            else
+            {
+                _wheelChock.SetCorrectPosition();
+            }
         }
-
+        
+        public override void RepairElement()
+        {
+            IsBroken = false;
+            isInspected = true;
+            _wheelChock.SetCorrectPosition();
+        }
+        
         private void WheelChockOnArea()
         {
             EventBetter.Raise(new TriggeredItemEvent()

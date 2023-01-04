@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;

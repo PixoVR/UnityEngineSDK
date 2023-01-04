@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using _Project.Scripts.InteractableObjects.ManualTransmission;
 using PixoVR.Audio;
 using PixoVR.Core;

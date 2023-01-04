@@ -7,8 +7,11 @@ using UnityEngine;
 
 public class WheelChock : MonoBehaviour
 {
-    private Grabbable _grabbable;
+    [SerializeField] private Vector3 correctPosition;
 
+    [SerializeField] private Vector3 brokenPosition;
+
+    private Grabbable _grabbable;
 
     private Rigidbody _rigidbody;
 
@@ -44,6 +47,16 @@ public class WheelChock : MonoBehaviour
         _grabbable.OnReleaseEvent -= OnWheelChockReleased;
     }
 
+    public void SetBrokenPosition()
+    {
+        transform.position = brokenPosition;
+    }
+
+    public void SetCorrectPosition()
+    {
+        transform.position = correctPosition;
+    }
+
     private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
     {
         if (_currentWheelChockArea != null)
@@ -57,7 +70,6 @@ public class WheelChock : MonoBehaviour
 
             _rigidbody.isKinematic = true;
         }
-
         else
         {
             OnWheelChockReleaseOnGround?.Invoke();

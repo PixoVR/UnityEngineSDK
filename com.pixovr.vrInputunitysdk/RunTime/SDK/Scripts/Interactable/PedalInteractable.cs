@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Event;
 using UnityEngine;

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
