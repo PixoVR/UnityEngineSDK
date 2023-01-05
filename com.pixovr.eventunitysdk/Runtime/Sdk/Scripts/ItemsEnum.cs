@@ -4,12 +4,11 @@
     public enum ItemsEnum
     {
         None = -1,
-        StartPosition = 0,
-        TeleportMarkerDoor01 = 3,
-        DoorCabin = 29,
-        Door01HandleOutside = 4,
-        Door01HandleInside = 6,
-        // --- //
+        START_POSITION = 0,
+        TELEPORT_MARKER_DOOR01 = 3,
+        DOOR_CABIN = 29,
+        DOOR01_HANDLE_OUTSIDE = 4,
+        DOOR01_HANDLE_INSIDE = 6,
         
         WHEEL_CHOCK_1 = 101,
         WHEEL_CHOCK_2 = 102,
