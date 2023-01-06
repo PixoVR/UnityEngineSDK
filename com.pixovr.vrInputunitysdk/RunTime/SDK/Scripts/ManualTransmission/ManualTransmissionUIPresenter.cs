@@ -1,4 +1,5 @@
 using _Project.Scripts.Helpers;
+using TMPro;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects
