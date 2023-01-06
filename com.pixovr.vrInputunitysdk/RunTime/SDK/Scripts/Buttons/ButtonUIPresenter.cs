@@ -7,8 +7,8 @@ namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
     {
         [SerializeField] private TMP_Text _text;
         
-        private const string PRESSED_STATE = "ON";
-        private const string UNPRESSED_STATE = "OFF";
+        private const string PRESSED_STATE = "IN";
+        private const string UNPRESSED_STATE = "OUT";
 
         public void SetState(bool isPressed)
         {

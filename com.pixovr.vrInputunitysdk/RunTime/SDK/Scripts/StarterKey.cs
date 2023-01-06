@@ -3,6 +3,7 @@ using PixoVR.Audio;
 using PixoVR.Core;
 using System;
 using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 
 public class StarterKey : MonoBehaviour
@@ -22,11 +23,13 @@ public class StarterKey : MonoBehaviour
 
     private float _startEnginePosition = 90;
 
-    private const float _minCorrectStartEngineTime = 3;
+    private const float _minCorrectStartEngineTime = 2;
 
     private bool _isEngineCountdownStarted;
 
     private Coroutine _startEngineCountdownCoroutine;
+    
+    private Coroutine _checkStarting;
 
     private float _startEngineTime;
 
@@ -37,9 +40,16 @@ public class StarterKey : MonoBehaviour
     public event Action OnKeyOnOffPosition;
 
     public event Action OnKeyInIgnitionPosition;
+    
+    public event Action OnStartEngineSuccessfully;
+    
+    public event Action OnStartEngineUnsuccessfully;
+    
+    public event Action OnStopGrabKeyReleased;
 
     public event Action<StartEngineType> OnKeyOnStartEnginePosition;
 
+    public bool engineWorking = false;
     [SerializeField]
     private KeyPositionPanel _keyPositionPanel;
 
@@ -78,58 +88,79 @@ public class StarterKey : MonoBehaviour
 
         if (IsKeyInStartEnginePosition())
         {
+            // if (_startEngineTime < _minCorrectStartEngineTime)
+            // {
+            //     OnStartEngineUnsuccessfully?.Invoke();
+            //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
+            //
+            //     Debug.Log("Update StartEngineType.Unsuccessfully");
+            // }
             if (_isEngineCountdownStarted) return;
 
             _isEngineCountdownStarted = true;
-
             _startEngineCountdownCoroutine = StartCoroutine(StartEngineCountdown());
+            
         }
-
         else
         {
             StopCountdownEngineCoroutine();
+            // if (IsKeyInIgnitionPosition())
+            // {
+            //     OnKeyInIgnitionPosition?.Invoke();
+            //     Debug.Log("OnIgnition");
+            // }
         }
     }
 
     private void OnKeyReleased(Hand hand, Grabbable grabbable)
     {
+        StopCoroutine(_checkStarting);
         _keyPositionPanel.gameObject.SetActive(false);
-
         _keyRigidbody.isKinematic = true;
-
         _isKeyGrabbed = false;
 
         if (IsKeyInOffPosition())
         {
+            engineWorking = false;
             OnKeyOnOffPosition();
         }
 
         if (IsKeyInIgnitionPosition())
         {
+            engineWorking = false;
             OnKeyInIgnitionPosition?.Invoke();
-
             Debug.Log("OnIgnition");
         }
+        
 
+        // if (IsKeyInStartEnginePosition())
+        // {
+        //     var angle = _key.transform.eulerAngles.z;
+        //     angle = (_maxIgnitionPosition +_minIgnitionPosition)/2;
+        // }
         if (IsKeyInStartEnginePosition())
         {
             if (_startEngineTime > _minCorrectStartEngineTime)
             {
+                engineWorking = true;
+                OnStartEngineSuccessfully?.Invoke();
                 OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
-
                 Debug.Log("StartEngineType.Successfully");
             }
-
-            else
-            {
-                OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-
-                Debug.Log("StartEngineType.Unsuccessfully");
-            }
+            
+            _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _minIgnitionPosition+5f),0.1f);
+            // else
+            // {
+            //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
+            //     Debug.Log("StartEngineType.Unsuccessfully");
+            // }
+        
         }
-
+        OnStopGrabKeyReleased?.Invoke();
         StopCountdownEngineCoroutine();
     }
+    
+
 
     private bool IsKeyInOffPosition()
     {
@@ -152,6 +183,7 @@ public class StarterKey : MonoBehaviour
 
     private void OnKeyGrabbed(Hand hand, Grabbable grabbable)
     {
+        _checkStarting = StartCoroutine(CheckStarting());
         _keyRigidbody.isKinematic = false;
 
         _isKeyGrabbed = true;
@@ -159,6 +191,45 @@ public class StarterKey : MonoBehaviour
         _keyPositionPanel.gameObject.SetActive(true);
 
         // _audioService.PlayFX("grab");
+        
+        // _keyPositionPanel.gameObject.SetActive(false);
+
+        // _keyRigidbody.isKinematic = true;
+
+        // _isKeyGrabbed = false;
+
+        if (IsKeyInOffPosition())
+        {
+            OnKeyOnOffPosition();
+        }
+
+        if (IsKeyInIgnitionPosition())
+        {
+            OnKeyInIgnitionPosition?.Invoke();
+
+            Debug.Log(" OnKeyGrabbed OnIgnition");
+        }
+
+        // if (IsKeyInStartEnginePosition())
+        // {
+        //     // if (_startEngineTime > _minCorrectStartEngineTime)
+        //     // {
+        //     //     OnStartEngineSuccessfully?.Invoke();
+        //     //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
+        //     //
+        //     //     Debug.Log("StartEngineType.Successfully");
+        //     // }
+        //     if (_startEngineTime < _minCorrectStartEngineTime)
+        //     // else
+        //     {
+        //         OnStartEngineUnsuccessfully?.Invoke();
+        //         OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
+        //
+        //         Debug.Log("StartEngineType.Unsuccessfully");
+        //     }
+        // }
+
+        StopCountdownEngineCoroutine();
     }
 
     private bool IsKeyInStartEnginePosition()
@@ -182,6 +253,36 @@ public class StarterKey : MonoBehaviour
 
             Debug.Log("StartEngineCountdown. Time  " + _startEngineTime);
         }
+    }
+    
+    private IEnumerator CheckStarting()
+    {
+        while (!IsKeyInIgnitionPosition())
+        {
+            yield return new WaitForSeconds(0.1f);
+        }
+        
+        OnKeyInIgnitionPosition?.Invoke();
+        
+        while (!IsKeyInStartEnginePosition())
+        {
+            yield return new WaitForSeconds(0.1f);
+            
+        }
+        
+        Debug.Log("CheckStarting StartEngineType.Unsuccessfully");
+        OnStartEngineUnsuccessfully?.Invoke();
+        OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
+        
+        while(_startEngineTime < _minCorrectStartEngineTime)
+        {
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        Debug.Log("CheckStarting StartEngineType.Successfully");
+        engineWorking = true;
+        OnStartEngineSuccessfully?.Invoke();
+        OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
     }
 }
 
