@@ -22,7 +22,7 @@ namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
 
         private void Awake()
         {
-            _rigidbody.freezeRotation = true;
+            _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             _grabbable.OnGrabEvent += ProcessOnGrab;
             _grabbable.OnReleaseEvent += ProcessOnRelease;
             _grabbable.OnHighlightEvent += ProcessOnHighlight;
