@@ -19,21 +19,35 @@ namespace PixoVR.Vrinput
 
         private void Awake()
         {
-            _starterKey.OnKeyInIgnitionPosition += KeyturnedOn;
+            _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
-            _starterKey.OnKeyOnStartEnginePosition += StartedEngine;
+            // _starterKey.OnKeyOnStartEnginePosition += StartedEngine;
+            _starterKey.OnStartEngineSuccessfully += StartedEngine;
+            _starterKey.OnStartEngineUnsuccessfully += StartingEngine;
+            _starterKey.OnStopGrabKeyReleased += StopFX;
         }
 
         private void OnDestroy()
         {
-            _starterKey.OnKeyInIgnitionPosition -= KeyturnedOn;
+            _starterKey.OnKeyInIgnitionPosition -= KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition -= KeyTurnedOff;
-            _starterKey.OnKeyOnStartEnginePosition -= StartedEngine;
+            // _starterKey.OnKeyOnStartEnginePosition -= StartedEngine;
+            _starterKey.OnStartEngineSuccessfully -= StartedEngine;
+            _starterKey.OnStartEngineUnsuccessfully -= StartingEngine;
+            _starterKey.OnStopGrabKeyReleased -= StopFX;
         }
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+
+        private void StopFX()
+        {
+            if (!_starterKey.engineWorking)
+            {
+                _audioService.StopAllFx();
+            }
         }
 
         private void StartedEngine(StartEngineType obj)
@@ -52,23 +66,41 @@ namespace PixoVR.Vrinput
             }
         }
 
-        private void KeyturnedOn()
+        private void StartedEngine()
         {
+            Debug.Log("StartedEngine");
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = _engineStarted
+            });
+            _audioService.PlayFX(_clipEngineWork);
+        }
+
+        private void StartingEngine()
+        {
+            Debug.Log("StartingEngine");
+            _audioService.PlayFX(_clipStartEngine);
+        }
+
+        private void KeyTurnedOn()
+        {
+            Debug.Log("KeyTurnedOn");
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _turnONState
             });
-            
+
             _audioService.PlayFX(_clipKeyTurnedOn);
         }
 
         private void KeyTurnedOff()
         {
+            Debug.Log("KeyTurnedOff");
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _turnOffState
             });
-            
+            _audioService.StopAllFx();
             _audioService.PlayFX(_clipKeyTurnedOn);
         }
     }
