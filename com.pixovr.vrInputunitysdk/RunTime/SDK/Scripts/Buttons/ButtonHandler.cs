@@ -15,6 +15,7 @@ namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
         
         
         public event Action<bool> OnPressed;
+        public event Action OnInteracted;
 
         private bool _needTrackMovement;
         private bool isPressed;
@@ -68,6 +69,7 @@ namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
 
         private void ProcessOnGrab(Hand hand, Grabbable grabbable)
         {
+            OnInteracted?.Invoke();
             _needTrackMovement = true;
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             _buttonUIPresenter.gameObject.SetActive(true);

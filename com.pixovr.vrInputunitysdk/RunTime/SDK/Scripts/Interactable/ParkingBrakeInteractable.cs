@@ -2,6 +2,7 @@ using Autohand;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
+using PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,11 +11,11 @@ namespace PixoVR.Vrinput
 {
     public class ParkingBrakeInteractable : InteractableClass
     {
-        [SerializeField] private PhysicsGadgetButton _button;
+        [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;
-        [SerializeField] private GameObject _UI;
-        [SerializeField] private Button _buttonIN;
-        [SerializeField] private Button _buttonOUT;
+        // [SerializeField] private GameObject _UI;
+        // [SerializeField] private Button _buttonIN;
+        // [SerializeField] private Button _buttonOUT;
 
         [SerializeField] private ItemsEnum _parkingBrakeIn;
         [SerializeField] private ItemsEnum _parkingBrakeOut;
@@ -22,17 +23,33 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _currentState;
         private void Awake()
         {
-            _button.OnPressed.AddListener(InteractedWithButton);
-            _buttonIN.onClick.AddListener(SelectedIN);
-            _buttonOUT.onClick.AddListener(SelectedOUT);
+            _button.OnInteracted += InteractedWithButton;
+            _button.OnPressed += SelectedINorOUT;
+            // _boxCollider.GetComponent<BoxCollider>();
+        }
+        
+        private void SelectedINorOUT(bool state)
+        {
+            if (state)
+            {
+                EventBetter.Raise(new TriggeredItemEvent()
+                {
+                    item = ItemsEnum.PARKING_BRAKE_IN
+                });
+            }
+            else
+            {
+                EventBetter.Raise(new TriggeredItemEvent()
+                {
+                    item = ItemsEnum.PARKING_BRAKE_OUT
+                });
+            }
+
         }
 
         private void SelectedOUT()
         {
-            _buttonIN.interactable = true;
-            _buttonOUT.interactable = false;
-            _UI.SetActive(false);
-            _currentState = _parkingBrakeOut;
+
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeOut
@@ -41,10 +58,6 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
-            _buttonIN.interactable = false;
-            _buttonOUT.interactable = true;
-            _UI.SetActive(false);
-            _currentState = _parkingBrakeIn;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeIn
@@ -53,19 +66,6 @@ namespace PixoVR.Vrinput
 
         private void InteractedWithButton()
         {
-            _UI.SetActive(true);
-            if (_currentState == _parkingBrakeOut)
-            {
-                _buttonOUT.interactable = false;
-                _buttonIN.interactable = true;
-            }
-            else
-            {
-                _buttonIN.interactable = false;
-                _buttonOUT.interactable = true;
-            }
-
-            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
@@ -75,14 +75,12 @@ namespace PixoVR.Vrinput
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
-            _UI.SetActive(false);
         }
 
         private void OnDestroy()
         {
-            _button.OnPressed.RemoveListener(InteractedWithButton);
-            _buttonIN.onClick.RemoveListener(SelectedIN);
-            _buttonOUT.onClick.RemoveListener(SelectedOUT);
+            _button.OnInteracted -= InteractedWithButton;
+            _button.OnPressed -= SelectedINorOUT;
         }
     }
 }
