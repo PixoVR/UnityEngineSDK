@@ -58,6 +58,7 @@ namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
         
         private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
         {
+            OnInteracted?.Invoke();
             _buttonUIPresenter.gameObject.SetActive(true);
         }
         
@@ -65,11 +66,9 @@ namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
         {
             _buttonUIPresenter.gameObject.SetActive(false);
         }
-
-
+        
         private void ProcessOnGrab(Hand hand, Grabbable grabbable)
         {
-            OnInteracted?.Invoke();
             _needTrackMovement = true;
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             _buttonUIPresenter.gameObject.SetActive(true);
