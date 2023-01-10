@@ -21,7 +21,6 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         private const float RESET_TIME = 1f;
         private bool _needTrackMovement;
         private Quaternion _fixedRotation;
-        private ManualTransmissionPosition _previousManualTransmissionPosition = ManualTransmissionPosition.Neutral;
         private ManualTransmissionPosition _manualTransmissionPosition = ManualTransmissionPosition.Neutral;
         
         public void SetInteractionStatus(bool state)
@@ -43,17 +42,21 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
             if(!_needTrackMovement) return;
 
             var restrictedValue = GetRestrictedValue(_physicsGadgetJoystick.GetValue(), MAX_RANGE);
-            var trajectory = GetTrajectory(restrictedValue);
+            var trajectory = GetTrajectory(_manualTransmissionPosition, restrictedValue);
             var newManualTransmissionPosition = GetTransmissionPosition(trajectory);
             
             if (newManualTransmissionPosition != ManualTransmissionPosition.Unassigned 
                 && newManualTransmissionPosition != _manualTransmissionPosition)
             {
-                _previousManualTransmissionPosition = _manualTransmissionPosition;
                 _manualTransmissionPosition = newManualTransmissionPosition;
+                
+                if (_manualTransmissionPosition != ManualTransmissionPosition.NeutralLeft
+                    && _manualTransmissionPosition != ManualTransmissionPosition.NeutralRight)
+                {
+                    OnStateChange?.Invoke((ManualTransmissionState) Enum.Parse(typeof(ManualTransmissionState), _manualTransmissionPosition.ToString()));
+                }
             }
             
-            GenerateEvent();
             _transmissionUIPresenter.SetPosition(trajectory);
         }
 
@@ -79,9 +82,9 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
             _transmissionUIPresenter.gameObject.SetActive(false);
         }
 
-        private Vector2 GetTrajectory(Vector2 movement)
+        private Vector2 GetTrajectory(ManualTransmissionPosition manualTransmissionPosition, Vector2 movement)
         {
-            switch (_manualTransmissionPosition)
+            switch (manualTransmissionPosition)
             {
                 case ManualTransmissionPosition.Neutral: 
                     return Mathf.Abs(movement.x) > Mathf.Abs(movement.y) 
@@ -145,16 +148,6 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
             return newManualTransmissionPosition;
         }
 
-        private void GenerateEvent()
-        {
-            if (_manualTransmissionPosition != _previousManualTransmissionPosition
-                && _manualTransmissionPosition != ManualTransmissionPosition.NeutralLeft
-                && _manualTransmissionPosition != ManualTransmissionPosition.NeutralRight)
-            {
-                OnStateChange?.Invoke((ManualTransmissionState) Enum.Parse(typeof(ManualTransmissionState), _manualTransmissionPosition.ToString()));
-            }
-        }
-
         private void ProcessOnGrab(Hand hand, Grabbable grabbable)
         {
             _needTrackMovement = true;
@@ -165,7 +158,7 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         private async void ProcessOnRelease(Hand hand, Grabbable grabbable)
         {
             var restrictedValue = GetRestrictedValue(_physicsGadgetJoystick.GetValue(), MAX_RANGE);
-            var trajectory = GetTrajectory(restrictedValue);
+            var trajectory = GetTrajectory(_manualTransmissionPosition, restrictedValue);
             var newManualTransmissionPosition = GetTransmissionPosition(trajectory);
 
             if (newManualTransmissionPosition == ManualTransmissionPosition.Unassigned 
@@ -173,7 +166,6 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
                 || newManualTransmissionPosition == ManualTransmissionPosition.NeutralRight)
             {
                 await Task.Delay(TimeSpan.FromSeconds(RESET_TIME));
-                _previousManualTransmissionPosition = ManualTransmissionPosition.Neutral;
                 _manualTransmissionPosition = ManualTransmissionPosition.Neutral;
             }
             
