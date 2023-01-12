@@ -11,7 +11,7 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private Grabbable grab;
         [SerializeField] private Rigidbody rig;
-        [SerializeField] private InteractableClass interactableClass;
+        [SerializeField] private Interactable interactableClass;
         private readonly float delay = 0.5f;
 
         private void Start()
@@ -23,7 +23,7 @@ namespace PixoVR.Vrinput
         {
             if (interactableClass == null)
             {
-                interactableClass = GetComponent<InteractableClass>();
+                interactableClass = GetComponent<Interactable>();
             }
 
             if (rig == null)

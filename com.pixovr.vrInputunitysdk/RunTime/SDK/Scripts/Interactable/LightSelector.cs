@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace PixoVR.Vrinput
 {
-    public class LightSelector : InteractableClass
+    public class LightSelector : Interactable
     {
         [SerializeField]
         private Button[] buttons;

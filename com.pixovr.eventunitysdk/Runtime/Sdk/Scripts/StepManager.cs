@@ -21,8 +21,8 @@ namespace PixoVR.Event
         private bool _isLastFunctionInStep;
         private bool isWaitForUserChoice;
 
-        private readonly Dictionary<ItemsEnum, InteractableClass> dictionaryOfItems =
-            new Dictionary<ItemsEnum, InteractableClass>();
+        private readonly Dictionary<ItemsEnum, Interactable> dictionaryOfItems =
+            new Dictionary<ItemsEnum, Interactable>();
 
         private readonly List<ItemsEnum> listOfTrigeredItems = new List<ItemsEnum>();
 
@@ -99,7 +99,7 @@ namespace PixoVR.Event
             StartScenario();
         }
 
-        public InteractableClass GetGameObjectByID(ItemsEnum itemId)
+        public Interactable GetGameObjectByID(ItemsEnum itemId)
         {
             return dictionaryOfItems.GetValueOrDefault(itemId);
         }
@@ -239,7 +239,7 @@ namespace PixoVR.Event
 
         private void ExecuteFunction(IStep step, StepItem stepItem, StepFunction function)
         {
-            List<InteractableClass> listGameObjects = new List<InteractableClass>();
+            List<Interactable> listGameObjects = new List<Interactable>();
 
             bool isWaitForDone = function.waitForDone;
 
@@ -297,7 +297,7 @@ namespace PixoVR.Event
             }
         }
 
-        private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
+        private void RegisterItems(ItemsEnum item, Interactable interactableClass)
         {
             Debug.Log("Registered item : X" + (int)item + "  " + item.ToString(), interactableClass.gameObject);
 

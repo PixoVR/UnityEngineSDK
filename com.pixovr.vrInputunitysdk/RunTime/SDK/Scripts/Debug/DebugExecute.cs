@@ -5,12 +5,12 @@ using UnityEngine;
 
 public class DebugExecute : MonoBehaviour
 {
-    InteractableClass interactive;
+    Interactable interactive;
     private void OnEnable()
     {
         if (interactive == null)
         {
-            interactive = GetComponent<InteractableClass>();
+            interactive = GetComponent<Interactable>();
         }
         interactive.Execute();
     }

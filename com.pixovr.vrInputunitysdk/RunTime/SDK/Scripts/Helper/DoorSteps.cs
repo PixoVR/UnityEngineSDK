@@ -8,13 +8,12 @@ using UnityEngine.Events;
 
 namespace PixoVR.Vrinput
 {
-    public class DoorSteps : InteractableClass
+    public class DoorSteps : Interactable
     {
         [SerializeField] private Grabbable[] grabbable;
         [SerializeField] private HingeJoint joint;
         [SerializeField] private float minAngle;
         [SerializeField] private float maxAngle;
-        [SerializeField] private float currentAngle;
         [SerializeField] private UnityEvent OnOpen = new UnityEvent();
         private bool locktime;
         [SerializeField] private Rigidbody rig;
@@ -25,18 +24,13 @@ namespace PixoVR.Vrinput
             for (int i = 0; i < 2; i++)
             {
                 int j = i;
-                grabbable[i].onGrab.AddListener((hand, grab) => { grabstate[j] = true; }); // OnClickGrab(StepsId[j]);
+                grabbable[i].onGrab.AddListener((hand, grab) => { grabstate[j] = true; }); 
                 grabbable[i].onRelease.AddListener((hand, grab) =>
                 {
                     grabstate[j] = false;
-                }); //OnClickGrab(StepsId[j]);
+                });
             }
         }
-
-      /*  public virtual void Interactive(bool state)
-        {
-            
-        }*/
 
         private void OnDisable()
         {
@@ -66,23 +60,15 @@ namespace PixoVR.Vrinput
 
                 OnOpen?.Invoke();
             }
-
-            currentAngle = joint.angle;
         }
 
-/*            if (locktime)
-            {
-                return;
-            }
-            StartCoroutine(Waiting());
-            */
         private void OnClickGrab(ItemsEnum itemId)
         {
             rig.isKinematic = false;
             StartCoroutine(WaitAnim(itemId));
         }
 
-        IEnumerator WaitAnim(ItemsEnum itemId)
+        private IEnumerator WaitAnim(ItemsEnum itemId)
         {
             yield return new WaitForSeconds(1);
             if (itemId >= 0)
@@ -94,7 +80,7 @@ namespace PixoVR.Vrinput
             }
         }
 
-        IEnumerator Waiting()
+        private IEnumerator Waiting()
         {
             locktime = true;
             yield return new WaitForSeconds(4);

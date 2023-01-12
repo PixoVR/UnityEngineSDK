@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class WheelChockInteractable : InteractableClass
+    public class WheelChockInteractable : Interactable
     {
         [SerializeField] private WheelChock _wheelChock;
         [SerializeField] private AudioService _audioService;

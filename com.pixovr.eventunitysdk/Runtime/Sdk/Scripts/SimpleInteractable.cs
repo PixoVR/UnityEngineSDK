@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
-    public class SimpleInteractable : InteractableClass
+    public class SimpleInteractable : Interactable
     {
         [ContextMenu("light ON")]
         private void lightOn()

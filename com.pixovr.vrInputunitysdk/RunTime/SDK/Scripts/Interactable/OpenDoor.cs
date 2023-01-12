@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace PixoVR.Vrinput
 {
 
-    public class OpenDoor : InteractableClass
+    public class OpenDoor : Interactable
     {
         [SerializeField]
         Button button;

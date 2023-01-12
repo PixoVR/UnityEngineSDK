@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class AutomaticTransmissionInteractable : InteractableClass
+    public class AutomaticTransmissionInteractable : Interactable
     {
         [SerializeField] private AutomaticTransmissionHandler _automaticTransmissionHandler;
         [SerializeField] private AudioService _audioService;

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class LaserToolController : InteractableClass
+    public class LaserToolController : Interactable
     {
         [SerializeField] private PointerSwitcher _pointerSwitcher;
         

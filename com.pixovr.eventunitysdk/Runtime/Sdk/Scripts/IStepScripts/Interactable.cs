@@ -8,9 +8,9 @@ using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
-    public abstract class InteractableClass : MonoBehaviour
+    public abstract class Interactable : MonoBehaviour
     {
-        public ItemsEnum ItemId; 
+        public ItemsEnum ItemId;
         public bool IsActive;
         public bool IsBroken;
         public bool isInspected = false;
@@ -20,7 +20,6 @@ namespace PixoVR.Event
         [SerializeField] private Outline _outline;
         [SerializeField] private DistanceGrabbable _distanceGrabbable;
 
-    
         public virtual void Interactive(bool state)
         {
             IsActive = state;
@@ -39,7 +38,7 @@ namespace PixoVR.Event
                 correctModels[(int)ModelState.NORMAL].SetActive(true);
             }
 
-            if ((IsBroken)&&(correctModels.Length > 1))
+            if ((IsBroken) && (correctModels.Length > 1))
             {
                 correctModels[(int)ModelState.NORMAL].SetActive(false);
 
@@ -58,10 +57,10 @@ namespace PixoVR.Event
                 Debug.LogWarning("Outline is not exist");
                 return;
             }
-            
+
             _outline.enabled = state;
         }
-        
+
         public void WaitForSelection()
         {
             if (_distanceGrabbable == null)
@@ -87,20 +86,20 @@ namespace PixoVR.Event
 
         public virtual void OpenInspectionMenu(string quizId)
         {
-        }        
-        
+        }
+
         public virtual void OpenInteractionMenu()
         {
         }
-        
-        public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
+
+        public virtual void PrepareInspectionReport(List<Interactable> interactables)
         {
         }
 
         public virtual void SetDefaultState()
         {
         }
-        
+
         public virtual void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(0, 100) >= percentBroke;
@@ -119,7 +118,7 @@ namespace PixoVR.Event
                 item = ItemId
             });
         }
-        
+
         //should be delete
         public virtual void ActivateSetCallback(Action callback)
         {

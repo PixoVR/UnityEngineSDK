@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
-    public class QuizInteractable : InteractableClass
+    public class QuizInteractable : Interactable
     {
         [SerializeField] private QuizData _quizData;
         [SerializeField] private AudioClip sfxCorrectAnswer;

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace PixoVR.Vrinput
 {
-    public class TrailerAirSupply : InteractableClass
+    public class TrailerAirSupply : Interactable
     {
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;

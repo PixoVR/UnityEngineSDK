@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class BulbCarLamp : InteractableClass
+    public class BulbCarLamp : Interactable
     {
         public override void Interactive(bool state)
         {

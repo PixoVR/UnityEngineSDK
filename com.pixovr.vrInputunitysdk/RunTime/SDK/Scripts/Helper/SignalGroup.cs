@@ -15,7 +15,7 @@ namespace PixoVR.Vrinput
         [System.Serializable]
         private class targetInteractive
         {
-            public List<InteractableClass> item = new List<InteractableClass>();
+            public List<Interactable> item = new List<Interactable>();
         }
 
         [System.Serializable]
@@ -34,7 +34,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private List<targetInteractive> interactiveSteps = new List<targetInteractive>();
         private Dictionary<ItemsEnum, int> quickSearch = new Dictionary<ItemsEnum, int>();
 
-        private void RegisterItems(ItemsEnum item, InteractableClass interactableClass)
+        private void RegisterItems(ItemsEnum item, Interactable interactableClass)
         {
             int step = -1;
             if (quickSearch.TryGetValue(item, out step))

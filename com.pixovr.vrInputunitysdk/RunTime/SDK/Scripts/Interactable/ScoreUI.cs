@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 namespace PixoVR.Event
 {
-    public class ScoreUI : InteractableClass
+    public class ScoreUI : Interactable
     {
         [Space] 
         [SerializeField] private CanvasGroup canvasGroup;

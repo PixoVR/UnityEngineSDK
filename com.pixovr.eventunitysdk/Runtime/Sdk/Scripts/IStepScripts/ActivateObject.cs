@@ -8,7 +8,7 @@ namespace PixoVR.Event
     {
         public event Action OnFunctionFinished;
 
-        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables, Action onStepSkipped = null)
+        public void StartStep(StepItem stepItem, StepFunction function, List<Interactable> interactables, Action onStepSkipped = null)
         {
             Debug.Log("ActivateObject : IStep");
             foreach (var item in interactables)

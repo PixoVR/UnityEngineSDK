@@ -2,7 +2,7 @@ using PixoVR.Event;
 
 namespace PixoVR.Vrinput
 {
-    public class GameMenuInter : InteractableClass
+    public class GameMenuInter : Interactable
     {
         public override void TurnOnOffState(bool turnOn)
         {

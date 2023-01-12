@@ -2,7 +2,7 @@ using PixoVR.Event;
 
 namespace PixoVR.Vrinput
 {
-    public class Dummy : InteractableClass
+    public class Dummy : Interactable
     {
         public override void Interactive(bool state)
         {

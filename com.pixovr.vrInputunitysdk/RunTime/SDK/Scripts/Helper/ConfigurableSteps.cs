@@ -21,7 +21,7 @@ namespace PixoVR.Vrinput
     public class ConfigurableSteps : MonoBehaviour
     {
         private ConfigurableJoint confJoint;
-        private InteractableClass interactable;
+        private Interactable interactable;
         [SerializeField] private LeverStep[] steps = new LeverStep[0];
         [SerializeField] private float delta = 5;
         [SerializeField] private float debugdelta;
@@ -36,7 +36,7 @@ namespace PixoVR.Vrinput
 
         private void Awake()
         {
-            interactable = GetComponent<InteractableClass>();
+            interactable = GetComponent<Interactable>();
             rig = GetComponent<Rigidbody>();
             confJoint = confJoint == null ? GetComponent<ConfigurableJoint>() : confJoint;
             grab = grab == null ? GetComponent<Grabbable>() : grab;

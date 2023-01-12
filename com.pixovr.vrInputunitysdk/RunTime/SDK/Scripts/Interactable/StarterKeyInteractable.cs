@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class StarterKeyInteractable : InteractableClass
+    public class StarterKeyInteractable : Interactable
     {
         [SerializeField] private ItemsEnum _turnOffState;
         [SerializeField] private ItemsEnum _turnONState;

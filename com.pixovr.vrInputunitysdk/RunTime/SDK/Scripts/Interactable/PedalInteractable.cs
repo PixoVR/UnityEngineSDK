@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class PedalInteractable : InteractableClass
+    public class PedalInteractable : Interactable
     {
         public Pedal _pedal;
         [SerializeField] private AudioService _audioService;

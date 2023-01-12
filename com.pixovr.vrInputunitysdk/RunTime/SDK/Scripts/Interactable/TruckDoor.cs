@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class TruckDoor : InteractableClass
+    public class TruckDoor : Interactable
     {
         [SerializeField] private float _openAngle;
         [SerializeField] private string clipFx;

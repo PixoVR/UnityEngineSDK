@@ -10,7 +10,18 @@ namespace PixoVR.Core.Fade
     {
         [SerializeField] private RawImage _fadeRawImage;
 
-        public void Fade(FadeAction fadeAction,Action callback,Action centerCallback=null)
+        [SerializeField]
+        private bool _isFadeOutOnStart;
+
+        private void Start()
+        {
+            if (_isFadeOutOnStart)
+            {
+                StartCoroutine(FadeOut());
+            }
+        }
+
+        public void Fade(FadeAction fadeAction, Action callback, Action centerCallback = null)
         {
             switch (fadeAction)
             {
@@ -21,7 +32,7 @@ namespace PixoVR.Core.Fade
                     StartCoroutine(FadeOut(callback));
                     break;
                 case FadeAction.FadeInAndOut:
-                    StartCoroutine(FadeInAndOut(callback,centerCallback));
+                    StartCoroutine(FadeInAndOut(callback, centerCallback));
                     break;
                 case FadeAction.FadeOutAndIn:
                     StartCoroutine(FadeOutAndIn(callback));
@@ -40,7 +51,7 @@ namespace PixoVR.Core.Fade
             _fadeRawImage.color = new Color(0, 0, 0, 1);
         }
 
-        private IEnumerator FadeOut(Action callback)
+        private IEnumerator FadeOut(Action callback = null)
         {
             for (float i = 1; i >= 0; i -= Time.deltaTime)
             {
@@ -51,7 +62,7 @@ namespace PixoVR.Core.Fade
             _fadeRawImage.color = new Color(0, 0, 0, 0);
         }
 
-        private IEnumerator FadeInAndOut(Action callback,Action centerCallback)
+        private IEnumerator FadeInAndOut(Action callback = null, Action centerCallback = null)
         {
             for (float i = 0; i <= 1; i += Time.deltaTime)
             {
@@ -70,7 +81,7 @@ namespace PixoVR.Core.Fade
             callback?.Invoke();
         }
 
-        private IEnumerator FadeOutAndIn(Action callback)
+        private IEnumerator FadeOutAndIn(Action callback = null)
         {
             for (float i = 1; i >= 0; i -= Time.deltaTime)
             {

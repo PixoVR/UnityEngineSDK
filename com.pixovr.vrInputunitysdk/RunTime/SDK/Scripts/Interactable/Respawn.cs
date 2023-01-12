@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class Respawn : InteractableClass
+    public class Respawn : Interactable
     {
         [SerializeField] private bool startScene;
         [SerializeField] private float delay = 1f;
@@ -18,12 +18,13 @@ namespace PixoVR.Vrinput
         {
             StartCoroutine(StartRespawn());
         }
-        
-        IEnumerator StartRespawn()
+
+        private IEnumerator StartRespawn()
         {
             yield return new WaitForSeconds(delay);
             fadeEffect = ServiceLocator.Resolve<FadeEffect>();
             teleportService = ServiceLocator.Resolve<TeleportService>();
+
             if (startScene)
             {
                 ActivateSetCallback(null);

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace PixoVR.Vrinput
 {
-    public class InspectionReport : InteractableClass
+    public class InspectionReport : Interactable
     {
         [Serializable]
         struct CheckMarks
@@ -55,7 +55,7 @@ namespace PixoVR.Vrinput
             }
         }
 
-        public override void PrepareInspectionReport(List<InteractableClass> interactables)
+        public override void PrepareInspectionReport(List<Interactable> interactables)
         {
             for (int i = 1; i < interactables.Count; i++)
             {

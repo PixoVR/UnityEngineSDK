@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class HeadCollision : InteractableClass
+    public class HeadCollision : Interactable
     {
         private Transform cam;
 

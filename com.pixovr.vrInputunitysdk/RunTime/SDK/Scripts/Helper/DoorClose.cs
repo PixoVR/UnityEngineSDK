@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class DoorClose : InteractableClass
+    public class DoorClose : Interactable
     {
         public Rigidbody body;
         private Vector3 closedPosition;

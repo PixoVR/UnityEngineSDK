@@ -18,7 +18,7 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private ConfirmationPopup _confirmationPopup;
 
-        [SerializeField] private InteractableClass _scoringUI;
+        [SerializeField] private Interactable _scoringUI;
         
         [SerializeField] private GameMenuInter _gameMenuInter;
 

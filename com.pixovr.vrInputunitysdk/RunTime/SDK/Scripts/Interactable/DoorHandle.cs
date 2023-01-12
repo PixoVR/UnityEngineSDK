@@ -3,7 +3,7 @@ using PixoVR.Event;
 
 namespace PixoVR.Vrinput
 {
-    public class DoorHandle : InteractableClass
+    public class DoorHandle : Interactable
     {
         public void OnPressed()
         {

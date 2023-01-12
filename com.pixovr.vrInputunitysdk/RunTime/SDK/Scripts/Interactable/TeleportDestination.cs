@@ -6,7 +6,7 @@ using PixoVR.Core.Fade;
 
 namespace PixoVR.Vrinput
 {
-    public class TeleportDestination : InteractableClass
+    public class TeleportDestination : Interactable
     {
         private Camera mainCam;
         [SerializeField] private float minDist = 1f;

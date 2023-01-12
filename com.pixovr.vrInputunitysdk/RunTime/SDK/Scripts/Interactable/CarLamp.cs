@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class CarLamp : InteractableClass
+    public class CarLamp : Interactable
     {
         [SerializeField] protected float blinkBrokenDelay = 0.1f;
         [SerializeField] protected float blinkCorrectDelay = 0.3f;

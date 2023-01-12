@@ -7,13 +7,13 @@ namespace PixoVR.Event
     public class RegisterItem : MonoBehaviour
     {
          private ItemsEnum ItemId;
-        [SerializeField] private InteractableClass interactableClassItem;
+        [SerializeField] private Interactable interactableClassItem;
 
         private void Start()
         {
             if (interactableClassItem == null)
             {
-                interactableClassItem = GetComponent<InteractableClass>();
+                interactableClassItem = GetComponent<Interactable>();
             }
 
             if (!StepManager.isListen)
@@ -43,7 +43,7 @@ namespace PixoVR.Event
             }
         }
 
-        public void Register(ItemsEnum itemId,InteractableClass interactableClassItem)
+        public void Register(ItemsEnum itemId,Interactable interactableClassItem)
         {
             if ((int)itemId<0)
             {
@@ -62,7 +62,7 @@ namespace PixoVR.Event
     public class ItemInformation
     {
         public ItemsEnum Item;
-        public InteractableClass InteractableClass;
+        public Interactable InteractableClass;
     }
 
     [Serializable]

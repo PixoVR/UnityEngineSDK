@@ -6,17 +6,7 @@ namespace PixoVR.Vrinput
 {
     public class TeleportService : MonoBehaviour
     {
-        [SerializeField] private bool debug;
-        AutoHandPlayer autohand;
-
-        private void Update()
-        {
-            if (debug)
-            {
-                debug = false;
-                Teleport(new Vector3(-14.2049999f, 1.01299989f, -7.43100023f));
-            }
-        }
+        private AutoHandPlayer autohand;
 
         private void Awake()
         {

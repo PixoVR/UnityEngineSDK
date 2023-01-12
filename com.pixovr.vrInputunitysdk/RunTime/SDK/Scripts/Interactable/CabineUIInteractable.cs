@@ -2,7 +2,7 @@ using PixoVR.Event;
 
 namespace PixoVR.Vrinput
 {
-    public class CabineUIInteractable : InteractableClass
+    public class CabineUIInteractable : Interactable
     {
         public override void Interactive(bool state)
         {

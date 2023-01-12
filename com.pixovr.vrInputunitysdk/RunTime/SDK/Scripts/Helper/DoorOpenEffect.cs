@@ -8,7 +8,7 @@ using PixoVR.Event;
 
 namespace PixoVR.Vrinput
 {
-    public class DoorOpenEffect : InteractableClass
+    public class DoorOpenEffect : Interactable
     {
         [SerializeField] private Animator animator;
         [SerializeField] private string clipFx;

@@ -6,12 +6,12 @@ using UnityEngine.UI;
 
 namespace PixoVR.Vrinput
 {
-    public class ObjectSelector : InteractableClass
+    public class ObjectSelector : Interactable
     {
         [SerializeField] private string buttonsNum;
         [SerializeField] private string lampsNum;
         [SerializeField] private Button[] buttons;
-        [SerializeField] private InteractableClass[] lamps;
+        [SerializeField] private Interactable[] lamps;
         [SerializeField] private ItemsEnum[] lampItems;
         [SerializeField] private RegisterItem register;
 

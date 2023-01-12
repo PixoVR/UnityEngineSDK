@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class LeverTurnIndicator : InteractableClass
+    public class LeverTurnIndicator : Interactable
     {
         [SerializeField]
         private PhysicsGadgetLever gadgetlever;

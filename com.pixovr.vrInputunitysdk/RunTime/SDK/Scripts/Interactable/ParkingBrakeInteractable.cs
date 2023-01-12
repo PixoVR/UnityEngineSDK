@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace PixoVR.Vrinput
 {
-    public class ParkingBrakeInteractable : InteractableClass
+    public class ParkingBrakeInteractable : Interactable
     {
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;

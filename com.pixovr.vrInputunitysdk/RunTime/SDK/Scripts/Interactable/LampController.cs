@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class LampController : InteractableClass
+    public class LampController : Interactable
     {
         public bool turnOnOffStatus;
 
-        [SerializeField] private InteractableClass lamp;
-        [SerializeField] private InteractableClass bulb;
-        [SerializeField] private InteractableClass bulbAnimation;
-        [SerializeField] private InteractableClass lampAngle;
+        [SerializeField] private Interactable lamp;
+        [SerializeField] private Interactable bulb;
+        [SerializeField] private Interactable bulbAnimation;
+        [SerializeField] private Interactable lampAngle;
 
         [SerializeField] private GameObject[] bulbObjectsNormal;
         [SerializeField] private GameObject[] bulbObjectsBroken;

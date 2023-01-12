@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace PixoVR.Vrinput
 {
 
-    public class InfoUI : InteractableClass
+    public class InfoUI : Interactable
     {
         [SerializeField]
         Toggle button;

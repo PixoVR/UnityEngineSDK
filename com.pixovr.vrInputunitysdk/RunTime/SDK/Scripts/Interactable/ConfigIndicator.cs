@@ -6,7 +6,7 @@ using UnityEngine;
 namespace PixoVR.Vrinput
 {
     [RequireComponent(typeof(ConfigurableSteps))]
-    public class ConfigIndicator : InteractableClass
+    public class ConfigIndicator : Interactable
     {
         private ConfigurableSteps gadgetlever;
         private Rigidbody rig;

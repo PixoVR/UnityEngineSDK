@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class LeverTurnSignalInteractable : InteractableClass
+    public class LeverTurnSignalInteractable : Interactable
     {
         [SerializeField] private TurnSignal _turnSignal;
         public List<LeverStates> leverStates;

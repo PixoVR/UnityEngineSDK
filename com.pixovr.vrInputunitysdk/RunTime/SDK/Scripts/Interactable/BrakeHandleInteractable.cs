@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
-    public class BrakeHandleInteractable : InteractableClass
+    public class BrakeHandleInteractable : Interactable
     {
         [SerializeField] private BrakeHandle _brakeHandle;
         [SerializeField] private GameObject _bungeeCord;

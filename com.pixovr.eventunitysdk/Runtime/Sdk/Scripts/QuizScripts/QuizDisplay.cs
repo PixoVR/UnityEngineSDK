@@ -12,7 +12,7 @@ using TinCan;
 
 namespace PixoVR.Event
 {
-    public class QuizDisplay : InteractableClass
+    public class QuizDisplay : Interactable
     {
         [Space]
         [SerializeField] private CanvasGroup _canvasGroup;
@@ -33,7 +33,7 @@ namespace PixoVR.Event
         [SerializeField] private int currentQuestionIndex;
         private string selectedAnswer;
         private string correctAnswer;
-        private InteractableClass itemInQuestion;
+        private Interactable itemInQuestion;
         private ItemsEnum itemIdInQuestion;
         private bool isItemBroken;
 
