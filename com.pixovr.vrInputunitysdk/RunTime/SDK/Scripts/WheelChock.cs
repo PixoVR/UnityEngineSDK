@@ -25,6 +25,8 @@ public class WheelChock : MonoBehaviour
 
     private Vector3 _defaultRotation;
 
+    private bool wheelChockInHand = false;
+
     private void Awake()
     {
         _grabbable = GetComponent<Grabbable>();
@@ -40,11 +42,14 @@ public class WheelChock : MonoBehaviour
     private void OnEnable()
     {
         _grabbable.OnReleaseEvent += OnWheelChockReleased;
+        _grabbable.OnGrabEvent += OnChockGrab;
     }
+
 
     private void OnDisable()
     {
         _grabbable.OnReleaseEvent -= OnWheelChockReleased;
+        _grabbable.OnGrabEvent -= OnChockGrab;
     }
 
     public void SetBrokenPosition()
@@ -56,9 +61,15 @@ public class WheelChock : MonoBehaviour
     {
         transform.position = correctPosition;
     }
+    
+    private void OnChockGrab(Hand hand, Grabbable grabbable)
+    {
+        wheelChockInHand = true;
+    }
 
     private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
     {
+        wheelChockInHand = false;
         if (_currentWheelChockArea != null)
         {
             _currentWheelChockArea.gameObject.SetActive(false);
@@ -82,6 +93,18 @@ public class WheelChock : MonoBehaviour
     public void SetIntersectWithArea(WheelChockArea wheelChockArea)
     {
         _currentWheelChockArea = wheelChockArea;
+        
+        if (!wheelChockInHand)
+        {
+            _currentWheelChockArea.gameObject.SetActive(false);
+
+            transform.position = _currentWheelChockArea.transform.position;
+            transform.rotation = _currentWheelChockArea.transform.rotation;
+
+            OnWheelChockReleaseOnArea?.Invoke();
+
+            _rigidbody.isKinematic = true;
+        }
     }
 
     public void SetInteractiveStatus(bool state)
