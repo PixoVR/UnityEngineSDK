@@ -88,13 +88,6 @@ public class StarterKey : MonoBehaviour
 
         if (IsKeyInStartEnginePosition())
         {
-            // if (_startEngineTime < _minCorrectStartEngineTime)
-            // {
-            //     OnStartEngineUnsuccessfully?.Invoke();
-            //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-            //
-            //     Debug.Log("Update StartEngineType.Unsuccessfully");
-            // }
             if (_isEngineCountdownStarted) return;
 
             _isEngineCountdownStarted = true;
@@ -104,11 +97,6 @@ public class StarterKey : MonoBehaviour
         else
         {
             StopCountdownEngineCoroutine();
-            // if (IsKeyInIgnitionPosition())
-            // {
-            //     OnKeyInIgnitionPosition?.Invoke();
-            //     Debug.Log("OnIgnition");
-            // }
         }
     }
 
@@ -132,12 +120,6 @@ public class StarterKey : MonoBehaviour
             Debug.Log("OnIgnition");
         }
         
-
-        // if (IsKeyInStartEnginePosition())
-        // {
-        //     var angle = _key.transform.eulerAngles.z;
-        //     angle = (_maxIgnitionPosition +_minIgnitionPosition)/2;
-        // }
         if (IsKeyInStartEnginePosition())
         {
             if (_startEngineTime > _minCorrectStartEngineTime)
@@ -149,19 +131,11 @@ public class StarterKey : MonoBehaviour
             }
             
             _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _minIgnitionPosition+5f),0.1f);
-            // else
-            // {
-            //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-            //     Debug.Log("StartEngineType.Unsuccessfully");
-            // }
-        
         }
         OnStopGrabKeyReleased?.Invoke();
         StopCountdownEngineCoroutine();
     }
     
-
-
     private bool IsKeyInOffPosition()
     {
         return _key.transform.eulerAngles.z == 0;
@@ -190,14 +164,6 @@ public class StarterKey : MonoBehaviour
 
         _keyPositionPanel.gameObject.SetActive(true);
 
-        // _audioService.PlayFX("grab");
-        
-        // _keyPositionPanel.gameObject.SetActive(false);
-
-        // _keyRigidbody.isKinematic = true;
-
-        // _isKeyGrabbed = false;
-
         if (IsKeyInOffPosition())
         {
             OnKeyOnOffPosition();
@@ -209,25 +175,6 @@ public class StarterKey : MonoBehaviour
 
             Debug.Log(" OnKeyGrabbed OnIgnition");
         }
-
-        // if (IsKeyInStartEnginePosition())
-        // {
-        //     // if (_startEngineTime > _minCorrectStartEngineTime)
-        //     // {
-        //     //     OnStartEngineSuccessfully?.Invoke();
-        //     //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
-        //     //
-        //     //     Debug.Log("StartEngineType.Successfully");
-        //     // }
-        //     if (_startEngineTime < _minCorrectStartEngineTime)
-        //     // else
-        //     {
-        //         OnStartEngineUnsuccessfully?.Invoke();
-        //         OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-        //
-        //         Debug.Log("StartEngineType.Unsuccessfully");
-        //     }
-        // }
 
         StopCountdownEngineCoroutine();
     }
