@@ -55,6 +55,7 @@ public class WheelChock : MonoBehaviour
     public void SetBrokenPosition()
     {
         transform.position = brokenPosition;
+        OnWheelChockReleaseOnGround?.Invoke();
     }
 
     public void SetCorrectPosition()
