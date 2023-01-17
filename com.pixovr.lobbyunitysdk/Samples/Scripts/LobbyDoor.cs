@@ -25,6 +25,9 @@ public class LobbyDoor : MonoBehaviour
 
     private bool _isDoorOpen;
 
+    [SerializeField]
+    private bool _isLoadScenarioScene = true;
+
     private void Start()
     {
         _sceneLoader = ServiceLocator.Resolve<SceneLoader>();
@@ -50,7 +53,12 @@ public class LobbyDoor : MonoBehaviour
 
         _pivot.DOLocalRotate(new Vector3(0, OPEN_ANGLE, 0), 2f).OnComplete(() =>
         {
-            _sceneLoader.LoadScene(Scene.Scenario);
+            if (_isLoadScenarioScene)
+            {
+                StatesService<ScenarioState>.SaveState(new ScenarioState() { CurrentScenario = _scenario }); ;
+
+                _sceneLoader.LoadScene(Scene.Scenario);
+            }
         });
     }
 
