@@ -17,6 +17,7 @@ namespace PixoVR.Event
         [Space]
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private NearWaypoint _nearWaypoint;
+        [SerializeField] private bool _useNearWaypoint = true;
         [SerializeField] private QuizData _quizData;
         [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
@@ -432,7 +433,7 @@ namespace PixoVR.Event
             _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
             _confirmButton.interactable = false;
-            if (state)
+            if (state && _useNearWaypoint)
             {
                 _nearWaypoint.CheckNearestPoint();
             }
