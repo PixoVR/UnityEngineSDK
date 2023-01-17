@@ -55,7 +55,10 @@ public class LobbyDoor : MonoBehaviour
         {
             if (_isLoadScenarioScene)
             {
-                StatesService<ScenarioState>.SaveState(new ScenarioState() { CurrentScenario = _scenario }); ;
+                StatesService<ScenarioState>.SaveState(new ScenarioState() 
+                {
+                    CurrentScenario = _scenario 
+                }); ;
 
                 _sceneLoader.LoadScene(Scene.Scenario);
             }
