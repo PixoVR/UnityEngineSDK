@@ -465,7 +465,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7953680078637687396}
-  - component: {fileID: 1729581084830431596}
   - component: {fileID: 631323539}
   m_Layer: 0
   m_Name: LobbyDoor
@@ -490,29 +489,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &1729581084830431596
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3911924044771872987}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe6db899177c9e348ba7b46314349499, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  disableOnStart: 1
-  cols1:
-  - {fileID: 7451324503492725259}
-  - {fileID: 7451324503492725259}
-  - {fileID: 7451324503492725259}
-  - {fileID: 7451324503492725259}
-  cols2:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _collidersGroup: []
 --- !u!114 &631323539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,6 +505,7 @@ MonoBehaviour:
   _outsideDoorHandle: {fileID: 8666932676276624590}
   _insideDoorHandle: {fileID: 2320818268792727154}
   _pivot: {fileID: 7424689323686299342}
+  _isLoadScenarioScene: 1
 --- !u!1 &6000922592069448816
 GameObject:
   m_ObjectHideFlags: 0
