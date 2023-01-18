@@ -2,7 +2,7 @@ using Autohand;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
-using PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons;
+using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
 
