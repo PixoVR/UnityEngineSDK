@@ -22,10 +22,12 @@
         TRAILER_AIR_SUPPLY = 105,
         TRAILER_AIR_SUPPLY_IN = 106,
         TRAILER_AIR_SUPPLY_OUT = 107,
+        TRAILER_AIR_SUPPLY_UI = 147,
         
         PARKING_BRAKE = 108,
         PARKING_BRAKE_IN = 109,
         PARKING_BRAKE_OUT = 110,
+        PARKING_BRAKE_UI = 148,
         
         KEY_SWITCH = 111,
         KEY_SWITCH_OF = 112,
