@@ -9,17 +9,31 @@ namespace PixoVR.Audio
     {
         [SerializeField] private List<VoiceOverInfo> _voiceOverInfos;
 
-        public AudioClip GetVoiceOverByID(string voID)
+        public AudioClip GetAudioClipVO(string voID)
         {
-            return _voiceOverInfos.SingleOrDefault(x => x.id == voID).voiceOver;
+            var voiceOverInfo = _voiceOverInfos.SingleOrDefault(x => x.id == voID);
+            if (voiceOverInfo == null)
+            {
+                Debug.LogError("AudioClip GetAudioClipVO is NULL");
+                return null;
+            }
+
+            return voiceOverInfo.voiceOver;
         }
         
-
-        [System.Serializable]
-       public struct VoiceOverInfo
+        public VoiceOverInfo GetDataVO(string voID)
         {
-            public string id;
-            public AudioClip voiceOver;
+            VoiceOverInfo voiceOverInfo = _voiceOverInfos.SingleOrDefault(x => x.id == voID);
+            return voiceOverInfo;
         }
+    }
+
+    [System.Serializable]
+    public class VoiceOverInfo
+    {
+        public string id;
+        public AudioClip voiceOver;
+        public string voiceOverText;
+        public bool isGuided = true;
     }
 }

@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PicoVR.Core.Fade
+namespace PixoVR.Core.Fade
 {
     public class FadeEffect : MonoBehaviour
     {
         [SerializeField] private RawImage _fadeRawImage;
 
-        public void Fade(FadeAction fadeAction,Action callback)
+        public void Fade(FadeAction fadeAction,Action callback,Action centerCallback=null)
         {
             switch (fadeAction)
             {
@@ -21,7 +21,7 @@ namespace PicoVR.Core.Fade
                     StartCoroutine(FadeOut(callback));
                     break;
                 case FadeAction.FadeInAndOut:
-                    StartCoroutine(FadeInAndOut(callback));
+                    StartCoroutine(FadeInAndOut(callback,centerCallback));
                     break;
                 case FadeAction.FadeOutAndIn:
                     StartCoroutine(FadeOutAndIn(callback));
@@ -37,6 +37,7 @@ namespace PicoVR.Core.Fade
                 yield return null;
             }
             callback?.Invoke();
+            _fadeRawImage.color = new Color(0, 0, 0, 1);
         }
 
         private IEnumerator FadeOut(Action callback)
@@ -47,17 +48,17 @@ namespace PicoVR.Core.Fade
                 yield return null;
             }
             callback?.Invoke();
+            _fadeRawImage.color = new Color(0, 0, 0, 0);
         }
 
-        private IEnumerator FadeInAndOut(Action callback)
+        private IEnumerator FadeInAndOut(Action callback,Action centerCallback)
         {
             for (float i = 0; i <= 1; i += Time.deltaTime)
             {
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
-
-            callback?.Invoke();
+            centerCallback?.Invoke();
             yield return new WaitForSeconds(1);
 
             for (float i = 1; i >= 0; i -= Time.deltaTime)
@@ -65,6 +66,8 @@ namespace PicoVR.Core.Fade
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
+            _fadeRawImage.color = new Color(0, 0, 0, 0);
+            callback?.Invoke();
         }
 
         private IEnumerator FadeOutAndIn(Action callback)
@@ -74,8 +77,6 @@ namespace PicoVR.Core.Fade
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
-
-            callback?.Invoke();
             yield return new WaitForSeconds(1);
 
             for (float i = 0; i <= 1; i += Time.deltaTime)
@@ -83,6 +84,8 @@ namespace PicoVR.Core.Fade
                 _fadeRawImage.color = new Color(0, 0, 0, i);
                 yield return null;
             }
+            _fadeRawImage.color = new Color(0, 0, 0, 1);
+            callback?.Invoke();
         }
     }
 

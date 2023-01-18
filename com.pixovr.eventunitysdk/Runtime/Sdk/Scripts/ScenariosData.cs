@@ -1,29 +1,38 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PixoVR.Audio;
 using PixoVR.Event;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace PicoVR.Event
+namespace PixoVR.Event
 {
     [CreateAssetMenu(menuName = "Scenarios Data Menu/ScenariosData", fileName = "ScenariosData", order = 1)]
     public class ScenariosData : ScriptableObject
     {
-        public List<Scenarios> ListOfScenarios;
+        [SerializeField]
+        private List<ScenarioInfo> _listOfScenariosInfo;   
         
-        public StepsData GetDataByID(string id)
+        public ScenarioInfo GetScenarioInfo(Scenario scenario)
         {
-            return ListOfScenarios.SingleOrDefault(x => x.NameOfScenario == id).StepsDataLink;
+            var scenarioInfo = _listOfScenariosInfo.SingleOrDefault(x => x.Scenario == scenario);
+
+            if(scenarioInfo == null) 
+            {
+                Debug.LogError($"Scenario {scenario} info not exist");
+            }
+
+            return scenarioInfo;
         }
     }
 
     [Serializable]
-    public struct Scenarios
+    public class ScenarioInfo
     {
-        public string NameOfScenario;
+        public Scenario Scenario;
         public StepsData StepsDataLink;
-        public int totalScore;
-        public List<string> FailedStepsLog;
+        public VoiceOverData VoiceOverData;
+        public QuizData QuizData;
     }
 }

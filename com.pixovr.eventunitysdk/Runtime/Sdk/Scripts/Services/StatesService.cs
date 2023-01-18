@@ -1,0 +1,47 @@
+using System;
+using PixoVR.Event;
+using PixoVR.Audio;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace PixoVR.Event
+{
+    public static class StatesService<T> where T : class,new()
+    {
+        private readonly static Dictionary<Type, T> _states = new Dictionary<Type, T>();
+
+        public static void SaveState(T data)
+        {
+            if (_states.ContainsKey(typeof(T)))
+            {
+                _states[typeof(T)] = data;
+            }
+
+            else
+            {
+                _states.Add(typeof(T), data);
+            }
+        }
+
+        public static T GetState(bool isCreateInstance = false)
+        {
+            if (_states.TryGetValue(typeof(T), out T value))
+            {
+                return value;
+            }
+
+            Debug.LogWarning("State does not exist");
+
+            if(isCreateInstance)
+            {
+                var intance = new T();
+
+                SaveState(intance);
+
+                return intance;
+            }
+
+            return null;
+        }
+    }
+}

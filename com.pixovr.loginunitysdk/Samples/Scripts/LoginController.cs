@@ -1,87 +1,91 @@
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
-using PixoVR.Core;
-using PixoVR.Login;
+using PixoVR.Event;
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using System.Net.Http;
 using UnityEngine;
 
 namespace PixoVR.Login.Samples
 {
     public class LoginController : MonoBehaviour
     {
-        [SerializeField]
-        LoginScreen loginscreen;
-        long timeDuration;
-        [SerializeField]
-        bool debug;
-        private void FixedUpdate()
+        [SerializeField] private LoginScreen _loginScreen;
+
+        private bool isRememberCredentials;
+
+        private SceneLoader _sceneLoader;
+
+        private void OnEnable()
         {
-            if (debug)
-            {
-                debug = false;
-                CompleteSession(95, 0, 100, true, true);
-            }
+            _loginScreen.LoginButtonClicked += OnLoginButtonClicked;
+            _loginScreen.RememberMeToggleValueChanged += OnRememberMeToggleValueChanged;
         }
 
-        void Start()
+        private void OnDisable()
         {
-            loginscreen.loginButton.onClick.AddListener(OnLogin);
-
-        }
-        private void Awake()
-        {
-            ServiceLocator.Register(this);
+            _loginScreen.LoginButtonClicked -= OnLoginButtonClicked;
+            _loginScreen.RememberMeToggleValueChanged -= OnRememberMeToggleValueChanged;
         }
 
-        private void OnDestroy()
+        private void Start()
         {
-            loginscreen.loginButton.onClick.RemoveListener(OnLogin);
-            ServiceLocator.Unregister(this);
-        }
-        private void OnLogin()
-        {
+            TryGetRememberedCredentials();
 
+            _sceneLoader = GetComponent<SceneLoader>();
+        }
+
+        private void TryGetRememberedCredentials()
+        {
+            var login = PlayerPrefs.GetString("login", string.Empty);
+            var password = PlayerPrefs.GetString("password", string.Empty);
+
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password)) return;
+
+            _loginScreen.ShowRememberedCredentials(login, password);
+        }
+
+
+        private void OnRememberMeToggleValueChanged(bool isToggleOn)
+        {
+            isRememberCredentials = isToggleOn;
+        }
+
+        private void OnLoginButtonClicked(string login, string password)
+        {
             ApexSystem.Instance.OnLoginSuccess.AddListener(OnLoginSuccess);
             ApexSystem.Instance.OnLoginFailed.AddListener(OnLoginError);
-            ApexSystem.Login(loginscreen.login.text, loginscreen.pass.text);
+
+            if (isRememberCredentials)
+            {
+                PlayerPrefs.SetString("login", login);
+                PlayerPrefs.SetString("password", password);
+            }
+
+            StatesService<ApexSessionState>.SaveState(new ApexSessionState());
+
+            ApexSystem.Login(login, password);
         }
+
         private void OnLoginSuccess(LoginResponseContent info)
         {
-            Debug.Log("OnLoginSuccess");
-            PlayerPrefs.SetString("login", loginscreen.login.text);
-            PlayerPrefs.SetString("pass", loginscreen.pass.text);
-            JoinSession();
+            Debug.Log("OnLoginSuccess " + info);
 
+            var apexSessionState = StatesService<ApexSessionState>.GetState();
+
+            apexSessionState.IsLoggedIn = true;
+            apexSessionState.Email = info.Email;
+            apexSessionState.UserName = info.First + " " + info.Last;
+
+            StatesService<ApexSessionState>.SaveState(apexSessionState);
+
+            _sceneLoader.LoadScene(Scene.Lobby);
         }
+
         private void OnLoginError(FailureResponse info)
         {
-            Debug.Log("OnLoginError");
-            loginscreen.warning.SetActive(true);
-        }
-        public void JoinSession()
-        {
-            timeDuration = System.DateTime.Now.ToFileTime();
-            Extension contextExtension = new Extension();
-            //contextExtension.Add(new Uri("https://apexurldemo.com/xapi/extension/extra_context_extension"), "This is a test!");
-            //contextExtension.Add("https://apexurldemo.com/xapi/extension/extra_context_extension", "This is a test!");
-            contextExtension.AddSimple("TimeJoined", DateTime.Now.ToString());
-            ApexSystem.JoinSession();// contextExtension: contextExtension);
-        }
+            Debug.Log("OnLoginError " + info.Message);
 
-        public void CompleteSession(float score, float minScore, float maxScore, bool isComplete, bool isSuccess)
-        {
-            float raw = score;
-            float scaled = 100;
-
-            TimeSpan finalTiming = DateTime.Now - DateTime.FromFileTime(timeDuration);
-            int duration = finalTiming.Hours * 360 + finalTiming.Minutes * 60 + finalTiming.Seconds;
-
-            Extension resultExtension = new Extension();
-            resultExtension.Add("https://apexurldemo.com/xapi/extension/score_average", "99.99");
-            resultExtension.AddSimple("expected_score_prediction", score.ToString());
-            ApexSystem.CompleteSession(new SessionData(raw, scaled, minScore, maxScore, duration, isComplete, isSuccess));//, resultExtension: resultExtension);
+            _loginScreen.ShowErrorMessage(info.Message);
         }
     }
 }

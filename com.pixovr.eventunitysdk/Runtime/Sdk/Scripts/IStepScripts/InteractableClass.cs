@@ -1,63 +1,145 @@
-using Codice.Client.Common.Locks;
+using System;
+using System.Collections.Generic;
+using Autohand;
+using JJKeller;
 using PixoVR.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
     public abstract class InteractableClass : MonoBehaviour
     {
-        [SerializeField] protected GameObject[] model;
-        [SerializeField] protected GameObject[] modelBroken;
+        public ItemsEnum ItemId; 
+        public bool IsActive;
+        public bool IsBroken;
+        public bool isInspected = false;
         public ItemsEnum[] StepsId;
-        [FormerlySerializedAs("isActive")] public bool IsActive;
-        [FormerlySerializedAs("isBroken")] public bool IsBroken;
+        [SerializeField] protected GameObject[] correctModels;
+        [SerializeField] protected GameObject[] brokenModels;
+        [SerializeField] private Outline _outline;
+        [SerializeField] private DistanceGrabbable _distanceGrabbable;
 
-        public ItemsEnum ItemId { get; set; }
-
+    
         public virtual void Interactive(bool state)
         {
             IsActive = state;
-           /* foreach (var item in model)
+            ShowModels();
+        }
+
+        public virtual void Active(bool state)
+        {
+            IsActive = state;
+        }
+
+        protected void ShowModels()
+        {
+            if (correctModels.Length > 0)
             {
-                item.SetActive(state);
-            }*/
+                correctModels[(int)ModelState.NORMAL].SetActive(true);
+            }
+
+            if ((IsBroken)&&(correctModels.Length > 1))
+            {
+                correctModels[(int)ModelState.NORMAL].SetActive(false);
+
+                int randIndex = Random.Range(1, correctModels.Length);
+                for (int i = 1; i < correctModels.Length; i++)
+                {
+                    correctModels[i].SetActive(i == randIndex);
+                }
+            }
         }
 
         public virtual void Highlight(bool state)
         {
-            int layer = LayerMask.NameToLayer("Outline");
-
-            if (state == false)
+            if (_outline == null)
             {
-                layer = 0;
+                Debug.LogWarning("Outline is not exist");
+                return;
+            }
+            
+            _outline.enabled = state;
+        }
+        
+        public void WaitForSelection()
+        {
+            if (_distanceGrabbable == null)
+            {
+                Debug.LogWarning("Grabbable is not exist");
+                return;
             }
 
-            foreach (var item in model)
-            {
-                item.layer = layer;
-            }
+            _distanceGrabbable.StartTargeting.AddListener(OnStartTargeting);
+
+            _distanceGrabbable.StopTargeting.AddListener(OnStopTargeting);
         }
 
-        public virtual void OpenInspectionMenu()
+        private void OnStartTargeting(Hand hand, Grabbable grabbable)
+        {
+            Highlight(true);
+        }
+
+        private void OnStopTargeting(Hand hand, Grabbable grabbable)
+        {
+            Highlight(false);
+        }
+
+        public virtual void OpenInspectionMenu(string quizId)
+        {
+        }        
+        
+        public virtual void OpenInteractionMenu()
+        {
+        }
+        
+        public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
         {
         }
 
+        public virtual void SetDefaultState()
+        {
+        }
+        
         public virtual void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(0, 100) >= percentBroke;
         }
 
-        public virtual void PlayForwardAnimation(bool playForward)
+        public virtual void PlayForwardAnimation(bool playForward, Action callback)
         {
+            callback?.Invoke();
         }
 
         public virtual void Execute()
         {
+            // Debug.Log("Execute Raise X" + (int)ItemId + " " + ItemId);
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
             });
         }
+        
+        //should be delete
+        public virtual void ActivateSetCallback(Action callback)
+        {
+        }
+
+        public virtual void TurnOnOffState(bool turnOn)
+        {
+        }
+
+        public virtual void RepairElement()
+        {
+            IsBroken = false;
+            isInspected = true;
+            ShowModels();
+        }
+    }
+
+    public enum ModelState
+    {
+        NORMAL = 0,
+        BROKEN
     }
 }

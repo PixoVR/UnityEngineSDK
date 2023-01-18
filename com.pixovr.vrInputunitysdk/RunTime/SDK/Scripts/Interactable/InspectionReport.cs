@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+using PixoVR.Core;
+using PixoVR.Event;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PixoVR.Vrinput
+{
+    public class InspectionReport : InteractableClass
+    {
+        [Serializable]
+        struct CheckMarks
+        {
+            public List<ItemsEnum> ItemsList;
+            public GameObject CheckMark;
+        }
+
+        [Space] [SerializeField] private CanvasGroup _canvasGroup;
+        [SerializeField] private List<CheckMarks> _checkMarks;
+        [SerializeField] private GameObject _satisfactoryCheckMark;
+        [SerializeField] private NearWaypoint _nearWaypoint;
+        [SerializeField] private Button _finishInspection;
+
+
+        private void OnEnable()
+        {
+            _finishInspection.onClick.AddListener(OnFinishButtonClick);
+        }
+
+        private void OnDisable()
+        {
+            _finishInspection.onClick.RemoveListener(OnFinishButtonClick);
+        }
+
+        private void OnFinishButtonClick()
+        {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = ItemId
+            });
+            Interactive(false);
+        }
+
+        public override void Interactive(bool state)
+        {
+            IsActive = state;
+            _canvasGroup.alpha = state ? 1 : 0;
+            _canvasGroup.blocksRaycasts = state;
+            _canvasGroup.interactable = state;
+
+            if (state)
+            {
+                _nearWaypoint.CheckNearestPoint();
+            }
+        }
+
+        public override void PrepareInspectionReport(List<InteractableClass> interactables)
+        {
+            for (int i = 1; i < interactables.Count; i++)
+            {
+                if (!interactables[i].IsBroken) continue;
+
+                foreach (var mark in _checkMarks)
+                {
+                    foreach (var itemId in mark.ItemsList)
+                    {
+                        if (interactables[i].ItemId == itemId)
+                        {
+                            mark.CheckMark.SetActive(true);
+                        }
+                    }
+                }
+            }
+
+            foreach (var mark in _checkMarks)
+            {
+                if (mark.CheckMark.activeSelf)
+                {
+                    _satisfactoryCheckMark.SetActive(false);
+                }
+            }
+        }
+    }
+}

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
@@ -34,7 +33,7 @@ namespace PixoVR.Event
     {
         [SerializeField] public string stepID;
         [Space]
-        [SerializeField]public List<StepFunction> functionsStep;
+        [SerializeField] public List<StepFunction> functionsStep;
         [SerializeField] public bool waitForUserAction;
         [SerializeField] public List<string> nextSteps;
         [SerializeField] public string voiceOverIDWrongAction;
@@ -44,8 +43,7 @@ namespace PixoVR.Event
     public class StepFunction
     {
         [SerializeField] public Function function;
-        [Space] 
-        [FormerlySerializedAs("voiceOverOrAdditionalParams")] 
+        [Space]
         [SerializeField] public string voiceOver;
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
@@ -65,17 +63,22 @@ namespace PixoVR.Event
         HighlightObjects = 1,
         TurnOffHighlightObject = 7,
         ActivateAndHighlight = 2,
-        DeactivateAndHighlight = 3,
+        DeactivateAndHighlightOff = 3,
         PlayVoiceOver = 4,
         OpenTheDoor = 5,
         GrableOrInteractObject = 6,
         TeleportToPosition = 9,
         TransitToScene = 10,
-        WaitingForChoice =11, //function which waiting for result of user action with item state after action
+        WaitingForChoice = 11, //function which waiting for result of user action with item state after action
         StartPlayAnimation = 13,
-        StartReverseAnimation =14,
-        OpenInspectionMenuForItem =15,
-        OpenInformationMenuAboutItem =16,
-        GenerateBreakdown = 17
+        StartReverseAnimation = 14,
+        OpenInspectionMenuForItem = 15,
+        PrepareInspectionReport = 20,
+        OpenInteractionMenuForItem = 16,
+        GenerateBreakdown = 17,
+        TurnOffObjects = 18,
+        TurnOnObjects = 19,
+        SetDefaultState = 21,
+        HighlightOnSelection = 22
     }
 }

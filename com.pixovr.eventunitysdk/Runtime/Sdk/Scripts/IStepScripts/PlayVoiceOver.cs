@@ -8,7 +8,7 @@ namespace PixoVR.Event
 {
     public class PlayVoiceOver : IStep
     {
-        public event Action OnStepFinished;
+        public event Action OnFunctionFinished;
 
         private readonly AudioService _audioService;
 
@@ -16,12 +16,57 @@ namespace PixoVR.Event
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
-        
-        public void StartStep(StepItem stepItem,StepFunction function, List<InteractableClass> interactables)
+
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables, Action onStepSkipped = null)
         {
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
-            
-            _audioService.PlayRepeatable(function.voiceOver, OnStepFinished);
+
+            var voiceOverData = _audioService.GetOverOverData(function.voiceOver);
+
+            // var guideModeState = StatesService<GuideModeState>.GetState();
+
+            // // if (!guideModeState.IsModeActive)
+            // {
+            //     if (voiceOverData.isGuided)
+            //     {
+            //         _audioService.UpdateLastRepeatable(function.voiceOver);
+            //         FunctionFinished();
+            //
+            //         onStepSkipped.Invoke();
+            //     }
+            //
+            //     else
+            //     {
+            //         _audioService.PlayRepeatable(function.voiceOver);
+            //
+            //         _audioService.RepeatableAudioStopped += FunctionFinished;
+            //     }
+            // }
+
+            // else
+            {
+                EventBetter.Raise(new GuideVoiceOverPlayEvent()
+                {
+                    VoiceOverName = function.voiceOver
+                });
+
+
+                _audioService.PlayRepeatable(function.voiceOver);
+
+                _audioService.RepeatableAudioStopped += FunctionFinished;
+            }
         }
+
+        public void FunctionFinished()
+        {
+            OnFunctionFinished?.Invoke();
+
+            _audioService.RepeatableAudioStopped -= FunctionFinished;
+        }
+    }
+
+    public class GuideVoiceOverPlayEvent
+    {
+        public string VoiceOverName { get; set; }
     }
 }

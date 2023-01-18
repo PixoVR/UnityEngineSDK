@@ -1,15 +1,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
 {
     public class DeactivateAndHighlightOff : IStep
     {
-        public event Action OnStepFinished;
+        public event Action OnFunctionFinished;
 
-        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null)
+        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null, Action onStepSkipped = null)
         {
             Debug.Log("DeactivateAndHighlightOff : IStep");
 
@@ -22,7 +23,12 @@ namespace PixoVR.Event
                 }
             }
 
-            OnStepFinished?.Invoke();
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
+            OnFunctionFinished?.Invoke();
         }
     }
 }

@@ -1,0 +1,46 @@
+using JJKeller;
+using UnityEngine;
+
+public class WheelChockArea : MonoBehaviour
+{
+    private Outline _outline;
+
+    private void Start()
+    {
+        _outline = GetComponent<Outline>();
+
+        _outline.enabled = false;
+    }
+
+    public void ShowOutline()
+    {
+        _outline.enabled = true;
+    }
+
+    public void HideOutline()
+    {
+        _outline.enabled = false;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        var wheelChock = other.GetComponent<WheelChock>();
+
+        if (wheelChock == null) return;
+
+        // ShowOutline();
+
+        wheelChock.SetIntersectWithArea(this);
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        var wheelChock = other.GetComponent<WheelChock>();
+
+        if (wheelChock == null) return;
+
+        HideOutline();
+
+        wheelChock.SetIntersectWithArea(null);
+    }
+}

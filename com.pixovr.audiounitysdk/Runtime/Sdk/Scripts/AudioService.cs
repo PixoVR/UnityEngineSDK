@@ -1,112 +1,293 @@
+using Hellmade.Sound;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Audio
 {
-    [RequireComponent(typeof(AudioSource))]
     public class AudioService : MonoBehaviour
     {
-        [SerializeField] protected AudioSource audiosource;
-        [SerializeField] private AudioSource audiosourceFx;
         [SerializeField] private VoiceOverData voices;
         [SerializeField] private VoiceOverData soundsFx;
-        private int debug;
-        private float delayRepeat = 20;
 
-        private void Awake()
+        private readonly List<int> _playingAudiosIDs = new List<int>();
+        private readonly List<int> _playingFxIDs = new List<int>();
+
+        public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
+
+        private const float _soundRepeatDelay = 30;
+
+        private Coroutine _playRepeatableCoroutine;
+
+        public event Action RepeatableAudioStopped;
+
+        private Hellmade.Sound.Audio _lastStartedVO;
+
+        public void InitCurrentVoiceOverdata(VoiceOverData voData)
         {
-            Setup();
+            voices = voData;
         }
 
-        private void Setup()
+        public VoiceOverInfo GetOverOverData(string voiceOverName)
         {
-            transform.SetParent(Camera.main.transform, false);
-            if (audiosource == null)
+            var voiceOverData = voices.GetDataVO(voiceOverName);
+
+            if (voiceOverData == null)
             {
-                audiosource = GetComponent<AudioSource>();
+                Debug.LogError("Voice over data is not exist");
             }
+
+            return voiceOverData;
         }
 
-        public void StopVoiceFX()
+        public void PlayFX(string fxName)
         {
-            audiosourceFx.Stop();
-        }
+            var clip = soundsFx.GetAudioClipVO(fxName);
 
-        public void PlayVoiceFX(string name)
-        {
-            audiosourceFx.Stop();
-            if (name.Trim() == "")
+            if (clip == null)
             {
-                audiosourceFx.Stop();
+                Debug.LogError("audio clip not found " + fxName);
                 return;
             }
 
-            audiosourceFx.clip = soundsFx.GetVoiceOverByID(name);
-            audiosourceFx.Play();
+            var soundId = EazySoundManager.PlaySound(clip);
+
+            _playingFxIDs.Add(soundId);
+        }
+
+        public void PlayFX(AudioClip clip)
+        {
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found ");
+            }
+
+            var soundId = EazySoundManager.PlaySound(clip);
+            _playingFxIDs.Add(soundId);
+        }
+
+        public void PlayOnlyOneFX(string fxName)
+        {
+            StopAllFx();
+            _playingFxIDs.Clear();
+            var clip = soundsFx.GetAudioClipVO(fxName);
+
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found " + fxName);
+                return;
+            }
+
+            var soundId = EazySoundManager.PlaySound(clip);
+            _playingFxIDs.Add(soundId);
+        }
+
+        public void StopPlaying()
+        {
+            _playingFxIDs.Clear();
+
+            StopAllFx();
+        }
+
+        public void PlayOnlyOneFX(AudioClip clip)
+        {
+            _playingFxIDs.Clear();
+
+            StopAllFx();
+
+            var soundId = EazySoundManager.PlaySound(clip);
+            _playingFxIDs.Add(soundId);
         }
 
         public void PlayVoice(string voiceOver)
         {
-            var clip = voices.GetVoiceOverByID(voiceOver);
-            if (clip != null)
+            var clip = voices.GetAudioClipVO(voiceOver);
+
+            if (clip == null)
             {
-                PlayVoice(clip);
+                Debug.LogError("audio clip not found " + voiceOver);
+
+                return;
             }
-            else
-            {
-                Debug.LogError("audio clip not found "+voiceOver);
-               // StopRepeatable();
-             //   audiosource.Stop();
-            }
+
+            PlayVoice(clip);
         }
 
         public void PlayVoice(AudioClip clip)
         {
-            StopRepeatable();
-            audiosource.Stop();
-            audiosource.clip = clip;
-            audiosource.Play();
+            var soundId = PlayMusicWithParams(clip);
+
+            _lastStartedVO = EazySoundManager.GetAudio(soundId);
+
+            _playingAudiosIDs.Add(soundId);
         }
 
-        public void PlayRepeatable(string voiceOver, Action action = null)
+        public void PlayRepeatable(string voiceOverName)
         {
+            if (LastPlayedRepeatableAudio != null)
+            {
+                if (LastPlayedRepeatableAudio.Name == voiceOverName)
+                {
+                    return;
+                }
+            }
+
+            var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
+
             StopRepeatable();
-            PlayRepeatable(voices.GetVoiceOverByID(voiceOver), action);
+            PlayRepeatable(voiceOverAudioClip, voiceOverName);
         }
 
-        public void PlayRepeatable(AudioClip clip, Action action = null)
+        public void UpdateLastRepeatable(string voiceOverName)
         {
-            audiosource.Stop();
+            var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
+            var soundId = EazySoundManager.PlayMusic(voiceOverAudioClip, 0.001f, false, false, 0f, 0f);
+            var audio = EazySoundManager.GetAudio(soundId);
+
+            LastPlayedRepeatableAudio = new RepeatableAudio()
+            {
+                Name = voiceOverName,
+                Volume = 1f,
+                Audio = audio
+            };
+        }
+
+        public void PlayRepeatable(AudioClip clip, string voiceOverName)
+        {
             if (clip == null)
             {
                 Debug.Log("No Audio File");
-                action?.Invoke();
+                RepeatableAudioStopped?.Invoke();
                 return;
             }
 
-            audiosource.clip = clip;
-            audiosource.Play();
-            StartCoroutine(WaitUntilRepeatableClipIsOver(action));
+            LastPlayedRepeatableAudio = new RepeatableAudio()
+            {
+                Name = voiceOverName,
+                Volume = 1f
+            };
+
+            var soundId = PlayMusicWithParams(clip);
+
+            LastPlayedRepeatableAudio.Audio = EazySoundManager.GetAudio(soundId);
+
+            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
+        }
+
+        private void OnRepeatableAudioStopped(Hellmade.Sound.Audio audio)
+        {
+            RepeatableAudioStopped?.Invoke();
+            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
+
+            _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
+        }
+
+        public void PlayLastRepeatable()
+        {
+            if (_lastStartedVO != null && _lastStartedVO.IsPlaying)
+            {
+                _lastStartedVO.Stop();
+            }
+
+            LastPlayedRepeatableAudio.Audio.Play();
+            LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume);
+
+            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
         public void StopRepeatable()
         {
-            StopCoroutine(WaitUntilRepeatableClipIsOver(null));
+            if (LastPlayedRepeatableAudio == null)
+            {
+                Debug.LogWarning("Repeatable sound is not exist");
+                return;
+            }
+
+            LastPlayedRepeatableAudio.Audio.Stop();
+
+            if (_playRepeatableCoroutine != null)
+            {
+                StopCoroutine(_playRepeatableCoroutine);
+            }
+
+            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
+            LastPlayedRepeatableAudio = null;
         }
 
-        private IEnumerator WaitUntilRepeatableClipIsOver(Action action)
+        public void StopRepeatableTemporarily()
         {
-            while (audiosource.isPlaying)
-                yield return null;
-            action?.Invoke();
+            if (LastPlayedRepeatableAudio == null)
+            {
+                Debug.LogWarning("Repeatable sound is not exist");
+                return;
+            }
+
+            LastPlayedRepeatableAudio.Audio.Stop();
+
+            if (_playRepeatableCoroutine != null)
+            {
+                StopCoroutine(_playRepeatableCoroutine);
+            }
+
+            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
+            RepeatableAudioStopped?.Invoke();
+        }
+
+        public void StopAllVoiceOvers()
+        {
+            EazySoundManager.StopAllMusic();
+
+            _playingAudiosIDs.Clear();
+        }
+
+        public void StopAllFx()
+        {
+            EazySoundManager.StopAllSounds();
+
+            _playingFxIDs.Clear();
+        }
+
+        public void SetRepeatableSoundVolume(float volume)
+        {
+            LastPlayedRepeatableAudio.Volume = volume;
+
+            LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume, 0, 0);
+        }
+
+        private IEnumerator PlayRepeatableCoroutine()
+        {
             while (true)
             {
-                yield return new WaitForSeconds(delayRepeat);
-                while (audiosource.isPlaying)
-                    yield return null;
-                Debug.Log("repeat " + debug);
+                yield return new WaitForSeconds(_soundRepeatDelay);
+
+                if (_lastStartedVO is { IsPlaying: true })
+                {
+                    if (_playRepeatableCoroutine != null)
+                    {
+                        StopCoroutine(_playRepeatableCoroutine);
+                        _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
+                    }
+                }
+                else
+                {
+                    _lastStartedVO = null;
+                }
+
+                LastPlayedRepeatableAudio.Audio.Play();
             }
         }
+
+        private int PlayMusicWithParams(AudioClip clip)
+        {
+            return EazySoundManager.PlayMusic(clip, 1f, false, false, 0f, 0f);
+        }
+    }
+
+    public class RepeatableAudio
+    {
+        public string Name { get; set; }
+        public float Volume { get; set; }
+        public Hellmade.Sound.Audio Audio { get; set; }
     }
 }
