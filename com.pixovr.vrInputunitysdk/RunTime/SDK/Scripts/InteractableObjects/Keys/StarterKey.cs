@@ -51,7 +51,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         public event Action<StartEngineType> OnKeyOnStartEnginePosition;
 
         public bool engineWorking = false;
-
+        
         private void Awake()
         {
             _keyGrabbable = _key.GetComponent<Grabbable>();
@@ -64,7 +64,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
 
-            _keyUIPresenter.SetActive(false);
             _keyGrabbable.OnHighlightEvent += ProcessOnHighlight;
             _keyGrabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
@@ -96,13 +95,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
             if (IsKeyInStartEnginePosition())
             {
-                // if (_startEngineTime < _minCorrectStartEngineTime)
-                // {
-                //     OnStartEngineUnsuccessfully?.Invoke();
-                //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-                //
-                //     Debug.Log("Update StartEngineType.Unsuccessfully");
-                // }
                 if (_isEngineCountdownStarted) return;
 
                 _isEngineCountdownStarted = true;
@@ -112,11 +104,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
             else
             {
                 StopCountdownEngineCoroutine();
-                // if (IsKeyInIgnitionPosition())
-                // {
-                //     OnKeyInIgnitionPosition?.Invoke();
-                //     Debug.Log("OnIgnition");
-                // }
             }
         }
 
@@ -140,12 +127,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
                 Debug.Log("OnIgnition");
             }
             
-
-            // if (IsKeyInStartEnginePosition())
-            // {
-            //     var angle = _key.transform.eulerAngles.z;
-            //     angle = (_maxIgnitionPosition +_minIgnitionPosition)/2;
-            // }
             if (IsKeyInStartEnginePosition())
             {
                 if (_startEngineTime > _minCorrectStartEngineTime)
@@ -157,19 +138,11 @@ namespace _Project.Scripts.InteractableObjects.Keys
                 }
                 
                 _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _minIgnitionPosition+5f),0.1f);
-                // else
-                // {
-                //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-                //     Debug.Log("StartEngineType.Unsuccessfully");
-                // }
-            
             }
             OnStopGrabKeyReleased?.Invoke();
             StopCountdownEngineCoroutine();
         }
         
-
-
         private bool IsKeyInOffPosition()
         {
             return _key.transform.eulerAngles.z == 0;
@@ -198,14 +171,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
             _keyUIPresenter.SetActive(true);
 
-            // _audioService.PlayFX("grab");
-            
-            // _keyPositionPanel.gameObject.SetActive(false);
-
-            // _keyRigidbody.isKinematic = true;
-
-            // _isKeyGrabbed = false;
-
             if (IsKeyInOffPosition())
             {
                 OnKeyOnOffPosition();
@@ -217,25 +182,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
                 Debug.Log(" OnKeyGrabbed OnIgnition");
             }
-
-            // if (IsKeyInStartEnginePosition())
-            // {
-            //     // if (_startEngineTime > _minCorrectStartEngineTime)
-            //     // {
-            //     //     OnStartEngineSuccessfully?.Invoke();
-            //     //     OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
-            //     //
-            //     //     Debug.Log("StartEngineType.Successfully");
-            //     // }
-            //     if (_startEngineTime < _minCorrectStartEngineTime)
-            //     // else
-            //     {
-            //         OnStartEngineUnsuccessfully?.Invoke();
-            //         OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-            //
-            //         Debug.Log("StartEngineType.Unsuccessfully");
-            //     }
-            // }
 
             StopCountdownEngineCoroutine();
         }
@@ -297,7 +243,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         {
             _keyUIPresenter.SetActive(true);
         }
-        
+            
         private void ProcessOnUnhighlight(Hand hand, Grabbable grabbable)
         {
             _keyUIPresenter.SetActive(false);
