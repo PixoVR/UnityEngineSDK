@@ -45,10 +45,13 @@ namespace PixoVR.Event
         public string VO_ID_DescriptionForAnswer;
         public List<int> CorrectAnswerID_IfNotBroken;
         public List<int> CorrectAnswerID_Broken;
+        public List<int> CorrectAnswerID_AdditionalBroken;
         public string VO_ID_RightAnswer_NotBroken;
         public string VO_ID_Incorrect_NotBroken;
         public string VO_ID_RightAnswerBroken;
-        public string VO_ID_Incorrect_Broken;
+        public string VO_ID_Incorrect_Broken;        
+        public string VO_ID_RightAnswerAdditionalBroken;
+        public string VO_ID_Incorrect_AdditionalBroken;
         [SerializeField] private string CorrectAnswer;
         [SerializeField] private string SelectedAnswer;
         [SerializeField] private bool IsAnswerCorrect = false;

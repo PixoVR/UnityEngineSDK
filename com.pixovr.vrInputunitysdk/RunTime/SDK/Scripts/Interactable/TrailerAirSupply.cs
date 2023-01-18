@@ -12,11 +12,10 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;
-        // [SerializeField] private GameObject _UI;
-        // [SerializeField] private Button _buttonIN;
-        // [SerializeField] private Button _buttonOUT;
         [SerializeField] private BoxCollider _boxCollider;
         
+        [SerializeField] private ItemsEnum _airSupplyIn;
+        [SerializeField] private ItemsEnum _airSupplyOut;
         
         [SerializeField] private ItemsEnum _currentState;
 
@@ -32,9 +31,6 @@ namespace PixoVR.Vrinput
         {
             _button.OnInteracted -= InteractedWithButton;
             _button.OnPressed -= SelectedINorOUT;
-            // _button.OnPressed.RemoveListener(InteractedWithButton);
-            // _buttonIN.onClick.RemoveListener(SelectedIN);
-            // _buttonOUT.onClick.RemoveListener(SelectedOUT);
         }
         
         public override void Interactive(bool state)
@@ -47,16 +43,18 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
+                SelectedIN();
                 EventBetter.Raise(new TriggeredItemEvent()
                 {
-                    item = ItemsEnum.TRAILER_AIR_SUPPLY_IN
+                    item = _airSupplyIn
                 });
             }
             else
             {
+                SelectedOUT();
                 EventBetter.Raise(new TriggeredItemEvent()
                 {
-                    item = ItemsEnum.TRAILER_AIR_SUPPLY_OUT
+                    item = _airSupplyOut
                 });
             }
 
@@ -64,25 +62,19 @@ namespace PixoVR.Vrinput
 
         private void SelectedOUT()
         {
-            // _buttonIN.interactable = true;
-            // _buttonOUT.interactable = false;
-            // _UI.SetActive(false);
-            _currentState = ItemsEnum.TRAILER_AIR_SUPPLY_OUT;
+            _currentState = _airSupplyOut;
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = ItemsEnum.TRAILER_AIR_SUPPLY_OUT
+                item = _airSupplyOut
             });
         }
 
         private void SelectedIN()
         {
-            // _buttonIN.interactable = false;
-            // _buttonOUT.interactable = true;
-            // _UI.SetActive(false);
-            // _currentState = ItemsEnum.TRAILER_AIR_SUPPLY_IN;
+            _currentState = _airSupplyIn;
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = ItemsEnum.TRAILER_AIR_SUPPLY_IN
+                item = _airSupplyIn
             });
         }
 
@@ -97,7 +89,6 @@ namespace PixoVR.Vrinput
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
-            // _UI.SetActive(false);
         }
 
     }

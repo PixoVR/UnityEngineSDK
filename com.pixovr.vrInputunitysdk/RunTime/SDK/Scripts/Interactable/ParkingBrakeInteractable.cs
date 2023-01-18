@@ -13,9 +13,7 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;
-        // [SerializeField] private GameObject _UI;
-        // [SerializeField] private Button _buttonIN;
-        // [SerializeField] private Button _buttonOUT;
+        [SerializeField] private BoxCollider _boxCollider;
 
         [SerializeField] private ItemsEnum _parkingBrakeIn;
         [SerializeField] private ItemsEnum _parkingBrakeOut;
@@ -25,31 +23,39 @@ namespace PixoVR.Vrinput
         {
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
-            // _boxCollider.GetComponent<BoxCollider>();
+            _boxCollider.GetComponent<BoxCollider>();
         }
         
         private void SelectedINorOUT(bool state)
         {
             if (state)
             {
+                SelectedIN();
                 EventBetter.Raise(new TriggeredItemEvent()
                 {
-                    item = ItemsEnum.PARKING_BRAKE_IN
+                    item = _parkingBrakeIn
                 });
             }
             else
             {
+                SelectedOUT();
                 EventBetter.Raise(new TriggeredItemEvent()
                 {
-                    item = ItemsEnum.PARKING_BRAKE_OUT
+                    item = _parkingBrakeOut
                 });
             }
 
         }
+        
+        public override void Interactive(bool state)
+        {
+            base.Interactive(state);
+            _boxCollider.enabled = state;
+        }
 
         private void SelectedOUT()
         {
-
+            _currentState = _parkingBrakeOut;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeOut
@@ -58,6 +64,7 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
+            _currentState = _parkingBrakeIn;
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeIn
