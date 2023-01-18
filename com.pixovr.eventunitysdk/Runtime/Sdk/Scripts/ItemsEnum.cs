@@ -64,7 +64,7 @@
         
         QUESTION_ICON = 144,
         
-        AIR_BUILDUP_CHECK = 145,
+        AIR_BRAKES = 145,
         CHECK_GOVERNOR_CUTOUT = 146,
 
         REPORT_UI = 23,
