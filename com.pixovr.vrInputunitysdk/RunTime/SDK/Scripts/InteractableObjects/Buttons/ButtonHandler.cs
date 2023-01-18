@@ -1,8 +1,9 @@
 using System;
 using Autohand;
+using PixoVR.Vrinput;
 using UnityEngine;
 
-namespace PixoVR.Vrinput.VrInput_Unity_Sdk.RunTime.SDK.Scripts.Buttons
+namespace _Project.Scripts.InteractableObjects.Buttons
 {
     public class ButtonHandler : MonoBehaviour
     {
