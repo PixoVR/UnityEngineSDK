@@ -17,6 +17,7 @@ namespace PixoVR.Event
         [Space]
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private NearWaypoint _nearWaypoint;
+        [SerializeField] private bool _useNearWaypoint = true;
         [SerializeField] private QuizData _quizData;
         [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
@@ -50,7 +51,7 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            var quizData = StatesService<QuizData>.GetState();
+            var quizData = StatesService.GetState<QuizData>();
 
             if (quizData != null)
             {
@@ -106,7 +107,7 @@ namespace PixoVR.Event
 
             var questionInformation = currentQuiz.Questions[currentQuestionIndex];
 
-            var apexSessionState = StatesService<ApexSessionState>.GetState(true);
+            var apexSessionState = StatesService.GetState<ApexSessionState>(true);
 
             if (!IsLastQuestion())
             {
@@ -270,7 +271,7 @@ namespace PixoVR.Event
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
-            var guideModeState = StatesService<GuideModeState>.GetState();
+            var guideModeState = StatesService.GetState<GuideModeState>();
 
             if (!guideModeState.IsModeActive)
             {
@@ -432,7 +433,7 @@ namespace PixoVR.Event
             _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
             _confirmButton.interactable = false;
-            if (state)
+            if (state && _useNearWaypoint)
             {
                 _nearWaypoint.CheckNearestPoint();
             }

@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
-    public static class StatesService<T> where T : class,new()
+    public static class StatesService
     {
-        private readonly static Dictionary<Type, T> _states = new Dictionary<Type, T>();
+        private static readonly Dictionary<Type, object> _states = new Dictionary<Type, object>();
 
-        public static void SaveState(T data)
+        public  static void SaveState<T>(T data)
         {
             if (_states.ContainsKey(typeof(T)))
             {
@@ -23,11 +23,11 @@ namespace PixoVR.Event
             }
         }
 
-        public static T GetState(bool isCreateInstance = false)
+        public static T GetState<T>(bool isCreateInstance = false) where T : class, new()
         {
-            if (_states.TryGetValue(typeof(T), out T value))
+            if (_states.TryGetValue(typeof(T), out object value))
             {
-                return value;
+                return value as T;
             }
 
             Debug.LogWarning("State does not exist");

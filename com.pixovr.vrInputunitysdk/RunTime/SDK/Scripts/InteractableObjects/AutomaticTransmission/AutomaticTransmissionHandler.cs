@@ -12,7 +12,7 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
         [SerializeField] private PhysicsGadgetHingeAngleReader _physicsGadgetHingeAngleReader;
         [SerializeField] private AutomaticTransmissionUIPresenter _transmissionUIPresenter;
         [SerializeField] private Rigidbody _rigidbody;
-        [SerializeField] private SphereCollider _sphereCollider;
+        [SerializeField] private Collider _collider;
 
         public event Action<AutomaticTransmissionState> OnStateChange;
         
@@ -24,7 +24,7 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
         
         public void SetInteractionStatus(bool state)
         {
-            _sphereCollider.enabled = state;
+            _collider.enabled = state;
         }
         
         private void Awake()

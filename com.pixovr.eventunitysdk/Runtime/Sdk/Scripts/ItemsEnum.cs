@@ -14,14 +14,20 @@
         WHEEL_CHOCK_2 = 102,
         WHEEL_CHOCK_1_CORRECT = 103,
         WHEEL_CHOCK_2_CORRECT = 104,
+        WHEEL_CHOCK_1_INCORRECT = 140,
+        WHEEL_CHOCK_2_INCORRECT = 141,
+        WHEEL_CHOCKS_CORRECT = 142,
+        WHEEL_CHOCKS_INCORRECT = 143,
         
         TRAILER_AIR_SUPPLY = 105,
         TRAILER_AIR_SUPPLY_IN = 106,
         TRAILER_AIR_SUPPLY_OUT = 107,
+        TRAILER_AIR_SUPPLY_UI = 147,
         
         PARKING_BRAKE = 108,
         PARKING_BRAKE_IN = 109,
         PARKING_BRAKE_OUT = 110,
+        PARKING_BRAKE_UI = 148,
         
         KEY_SWITCH = 111,
         KEY_SWITCH_OF = 112,
@@ -58,6 +64,13 @@
         TRANSMISSION_PEDAL_PARTIALLY_ENGAGE = 138,
         TRANSMISSION_PEDAL_RELEASE = 139,
         
+        QUESTION_ICON = 144,
+        
+        AIR_BRAKES = 145,
+        CHECK_GOVERNOR_CUTOUT = 146,
+
+        REPORT_UI = 23,
+        INSPECTION_UI = 44,
         
         
 
@@ -130,8 +143,6 @@
         ScoringFail = 82,
         ScoringNotFull = 83,
         CheckmarkHeadLight = 24,
-        ReportUI = 23,
-        InspectionUI = 44,
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
         TransitToScene_03 = 28,

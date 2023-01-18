@@ -51,6 +51,12 @@ namespace PixoVR.Vrinput
             _pedal.PedalReleased -= PedalOnPedalReleased;
         }
         
+        public override void Interactive(bool state)
+        {
+            base.Interactive(state);
+            _pedal.SetInteractionStatus(state);
+        }
+        
         public override void TurnOnOffState(bool turnOn)
         {
             foreach (var model in correctModels)

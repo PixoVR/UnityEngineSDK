@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace PixoVR.Vrinput
 {
@@ -12,11 +14,15 @@ namespace PixoVR.Vrinput
         [SerializeField] private WheelChock _wheelChock;
         [SerializeField] private AudioService _audioService;
         [SerializeField] private string _clipWheelChock;
-        [SerializeField] private ItemsEnum _onRightPosition;
+        [SerializeField] private ItemsEnum _onCorrectPosition;
+        [SerializeField] private ItemsEnum _onIncorrectPosition;
+        
+        public event Action OnWheelChockPlaced;
         
         private void Awake()
         {
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
+            _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
         }
         
         private void Start()
@@ -27,8 +33,9 @@ namespace PixoVR.Vrinput
         private void OnDestroy()
         {
             _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnArea;
+            _wheelChock.OnWheelChockReleaseOnGround -= WheelChockOnGround;
         }
-
+        
         public override void Interactive(bool state)
         {
             base.Interactive(state);
@@ -59,10 +66,21 @@ namespace PixoVR.Vrinput
         {
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = _onRightPosition
+                item = _onCorrectPosition
             });
-            
+            IsBroken = false;
+            OnWheelChockPlaced?.Invoke();
             _audioService.PlayFX(_clipWheelChock);
+        }
+        
+        private void WheelChockOnGround()
+        {
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = _onIncorrectPosition
+            });
+            IsBroken = true;
+            OnWheelChockPlaced?.Invoke();
         }
     }
 }
