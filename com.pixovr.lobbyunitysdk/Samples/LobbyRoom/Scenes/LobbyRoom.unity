@@ -4416,7 +4416,7 @@ MonoBehaviour:
     - {fileID: 775012943}
     - {fileID: 775012942}
     - {fileID: 1155262467}
-    Collider: {fileID: 1678475911}
+    Collider: {fileID: 0}
 --- !u!114 &775012966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4455,7 +4455,7 @@ MonoBehaviour:
     - {fileID: 775012943}
     - {fileID: 775012942}
     - {fileID: 1155262467}
-    Collider: {fileID: 4919718990341619077}
+    Collider: {fileID: 0}
 --- !u!1001 &780410979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7257,7 +7257,7 @@ MonoBehaviour:
     - {fileID: 1198302126}
     - {fileID: 1198302125}
     - {fileID: 1198302124}
-    Collider: {fileID: 1678475911}
+    Collider: {fileID: 0}
 --- !u!114 &1198302140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7296,7 +7296,7 @@ MonoBehaviour:
     - {fileID: 1198302126}
     - {fileID: 1198302125}
     - {fileID: 1198302124}
-    Collider: {fileID: 4919718990341619077}
+    Collider: {fileID: 0}
 --- !u!1001 &1215456076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10005,12 +10005,6 @@ PrefabInstance:
     - {fileID: 8987145611176564905, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
     - {fileID: 1103438318415992448, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
---- !u!65 &1678475911 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 6670563214437014559, guid: 8d5569213795e2f44991984b51f54cff,
-    type: 3}
-  m_PrefabInstance: {fileID: 1678475910}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1681169726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13756,12 +13750,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d5569213795e2f44991984b51f54cff, type: 3}
---- !u!65 &4919718990341619077 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 6670563214437014559, guid: 8d5569213795e2f44991984b51f54cff,
-    type: 3}
-  m_PrefabInstance: {fileID: 4919718990341619076}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6638558355978223449
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13769,35 +13757,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6638558354071175344, guid: a08be210a8c22d449be71eeac128e4f2,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6638558354114785059, guid: a08be210a8c22d449be71eeac128e4f2,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6638558354808118257, guid: a08be210a8c22d449be71eeac128e4f2,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6638558354946244541, guid: a08be210a8c22d449be71eeac128e4f2,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6638558355003852999, guid: a08be210a8c22d449be71eeac128e4f2,
         type: 3}
       propertyPath: m_Name
       value: ControlTutorial
-      objectReference: {fileID: 0}
-    - target: {fileID: 6638558355003853048, guid: a08be210a8c22d449be71eeac128e4f2,
-        type: 3}
-      propertyPath: m_BlockingMask.m_Bits
-      value: 4026540087
       objectReference: {fileID: 0}
     - target: {fileID: 6638558355003853051, guid: a08be210a8c22d449be71eeac128e4f2,
         type: 3}
@@ -13904,11 +13867,5 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6638558355312442263, guid: a08be210a8c22d449be71eeac128e4f2,
-        type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: fa1049a757b70a749a56b39b98bb5f33,
-        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a08be210a8c22d449be71eeac128e4f2, type: 3}
