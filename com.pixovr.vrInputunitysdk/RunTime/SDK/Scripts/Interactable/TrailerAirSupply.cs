@@ -39,6 +39,25 @@ namespace PixoVR.Vrinput
             _boxCollider.enabled = state;
         }
 
+        public override void TurnOnOffState(bool state)
+        {
+            if (state)
+            {
+                if (IsBroken)
+                {
+                    _button.SetPressed(true);
+                }
+                else
+                {
+                    _button.SetPressed(false);
+                }
+            }
+            else
+            {
+                
+            }
+        }
+        
         private void SelectedINorOUT(bool state)
         {
             if (state)

@@ -69,6 +69,7 @@
         AIR_BRAKES = 145,
         CHECK_GOVERNOR_CUTOUT = 146,
         DRIVERS_SIDE_WINDOW = 149,
+        LOW_AIR_ALARM = 150,
 
         REPORT_UI = 23,
         INSPECTION_UI = 44,
