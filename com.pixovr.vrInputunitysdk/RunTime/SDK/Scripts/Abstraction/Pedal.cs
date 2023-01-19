@@ -24,6 +24,8 @@ namespace PixoVR.Vrinput
         public event Action PedalPressed;
 
         public event Action PedalReleased;
+        
+        public event Action OnCompleteReleased;
 
         public event Action PedalPartiallyEngaged;
 
@@ -80,7 +82,11 @@ namespace PixoVR.Vrinput
                     PedalPressed?.Invoke();
                     break;
                 case ActionState.RELEASE:
-                    transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1);
+                    transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1)
+                        .OnComplete(() =>
+                        {
+                            OnCompleteReleased?.Invoke();
+                        });
                     PedalReleased?.Invoke();
                     break;
                 case ActionState.PARTIALLY_ENGAGE:
