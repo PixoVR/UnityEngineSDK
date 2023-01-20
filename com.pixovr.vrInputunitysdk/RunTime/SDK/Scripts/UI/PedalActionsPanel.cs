@@ -22,7 +22,7 @@ namespace PixoVR.Vrinput
             foreach (var actionButton in _actionsButtons)
             {
                 actionButton.UnsubscribeButton();
-                actionButton.ResetColor();
+                actionButton.ResetTextColor();
             }
 
             for (int i = 0; i < pedalsActions.Length; i++)
