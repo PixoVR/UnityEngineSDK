@@ -35,6 +35,7 @@ namespace PixoVR.Vrinput
         
         public override void Execute()
         {
+            Interactive(false);
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
