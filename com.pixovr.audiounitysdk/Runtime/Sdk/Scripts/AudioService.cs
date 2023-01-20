@@ -43,6 +43,8 @@ namespace PixoVR.Audio
 
         public void PlayFX(string fxName)
         {
+            if (fxName == string.Empty) return;
+
             var clip = soundsFx.GetAudioClipVO(fxName);
 
             if (clip == null)
@@ -69,6 +71,8 @@ namespace PixoVR.Audio
 
         public void PlayOnlyOneFX(string fxName)
         {
+            if (fxName == string.Empty) return;
+
             StopAllFx();
             _playingFxIDs.Clear();
             var clip = soundsFx.GetAudioClipVO(fxName);
@@ -102,6 +106,8 @@ namespace PixoVR.Audio
 
         public void PlayVoice(string voiceOver)
         {
+            if (voiceOver == string.Empty) return;
+
             var clip = voices.GetAudioClipVO(voiceOver);
 
             if (clip == null)
@@ -125,6 +131,8 @@ namespace PixoVR.Audio
 
         public void PlayRepeatable(string voiceOverName)
         {
+            if (voiceOverName == string.Empty) return;
+
             if (LastPlayedRepeatableAudio != null)
             {
                 if (LastPlayedRepeatableAudio.Name == voiceOverName)
@@ -141,6 +149,8 @@ namespace PixoVR.Audio
 
         public void UpdateLastRepeatable(string voiceOverName)
         {
+            if (voiceOverName == string.Empty) return;
+
             var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
             var soundId = EazySoundManager.PlayMusic(voiceOverAudioClip, 0.001f, false, false, 0f, 0f);
             var audio = EazySoundManager.GetAudio(soundId);
