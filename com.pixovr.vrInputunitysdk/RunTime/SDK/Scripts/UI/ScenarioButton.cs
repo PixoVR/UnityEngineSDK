@@ -28,6 +28,11 @@ namespace PixoVR.Vrinput
             Button.onClick.RemoveListener(OnScenarioButtonClicked);
         }
 
+        public void ResetTextColor()
+        {
+            _buttonText.color = Color.black;
+        }
+
         private void OnScenarioButtonClicked()
         {
             _buttonText.color = Color.white;
