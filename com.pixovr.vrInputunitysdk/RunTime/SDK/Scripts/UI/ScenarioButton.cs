@@ -1,6 +1,8 @@
 ﻿using PixoVR.Event;
 using System;
+using TMPro;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace PixoVR.Vrinput
 {
@@ -12,6 +14,9 @@ namespace PixoVR.Vrinput
         public Button Button;
 
         public Action<Scenario> ScenarioButtonClicked;
+
+        [SerializeField]
+        private TextMeshProUGUI _buttonText;
 
         public void SubscribeButton()
         {
@@ -25,7 +30,7 @@ namespace PixoVR.Vrinput
 
         private void OnScenarioButtonClicked()
         {
-            ScenarioButtonClicked.Invoke(Scenario);
+            _buttonText.color = Color.white;
         }
     }
 }
