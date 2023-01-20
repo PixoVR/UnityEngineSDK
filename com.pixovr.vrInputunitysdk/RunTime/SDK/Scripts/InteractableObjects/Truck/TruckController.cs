@@ -1,16 +1,13 @@
-using System;
 using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
-using PixoVR.Vrinput;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects.Truck
 {
     public class TruckController: MonoBehaviour
     {
-        [SerializeField] private Pedal _gasPedal;
-        [SerializeField] private Pedal _brakePedal;
+      
         [SerializeField] private StarterKey _starterKey;
         [SerializeField] private SceneMover _floorMover;
         [SerializeField] private ObjectAxisRotator _engineSpeedNeedle;
@@ -21,25 +18,14 @@ namespace _Project.Scripts.InteractableObjects.Truck
         [SerializeField] private float _startEngineTime;
         [SerializeField] private float _engineSpeedDefaultValue;
         [SerializeField] private float _engineSpeedMovementValue;
-        
-        
+
         public bool IsMoving => _floorMover.IsMoving;
 
         private void Start()
         {
             _starterKey.OnStartEngineSuccessfully += StartTrack;
-
-            _gasPedal.PedalPressed += () =>
-            {
-                Move(10, 4);
-            };
-            
-            _brakePedal.PedalPressed += () =>
-            {
-                Brake(0.5f);
-            };
         }
-
+        
         public async void StartTrack()
         {
             var _engineSpeedNeedleMaxAnimationTime = _engineSpeedNeedle.MaxAnimationTime;

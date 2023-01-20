@@ -10,12 +10,20 @@ namespace _Project.Scripts.InteractableObjects.Truck
         [SerializeField] private Transform _directionTransform;
         [SerializeField] private AnimationCurve _accelerationCurve;
         [SerializeField] private AnimationCurve _brakeCurve;
+        [SerializeField] private float _maxMovingDistance;
 
         public bool IsMoving { get; private set; }
         public float CurrentSpeed { get; private set; }
         
         private CancellationTokenSource _cancellationTokenSource = new();
+
+        private Vector3 _initialPosition;
         
+        private void Awake()
+        {
+            _initialPosition = _floorTransform.position;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -23,6 +31,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
         /// <param name="accelerationTime"></param>
         public async Task Move(float speed, float accelerationTime)
         {
+            //SetStatic(false);
             IsMoving = true;
             _cancellationTokenSource.Cancel();
             _cancellationTokenSource.Dispose();
@@ -34,6 +43,9 @@ namespace _Project.Scripts.InteractableObjects.Truck
             
             while (!cancellationTokenSource.IsCancellationRequested && elapsedTime <= accelerationTime)
             {
+                if(NeedRearrangeToInitPosition())
+                    RearrangeToInitPosition();
+                
                 var ratio = elapsedTime / accelerationTime;
                 CurrentSpeed = convertedSpeed * _accelerationCurve.Evaluate(ratio);
                 Move(CurrentSpeed);
@@ -45,6 +57,9 @@ namespace _Project.Scripts.InteractableObjects.Truck
             
             while (!cancellationTokenSource.IsCancellationRequested)
             {
+                if(NeedRearrangeToInitPosition())
+                    RearrangeToInitPosition();
+                
                 Move(CurrentSpeed);
                 await Task.Yield();
             }
@@ -65,6 +80,9 @@ namespace _Project.Scripts.InteractableObjects.Truck
             
             while (!cancellationTokenSource.IsCancellationRequested && elapsedTime <= brakeTime)
             {
+                if(NeedRearrangeToInitPosition())
+                    RearrangeToInitPosition();
+                
                 var ratio = elapsedTime / brakeTime;
                 CurrentSpeed = initSpeed * _brakeCurve.Evaluate(ratio);
                 Move(CurrentSpeed);
@@ -83,6 +101,16 @@ namespace _Project.Scripts.InteractableObjects.Truck
         private void Move(float speed)
         {
             _floorTransform.position += -_directionTransform.forward * Time.deltaTime * speed;
+        }
+
+        private bool NeedRearrangeToInitPosition()
+        {
+            return Vector3.Distance(_floorTransform.position, _initialPosition) > _maxMovingDistance;
+        }
+
+        private void RearrangeToInitPosition()
+        {
+            _floorTransform.position = _initialPosition;
         }
 
         private void OnApplicationQuit()
