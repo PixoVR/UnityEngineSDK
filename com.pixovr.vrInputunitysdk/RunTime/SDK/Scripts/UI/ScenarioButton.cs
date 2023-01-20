@@ -36,6 +36,7 @@ namespace PixoVR.Vrinput
         private void OnScenarioButtonClicked()
         {
             _buttonText.color = Color.white;
+            ScenarioButtonClicked.Invoke(Scenario);
         }
     }
 }
