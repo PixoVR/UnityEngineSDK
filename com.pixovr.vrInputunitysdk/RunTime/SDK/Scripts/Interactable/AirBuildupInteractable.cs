@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using _Project.Scripts.InteractableObjects.Common;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -11,6 +12,10 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] protected GameObject[] offStateModels;
         [SerializeField] private AudioClip _sfxAirLeak;
+        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private float _airNeedleCorrect;
+        [SerializeField] private float _airNeedleBroken;
+        
         private AudioService _audioService;
         
         private void Start()
@@ -43,7 +48,13 @@ namespace PixoVR.Vrinput
                 
                 if (IsBroken)
                 {
+                    _airNeedle.SetValue(_airNeedleBroken);
                     PlayFX();
+                }
+                else
+                {
+                
+                    _airNeedle.SetValue(_airNeedleCorrect);
                 }
             }
             else

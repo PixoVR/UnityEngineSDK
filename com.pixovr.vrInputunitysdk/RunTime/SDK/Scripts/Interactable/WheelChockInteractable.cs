@@ -16,26 +16,26 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _clipWheelChock;
         [SerializeField] private ItemsEnum _onCorrectPosition;
         [SerializeField] private ItemsEnum _onIncorrectPosition;
-        
+
         public event Action OnWheelChockPlaced;
-        
+
         private void Awake()
         {
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
         }
-        
+
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
-        
+
         private void OnDestroy()
         {
             _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround -= WheelChockOnGround;
         }
-        
+
         public override void Interactive(bool state)
         {
             base.Interactive(state);
@@ -54,25 +54,29 @@ namespace PixoVR.Vrinput
                 _wheelChock.SetCorrectPosition();
             }
         }
-        
+
         public override void RepairElement()
         {
             IsBroken = false;
             isInspected = true;
             _wheelChock.SetCorrectPosition();
         }
-        
+
         private void WheelChockOnArea(bool isChockOnCorrectArea)
         {
-            EventBetter.Raise(new TriggeredItemEvent()
+            if (isChockOnCorrectArea)
             {
-                item = _onCorrectPosition
-            });
-            IsBroken = false;
-            OnWheelChockPlaced?.Invoke();
+                EventBetter.Raise(new TriggeredItemEvent()
+                {
+                    item = _onCorrectPosition
+                });
+                IsBroken = false;
+                OnWheelChockPlaced?.Invoke();
+            }
+
             _audioService.PlayFX(_clipWheelChock);
         }
-        
+
         private void WheelChockOnGround()
         {
             EventBetter.Raise(new TriggeredItemEvent()
