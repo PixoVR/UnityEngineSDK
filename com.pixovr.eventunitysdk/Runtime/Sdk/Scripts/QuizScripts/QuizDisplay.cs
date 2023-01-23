@@ -17,7 +17,7 @@ namespace PixoVR.Event
         [Space]
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private NearWaypoint _nearWaypoint;
-        [SerializeField] private bool _useNearWaypoint = true;
+        [SerializeField] private bool _useNearWaypoint = false;
         [SerializeField] private QuizData _quizData;
         [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;

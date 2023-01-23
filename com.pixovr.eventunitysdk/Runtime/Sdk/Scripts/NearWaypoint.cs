@@ -14,7 +14,7 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            CheckNearestPoint();
+            // CheckNearestPoint();
         }
 
         public void CheckNearestPoint()
