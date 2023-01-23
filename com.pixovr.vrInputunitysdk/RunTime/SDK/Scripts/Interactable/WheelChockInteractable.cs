@@ -73,6 +73,16 @@ namespace PixoVR.Vrinput
                 IsBroken = false;
                 OnWheelChockPlaced?.Invoke();
             }
+            else
+            {
+                EventBetter.Raise(new TriggeredItemEvent()
+                {
+                    item = _onIncorrectPosition
+                });
+                IsBroken = true;
+                OnWheelChockPlaced?.Invoke();
+                
+            }
 
             _audioService.PlayFX(_clipWheelChock);
         }

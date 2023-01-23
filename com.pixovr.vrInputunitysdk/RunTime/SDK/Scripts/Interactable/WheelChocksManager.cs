@@ -31,38 +31,38 @@ namespace PixoVR.Vrinput
             {
                 if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
                 {
-                    StartCoroutine(TriggerEventOfStatus());
+                    StartCoroutine(TriggerEventOfStatus(true));
                 }
                 else if (_wheelChock1.IsBroken || _wheelChock2.IsBroken)
                 {
-                    EventBetter.Raise(new TriggeredItemEvent()
-                    {
-                        item = _wheelChocksIncorrect
-                    });
+                    StartCoroutine(TriggerEventOfStatus(false));
                 }
             }
         }
 
         private void CheckStatus()
         {
-            if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
-            {
-                StartCoroutine(TriggerEventOfStatus());
-            }
+            TurnOnOffState(true);
+            // if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
+            // {
+            //     StartCoroutine(TriggerEventOfStatus(true));
+            // }
         }
 
-        private IEnumerator TriggerEventOfStatus()
+        private IEnumerator TriggerEventOfStatus(bool goodPositions)
         {
             yield return new WaitForSeconds(0.1f);
-            WheelChocksOnArea();
+            WheelChocksOnArea(goodPositions);
         }
 
-        private void WheelChocksOnArea()
+        private void WheelChocksOnArea(bool goodPositions)
         {
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = _wheelChocksCorrect
+                item =goodPositions ?  _wheelChocksCorrect :_wheelChocksIncorrect
             });
         }
+        
     }
 }
