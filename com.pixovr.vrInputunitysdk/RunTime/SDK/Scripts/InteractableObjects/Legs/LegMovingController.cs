@@ -31,7 +31,7 @@ namespace _Project.Scripts.InteractableObjects.Legs
         {
             _basePosition = transform.position;
             _baseRotation = _rotationTransform.rotation;
-            SetVisible(false);
+            // SetVisible(false);
         }
 
         public void SetVisible(bool isVisible)

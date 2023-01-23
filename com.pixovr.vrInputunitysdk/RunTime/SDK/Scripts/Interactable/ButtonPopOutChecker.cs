@@ -37,8 +37,12 @@ namespace PixoVR.Vrinput
                 }
             }
         }
-        
-        
+
+        public override void RepairElement()
+        {
+            
+        }
+
         private IEnumerator TriggerEventOfStatus()
         {
             yield return new WaitForSeconds(0.1f);
