@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
@@ -9,8 +8,7 @@ namespace PixoVR.Vrinput
     public class WheelChocksManager : InteractableClass
     {
         [SerializeField] private WheelChockInteractable _wheelChock1;
-        [SerializeField] private WheelChockInteractable _wheelChock2
-            ;
+        [SerializeField] private WheelChockInteractable _wheelChock2;
 
         [SerializeField] private ItemsEnum _wheelChocksCorrect;
         [SerializeField] private ItemsEnum _wheelChocksIncorrect;

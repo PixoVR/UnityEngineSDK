@@ -17,7 +17,7 @@ public class WheelChock : MonoBehaviour
 
     private WheelChockArea _currentWheelChockArea;
 
-    public event Action OnWheelChockReleaseOnArea;
+    public event Action<bool> OnWheelChockReleaseOnArea;
 
     public event Action OnWheelChockReleaseOnGround;
 
@@ -71,17 +71,17 @@ public class WheelChock : MonoBehaviour
     private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
     {
         wheelChockInHand = false;
+
         if (_currentWheelChockArea != null)
         {
-            _currentWheelChockArea.gameObject.SetActive(false);
+            _currentWheelChockArea.Hide();
 
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke();
-
-            _rigidbody.isKinematic = true;
+            OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect);
         }
+
         else
         {
             OnWheelChockReleaseOnGround?.Invoke();
@@ -91,20 +91,27 @@ public class WheelChock : MonoBehaviour
         }
     }
 
+    public void RemoveIntersectWithArea(WheelChockArea wheelChockArea)
+    {
+        if (_currentWheelChockArea != wheelChockArea) return;
+
+        wheelChockArea.Show();
+    }
+
     public void SetIntersectWithArea(WheelChockArea wheelChockArea)
     {
+        if (!wheelChockArea.IsAvailable) return;
+
         _currentWheelChockArea = wheelChockArea;
         
         if (!wheelChockInHand)
         {
-            _currentWheelChockArea.gameObject.SetActive(false);
+            _currentWheelChockArea.Hide();
 
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke();
-
-            _rigidbody.isKinematic = true;
+            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect);
         }
     }
 

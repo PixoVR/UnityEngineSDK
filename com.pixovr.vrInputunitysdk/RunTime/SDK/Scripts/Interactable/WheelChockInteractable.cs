@@ -62,7 +62,7 @@ namespace PixoVR.Vrinput
             _wheelChock.SetCorrectPosition();
         }
         
-        private void WheelChockOnArea()
+        private void WheelChockOnArea(bool isChockOnCorrectArea)
         {
             EventBetter.Raise(new TriggeredItemEvent()
             {
