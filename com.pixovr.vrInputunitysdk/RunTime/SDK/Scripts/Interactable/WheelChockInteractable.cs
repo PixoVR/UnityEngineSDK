@@ -44,7 +44,7 @@ namespace PixoVR.Vrinput
 
         public override void GenerateBreakdown(int percentBroke)
         {
-            IsBroken = Random.Range(0, 100) >= percentBroke;
+            base.GenerateBreakdown(percentBroke);
             if (IsBroken)
             {
                 _wheelChock.SetBrokenPosition();
