@@ -177,7 +177,9 @@
         GameMenu = 84,
         TeleportMarkerNearGameMenu = 86,
         ALREADY_INSPECTED = 87,
-        ItemLAST = 88
+        ItemLAST = 88,
+        
+        Truck = 156
         
     }
 }
