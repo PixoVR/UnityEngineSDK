@@ -4,6 +4,7 @@
     public enum ItemsEnum
     {
         None = -1,
+        SKIP_STEP =200,
         START_POSITION = 0,
         TELEPORT_MARKER_DOOR01 = 3,
         DOOR_CABIN = 29,

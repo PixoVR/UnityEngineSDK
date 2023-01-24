@@ -322,6 +322,12 @@ namespace PixoVR.Event
                     var nextStep = _stepsData.GetStepItem(stepId);
                     StartStep_Function(nextStep);
                 }
+                else if (item == ItemsEnum.SKIP_STEP)
+                {
+                    var stepId = stepItem.nextSteps[0];
+                    var nextStep = _stepsData.GetStepItem(stepId);
+                    StartStep_Function(nextStep);
+                }
                 else
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
@@ -378,6 +384,13 @@ namespace PixoVR.Event
                             // _audioService.PlayVoice(voiceOvers[i]);
                         }
                     }
+                }
+                
+                if (item == ItemsEnum.SKIP_STEP)
+                {
+                    var stepId = stepItem.nextSteps[0];
+                    var nextStep = _stepsData.GetStepItem(stepId);
+                    StartStep_Function(nextStep);
                 }
             }
         }
