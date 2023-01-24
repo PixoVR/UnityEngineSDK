@@ -19,6 +19,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _parkingBrakeOut;
         
         [SerializeField] private ItemsEnum _currentState;
+
+        public bool IsPressed => _button.IsPressed;
+        
         private void Awake()
         {
             _button.OnInteracted += InteractedWithButton;
