@@ -23,7 +23,7 @@ namespace PixoVR.Vrinput
         {
             toggle.onValueChanged.AddListener((isToggleSelected) =>
             {
-                SetSelected(isToggleSelected);
+                SetTextColor(isToggleSelected);
                 Changed(toggle);
             });
         }
@@ -41,7 +41,7 @@ namespace PixoVR.Vrinput
         public void SetSelected(bool isSelected)
         {
             toggle.isOn = isSelected;
-            answerOption.color = isSelected ? Color.white : Color.black;
+            SetTextColor(isSelected);
         }
 
         public void SetText(string option)
@@ -62,6 +62,12 @@ namespace PixoVR.Vrinput
         public void ActivateGameObject(bool activate)
         {
             gameObject.SetActive(activate);
+        }
+
+        private void SetTextColor(bool isSelected)
+        {
+            answerOption.color = isSelected ? Color.white : Color.black;
+
         }
     }
 }
