@@ -250,6 +250,7 @@ namespace PixoVR.Event
             {
                 if (i < optionsAnswers.Count)
                 {
+                    _answerOptions[i].SetSelected(false);
                     _answerOptions[i].SetText(optionsAnswers[i]);
                     _answerOptions[i].SetCorrectOnNot(false);
                 }
