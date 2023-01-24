@@ -43,10 +43,6 @@ namespace PixoVR.Vrinput
         private void CheckStatus()
         {
             TurnOnOffState(true);
-            // if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
-            // {
-            //     StartCoroutine(TriggerEventOfStatus(true));
-            // }
         }
 
         private IEnumerator TriggerEventOfStatus(bool goodPositions)
@@ -63,6 +59,5 @@ namespace PixoVR.Vrinput
                 item =goodPositions ?  _wheelChocksCorrect :_wheelChocksIncorrect
             });
         }
-        
     }
 }
