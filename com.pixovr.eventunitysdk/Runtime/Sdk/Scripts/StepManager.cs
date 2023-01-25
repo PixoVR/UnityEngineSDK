@@ -57,8 +57,18 @@ namespace PixoVR.Event
                 var contextExtension = new Extension();
                 contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
                 contextExtension.AddSimple("UserName", $"{apexSessionState.UserName}");
+                contextExtension.AddSimple("UserEmail", $"{apexSessionState.Email}");
                 contextExtension.AddSimple("Mode", $"{scenarioState.CurrentScenario}");
                 contextExtension.AddSimple("Truck model", $"Freightliner Cascadia (2016-2020))");
+                contextExtension.AddSimple("Software version number", $"{Application.version}");
+
+                //TODO:hack for transmission definition
+                contextExtension.AddSimple(
+                                           "Transmission",
+                                           scenarioState.CurrentScenario.ToString().Contains("MANUAL")
+                                               ? "Manual"
+                                               : "Automatic"
+                                          );
 
                 apexSessionState.StartTime = DateTime.UtcNow;
 
