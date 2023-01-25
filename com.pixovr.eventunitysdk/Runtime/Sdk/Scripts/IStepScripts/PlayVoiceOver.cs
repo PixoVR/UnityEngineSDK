@@ -22,10 +22,10 @@ namespace PixoVR.Event
             Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
 
             var voiceOverData = _audioService.GetOverOverData(function.voiceOver);
+            if (voiceOverData == null) FunctionFinished();
 
-            // var guideModeState = StatesService<GuideModeState>.GetState();
-
-            // // if (!guideModeState.IsModeActive)
+            // var guideModeState = StatesService.GetState<GuideModeState>();
+            // if (!guideModeState.IsModeActive)
             // {
             //     if (voiceOverData.isGuided)
             //     {
@@ -34,15 +34,12 @@ namespace PixoVR.Event
             //
             //         onStepSkipped.Invoke();
             //     }
-            //
             //     else
             //     {
             //         _audioService.PlayRepeatable(function.voiceOver);
-            //
             //         _audioService.RepeatableAudioStopped += FunctionFinished;
             //     }
             // }
-
             // else
             {
                 EventBetter.Raise(new GuideVoiceOverPlayEvent()

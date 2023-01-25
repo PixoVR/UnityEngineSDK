@@ -124,7 +124,7 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
-                        RepairObject(questionInformation.BreakableObjectID);
+                        // RepairObject(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
                     currentQuestionIndex += 1;
@@ -148,7 +148,7 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
-                        RepairObject(questionInformation.BreakableObjectID);
+                        // RepairObject(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
                     EventBetter.Raise(new TriggeredItemEvent()
@@ -352,12 +352,12 @@ namespace PixoVR.Event
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer);
-                            _audioService.PlayFX(sfxFixBrokenItem);
+                            // _audioService.PlayFX(sfxFixBrokenItem);
                         }
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken);
-                            _audioService.PlayFX(sfxFixBrokenItem);
+                            // _audioService.PlayFX(sfxFixBrokenItem);
                         }
                     }
                     else

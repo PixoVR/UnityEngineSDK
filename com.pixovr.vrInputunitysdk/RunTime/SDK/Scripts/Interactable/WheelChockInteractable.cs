@@ -1,11 +1,8 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace PixoVR.Vrinput
 {
@@ -84,7 +81,7 @@ namespace PixoVR.Vrinput
                 
             }
 
-            _audioService.PlayFX(_clipWheelChock);
+            // _audioService.PlayFX(_clipWheelChock);
         }
 
         private void WheelChockOnGround()
