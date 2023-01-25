@@ -7,10 +7,10 @@ using UnityEngine;
 public class WheelChock : MonoBehaviour
 {
     [SerializeField] private Vector3 correctPosition;
-
     [SerializeField] private Vector3 brokenPosition;
-    [SerializeField] private AudioService _audioService;
     [SerializeField] private string _clipWheelChock;
+    
+    private AudioService _audioService;
 
     private Grabbable _grabbable;
 
@@ -115,8 +115,6 @@ public class WheelChock : MonoBehaviour
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
             OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect);
-            
-            
         }
     }
 
