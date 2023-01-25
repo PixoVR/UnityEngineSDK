@@ -316,7 +316,7 @@ namespace PixoVR.Event
             var isItemCorrect = items.Any(s => s == item);
             listOfTrigeredItems.Add(item);
 
-            var isActionAssessment = function.value != null;
+            var isActionAssessment = function.value != String.Empty;
             
             if (!isWaitForUserChoice)
             {
@@ -339,6 +339,11 @@ namespace PixoVR.Event
                         PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
+                
+                if (isActionAssessment)
+                {
+                    SetActionResultInQuiz(function.value, isItemCorrect);
+                }
             }
             else
             {
@@ -360,11 +365,6 @@ namespace PixoVR.Event
                             }
                         }
                     }
-                }
-                
-                if (isActionAssessment)
-                {
-                    SetActionResultInQuiz(function.value, isChoiceGood);
                 }
 
                 if (!isChoiceGood && items[0] == listOfTrigeredItems.Last())
@@ -435,7 +435,7 @@ namespace PixoVR.Event
             {
                 var question = currentQuiz.Questions[0];
                 
-                if (question.GetSelectedAnswer() == null) return;
+                if (question.GetSelectedAnswer() != String.Empty) return;
 
                 var correctAns = question.OptionsAnswers[question.CorrectAnswerID_IfNotBroken[0]];
                 question.SetCorrectAnswer(correctAns);
