@@ -19,9 +19,9 @@ namespace PixoVR.Event
 
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables, Action onStepSkipped = null)
         {
-            Debug.Log("PlayVoiceOver : IStep VO:" + function.voiceOver);
+            Debug.Log("PlayVoiceOver : IStep VO:" + function.value);
 
-            var voiceOverData = _audioService.GetOverOverData(function.voiceOver);
+            var voiceOverData = _audioService.GetOverOverData(function.value);
             if (voiceOverData == null) FunctionFinished();
 
             // var guideModeState = StatesService.GetState<GuideModeState>();
@@ -44,11 +44,11 @@ namespace PixoVR.Event
             {
                 EventBetter.Raise(new GuideVoiceOverPlayEvent()
                 {
-                    VoiceOverName = function.voiceOver
+                    VoiceOverName = function.value
                 });
 
 
-                _audioService.PlayRepeatable(function.voiceOver);
+                _audioService.PlayRepeatable(function.value);
 
                 _audioService.RepeatableAudioStopped += FunctionFinished;
             }

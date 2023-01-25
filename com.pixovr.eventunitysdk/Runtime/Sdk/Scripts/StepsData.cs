@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
@@ -44,7 +45,8 @@ namespace PixoVR.Event
     {
         [SerializeField] public Function function;
         [Space]
-        [SerializeField] public string voiceOver;
+        [FormerlySerializedAs("voiceOver")] // TODO remove in future
+        [SerializeField] public string value;
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
 
