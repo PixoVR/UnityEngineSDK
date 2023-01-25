@@ -133,6 +133,11 @@ namespace PixoVR.Event
             isInspected = true;
             ShowModels();
         }
+        
+        public virtual void SetInspected()
+        {
+            isInspected = true;
+        }
     }
 
     public enum ModelState

@@ -124,6 +124,7 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
+                        SetInspectedMark(questionInformation.BreakableObjectID);
                         // RepairObject(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
@@ -148,6 +149,7 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
+                        SetInspectedMark(questionInformation.BreakableObjectID);
                         // RepairObject(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
@@ -211,6 +213,11 @@ namespace PixoVR.Event
         private void RepairObject(ItemsEnum itemId)
         {
             _stepManager.GetGameObjectByID(itemId).RepairElement();
+        }
+        
+        private void SetInspectedMark(ItemsEnum itemId)
+        {
+            _stepManager.GetGameObjectByID(itemId).SetInspected();
         }
 
         private void SetQuestionInformation()
