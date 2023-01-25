@@ -284,8 +284,11 @@ namespace PixoVR.Event
             step.StartStep(stepItem, function, listGameObjects, () =>
             {
                 isWaitForDone = false;
-            });
-
+            }); 
+            
+            //TODO
+            //CRITICAL step.OnFunctionFinished after startStep
+            
             if (_isLastFunctionInStep && stepItem.nextSteps.Count != 0 && !isWaitForUserChoice)
             {
                 if (isWaitForDone && !stepItem.waitForUserAction)

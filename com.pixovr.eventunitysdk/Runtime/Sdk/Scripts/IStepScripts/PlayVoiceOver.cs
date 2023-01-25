@@ -22,7 +22,12 @@ namespace PixoVR.Event
             Debug.Log("PlayVoiceOver : IStep VO:" + function.value);
 
             var voiceOverData = _audioService.GetOverOverData(function.value);
-            if (voiceOverData == null) FunctionFinished();
+            if (voiceOverData == null)
+            {
+                OnFunctionFinished?.Invoke();
+                return;
+            }
+
 
             // var guideModeState = StatesService.GetState<GuideModeState>();
             // if (!guideModeState.IsModeActive)
