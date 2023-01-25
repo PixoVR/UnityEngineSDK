@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
@@ -48,7 +49,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="speed">kilometers per hour</param>
+        /// <param name="speed">miles per hour</param>
         /// <param name="accelerationTime"></param>
         public async Task Move(float speed, float accelerationTime)
         {
