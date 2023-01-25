@@ -1,19 +1,13 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace PixoVR.Vrinput
 {
     public class WheelChockInteractable : InteractableClass
     {
         [SerializeField] private WheelChock _wheelChock;
-        [SerializeField] private AudioService _audioService;
-        [SerializeField] private string _clipWheelChock;
         [SerializeField] private ItemsEnum _onCorrectPosition;
         [SerializeField] private ItemsEnum _onIncorrectPosition;
 
@@ -23,11 +17,6 @@ namespace PixoVR.Vrinput
         {
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
-        }
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
         }
 
         private void OnDestroy()
@@ -83,8 +72,6 @@ namespace PixoVR.Vrinput
                 OnWheelChockPlaced?.Invoke();
                 
             }
-
-            _audioService.PlayFX(_clipWheelChock);
         }
 
         private void WheelChockOnGround()

@@ -19,6 +19,7 @@
         WHEEL_CHOCK_2_INCORRECT = 141,
         WHEEL_CHOCKS_CORRECT = 142,
         WHEEL_CHOCKS_INCORRECT = 143,
+        WHEEL_CHOCKS_REMOVED = 157,
         
         TRAILER_AIR_SUPPLY = 105,
         TRAILER_AIR_SUPPLY_IN = 106,
@@ -80,6 +81,7 @@
 
         REPORT_UI = 23,
         INSPECTION_UI = 44,
+        TRUCK = 156,
         
         
 
@@ -177,9 +179,6 @@
         GameMenu = 84,
         TeleportMarkerNearGameMenu = 86,
         ALREADY_INSPECTED = 87,
-        ItemLAST = 88,
-        
-        Truck = 156
-        
+        ItemLAST = 88
     }
 }

@@ -1,15 +1,16 @@
 using Autohand;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using PixoVR.Event;
+using PixoVR.Audio;
+using PixoVR.Core;
 using UnityEngine;
 
 public class WheelChock : MonoBehaviour
 {
     [SerializeField] private Vector3 correctPosition;
-
     [SerializeField] private Vector3 brokenPosition;
+    [SerializeField] private string _clipWheelChock;
+    
+    private AudioService _audioService;
 
     private Grabbable _grabbable;
 
@@ -37,6 +38,7 @@ public class WheelChock : MonoBehaviour
     {
         _defaultPosition = transform.position;
         _defaultRotation = transform.rotation.eulerAngles;
+        _audioService = ServiceLocator.Resolve<AudioService>();
     }
 
     private void OnEnable()
@@ -80,6 +82,7 @@ public class WheelChock : MonoBehaviour
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
             OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect);
+            _audioService.PlayFX(_clipWheelChock);
         }
 
         else
