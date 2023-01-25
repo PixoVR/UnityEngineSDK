@@ -12,7 +12,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
         [SerializeField] private AnimationCurve _accelerationCurve;
         [SerializeField] private AnimationCurve _brakeCurve;
         [SerializeField] private float _maxMovingDistance;
-        [SerializeField] private float _deleyBeforBackingToInitPositionAfterStop;
+        [SerializeField] private float _delayBeforeBackingToInitPositionAfterStop;
         
 
         public bool IsMoving { get; private set; }
@@ -95,7 +95,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
 
             CurrentSpeed = 0;
 
-            await Task.Delay(TimeSpan.FromSeconds(_deleyBeforBackingToInitPositionAfterStop), cancellationTokenSource.Token);
+            await Task.Delay(TimeSpan.FromSeconds(_delayBeforeBackingToInitPositionAfterStop), cancellationTokenSource.Token);
             _floorTransform.position = _initialPosition;
         }
 
