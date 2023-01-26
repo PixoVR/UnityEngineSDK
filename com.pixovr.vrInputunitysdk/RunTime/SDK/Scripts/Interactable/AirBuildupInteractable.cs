@@ -18,17 +18,13 @@ namespace PixoVR.Vrinput
 
         private int _firstRange = 85;
 
-        private int _lastPSIRange = 100;
-
-        private float _currentPSIValue;
+        private int _psiValue = 100;
 
         private int _firstRangeTime = 5;
 
         private int _secondRangeTime = 45;
 
         private int _secondBrokenRangeTime = 25;
-
-        private bool _isExpectedPSIReached;
 
         private void Start()
         {
@@ -46,45 +42,19 @@ namespace PixoVR.Vrinput
             {
                 _airNeedle.MaxAnimationTime = _firstRangeTime;
 
-                _airNeedle.SetValue(_firstRange);
+                _airNeedle.SetValue(_psiValue, new List<ValueAction>() 
+                {
+                    new ValueAction(_firstRange,() => 
+                    {
+                          _airNeedle.MaxAnimationTime = IsBroken ? _secondBrokenRangeTime : _secondRangeTime;
 
-                StartCoroutine(MoveByPSIRanges());
+                         _airNeedle.MaxAnimationTime = _firstRangeTime;
+
+                         _airNeedle.SetValue(_psiValue);
+                    }),
+                });
             }
         }
-
-
-        //ADD AFTER VALUE ADDING IN ROTATOR
-        private void Update()
-        {
-            return;
-
-            _currentPSIValue = _airNeedle.GetValue();
-
-            if (_isExpectedPSIReached) return;
-
-            if (_currentPSIValue == _firstRange)
-            {
-                _airNeedle.MaxAnimationTime = IsBroken ? _secondBrokenRangeTime : _secondRangeTime;
-
-                _airNeedle.SetValue(_lastPSIRange);
-            }
-
-            if (_currentPSIValue == _lastPSIRange)
-            {
-                _isExpectedPSIReached = true;
-            }
-        }
-
-        //TODO REMOVE AFTER VALUE ADDING IN ROTATOR
-        private IEnumerator MoveByPSIRanges()
-        {
-            yield return new WaitForSeconds(_firstRangeTime);
-
-            _airNeedle.MaxAnimationTime = IsBroken ? _secondBrokenRangeTime : _secondRangeTime;
-
-            _airNeedle.SetValue(_lastPSIRange);
-        }
-
 
         public void PlayFX()
         {

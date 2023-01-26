@@ -36,15 +36,13 @@ namespace PixoVR.Vrinput
             {
                 _airNeedle.MaxAnimationTime = 1f;
 
+                _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
+                _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
+
                 if (IsBroken)
                 {
                     _brakeButton.SetPressed(true);
                     _trailerSuplyButton.SetPressed(true);
-                }
-                else
-                {
-                    _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
-                    _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
                 }
             }
             else

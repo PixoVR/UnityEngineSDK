@@ -41,15 +41,15 @@ namespace PixoVR.Vrinput
 
             if (state)
             {
+                _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
+                _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
+
                 if (IsBroken)
                 {
                     _airNeedle.SetValue(_airNeedleBroken);
                 }
                 else
                 {
-                    _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
-                    _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
-
                     _airNeedle.SetValue(_currentPSIValue);
                 }
             }

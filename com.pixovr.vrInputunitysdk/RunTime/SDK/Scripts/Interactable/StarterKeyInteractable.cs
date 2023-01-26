@@ -5,6 +5,7 @@ using PixoVR.Core;
 using PixoVR.Event;
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace PixoVR.Vrinput
 {
@@ -24,13 +25,7 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private ObjectAxisRotator _airNeedle;
 
-        private float _currentPSIValue;
-
-        private int _firstPSIRange = 65;
-
         private int _psiRange = 80;
-
-        private bool _isExpectedPSIValueReached;
 
         private void Awake()
         {
@@ -71,37 +66,15 @@ namespace PixoVR.Vrinput
                 item = _engineStarted
             });
 
-            _airNeedle.SetValue(_psiRange);
-
-            StartCoroutine(MoveByPSIRanges());
+            _airNeedle.SetValue(_psiRange, new List<ValueAction>()
+            {
+                new ValueAction(65, () =>
+                {
+                     _audioService.StopFx(_airAlarmFx);
+                })
+            });
 
             _audioService.PlayFX(_clipEngineWork);
-        }
-
-
-        //ADD AFTER VALUE ADDING IN ROTATOR
-        private void Update()
-        {
-            return;
-
-           _currentPSIValue = _airNeedle.GetValue();
-
-            if (_isExpectedPSIValueReached) return;
-
-           if(_currentPSIValue == _firstPSIRange)
-            {
-                _audioService.StopFx(_airAlarmFx);
-
-                _isExpectedPSIValueReached = true;
-            }
-        }
-
-        //TODO REMOVE AFTER VALUE ADDING IN ROTATOR
-        private IEnumerator MoveByPSIRanges()
-        {
-            yield return new WaitForSeconds(_airNeedle.MaxAnimationTime);
-
-            _audioService.StopFx(_airAlarmFx);
         }
 
         private void StartingEngine()
