@@ -15,13 +15,14 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
         [SerializeField] private Collider _collider;
 
         public event Action<AutomaticTransmissionState> OnStateChange;
-        
+        public event Action OnRelease;
+        public AutomaticTransmissionState State { get; private set; } = AutomaticTransmissionState.Neutral;
+
         private const float RESET_TIME = 0.3f;
         
         private bool _needTrackMovement;
         private Quaternion _fixedRotation;
-        private AutomaticTransmissionState _transmissionPosition = AutomaticTransmissionState.Neutral;
-        
+
         public void SetInteractionStatus(bool state)
         {
             _collider.enabled = state;
@@ -45,10 +46,10 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
             var newManualTransmissionPosition = GetTransmissionState(movingValue);
             
             if (newManualTransmissionPosition.HasValue 
-                && newManualTransmissionPosition.Value != _transmissionPosition)
+                && newManualTransmissionPosition.Value != State)
             {
-                _transmissionPosition = newManualTransmissionPosition.Value;
-                OnStateChange?.Invoke(_transmissionPosition);
+                State = newManualTransmissionPosition.Value;
+                OnStateChange?.Invoke(State);
             }
             
             _transmissionUIPresenter.SetPosition(movingValue);
@@ -90,12 +91,13 @@ namespace _Project.Scripts.InteractableObjects.AutomaticTransmission
             if (!newManualTransmissionPosition.HasValue)
             {
                 await Task.Delay(TimeSpan.FromSeconds(RESET_TIME));
-                _transmissionPosition = AutomaticTransmissionState.Neutral;
+                State = AutomaticTransmissionState.Neutral;
             }
             
             _needTrackMovement = false;
             _rigidbody.freezeRotation = true;
             _transmissionUIPresenter.gameObject.SetActive(false);
+            OnRelease?.Invoke();
         }
 
         private void ProcessOnHighlight(Hand hand, Grabbable grabbable)

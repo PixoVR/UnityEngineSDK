@@ -16,6 +16,8 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
         [SerializeField] private SphereCollider _sphereCollider;
 
         public event Action<ManualTransmissionState> OnStateChange;
+        public event Action OnRelease;
+        public ManualTransmissionState State { get; private set; } = ManualTransmissionState.Neutral;
         
         private const float MAX_RANGE = 0.85f;
         private const float RESET_TIME = 1f;
@@ -53,7 +55,8 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
                 if (_manualTransmissionPosition != ManualTransmissionPosition.NeutralLeft
                     && _manualTransmissionPosition != ManualTransmissionPosition.NeutralRight)
                 {
-                    OnStateChange?.Invoke((ManualTransmissionState) Enum.Parse(typeof(ManualTransmissionState), _manualTransmissionPosition.ToString()));
+                    State = (ManualTransmissionState) Enum.Parse(typeof(ManualTransmissionState), _manualTransmissionPosition.ToString());
+                    OnStateChange?.Invoke(State);
                 }
             }
             
@@ -172,6 +175,7 @@ namespace _Project.Scripts.InteractableObjects.ManualTransmission
             _needTrackMovement = false;
             _rigidbody.freezeRotation = true;
             _transmissionUIPresenter.gameObject.SetActive(false);
+            OnRelease?.Invoke();
         }
 
         private void OnEnable()
