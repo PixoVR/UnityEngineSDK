@@ -13,8 +13,8 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                if ((_parkingBrakeInteractable.IsBroken && _parkingBrakeInteractable.IsPressed) 
-                    || !_parkingBrakeInteractable.IsPressed)
+           //     if ((_parkingBrakeInteractable.IsBroken && _parkingBrakeInteractable.IsPressed) 
+           //         || !_parkingBrakeInteractable.IsPressed)
                 {
                     _truckController.Move(5f, 2);
                 }

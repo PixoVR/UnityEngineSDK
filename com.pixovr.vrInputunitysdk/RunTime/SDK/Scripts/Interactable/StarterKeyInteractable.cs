@@ -3,6 +3,7 @@ using _Project.Scripts.InteractableObjects.Keys;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
+using System.Collections;
 using UnityEngine;
 
 namespace PixoVR.Vrinput
@@ -22,13 +23,19 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _airAlarmFx;
 
         [SerializeField] private ObjectAxisRotator _airNeedle;
+
         private float _currentPSIValue;
+
+        private int _firstPSIRange = 65;
+
+        private int _psiRange = 80;
+
+        private bool _isExpectedPSIValueReached;
 
         private void Awake()
         {
             _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
-            // _starterKey.OnKeyOnStartEnginePosition += StartedEngine;
             _starterKey.OnStartEngineSuccessfully += StartedEngine;
             _starterKey.OnStartEngineUnsuccessfully += StartingEngine;
             _starterKey.OnStopGrabKeyReleased += StopFX;
@@ -38,7 +45,6 @@ namespace PixoVR.Vrinput
         {
             _starterKey.OnKeyInIgnitionPosition -= KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition -= KeyTurnedOff;
-            // _starterKey.OnKeyOnStartEnginePosition -= StartedEngine;
             _starterKey.OnStartEngineSuccessfully -= StartedEngine;
             _starterKey.OnStartEngineUnsuccessfully -= StartingEngine;
             _starterKey.OnStopGrabKeyReleased -= StopFX;
@@ -65,19 +71,37 @@ namespace PixoVR.Vrinput
                 item = _engineStarted
             });
 
-            _airNeedle.SetValue(80);
+            _airNeedle.SetValue(_psiRange);
+
+            StartCoroutine(MoveByPSIRanges());
 
             _audioService.PlayFX(_clipEngineWork);
         }
 
+
+        //ADD AFTER VALUE ADDING IN ROTATOR
         private void Update()
         {
+            return;
+
            _currentPSIValue = _airNeedle.GetValue();
 
-           if(_currentPSIValue == 65)
+            if (_isExpectedPSIValueReached) return;
+
+           if(_currentPSIValue == _firstPSIRange)
             {
                 _audioService.StopFx(_airAlarmFx);
+
+                _isExpectedPSIValueReached = true;
             }
+        }
+
+        //TODO REMOVE AFTER VALUE ADDING IN ROTATOR
+        private IEnumerator MoveByPSIRanges()
+        {
+            yield return new WaitForSeconds(_airNeedle.MaxAnimationTime);
+
+            _audioService.StopFx(_airAlarmFx);
         }
 
         private void StartingEngine()

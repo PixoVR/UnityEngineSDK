@@ -22,11 +22,13 @@ namespace PixoVR.Vrinput
 
         private int _currentPSIValue = 90;
 
-        private int _minPSIValue = 60;
+        private int _psiRangeValue = 60;
 
         private int _pumpedDownPSIValue = 25;
 
         private int _pumpedUpPSIValue = 20;
+
+        private bool _lowAirAlarmFXPlayed;
 
         private void Start()
         {
@@ -61,11 +63,16 @@ namespace PixoVR.Vrinput
 
         private void OnBreakPedalPumpedDown()
         {
-            if (_currentPSIValue <= _minPSIValue)
+            if (_currentPSIValue <= _psiRangeValue)
             {
                 _pumpedDownPSIValue = _pumpedUpPSIValue;
 
-                _audioService.PlayFX(_airAlarmSFX, true);
+                if (!_lowAirAlarmFXPlayed)
+                {
+                    _lowAirAlarmFXPlayed = true;
+
+                    _audioService.PlayFX(_airAlarmSFX, true);
+                }
             }
 
             _currentPSIValue -= _pumpedDownPSIValue;

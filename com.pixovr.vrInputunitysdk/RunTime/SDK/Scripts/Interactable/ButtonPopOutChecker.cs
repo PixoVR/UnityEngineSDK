@@ -34,6 +34,8 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
+                _airNeedle.MaxAnimationTime = 1f;
+
                 if (IsBroken)
                 {
                     _brakeButton.SetPressed(true);
@@ -44,6 +46,11 @@ namespace PixoVR.Vrinput
                     _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                     _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
                 }
+            }
+            else
+            {
+                _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
+                _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
             }
         }
 
@@ -58,10 +65,8 @@ namespace PixoVR.Vrinput
             ButtonStatus();
         }
 
-
         private void ButtonStatus()
         {
-
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = IsBroken ? buttonPopOutCheckerBroken : buttonPopOutCheckerCorrect
