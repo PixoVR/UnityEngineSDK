@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
+using PixoVR.Vrinput;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects.Truck
@@ -13,6 +14,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
         [SerializeField] private SceneMover _floorMover;
         [SerializeField] private ObjectAxisRotator _engineSpeedNeedle;
         [SerializeField] private ObjectAxisRotator _speedNeedle;
+        [SerializeField] private Pedal _brakePedal;
         [SerializeField] private AnimationCurve _startEngineSpeedNeedleCurve;
         [SerializeField] private AnimationCurve _accelerationSpeedNeedleCurve;
         [SerializeField] private AnimationCurve _brakeSpeedNeedleCurve;
@@ -25,6 +27,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
         private void Start()
         {
             _starterKey.OnStartEngineSuccessfully += StartTrack;
+            _brakePedal.PedalReleased += Brake;
         }
         
         public async void StartTrack()
@@ -96,20 +99,28 @@ namespace _Project.Scripts.InteractableObjects.Truck
             
             _engineSpeedNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
         }
-        
+
+        private void Brake()
+        {
+            Brake(1);
+        }
+
         private void OnEnable()
         {
             _starterKey.OnStartEngineSuccessfully += StartTrack;
+            _brakePedal.PedalReleased += Brake;
         }
         
         private void OnDisable()
         {
             _starterKey.OnStartEngineSuccessfully -= StartTrack;
+            _brakePedal.PedalReleased -= Brake;
         }
         
         private void OnDestroy()
         {
             _starterKey.OnStartEngineSuccessfully -= StartTrack;
+            _brakePedal.PedalReleased -= Brake;
         }
     }
 }
