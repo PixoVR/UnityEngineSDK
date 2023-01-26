@@ -353,7 +353,7 @@ namespace PixoVR.Event
                     }
                 }
                 
-                if (isActionAssessment)
+                if (isActionAssessment && _isLastFunctionInStep)
                 {
                     SetActionResultInQuiz(function.value, isItemCorrect);
                 }

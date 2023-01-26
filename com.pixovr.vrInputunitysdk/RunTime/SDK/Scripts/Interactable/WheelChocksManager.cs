@@ -38,10 +38,10 @@ namespace PixoVR.Vrinput
                 {
                     StartCoroutine(TriggerEventOfStatus(_wheelChocksRemoved));
                 }                
-                else if (_wheelChock1.IsBroken || _wheelChock2.IsBroken)
-                {
-                    StartCoroutine(TriggerEventOfStatus(_wheelChocksIncorrect));
-                }
+                // else if (_wheelChock1.IsBroken || _wheelChock2.IsBroken)
+                // {
+                //     StartCoroutine(TriggerEventOfStatus(_wheelChocksIncorrect));
+                // }
             }
         }
 

@@ -53,21 +53,21 @@ namespace PixoVR.Vrinput
 
         private void WheelChockOnArea(bool isChockOnCorrectArea)
         {
-            if (isChockOnCorrectArea)
+            if (isChockOnCorrectArea) //TODO  - plese let this coment stay now
             {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _onCorrectPosition
-                });
+                // EventBetter.Raise(new TriggeredItemEvent()
+                // {
+                //     item = _onCorrectPosition
+                // });
                 IsBroken = false;
                 OnWheelChockPlaced?.Invoke();
             }
             else
             {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _onIncorrectPosition
-                });
+                // EventBetter.Raise(new TriggeredItemEvent()
+                // {
+                //     item = _onIncorrectPosition
+                // });
                 IsBroken = true;
                 OnWheelChockPlaced?.Invoke();
                 
@@ -76,10 +76,10 @@ namespace PixoVR.Vrinput
 
         private void WheelChockOnGround()
         {
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = _onIncorrectPosition
-            });
+            // EventBetter.Raise(new TriggeredItemEvent()
+            // {
+            //     item = _onIncorrectPosition
+            // });
             IsBroken = true;
             OnWheelChockPlaced?.Invoke();
         }
