@@ -21,6 +21,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private GameObject _satisfactoryCheckMark;
         [SerializeField] private NearWaypoint _nearWaypoint;
         [SerializeField] private Button _finishInspection;
+        [SerializeField] private bool _useNearWaipoint;
 
 
         private void OnEnable()
@@ -49,7 +50,7 @@ namespace PixoVR.Vrinput
             _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
 
-            if (state)
+            if (state && _useNearWaipoint)
             {
                 _nearWaypoint.CheckNearestPoint();
             }

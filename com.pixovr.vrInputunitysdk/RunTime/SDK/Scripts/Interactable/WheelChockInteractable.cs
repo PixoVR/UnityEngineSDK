@@ -1,19 +1,13 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace PixoVR.Vrinput
 {
     public class WheelChockInteractable : InteractableClass
     {
         [SerializeField] private WheelChock _wheelChock;
-        [SerializeField] private AudioService _audioService;
-        [SerializeField] private string _clipWheelChock;
         [SerializeField] private ItemsEnum _onCorrectPosition;
         [SerializeField] private ItemsEnum _onIncorrectPosition;
 
@@ -23,11 +17,6 @@ namespace PixoVR.Vrinput
         {
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
-        }
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
         }
 
         private void OnDestroy()
@@ -44,7 +33,7 @@ namespace PixoVR.Vrinput
 
         public override void GenerateBreakdown(int percentBroke)
         {
-            IsBroken = Random.Range(0, 100) >= percentBroke;
+            base.GenerateBreakdown(percentBroke);
             if (IsBroken)
             {
                 _wheelChock.SetBrokenPosition();
@@ -64,35 +53,33 @@ namespace PixoVR.Vrinput
 
         private void WheelChockOnArea(bool isChockOnCorrectArea)
         {
-            if (isChockOnCorrectArea)
+            if (isChockOnCorrectArea) //TODO  - plese let this coment stay now
             {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _onCorrectPosition
-                });
+                // EventBetter.Raise(new TriggeredItemEvent()
+                // {
+                //     item = _onCorrectPosition
+                // });
                 IsBroken = false;
                 OnWheelChockPlaced?.Invoke();
             }
             else
             {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _onIncorrectPosition
-                });
+                // EventBetter.Raise(new TriggeredItemEvent()
+                // {
+                //     item = _onIncorrectPosition
+                // });
                 IsBroken = true;
                 OnWheelChockPlaced?.Invoke();
                 
             }
-
-            _audioService.PlayFX(_clipWheelChock);
         }
 
         private void WheelChockOnGround()
         {
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = _onIncorrectPosition
-            });
+            // EventBetter.Raise(new TriggeredItemEvent()
+            // {
+            //     item = _onIncorrectPosition
+            // });
             IsBroken = true;
             OnWheelChockPlaced?.Invoke();
         }

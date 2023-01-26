@@ -75,7 +75,6 @@ namespace _Project.Scripts.InteractableObjects.Buttons
 
         private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
         {
-            OnInteracted?.Invoke();
             _buttonUIPresenter.SetActive(true);
         }
         
@@ -89,6 +88,7 @@ namespace _Project.Scripts.InteractableObjects.Buttons
             _needTrackMovement = true;
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             _buttonUIPresenter.SetActive(true);
+            OnInteracted?.Invoke();
         }
         
         private void ProcessOnRelease(Hand hand, Grabbable grabbable)

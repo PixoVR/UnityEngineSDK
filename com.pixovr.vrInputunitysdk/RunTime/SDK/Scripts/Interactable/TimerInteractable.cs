@@ -31,7 +31,7 @@ namespace PixoVR.Vrinput
                 _panelTimer.Clean();
                 if (state)
                 {
-                    _panelTimer.StartTimer(45, OnComplete);
+                    _panelTimer.StartTimer(60, OnComplete);
                 }
             }
             else

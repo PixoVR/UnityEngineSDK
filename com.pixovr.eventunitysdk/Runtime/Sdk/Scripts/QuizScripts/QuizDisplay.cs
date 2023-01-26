@@ -124,7 +124,7 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
-                        RepairObject(questionInformation.BreakableObjectID);
+                        SetInspectedMark(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
                     currentQuestionIndex += 1;
@@ -148,7 +148,7 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.None)
                     {
-                        RepairObject(questionInformation.BreakableObjectID);
+                        SetInspectedMark(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
                     EventBetter.Raise(new TriggeredItemEvent()
@@ -212,6 +212,11 @@ namespace PixoVR.Event
         {
             _stepManager.GetGameObjectByID(itemId).RepairElement();
         }
+        
+        private void SetInspectedMark(ItemsEnum itemId)
+        {
+            _stepManager.GetGameObjectByID(itemId).SetInspected();
+        }
 
         private void SetQuestionInformation()
         {
@@ -250,6 +255,7 @@ namespace PixoVR.Event
             {
                 if (i < optionsAnswers.Count)
                 {
+                    _answerOptions[i].SetSelected(false);
                     _answerOptions[i].SetText(optionsAnswers[i]);
                     _answerOptions[i].SetCorrectOnNot(false);
                 }
@@ -351,12 +357,10 @@ namespace PixoVR.Event
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer);
-                            _audioService.PlayFX(sfxFixBrokenItem);
                         }
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken);
-                            _audioService.PlayFX(sfxFixBrokenItem);
                         }
                     }
                     else

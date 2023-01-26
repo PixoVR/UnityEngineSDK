@@ -13,7 +13,7 @@ namespace PixoVR.Event
         
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null, Action onStepSkipped = null)
         {
-            interactables?[0].OpenInspectionMenu(function.voiceOver);
+            interactables?[0].OpenInspectionMenu(function.value);
             FunctionFinished();
         }
 
