@@ -21,12 +21,12 @@ namespace PixoVR.Vrinput
         
         private void Awake()
         {
-            _automaticTransmissionHandler.OnStateChange += TransmissionHandlerStateChanged;
+            _automaticTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
         }
         
         private void OnDestroy()
         {
-            _automaticTransmissionHandler.OnStateChange -= TransmissionHandlerStateChanged;
+            _automaticTransmissionHandler.OnRelease -= TransmissionHandlerStateChanged;
         }
         
         public override void Interactive(bool state)
@@ -35,9 +35,9 @@ namespace PixoVR.Vrinput
             _automaticTransmissionHandler.SetInteractionStatus(state);
         }
         
-        private void TransmissionHandlerStateChanged(AutomaticTransmissionState obj)
+        private void TransmissionHandlerStateChanged()
         {
-            switch (obj)
+            switch (_automaticTransmissionHandler.State)
             {
                 case AutomaticTransmissionState.Drive:
                     EventBetter.Raise(new TriggeredItemEvent()
