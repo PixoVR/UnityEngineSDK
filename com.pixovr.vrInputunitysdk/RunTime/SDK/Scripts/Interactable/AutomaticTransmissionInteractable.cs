@@ -10,18 +10,23 @@ namespace PixoVR.Vrinput
 {
     public class AutomaticTransmissionInteractable : InteractableClass
     {
-        [SerializeField] private AutomaticTransmissionHandler _automaticTransmissionHandler;
-        [SerializeField] private AudioService _audioService;
+        [SerializeField] private AutomaticTransmissionHandler _automaticTransmissionHandler; 
         [SerializeField] private string _clipFX;
-
         [SerializeField] private ItemsEnum gearShifterAutomaticDrive;
         [SerializeField] private ItemsEnum gearShifterAutomaticReverse;
         [SerializeField] private ItemsEnum gearShifterAutomaticParking;
         [SerializeField] private ItemsEnum gearShifterAutomaticNeutral;
         
+        private AudioService _audioService;
+        
         private void Awake()
         {
             _automaticTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
+        }
+        
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
         }
         
         private void OnDestroy()

@@ -9,7 +9,6 @@ namespace PixoVR.Vrinput
     public class ManualTransmissionInteractable : InteractableClass
     {
         [SerializeField] private ManualTransmissionHandler _manualTransmissionHandler;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private string _clipFX;
         
         [SerializeField] private ItemsEnum gearShifterManualN;
@@ -20,9 +19,15 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum gearShifterManual4;
         [SerializeField] private ItemsEnum gearShifterManual5;
         
+        private AudioService _audioService;
         private void Awake()
         {
             _manualTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
+        }
+        
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
         }
         
         private void OnDestroy()
