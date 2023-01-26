@@ -27,7 +27,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
         private void Start()
         {
             _starterKey.OnStartEngineSuccessfully += StartTrack;
-            _brakePedal.PedalReleased += Brake;
+            _brakePedal.PedalPressed += Brake;
         }
         
         public async void StartTrack()
