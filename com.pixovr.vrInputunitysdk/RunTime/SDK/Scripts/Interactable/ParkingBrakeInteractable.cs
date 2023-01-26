@@ -5,12 +5,14 @@ using PixoVR.Event;
 using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
-
+using _Project.Scripts.InteractableObjects.Common;
 
 namespace PixoVR.Vrinput
 {
     public class ParkingBrakeInteractable : InteractableClass
     {
+        private const int AIR_PSI_AFTER_BUTTON_PRESSING = 90;
+
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;
         [SerializeField] private BoxCollider _boxCollider;
@@ -19,6 +21,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _parkingBrakeOut;
         
         [SerializeField] private ItemsEnum _currentState;
+
+        [SerializeField] private ObjectAxisRotator _airNeedle;
+
         private void Awake()
         {
             _button.OnInteracted += InteractedWithButton;
@@ -31,18 +36,10 @@ namespace PixoVR.Vrinput
             if (state)
             {
                 SelectedIN();
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _parkingBrakeIn
-                });
             }
             else
             {
                 SelectedOUT();
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _parkingBrakeOut
-                });
             }
 
         }
@@ -67,10 +64,6 @@ namespace PixoVR.Vrinput
                     _button.SetPressed(false);
                 }
             }
-            else
-            {
-                
-            }
         }
 
         private void SelectedOUT()
@@ -84,7 +77,10 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
+            _airNeedle.SetValue(AIR_PSI_AFTER_BUTTON_PRESSING);
+
             _currentState = _parkingBrakeIn;
+
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeIn

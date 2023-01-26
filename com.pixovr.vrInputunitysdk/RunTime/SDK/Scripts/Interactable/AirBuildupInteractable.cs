@@ -31,37 +31,17 @@ namespace PixoVR.Vrinput
         public override void TurnOnOffState(bool state)
         {
             if (state)
-            {
-                foreach (var model in correctModels)
-                {
-                    model.SetActive(!IsBroken);
-                }
-                foreach (var model in brokenModels)
-                {
-                    model.SetActive(IsBroken);
-                }
-
-                foreach (var model in offStateModels)
-                {
-                    model.SetActive(false);
-                }
-                
+            {  
                 if (IsBroken)
                 {
                     _airNeedle.SetValue(_airNeedleBroken);
+
                     PlayFX();
                 }
                 else
                 {
                 
                     _airNeedle.SetValue(_airNeedleCorrect);
-                }
-            }
-            else
-            {
-                foreach (var model in offStateModels)
-                {
-                    model.SetActive(true);
                 }
             }
         }

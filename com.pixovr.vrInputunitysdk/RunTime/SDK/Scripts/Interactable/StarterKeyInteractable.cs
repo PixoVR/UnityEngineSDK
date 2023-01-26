@@ -1,3 +1,4 @@
+using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -17,6 +18,11 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _clipKeyTurnedOn;
         [SerializeField] private string _clipStartEngine;
         [SerializeField] private string _clipEngineWork;
+
+        [SerializeField] private string _airAlarmFx;
+
+        [SerializeField] private ObjectAxisRotator _airNeedle;
+        private float _currentPSIValue;
 
         private void Awake()
         {
@@ -51,22 +57,6 @@ namespace PixoVR.Vrinput
             }
         }
 
-        private void StartedEngine(StartEngineType obj)
-        {
-            if (obj == StartEngineType.Successfully)
-            {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _engineStarted
-                });
-                _audioService.PlayFX(_clipEngineWork);
-            }
-            else
-            {
-                _audioService.PlayFX(_clipStartEngine);
-            }
-        }
-
         private void StartedEngine()
         {
             Debug.Log("StartedEngine");
@@ -74,7 +64,20 @@ namespace PixoVR.Vrinput
             {
                 item = _engineStarted
             });
+
+            _airNeedle.SetValue(80);
+
             _audioService.PlayFX(_clipEngineWork);
+        }
+
+        private void Update()
+        {
+           _currentPSIValue = _airNeedle.GetValue();
+
+           if(_currentPSIValue == 65)
+            {
+                _audioService.StopFx(_airAlarmFx);
+            }
         }
 
         private void StartingEngine()

@@ -50,8 +50,13 @@ namespace _Project.Scripts.InteractableObjects.Common
                 restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
                 await Task.Yield();
             }
-            
+
             transform.localRotation = targetRotation;
+        }
+
+        public float GetValue()
+        {
+            return 0;
         }
 
         private Vector3 CreateTargetRotationVector(float angel)

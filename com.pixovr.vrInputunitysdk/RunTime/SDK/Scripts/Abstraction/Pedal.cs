@@ -14,7 +14,7 @@ namespace PixoVR.Vrinput
     {
         private DistanceGrabbable _distanceGrabbable;
         private BoxCollider _boxCollider;
-        
+
         [SerializeField] protected PedalActionsPanel _pedalActionPanel;
 
         [SerializeReference] protected int _pushInAngle;
@@ -24,12 +24,16 @@ namespace PixoVR.Vrinput
         public event Action PedalPressed;
 
         public event Action PedalReleased;
-        
+
         public event Action OnCompleteReleased;
 
         public event Action PedalPartiallyEngaged;
 
         public event Action PedalPumped;
+
+        public event Action PedalPumpedUp;
+
+        public event Action PedalPumpedDown;
 
         private void Awake()
         {
@@ -70,8 +74,15 @@ namespace PixoVR.Vrinput
 
             for (int i = 0; i < 4; i++)
             {
-                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1));
-                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1));
+                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1)).OnComplete(() =>
+                {
+                    PedalPumpedDown?.Invoke();
+                });
+
+                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1)).OnComplete(() =>
+                {
+                    PedalPumpedUp?.Invoke();
+                });
             }
 
             switch (pedalAction.ActionState)

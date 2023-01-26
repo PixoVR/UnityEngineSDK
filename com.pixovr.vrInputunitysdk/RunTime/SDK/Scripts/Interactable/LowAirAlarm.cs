@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using _Project.Scripts.InteractableObjects.Common;
@@ -10,20 +11,32 @@ namespace PixoVR.Vrinput
 {
     public class LowAirAlarm : InteractableClass
     {
-        [SerializeField] private AudioClip _airAlarmSFX;
+        [SerializeField] private string _airAlarmSFX;
         [SerializeField] private ObjectAxisRotator _airNeedle;
-        [SerializeField] private float _airNeedleCorrect;
-        [SerializeField] private float _airNeedleBroken;
+        [SerializeField] private int _airNeedleCorrect;
+        [SerializeField] private int _airNeedleBroken;
         private AudioService _audioService;
 
+        [SerializeField]
+        private BrakePedal _breakPedal;
+
+        private int _currentPSIValue = 90;
+
+        private int _minPSIValue = 60;
+
+        private int _pumpedDownPSIValue = 25;
+
+        private int _pumpedUpPSIValue = 20;
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
-        
+
         public override void TurnOnOffState(bool state)
         {
+            _currentPSIValue = _airNeedleCorrect;
+
             if (state)
             {
                 if (IsBroken)
@@ -32,19 +45,39 @@ namespace PixoVR.Vrinput
                 }
                 else
                 {
-                    PlayFX();
-                    _airNeedle.SetValue(_airNeedleCorrect);
+                    _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
+                    _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
+
+                    _airNeedle.SetValue(_currentPSIValue);
                 }
             }
+
             else
             {
-                _airNeedle.SetValue(0f);
+                _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
+                _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
             }
         }
-        
-        public void PlayFX()
+
+        private void OnBreakPedalPumpedDown()
         {
-            _audioService.PlayFX(_airAlarmSFX);
+            if (_currentPSIValue <= _minPSIValue)
+            {
+                _pumpedDownPSIValue = _pumpedUpPSIValue;
+
+                _audioService.PlayFX(_airAlarmSFX, true);
+            }
+
+            _currentPSIValue -= _pumpedDownPSIValue;
+
+            _airNeedle.SetValue(_currentPSIValue);
+        }
+
+        private void OnBreakPedalPumpedUp()
+        {
+            _currentPSIValue += _pumpedUpPSIValue;
+
+            _airNeedle.SetValue(_currentPSIValue);
         }
     }
 }

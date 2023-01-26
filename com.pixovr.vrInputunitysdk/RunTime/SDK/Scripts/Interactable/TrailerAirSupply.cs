@@ -5,11 +5,14 @@ using PixoVR.Event;
 using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
+using _Project.Scripts.InteractableObjects.Common;
 
 namespace PixoVR.Vrinput
 {
     public class TrailerAirSupply : InteractableClass
     {
+        private const int AIR_PSI_AFTER_BUTTON_PRESSING = 110;
+
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private AudioService _audioService;
         [SerializeField] private BoxCollider _boxCollider;
@@ -19,11 +22,13 @@ namespace PixoVR.Vrinput
         
         [SerializeField] private ItemsEnum _currentState;
 
+        [SerializeField] private ObjectAxisRotator _airNeedle;
 
         private void Awake()
         {
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
+
             _boxCollider.GetComponent<BoxCollider>();
         }
         
@@ -32,7 +37,12 @@ namespace PixoVR.Vrinput
             _button.OnInteracted -= InteractedWithButton;
             _button.OnPressed -= SelectedINorOUT;
         }
-        
+
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+
         public override void Interactive(bool state)
         {
             base.Interactive(state);
@@ -63,18 +73,10 @@ namespace PixoVR.Vrinput
             if (state)
             {
                 SelectedIN();
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _airSupplyIn
-                });
             }
             else
             {
                 SelectedOUT();
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _airSupplyOut
-                });
             }
 
         }
@@ -82,6 +84,7 @@ namespace PixoVR.Vrinput
         private void SelectedOUT()
         {
             _currentState = _airSupplyOut;
+
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _airSupplyOut
@@ -91,6 +94,9 @@ namespace PixoVR.Vrinput
         private void SelectedIN()
         {
             _currentState = _airSupplyIn;
+
+            _airNeedle.SetValue(AIR_PSI_AFTER_BUTTON_PRESSING);
+
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _airSupplyIn
@@ -104,11 +110,5 @@ namespace PixoVR.Vrinput
                 item = ItemId
             });
         }
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
-
     }
 }
