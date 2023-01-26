@@ -70,7 +70,8 @@ namespace PixoVR.Vrinput
 
             var pumpSequence = DOTween.Sequence()
                 .Pause()
-                .SetAutoKill(false);
+                .SetAutoKill(false)
+                .SetLoops(-1);
 
             for (int i = 0; i < 4; i++)
             {
@@ -88,11 +89,12 @@ namespace PixoVR.Vrinput
             switch (pedalAction.ActionState)
             {
                 case ActionState.PUSH_IN:
-                    // transform.DORotate(new Vector3(0, transform.rotation.y, _pushInAngle), 1);
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1);
                     PedalPressed?.Invoke();
+                    pumpSequence.Kill();
                     break;
                 case ActionState.RELEASE:
+                    pumpSequence.Kill();
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1)
                         .OnComplete(() =>
                         {
@@ -106,7 +108,7 @@ namespace PixoVR.Vrinput
                     break;
                 case ActionState.PUMP:
                     PedalPumped?.Invoke();
-                    pumpSequence.Play();
+                    pumpSequence.Restart();
                     break;
                 default:
                     break;
