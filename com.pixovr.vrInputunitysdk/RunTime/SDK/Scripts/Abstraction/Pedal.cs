@@ -73,15 +73,16 @@ namespace PixoVR.Vrinput
                 .SetAutoKill(false)
                 .SetLoops(-1);
 
-            pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1)).OnComplete(() =>
+            pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1).OnComplete(() =>
             {
                 PedalPumpedDown?.Invoke();
-            });
+            }
+            ));
 
-            pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1)).OnComplete(() =>
+            pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1).OnComplete(() =>
             {
                 PedalPumpedUp?.Invoke();
-            });
+            }));
 
 
             switch (pedalAction.ActionState)
