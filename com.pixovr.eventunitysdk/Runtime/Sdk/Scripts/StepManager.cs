@@ -17,6 +17,7 @@ namespace PixoVR.Event
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private string _currentStepID;
         [SerializeField] private int _currentFunctionID;
+        private QuizData _quizData;
 
         private bool _isLastFunctionInStep;
         private bool isWaitForUserChoice;
@@ -49,6 +50,7 @@ namespace PixoVR.Event
 
             var apexSessionState = StatesService.GetState<ApexSessionState>(true);
             var scenarioState = StatesService.GetState<ScenarioState>();
+            _quizData = StatesService.GetState<QuizData>();
 
             if (apexSessionState.IsLoggedIn)
             {
@@ -236,7 +238,6 @@ namespace PixoVR.Event
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
-                    // ExecutePreparingFunction(new WaitingForChoice(), stepItem, stepFunction);
                     break;
                 case Function.HighlightOnSelection:
                     Debug.Log("case Function.HighlightOnSelection");
@@ -262,6 +263,7 @@ namespace PixoVR.Event
 
             if (isWaitForUserChoice)
             {
+                
                 EventBetter.Listen(this, (TriggeredItemEvent msg) => RegisterTriggeredItems(msg.item));
             }
 
@@ -282,8 +284,11 @@ namespace PixoVR.Event
             step.StartStep(stepItem, function, listGameObjects, () =>
             {
                 isWaitForDone = false;
-            });
-
+            }); 
+            
+            //TODO
+            //CRITICAL step.OnFunctionFinished after startStep
+            
             if (_isLastFunctionInStep && stepItem.nextSteps.Count != 0 && !isWaitForUserChoice)
             {
                 if (isWaitForDone && !stepItem.waitForUserAction)
@@ -324,6 +329,8 @@ namespace PixoVR.Event
             var isItemCorrect = items.Any(s => s == item);
             listOfTrigeredItems.Add(item);
 
+            var isActionAssessment = function.value != String.Empty;
+            
             if (!isWaitForUserChoice)
             {
                 if (isItemCorrect)
@@ -342,9 +349,13 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
-                        // _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
                         PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
+                }
+                
+                if (isActionAssessment && _isLastFunctionInStep)
+                {
+                    SetActionResultInQuiz(function.value, isItemCorrect);
                 }
             }
             else
@@ -373,13 +384,12 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
-                        // _audioService.PlayVoice(stepItem.voiceOverIDWrongAction);
                         PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                     }
                 }
-                else if (!isChoiceGood && presentedItem != null && function.voiceOver != String.Empty)
+                else if (!isChoiceGood && presentedItem != null && function.value != String.Empty)
                 {
-                    var voiceOvers = function.voiceOver.Split(new char[] { '#' });
+                    var voiceOvers = function.value.Split(new char[] { '#' });
 
                     if (voiceOvers.Length < items.Count)
                     {
@@ -391,7 +401,6 @@ namespace PixoVR.Event
                         if (items[i] == listOfTrigeredItems.Last())
                         {
                             PlayVoiceOver(voiceOvers[i]);
-                            // _audioService.PlayVoice(voiceOvers[i]);
                         }
                     }
                 }
@@ -421,7 +430,6 @@ namespace PixoVR.Event
                     _audioService.PlayRepeatable(idVo);
                 }
             }
-
             else
             {
                 EventBetter.Raise(new GuideVoiceOverPlayEvent()
@@ -430,6 +438,32 @@ namespace PixoVR.Event
                 });
 
                 _audioService.PlayRepeatable(idVo);
+            }
+        }
+
+        public void SetActionResultInQuiz(string quizID, bool isActionCorrect)
+        {
+            var currentQuiz = _quizData.GetQuizItem(quizID);
+            if (currentQuiz != null)
+            {
+                var question = currentQuiz.Questions[0];
+                
+                if (question.GetSelectedAnswer() != String.Empty) return;
+
+                var correctAns = question.OptionsAnswers[question.CorrectAnswerID_IfNotBroken[0]];
+                question.SetCorrectAnswer(correctAns);
+                
+                if (isActionCorrect)
+                {
+                    question.SetSelectedAnswer(correctAns);
+                    question.SetCorrectnessSelectedAnswer(true);
+                }
+                else
+                {
+                    var inCorrectAns = question.OptionsAnswers[question.CorrectAnswerID_Broken[0]];
+                    question.SetSelectedAnswer(inCorrectAns);
+                    question.SetCorrectnessSelectedAnswer(false);
+                }
             }
         }
 

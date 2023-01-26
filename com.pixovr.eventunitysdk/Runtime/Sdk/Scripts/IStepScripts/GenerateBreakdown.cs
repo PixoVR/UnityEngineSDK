@@ -13,7 +13,7 @@ namespace PixoVR.Event
         {
             if (interactables == null) return;
             
-            var stringsOfPercent = function.voiceOver.Split(new char[] { '#' });
+            var stringsOfPercent = function.value.Split(new char[] { '#' });
             bool isOneForAll = stringsOfPercent.Length < interactables.Count;
 
             if (stringsOfPercent.Length < interactables.Count)
