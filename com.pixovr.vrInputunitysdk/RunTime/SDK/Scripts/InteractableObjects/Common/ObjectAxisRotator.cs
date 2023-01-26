@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using PixoVR.Vrinput;
@@ -22,10 +24,17 @@ namespace _Project.Scripts.InteractableObjects.Common
             set { _maxAnimationTime = value; }
         }
 
+        public float CurrentValue { get; private set; }
+
         private CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource(); 
         private const float AMINATION_MOVING_ACCURACY = 0.01f;
-        
-        public async void SetValue(float value)
+
+        private void Awake()
+        {
+            CurrentValue = _minValue;
+        }
+
+        public async void SetValue(float value, List<ValueAction> valueActions = null)
         {
             _cancellationTokenSource.Cancel();
             _cancellationTokenSource.Dispose();
@@ -41,6 +50,12 @@ namespace _Project.Scripts.InteractableObjects.Common
 
             var restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
             var neededTime = _maxAnimationTime * restRotation / _maxAngel;
+
+            var previousValue = CurrentValue;
+            List<ValueAction> restValueActions = new List<ValueAction>();
+            
+            if(valueActions != null)
+                restValueActions.AddRange(valueActions);
             
             while (restRotation > AMINATION_MOVING_ACCURACY)
             {
@@ -49,14 +64,28 @@ namespace _Project.Scripts.InteractableObjects.Common
                 transform.localRotation = QuaternionUtils.SmoothDamp(transform.localRotation, targetRotation, ref deriv, neededTime);
                 restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
                 await Task.Yield();
+
+                var currentRotationAngel = GetCurrentRotationAngel();
+                var currentNormalizedValue = currentRotationAngel / _maxAngel;
+                previousValue = CurrentValue;
+                CurrentValue = (_maxValue - _minValue) * currentNormalizedValue + _minValue;
+
+                if(valueActions != null)
+                    restValueActions = GenerateValueActionEvents(CurrentValue, previousValue, restValueActions);
             }
 
+            CurrentValue = value;
             transform.localRotation = targetRotation;
+
+            if(valueActions != null)
+                restValueActions = GenerateValueActionEvents(CurrentValue, previousValue, restValueActions);
         }
 
-        public float GetValue()
+        private float GetCurrentRotationAngel()
         {
-            return 0;
+            var initRotation = Quaternion.identity;
+            initRotation.eulerAngles = new Vector3(0, 0, 0);
+            return Quaternion.Angle(transform.localRotation, initRotation);
         }
 
         private Vector3 CreateTargetRotationVector(float angel)
@@ -74,6 +103,51 @@ namespace _Project.Scripts.InteractableObjects.Common
         {
             _cancellationTokenSource.Cancel();
             _cancellationTokenSource.Dispose();
+        }
+
+        private List<ValueAction> GenerateValueActionEvents(float currentValue, float previousValue, List<ValueAction> restValueActions)
+        {
+            var notGeneratedActions = new List<ValueAction>();
+            
+            foreach (var valueAction in restValueActions)
+            {
+                if (currentValue > previousValue)
+                {
+                    if (valueAction.Value <= currentValue && valueAction.Value > previousValue)
+                    {
+                        valueAction.Action?.Invoke();
+                    }
+                    else
+                    {
+                        notGeneratedActions.Add(valueAction);
+                    }
+                }
+                else
+                {
+                    if (valueAction.Value > currentValue && valueAction.Value <= previousValue)
+                    {
+                        valueAction.Action?.Invoke();
+                    }
+                    else
+                    {
+                        notGeneratedActions.Add(valueAction);
+                    }
+                }
+            }
+
+            return notGeneratedActions;
+        }
+    }
+    
+    public class ValueAction
+    {
+        public readonly float Value;
+        public readonly Action Action;
+
+        public ValueAction(float value, Action action)
+        {
+            Value = value;
+            Action = action;
         }
     }
 }
