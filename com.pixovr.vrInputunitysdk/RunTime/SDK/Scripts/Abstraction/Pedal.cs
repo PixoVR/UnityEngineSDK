@@ -31,6 +31,8 @@ namespace PixoVR.Vrinput
 
         public event Action PedalPumped;
 
+        private Sequence _sequence;
+        
         private void Awake()
         {
             _boxCollider = GetComponent<BoxCollider>();
@@ -40,10 +42,21 @@ namespace PixoVR.Vrinput
         private void OnEnable()
         {
             _distanceGrabbable.OnPull.AddListener(OnPedalPulled);
+            
+            _sequence = DOTween.Sequence()
+                .Pause()
+                .SetAutoKill(false).SetLoops(-1);
+
+            for (int i = 0; i < 4; i++)
+            {
+                _sequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1));
+                _sequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1));
+            }
         }
 
         private void OnDisable()
         {
+            _sequence.Kill();
             _distanceGrabbable.OnPull.RemoveListener(OnPedalPulled);
         }
 
@@ -60,28 +73,21 @@ namespace PixoVR.Vrinput
             _pedalActionPanel.ActionButtonClicked += OnActionButtonClicked;
         }
 
+        
+        
         public virtual void OnActionButtonClicked(PedalAction pedalAction)
         {
             _pedalActionPanel.gameObject.SetActive(false);
 
-            var pumpSequence = DOTween.Sequence()
-                .Pause()
-                .SetAutoKill(false);
-
-            for (int i = 0; i < 4; i++)
-            {
-                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1));
-                pumpSequence.Append(transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1));
-            }
-
             switch (pedalAction.ActionState)
             {
                 case ActionState.PUSH_IN:
-                    // transform.DORotate(new Vector3(0, transform.rotation.y, _pushInAngle), 1);
+                    _sequence.Kill();
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1);
                     PedalPressed?.Invoke();
                     break;
                 case ActionState.RELEASE:
+                    _sequence.Kill();
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1)
                         .OnComplete(() =>
                         {
@@ -95,7 +101,7 @@ namespace PixoVR.Vrinput
                     break;
                 case ActionState.PUMP:
                     PedalPumped?.Invoke();
-                    pumpSequence.Play();
+                    _sequence.Restart();
                     break;
                 default:
                     break;
