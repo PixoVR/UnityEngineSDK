@@ -22,7 +22,7 @@ namespace _Project.Scripts.InteractableObjects.Common
             set { _maxAnimationTime = value; }
         }
 
-        private CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource(); 
+        private CancellationTokenSource _cancellationTokenSource = new(); 
         private const float AMINATION_MOVING_ACCURACY = 0.01f;
         
         public async void SetValue(float value)
