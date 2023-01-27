@@ -53,7 +53,12 @@ namespace PixoVR.Vrinput
 
         private void WheelChockOnArea(bool isChockOnCorrectArea)
         {
-            if (isChockOnCorrectArea) //TODO  - plese let this coment stay now
+                //TODO  
+                // please let this comment stay now
+                // we don't need event from wheelChocks separately
+                //in this module
+                //we interested in state of two wheelChocks  
+            if (isChockOnCorrectArea) 
             {
                 // EventBetter.Raise(new TriggeredItemEvent()
                 // {
