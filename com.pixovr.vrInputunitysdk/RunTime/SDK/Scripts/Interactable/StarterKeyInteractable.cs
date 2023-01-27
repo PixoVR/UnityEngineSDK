@@ -104,5 +104,12 @@ namespace PixoVR.Vrinput
             _audioService.StopAllFx();
             _audioService.PlayFX(_clipKeyTurnedOn);
         }
+
+        public override void Interactive(bool state)
+        {
+            base.Interactive(state);
+
+            _starterKey.SetInteractive(state);
+        }
     }
 }
