@@ -440,11 +440,7 @@ namespace PixoVR.Event
 
             if (!guideModeState.IsModeActive)
             {
-                if (voiceOverData.isGuided)
-                {
-                    _audioService.UpdateLastRepeatable(idVo);
-                }
-                else
+                if (!voiceOverData.isGuided)
                 {
                     _audioService.PlayRepeatable(idVo);
                 }
