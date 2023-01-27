@@ -34,6 +34,7 @@ namespace PixoVR.Vrinput
         private void PedalOnPedalPartiallyEngage()
         {
             if (_keyInteractable.IsEngineWorking)
+               // && (autoGearShifter.Drive || manualGearShifter.first)
             {
                 _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
             }
