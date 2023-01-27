@@ -24,7 +24,7 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPartiallyEngaged()
         {
-            if (_keySwitch.engineWorking)
+            if (_keyInteractable.IsEngineWorking)
             {
                 _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
             }
@@ -45,7 +45,7 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPushIn()
         {
-            if (_keySwitch.engineWorking)
+            if (_keyInteractable.IsEngineWorking)
             {
                 _audioService.PlayFX(_sfxEngineRev);
             }
