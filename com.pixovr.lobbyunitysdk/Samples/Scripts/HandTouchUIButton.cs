@@ -6,70 +6,66 @@ using UnityEngine.UIElements;
 
 public class HandTouchUIButton : MonoBehaviour
 {
-    [NaughtyAttributes.HideIf("startUnpress")]
-    public bool startPress = false;
+    [SerializeField] private bool _startPress = false;
+    [SerializeField] private  bool _startUnpress = false;
+    [SerializeField] private  HandTouchEvent _touchEvent;
+    [SerializeField] private  Transform _button;
+    [SerializeField] private  Vector3 _pressOffset;
+    [SerializeField] private  bool _toggle = true;
 
-    [NaughtyAttributes.HideIf("startPress")]
-    public bool startUnpress = false;
-
-    public HandTouchEvent touchEvent;
-    public Transform button;
-    public Vector3 pressOffset;
-    public bool toggle = true;
-
-    bool pressed = false;
+    private bool _pressed = false;
 
     private void Start()
     {
-        if (startPress)
+        if (_startPress)
             PressButton(null);
-        else if (startUnpress)
+        else if (_startUnpress)
             ReleaseButton(null);
     }
 
     void OnEnable()
     {
-        touchEvent.HandStartTouchEvent += OnTouch;
-        touchEvent.HandStopTouchEvent += OnUntouch;
+        _touchEvent.HandStartTouchEvent += OnTouch;
+        _touchEvent.HandStopTouchEvent += OnUntouch;
     }
 
     void OnDisable()
     {
-        touchEvent.HandStartTouchEvent -= OnTouch;
-        touchEvent.HandStopTouchEvent -= OnUntouch;
+        _touchEvent.HandStartTouchEvent -= OnTouch;
+        _touchEvent.HandStopTouchEvent -= OnUntouch;
     }
 
     void OnTouch(Hand hand)
     {
-        if (toggle)
+        if (_toggle)
         {
-            if (!pressed)
+            if (!_pressed)
                 PressButton(hand);
-            else if (pressed)
+            else if (_pressed)
                 ReleaseButton(hand);
         }
-        else if (!pressed)
+        else if (!_pressed)
             PressButton(hand);
     }
 
     void OnUntouch(Hand hand)
     {
-        if (pressed && !toggle)
+        if (_pressed && !_toggle)
             ReleaseButton(hand);
     }
 
     void PressButton(Hand hand)
     {
-        if (!pressed)
-            button.localPosition += pressOffset;
-        pressed = true;
-        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+        if (!_pressed)
+            _button.localPosition += _pressOffset;
+        _pressed = true;
+        ExecuteEvents.Execute(_button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
     }
 
     void ReleaseButton(Hand hand)
     {
-        if (pressed)
-            button.localPosition -= pressOffset;
-        pressed = false;
+        if (_pressed)
+            _button.localPosition -= _pressOffset;
+        _pressed = false;
     }
 }

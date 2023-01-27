@@ -424,9 +424,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 374609399a92cfc4f843beb7733e46c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startPress: 0
-  startUnpress: 1
-  touchEvent: {fileID: 1881063625625758871}
-  button: {fileID: 154636569968253369}
-  pressOffset: {x: 0, y: 0, z: 0.01}
-  toggle: 0
+  _startPress: 0
+  _startUnpress: 0
+  _touchEvent: {fileID: 1881063625625758871}
+  _button: {fileID: 154636569968253369}
+  _pressOffset: {x: 0, y: 0, z: 0.01}
+  _toggle: 0
