@@ -107,6 +107,11 @@ namespace _Project.Scripts.InteractableObjects.Keys
             }
         }
 
+        public void SetInteractive(bool isInteractive)
+        {
+            _keyGrabbable.enabled = isInteractive;
+        }
+
         private void OnKeyReleased(Hand hand, Grabbable grabbable)
         {
             StopCoroutine(_checkStarting);

@@ -17,12 +17,20 @@ namespace PixoVR.Login.Samples
 
         private void OnEnable()
         {
+            ApexSystem.Instance.OnPingFailed.AddListener(OnApexPingFailed);
+            ApexSystem.Instance.OnPingSuccess.AddListener(OnApexPingSucceeded);
+            
+            ApexSystem.Ping();
+            _loginScreen.SetOnlineMode(Mode.Unknown);
             _loginScreen.LoginButtonClicked += OnLoginButtonClicked;
             _loginScreen.RememberMeToggleValueChanged += OnRememberMeToggleValueChanged;
         }
 
         private void OnDisable()
         {
+            ApexSystem.Instance.OnPingFailed.RemoveListener(OnApexPingFailed);
+            ApexSystem.Instance.OnPingSuccess.RemoveListener(OnApexPingSucceeded);
+            
             _loginScreen.LoginButtonClicked -= OnLoginButtonClicked;
             _loginScreen.RememberMeToggleValueChanged -= OnRememberMeToggleValueChanged;
         }
@@ -32,6 +40,16 @@ namespace PixoVR.Login.Samples
             TryGetRememberedCredentials();
 
             _sceneLoader = GetComponent<SceneLoader>();
+        }
+
+        private void OnApexPingFailed(HttpResponseMessage info)
+        {
+            _loginScreen.SetOnlineMode(Mode.Offline);
+        }
+
+        private void OnApexPingSucceeded(HttpResponseMessage info)
+        {
+            _loginScreen.SetOnlineMode(Mode.Online);
         }
 
         private void TryGetRememberedCredentials()

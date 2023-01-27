@@ -2,14 +2,23 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
 namespace PixoVR.Login
 {
+    public enum Mode
+    {
+        Unknown,
+        Offline,
+        Online
+    }
+
     public class LoginScreen : MonoBehaviour
     {
         [SerializeField] private TMP_InputField _loginInputField;
         [SerializeField] private TMP_InputField _passwordInputField;
         [SerializeField] private Toggle _rememberMeToggle;
         [SerializeField] private GameObject _errorMessageGameObject;
+        [SerializeField] private GameObject _OfflineModeMessageGameObject;
         [SerializeField] private TMP_Text _errorMessageText;
         [SerializeField] private Button _loginButton;
 
@@ -56,6 +65,15 @@ namespace PixoVR.Login
         {
             _errorMessageGameObject.SetActive(true);
             _errorMessageText.text = message;
+        }
+
+        public void SetOnlineMode(Mode mode)
+        {
+            _loginInputField.interactable = mode == Mode.Online;
+            _passwordInputField.interactable = mode == Mode.Online;
+            _rememberMeToggle.interactable = mode == Mode.Online;
+            _OfflineModeMessageGameObject.SetActive(mode == Mode.Offline);
+            _loginButton.interactable = mode == Mode.Online;
         }
     }
 }

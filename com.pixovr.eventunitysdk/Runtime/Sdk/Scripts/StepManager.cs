@@ -7,6 +7,7 @@ using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
 using PixoVR.Audio;
 using PixoVR.Core;
+using TMPro;
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -17,6 +18,9 @@ namespace PixoVR.Event
         [SerializeField] private StepsData _stepsData;
         [SerializeField] private string _currentStepID;
         [SerializeField] private int _currentFunctionID;
+        
+        [SerializeField] private TMP_Text _currentStepText;
+        [SerializeField] private TMP_Text _currentFunctionText;
         private QuizData _quizData;
 
         private bool _isLastFunctionInStep;
@@ -30,6 +34,8 @@ namespace PixoVR.Event
         private AudioService _audioService;
 
         private VoiceOverData _voData;
+
+        static private int stepId = 0; 
 
         private void Awake()
         {
@@ -142,13 +148,16 @@ namespace PixoVR.Event
             _isLastFunctionInStep = false;
 
             _currentFunctionID = 0;
+            UpdateDebugUI();
             StartFunction(stepItem);
         }
 
 
         private void StartFunction(StepItem stepItem)
         {
+            Debug.LogError("StartFunction__ " + _currentStepID+ " _isLastFunctionInStep  " +_isLastFunctionInStep.ToString() + "currentFunc" + _currentFunctionID );
             StepFunction stepFunction = stepItem.functionsStep[_currentFunctionID];
+            Debug.LogError("_isLastFunctionInStep__  " + ((stepItem.functionsStep.Count - _currentFunctionID) == 1).ToString() );
             _isLastFunctionInStep = (stepItem.functionsStep.Count - _currentFunctionID) == 1;
             isWaitForUserChoice = false;
 
@@ -269,10 +278,19 @@ namespace PixoVR.Event
 
             else if (isWaitForDone && !_isLastFunctionInStep)
             {
+                ++stepId;
+                int temp = stepId;
+                string tempStepID = _currentStepID;
+                Debug.LogError("BEFORE SUBSRIBE STEP_ID " + stepId+ " _currentFunctionID:  " + _currentFunctionID );
                 step.OnFunctionFinished += () =>
                 {
-                    _currentFunctionID += 1;
-                    StartFunction(stepItem);
+                    Debug.LogError("incremented temp " + temp+ " tempStepID:  " + tempStepID );
+                    if (!_isLastFunctionInStep)
+                    {
+                        _currentFunctionID += 1;
+                        UpdateDebugUI();
+                        StartFunction(stepItem);
+                    }
                 };
             }
 
@@ -308,6 +326,7 @@ namespace PixoVR.Event
             else if (!_isLastFunctionInStep && !isWaitForDone && !isWaitForUserChoice)
             {
                 _currentFunctionID += 1;
+                UpdateDebugUI();
                 StartFunction(stepItem);
             }
         }
@@ -461,6 +480,13 @@ namespace PixoVR.Event
                     question.SetCorrectnessSelectedAnswer(false);
                 }
             }
+        }
+
+        public void UpdateDebugUI()
+        {
+            _currentStepText.SetText(_currentStepID);
+            _currentFunctionText.SetText(_currentFunctionID.ToString());
+            
         }
 
         [ContextMenu("CheckAvailabilityItemsFromScenario")]
