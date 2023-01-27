@@ -20,6 +20,10 @@ namespace PixoVR.Event
         [SerializeField] private Outline _outline;
         [SerializeField] private DistanceGrabbable _distanceGrabbable;
 
+        private const int MinValue = 1;
+        private const int MaxValue = 100;
+        
+
     
         public virtual void Interactive(bool state)
         {
@@ -103,7 +107,7 @@ namespace PixoVR.Event
         
         public virtual void GenerateBreakdown(int percentBroke)
         {
-            IsBroken = Random.Range(1, 100) <= percentBroke;
+            IsBroken = Random.Range(MinValue, MaxValue) <= percentBroke;
         }
 
         public virtual void PlayForwardAnimation(bool playForward, Action callback)
