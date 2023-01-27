@@ -13,6 +13,15 @@ namespace _Project.Scripts.InteractableObjects.Buttons
         [SerializeField] private LineJointHandler _lineJointHandler;
         [SerializeField] private ButtonUIPresenter _buttonUIPresenter;
         [SerializeField] private float _pressingThreshold = -0.5f;
+        [SerializeField] private MeshRenderer _meshRenderer;
+        
+        [ColorUsage(false, true)]
+        [SerializeField] private Color _outStateEmission;
+        
+        [ColorUsage(false, true)] 
+        [SerializeField] private Color _inStateEmission;
+
+        private const string EMISSION_COLOR_NAME = "_EmissionColor";
         
         public bool IsPressed { get; private set; }
         public bool IsInteractive { get; private set; }
@@ -25,7 +34,8 @@ namespace _Project.Scripts.InteractableObjects.Buttons
         {
             _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             _joint.connectedAnchor = _rigidbody.position + transform.forward.normalized * (_joint.linearLimit.limit);
-
+            SetMaterialEmission(false);
+            
             _grabbable.OnGrabEvent += ProcessOnGrab;
             _grabbable.OnReleaseEvent += ProcessOnRelease;
             _grabbable.OnHighlightEvent += ProcessOnHighlight;
@@ -66,9 +76,16 @@ namespace _Project.Scripts.InteractableObjects.Buttons
             }
         }
 
+        private void SetMaterialEmission(bool isPressed)
+        {
+            var color = isPressed ? _inStateEmission : _outStateEmission;
+            _meshRenderer.material.SetColor(EMISSION_COLOR_NAME, color);
+        }
+
         private void PressedButton(bool isPressed)
         {
             IsPressed = isPressed;
+            SetMaterialEmission(isPressed);
             _buttonUIPresenter.SetState(isPressed);
             OnPressed?.Invoke(isPressed);
         }
