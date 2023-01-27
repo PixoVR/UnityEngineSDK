@@ -7,7 +7,6 @@ namespace PixoVR.Vrinput
 {
     public class ThrottlePedalInteractable : PedalInteractable
     {
-        [SerializeField] private StarterKey _keySwitch; 
         [SerializeField] private ItemsEnum _throttlePushIn;
         [SerializeField] private ItemsEnum _throttlePariallyEngage;
         [SerializeField] private ItemsEnum _throttleReleased;
