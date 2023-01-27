@@ -1,3 +1,4 @@
+using _Project.Scripts.InteractableObjects.Keys;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
@@ -6,10 +7,12 @@ namespace PixoVR.Vrinput
 {
     public class TransmissionPedalInteractable : PedalInteractable
     {
+        [SerializeField] private StarterKey _keySwitch; 
         [SerializeField] private ItemsEnum _transmissionPushIn;
         [SerializeField] private ItemsEnum _transmissionReleased;
         [SerializeField] private ItemsEnum _transmissionPartiallyEngage;
-        
+        [SerializeField] private string _sfxEngineRev;
+        [SerializeField] private string _sfxEngineRev_PartiallyEngaged;
         private void Awake()
         {
             base.Awake();
@@ -28,6 +31,11 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPartiallyEngage()
         {
+            if (_keySwitch.engineWorking)
+            {
+                _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
+            }
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _transmissionPartiallyEngage
@@ -36,6 +44,10 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPushIn()
         {
+            if (_keySwitch.engineWorking)
+            {
+                _audioService.PlayFX(_sfxEngineRev);
+            }
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _transmissionPushIn
