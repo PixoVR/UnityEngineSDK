@@ -17,7 +17,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
             _rotationVector = _startPosition - _centerPosition;
         }
 
-        public void SetAngel(float ratio)
+        public void SetAngle(float ratio)
         {
             var angel = Mathf.Lerp(0, MAX_ANGEL, Mathf.Abs(ratio));
             var x = _centerPosition.x + _rotationVector.magnitude * Mathf.Sin(angel * Mathf.Deg2Rad);

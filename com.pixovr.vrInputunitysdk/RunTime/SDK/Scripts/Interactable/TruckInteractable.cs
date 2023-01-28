@@ -8,7 +8,13 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private TruckController _truckController;
         [SerializeField] private ParkingBrakeInteractable _parkingBrakeInteractable;
-        
+        [SerializeField] private BrakePedalInteractable _brakePedalInteractable;
+
+        private void Awake()
+        {
+            _brakePedalInteractable._pedal.PedalPressed += Brake;
+        }
+
         public override void TurnOnOffState(bool state)
         {
             if (state)
@@ -23,6 +29,27 @@ namespace PixoVR.Vrinput
             {
                 _truckController.Brake(1);
             }
+        }
+        
+        private void Brake()
+        {
+            if(!_brakePedalInteractable.IsBroken)
+                _truckController.Brake(1);
+        }
+        
+        private void OnEnable()
+        {
+            _brakePedalInteractable._pedal.PedalReleased += Brake;
+        }
+        
+        private void OnDisable()
+        {
+            _brakePedalInteractable._pedal.PedalReleased -= Brake;
+        }
+        
+        private void OnDestroy()
+        {
+            _brakePedalInteractable._pedal.PedalReleased -= Brake;
         }
     }
 }

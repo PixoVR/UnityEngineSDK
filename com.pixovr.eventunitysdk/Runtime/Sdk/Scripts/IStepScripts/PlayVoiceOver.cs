@@ -29,23 +29,23 @@ namespace PixoVR.Event
             }
 
 
-            // var guideModeState = StatesService.GetState<GuideModeState>();
-            // if (!guideModeState.IsModeActive)
-            // {
-            //     if (voiceOverData.isGuided)
-            //     {
-            //         _audioService.UpdateLastRepeatable(function.voiceOver);
-            //         FunctionFinished();
-            //
-            //         onStepSkipped.Invoke();
-            //     }
-            //     else
-            //     {
-            //         _audioService.PlayRepeatable(function.voiceOver);
-            //         _audioService.RepeatableAudioStopped += FunctionFinished;
-            //     }
-            // }
-            // else
+            var guideModeState = StatesService.GetState<GuideModeState>();
+            if (!guideModeState.IsModeActive)
+            {
+                if (voiceOverData.isGuided)
+                {
+                    _audioService.UpdateLastRepeatable(function.value);
+                    FunctionFinished();
+            
+                    onStepSkipped.Invoke();
+                }
+                else
+                {
+                    _audioService.PlayRepeatable(function.value);
+                    _audioService.RepeatableAudioStopped += FunctionFinished;
+                }
+            }
+            else
             {
                 EventBetter.Raise(new GuideVoiceOverPlayEvent()
                 {

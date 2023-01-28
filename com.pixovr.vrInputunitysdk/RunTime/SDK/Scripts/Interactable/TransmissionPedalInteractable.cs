@@ -9,7 +9,8 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _transmissionPushIn;
         [SerializeField] private ItemsEnum _transmissionReleased;
         [SerializeField] private ItemsEnum _transmissionPartiallyEngage;
-        
+        [SerializeField] private string _sfxEngineRev;
+        [SerializeField] private string _sfxEngineRev_PartiallyEngaged;
         private void Awake()
         {
             base.Awake();
@@ -20,6 +21,10 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalReleased()
         {
+            // if (_keyInteractable.IsEngineWorking && (autoGearShifter.Drive || manualGearShifter.first)
+            // {
+            //     _audioService.PlayFX(_sfxEngineRev);
+            // }
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _transmissionReleased
@@ -28,6 +33,12 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPartiallyEngage()
         {
+            if (_keyInteractable.IsEngineWorking)
+               // && (autoGearShifter.Drive || manualGearShifter.first)
+            {
+                _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
+            }
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _transmissionPartiallyEngage

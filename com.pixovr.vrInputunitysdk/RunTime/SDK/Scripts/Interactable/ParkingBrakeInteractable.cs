@@ -1,4 +1,3 @@
-using Autohand;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -14,14 +13,17 @@ namespace PixoVR.Vrinput
         private const int AIR_PSI_AFTER_BUTTON_PRESSING = 90;
 
         [SerializeField] private ButtonHandler _button;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private BoxCollider _boxCollider;
-
         [SerializeField] private ItemsEnum _parkingBrakeIn;
         [SerializeField] private ItemsEnum _parkingBrakeOut;
-        
         [SerializeField] private ItemsEnum _currentState;
+        
+        [SerializeField] private string _sfxButtonIN;
+        [SerializeField] private string _sfxButtonOUT;
 
+        private AudioService _audioService;
+        public bool IsPressed => _button.IsPressed;
+        
         [SerializeField] private ObjectAxisRotator _airNeedle;
 
         private void Awake()
@@ -29,6 +31,17 @@ namespace PixoVR.Vrinput
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();
+        }
+        
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+
+        private void OnDestroy()
+        {
+            _button.OnInteracted -= InteractedWithButton;
+            _button.OnPressed -= SelectedINorOUT;
         }
         
         private void SelectedINorOUT(bool state)
@@ -68,6 +81,7 @@ namespace PixoVR.Vrinput
 
         private void SelectedOUT()
         {
+            _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _parkingBrakeOut;
             EventBetter.Raise(new TriggeredItemEvent()
             {
@@ -77,6 +91,7 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
+            _audioService.PlayFX(_sfxButtonIN);
             _airNeedle.SetValue(AIR_PSI_AFTER_BUTTON_PRESSING);
 
             _currentState = _parkingBrakeIn;
@@ -93,17 +108,6 @@ namespace PixoVR.Vrinput
             {
                 item = ItemId
             });
-        }
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
-
-        private void OnDestroy()
-        {
-            _button.OnInteracted -= InteractedWithButton;
-            _button.OnPressed -= SelectedINorOUT;
         }
     }
 }

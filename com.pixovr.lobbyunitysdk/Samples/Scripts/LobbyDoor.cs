@@ -7,8 +7,6 @@ using UnityEngine;
 
 public class LobbyDoor : MonoBehaviour
 {
-    private const int OPEN_ANGLE = 45;
-
     [SerializeField]
     private Scenario _scenario;
 
@@ -20,6 +18,9 @@ public class LobbyDoor : MonoBehaviour
 
     [SerializeField]
     private Transform _pivot;
+    
+    [SerializeField]
+    private int _openAngle = 45;
 
     private SceneLoader _sceneLoader;
 
@@ -51,7 +52,7 @@ public class LobbyDoor : MonoBehaviour
 
         RemoveJointFromHandles();
 
-        _pivot.DOLocalRotate(new Vector3(0, OPEN_ANGLE, 0), 2f).OnComplete(() =>
+        _pivot.DOLocalRotate(new Vector3(0, _openAngle, 0), 2f).OnComplete(() =>
         {
             if (_isLoadScenarioScene)
             {
@@ -67,12 +68,7 @@ public class LobbyDoor : MonoBehaviour
 
     private void RemoveJointFromHandles()
     {
-        Destroy(_outsideDoorHandle);
-        Destroy(_outsideDoorHandle.GetComponent<HingeJoint>());
-        Destroy(_outsideDoorHandle.GetComponent<Rigidbody>());
-
-        Destroy(_insideDoorHandle);
-        Destroy(_insideDoorHandle.GetComponent<HingeJoint>());
-        Destroy(_insideDoorHandle.GetComponent<Rigidbody>());
+        _outsideDoorHandle.GetComponent<Rigidbody>().isKinematic = true;
+        _insideDoorHandle.GetComponent<Rigidbody>().isKinematic = true;
     }
 }

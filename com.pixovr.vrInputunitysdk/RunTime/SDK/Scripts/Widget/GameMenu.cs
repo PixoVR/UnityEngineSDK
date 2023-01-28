@@ -76,7 +76,7 @@ namespace PixoVR.Vrinput
         private void OnFinishInspectionButtonClicked()
         {
             _gameMenuInter.Highlight(false);
-            EventBetter.Raise(new FreezePlayerMovementEvent());
+            // EventBetter.Raise(new FreezePlayerMovementEvent());
             _confirmationPopup.ShowPopup(
                 () =>
                 {
@@ -91,7 +91,7 @@ namespace PixoVR.Vrinput
                 },
                 () =>
                 {
-                    EventBetter.Raise(new EnablePlayerMovementEvent());
+                    // EventBetter.Raise(new EnablePlayerMovementEvent());
                     _confirmationPopup.HidePopup();
                 },
                 "Do you want to finish the inspection?");
