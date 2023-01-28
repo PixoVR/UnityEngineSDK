@@ -31,6 +31,8 @@ namespace PixoVR.Vrinput
 
         public event Action PedalPumped;
 
+        public PedalState CurrentPedalState { get; private set; } = PedalState.RELEASE;
+
         private Sequence _sequence;
         
         private void Awake()
@@ -73,33 +75,35 @@ namespace PixoVR.Vrinput
             _pedalActionPanel.ActionButtonClicked += OnActionButtonClicked;
         }
 
-        
-        
-        public virtual void OnActionButtonClicked(PedalAction pedalAction)
+        public virtual void OnActionButtonClicked(PedalStates pedalStates)
         {
             _pedalActionPanel.gameObject.SetActive(false);
 
-            switch (pedalAction.ActionState)
+            switch (pedalStates.PedalState)
             {
-                case ActionState.PUSH_IN:
+                case PedalState.PUSH_IN:
                     _sequence.Kill();
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle), 1);
+                    CurrentPedalState = PedalState.PUSH_IN;
                     PedalPressed?.Invoke();
                     break;
-                case ActionState.RELEASE:
+                case PedalState.RELEASE:
                     _sequence.Kill();
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, 0), 1)
                         .OnComplete(() =>
                         {
                             OnCompleteReleased?.Invoke();
                         });
+                    CurrentPedalState = PedalState.RELEASE;
                     PedalReleased?.Invoke();
                     break;
-                case ActionState.PARTIALLY_ENGAGE:
+                case PedalState.PARTIALLY_ENGAGE:
                     transform.DORotate(new Vector3(0, transform.eulerAngles.y, _pushInAngle / 2), 1);
+                    CurrentPedalState = PedalState.PARTIALLY_ENGAGE;
                     PedalPartiallyEngaged?.Invoke();
                     break;
-                case ActionState.PUMP:
+                case PedalState.PUMP:
+                    CurrentPedalState = PedalState.PUMP;
                     PedalPumped?.Invoke();
                     _sequence.Restart();
                     break;
@@ -110,4 +114,19 @@ namespace PixoVR.Vrinput
             _pedalActionPanel.ActionButtonClicked -= OnActionButtonClicked;
         }
     }
+    
+    public class PedalStates
+    {
+        public string Name;
+        public PedalState PedalState;
+    }
+
+    public enum PedalState
+    {
+        PUSH_IN,
+        RELEASE,
+        PARTIALLY_ENGAGE,
+        PUMP
+    }
 }
+

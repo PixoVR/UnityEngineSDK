@@ -13,57 +13,49 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private ActionButton[] _actionsButtons = new ActionButton[3];
 
-        public event Action<PedalAction> ActionButtonClicked;
+        public event Action<PedalStates> ActionButtonClicked;
 
-        public void Init(string headerText, PedalAction[] pedalsActions)
+        public void Init(string headerText, PedalStates[] pedalsActions, PedalState activePedalState)
         {
             _panelHeaderText.text = headerText;
 
             foreach (var actionButton in _actionsButtons)
             {
                 actionButton.UnsubscribeButton();
-                actionButton.ResetTextColor();
+                actionButton.SetButtonActive(false);
             }
 
             for (int i = 0; i < pedalsActions.Length; i++)
             {
-                _actionsButtons[i].PedalAction = pedalsActions[i];
+                _actionsButtons[i].PedalStates = pedalsActions[i];
                 _actionsButtons[i].ButtonText.text = pedalsActions[i].Name;
+                _actionsButtons[i].SetButtonActive(pedalsActions[i].PedalState == activePedalState);
                 _actionsButtons[i].SubscribeButton();
                 _actionsButtons[i].ButtonClicked += OnActionButtonClicked;
             }
         }
 
-        private void OnActionButtonClicked(PedalAction pedalAction)
+        private void OnActionButtonClicked(PedalStates pedalStates)
         {
-            ActionButtonClicked?.Invoke(pedalAction);
+            ActionButtonClicked?.Invoke(pedalStates);
         }
-    }
-
-    public class PedalAction
-    {
-        public string Name;
-        public ActionState ActionState;
-    }
-
-    public enum ActionState
-    {
-        PUSH_IN,
-        RELEASE,
-        PARTIALLY_ENGAGE,
-        PUMP
     }
 
     [Serializable]
     class ActionButton
     {
-        [HideInInspector] public PedalAction PedalAction;
+        [HideInInspector] public PedalStates PedalStates;
 
         [SerializeField] private Button _button;
 
         public TextMeshProUGUI ButtonText;
 
-        public event Action<PedalAction> ButtonClicked;
+        public event Action<PedalStates> ButtonClicked;
+
+        public void SetButtonActive(bool isActive)
+        {
+            ButtonText.color = isActive ? Color.white : Color.black; 
+        }
 
         public void SubscribeButton()
         {
@@ -75,16 +67,10 @@ namespace PixoVR.Vrinput
             _button.onClick.RemoveListener(OnButtonClicked);
         }
 
-        public void ResetTextColor()
-        {
-            ButtonText.color = Color.black;
-        }
-
         private void OnButtonClicked()
         {
-            ButtonText.color = Color.white;
-
-            ButtonClicked.Invoke(PedalAction);
+            SetButtonActive(true);
+            ButtonClicked.Invoke(PedalStates);
         }
     }
 }
