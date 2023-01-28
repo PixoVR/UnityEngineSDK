@@ -1,5 +1,4 @@
 using System;
-using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
 

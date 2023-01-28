@@ -1,30 +1,37 @@
-using Autohand;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
 using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace PixoVR.Vrinput
 {
     public class TrailerAirSupply : InteractableClass
     {
         [SerializeField] private ButtonHandler _button;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private BoxCollider _boxCollider;
         
         [SerializeField] private ItemsEnum _airSupplyIn;
         [SerializeField] private ItemsEnum _airSupplyOut;
-        
         [SerializeField] private ItemsEnum _currentState;
-
-
+        
+        [SerializeField] private string _sfxButtonIN;
+        [SerializeField] private string _sfxButtonOUT;
+        
+        private AudioService _audioService;
+        
+        
+        
         private void Awake()
         {
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();
+        }
+        
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
         }
         
         private void OnDestroy()
@@ -52,10 +59,6 @@ namespace PixoVR.Vrinput
                     _button.SetPressed(false);
                 }
             }
-            else
-            {
-                
-            }
         }
         
         private void SelectedINorOUT(bool state)
@@ -76,11 +79,11 @@ namespace PixoVR.Vrinput
                     item = _airSupplyOut
                 });
             }
-
         }
 
         private void SelectedOUT()
         {
+            _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _airSupplyOut;
             EventBetter.Raise(new TriggeredItemEvent()
             {
@@ -90,6 +93,7 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
+            _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
             EventBetter.Raise(new TriggeredItemEvent()
             {
@@ -104,11 +108,5 @@ namespace PixoVR.Vrinput
                 item = ItemId
             });
         }
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
-
     }
 }
