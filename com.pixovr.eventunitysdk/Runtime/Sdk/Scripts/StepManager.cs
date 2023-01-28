@@ -372,8 +372,9 @@ namespace PixoVR.Event
                     }
                 }
                 
-                if (isActionAssessment && _isLastFunctionInStep)
-                {
+                if (isActionAssessment && _isLastFunctionInStep
+                    && item != ItemsEnum.TRAILER_AIR_SUPPLY
+                    && item != ItemsEnum.PARKING_BRAKE) {
                     SetActionResultInQuiz(function.value, isItemCorrect);
                 }
             }
