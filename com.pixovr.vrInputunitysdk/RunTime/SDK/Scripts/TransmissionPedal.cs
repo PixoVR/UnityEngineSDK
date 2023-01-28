@@ -12,12 +12,13 @@ namespace PixoVR.Vrinput
         {
             base.OnPedalPulled(hand, grabbable);
 
-            _pedalActionPanel.Init("TRANSMISSION PEDAL", new PedalAction[3]
+            _pedalActionPanel.Init("TRANSMISSION PEDAL", new PedalStates[3]
             {
-                new PedalAction(){Name = "PUSH IN" , ActionState = ActionState.PUSH_IN},
-                new PedalAction(){Name = "RELEASE" , ActionState = ActionState.RELEASE},
-                new PedalAction(){Name = "PARTIALLY ENGAGE" , ActionState = ActionState.PARTIALLY_ENGAGE},
-            });
+                new PedalStates(){Name = "PUSH IN" , PedalState = PedalState.PUSH_IN},
+                new PedalStates(){Name = "RELEASE" , PedalState = PedalState.RELEASE},
+                new PedalStates(){Name = "PARTIALLY ENGAGE" , PedalState = PedalState.PARTIALLY_ENGAGE},
+            },
+                CurrentPedalState);
         }
     }
 }
