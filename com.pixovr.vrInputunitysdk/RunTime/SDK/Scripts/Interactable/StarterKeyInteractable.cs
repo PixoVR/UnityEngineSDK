@@ -18,7 +18,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _clipEngineWork;
 
         private AudioService _audioService;
-        public bool IsEngineWorking => _starterKey.engineWorking;
+        public bool IsEngineWorking => _starterKey.IsEngineWorking;
 
         private void Awake()
         {
@@ -47,25 +47,9 @@ namespace PixoVR.Vrinput
 
         private void StopFX()
         {
-            if (!_starterKey.engineWorking)
+            if (!_starterKey.IsEngineWorking)
             {
                 _audioService.StopAllFx();
-            }
-        }
-
-        private void StartedEngine(StartEngineType obj)
-        {
-            if (obj == StartEngineType.Successfully)
-            {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _engineStarted
-                });
-                _audioService.PlayFX(_clipEngineWork);
-            }
-            else
-            {
-                _audioService.PlayFX(_clipStartEngine);
             }
         }
 

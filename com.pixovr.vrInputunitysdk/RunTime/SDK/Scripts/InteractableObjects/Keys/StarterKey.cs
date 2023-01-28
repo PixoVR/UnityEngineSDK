@@ -7,7 +7,7 @@ using DG.Tweening;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects.Keys
-{ 
+{
     public class StarterKey : MonoBehaviour
     {
         [SerializeField] private GameObject _key;
@@ -18,40 +18,44 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private Grabbable _keyGrabbable;
         private Rigidbody _keyRigidbody;
 
-        private float _minIgnitionPosition = 40;
+        [SerializeField]
+        private float _minIgnitionAngle;
 
-        private float _maxIgnitionPosition = 50;
+        [SerializeField]
+        private float _maxIgnitionAngle;
 
-        private float _startEnginePosition = 90;
+        [SerializeField]
+        private float _minStartEngineAngle;
+
+        [SerializeField]
+        private float _maxStartEngineAngle;
 
         private const float _minCorrectStartEngineTime = 2;
 
         private bool _isEngineCountdownStarted;
 
         private Coroutine _startEngineCountdownCoroutine;
-        
+
         private Coroutine _checkStarting;
 
         private float _startEngineTime;
 
         private bool _isKeyGrabbed;
 
-        private AudioService _audioService;
-
         public event Action OnKeyOnOffPosition;
 
         public event Action OnKeyInIgnitionPosition;
-        
+
         public event Action OnStartEngineSuccessfully;
-        
+
         public event Action OnStartEngineUnsuccessfully;
-        
+
         public event Action OnStopGrabKeyReleased;
 
-        public event Action<StartEngineType> OnKeyOnStartEnginePosition;
+        private KeyState _keyState;
 
-        public bool engineWorking = false;
-        
+        public bool IsEngineWorking { private set; get; }
+
         private void Awake()
         {
             _keyGrabbable = _key.GetComponent<Grabbable>();
@@ -62,8 +66,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private void Start()
         {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-
             _keyGrabbable.OnHighlightEvent += ProcessOnHighlight;
             _keyGrabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
@@ -89,8 +91,9 @@ namespace _Project.Scripts.InteractableObjects.Keys
             if (!_isKeyGrabbed) return;
 
             var value = _physicsGadgetHingeAngleReader.GetValue();
-            _keyUIPresenter.SetAngel(value);
-            
+
+            _keyUIPresenter.SetAngle(value);
+
             _starter.transform.eulerAngles = _key.transform.eulerAngles;
 
             if (IsKeyInStartEnginePosition())
@@ -99,11 +102,21 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
                 _isEngineCountdownStarted = true;
                 _startEngineCountdownCoroutine = StartCoroutine(StartEngineCountdown());
-                
+
             }
             else
             {
                 StopCountdownEngineCoroutine();
+            }
+
+            if (_keyState != KeyState.Ingnition && IsKeyInIgnitionPosition())
+            {
+                _keyState = KeyState.Ingnition;
+
+                IsEngineWorking = false;
+                OnKeyInIgnitionPosition?.Invoke();
+              
+                _keyGrabbable.ForceHandsRelease();
             }
         }
 
@@ -119,35 +132,29 @@ namespace _Project.Scripts.InteractableObjects.Keys
             _keyRigidbody.isKinematic = true;
             _isKeyGrabbed = false;
 
-            if (IsKeyInOffPosition())
+            if (_keyState != KeyState.Off && IsKeyInOffPosition())
             {
-                engineWorking = false;
+                _keyState = KeyState.Off;
+
+                IsEngineWorking = false;
                 OnKeyOnOffPosition();
             }
 
-            if (IsKeyInIgnitionPosition())
-            {
-                engineWorking = false;
-                OnKeyInIgnitionPosition?.Invoke();
-                Debug.Log("OnIgnition");
-            }
-            
             if (IsKeyInStartEnginePosition())
             {
                 if (_startEngineTime > _minCorrectStartEngineTime)
                 {
-                    engineWorking = true;
+                    IsEngineWorking = true;
                     OnStartEngineSuccessfully?.Invoke();
-                    OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
-                    Debug.Log("StartEngineType.Successfully");
                 }
-                
-                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _minIgnitionPosition+5f),0.1f);
+
+                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _minIgnitionAngle), 0.1f);
             }
+
             OnStopGrabKeyReleased?.Invoke();
             StopCountdownEngineCoroutine();
         }
-        
+
         private bool IsKeyInOffPosition()
         {
             return _key.transform.eulerAngles.z == 0;
@@ -178,14 +185,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
             if (IsKeyInOffPosition())
             {
-                OnKeyOnOffPosition();
-            }
-
-            if (IsKeyInIgnitionPosition())
-            {
-                OnKeyInIgnitionPosition?.Invoke();
-
-                Debug.Log(" OnKeyGrabbed OnIgnition");
+                OnKeyOnOffPosition?.Invoke();
             }
 
             StopCountdownEngineCoroutine();
@@ -193,13 +193,14 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private bool IsKeyInStartEnginePosition()
         {
-            return _key.transform.eulerAngles.z >= _startEnginePosition - 1;
+            return _key.transform.eulerAngles.z > _minStartEngineAngle
+                && _key.transform.eulerAngles.z < _maxStartEngineAngle;
         }
 
         private bool IsKeyInIgnitionPosition()
         {
-            return _key.transform.eulerAngles.z > _minIgnitionPosition
-                        && _key.transform.eulerAngles.z < _maxIgnitionPosition;
+            return _key.transform.eulerAngles.z > _minIgnitionAngle
+                        && _key.transform.eulerAngles.z < _maxIgnitionAngle;
         }
 
         private IEnumerator StartEngineCountdown()
@@ -209,55 +210,46 @@ namespace _Project.Scripts.InteractableObjects.Keys
                 yield return new WaitForSeconds(1f);
 
                 _startEngineTime++;
-
-                Debug.Log("StartEngineCountdown. Time  " + _startEngineTime);
             }
         }
-        
+
         private IEnumerator CheckStarting()
         {
-            while (!IsKeyInIgnitionPosition())
-            {
-                yield return new WaitForSeconds(0.1f);
-            }
-            
-            OnKeyInIgnitionPosition?.Invoke();
-            
             while (!IsKeyInStartEnginePosition())
             {
                 yield return new WaitForSeconds(0.1f);
-                
             }
-            
-            Debug.Log("CheckStarting StartEngineType.Unsuccessfully");
+
+            _keyState = KeyState.StartEngine;
+
             OnStartEngineUnsuccessfully?.Invoke();
-            OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Unsuccessfully);
-            
-            while(_startEngineTime < _minCorrectStartEngineTime)
+
+            while (_startEngineTime < _minCorrectStartEngineTime)
             {
                 yield return new WaitForSeconds(0.1f);
             }
 
-            Debug.Log("CheckStarting StartEngineType.Successfully");
-            engineWorking = true;
+            IsEngineWorking = true;
             OnStartEngineSuccessfully?.Invoke();
-            OnKeyOnStartEnginePosition?.Invoke(StartEngineType.Successfully);
+
+            _keyGrabbable.ForceHandsRelease();
         }
-        
+
         private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
         {
             _keyUIPresenter.SetActive(true);
         }
-            
+
         private void ProcessOnUnhighlight(Hand hand, Grabbable grabbable)
         {
             _keyUIPresenter.SetActive(false);
         }
     }
 
-    public enum StartEngineType
+    public enum KeyState
     {
-        Successfully,
-        Unsuccessfully
+        Off,
+        Ingnition,
+        StartEngine
     }
 }
