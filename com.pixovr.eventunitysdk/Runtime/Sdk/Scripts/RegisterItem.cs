@@ -7,7 +7,7 @@ namespace PixoVR.Event
     public class RegisterItem : MonoBehaviour
     {
          private ItemsEnum ItemId;
-        [SerializeField] private InteractableClass interactableClassItem;
+         private InteractableClass interactableClassItem;
 
         private void Start()
         {
@@ -49,7 +49,7 @@ namespace PixoVR.Event
             {
                 return;
             }
-            // Debug.Log("ItemInformation X"+(int)itemId +" "+itemId, this);
+            
             EventBetter.Raise(new ItemInformation()
             {
                 Item = itemId,
