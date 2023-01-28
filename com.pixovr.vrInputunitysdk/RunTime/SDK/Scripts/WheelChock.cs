@@ -6,8 +6,8 @@ using UnityEngine;
 
 public class WheelChock : MonoBehaviour
 {
-    [SerializeField] private Vector3 correctPosition;
-    [SerializeField] private Vector3 brokenPosition;
+    [SerializeField] private Transform correctTransform;
+    [SerializeField] private Transform brokenTransform;
     [SerializeField] private string _clipWheelChock;
     
     private AudioService _audioService;
@@ -56,13 +56,13 @@ public class WheelChock : MonoBehaviour
 
     public void SetBrokenPosition()
     {
-        transform.position = brokenPosition;
+        transform.position = brokenTransform.position;
         OnWheelChockReleaseOnGround?.Invoke();
     }
 
     public void SetCorrectPosition()
     {
-        transform.position = correctPosition;
+        transform.position = correctTransform.position;
     }
     
     private void OnChockGrab(Hand hand, Grabbable grabbable)

@@ -8,15 +8,17 @@ namespace PixoVR.Vrinput
 {
     public class StarterKeyInteractable : InteractableClass
     {
+        [SerializeField] private StarterKey _starterKey;
         [SerializeField] private ItemsEnum _turnOffState;
         [SerializeField] private ItemsEnum _turnONState;
         [SerializeField] private ItemsEnum _engineStarted;
 
-        [SerializeField] private StarterKey _starterKey;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private string _clipKeyTurnedOn;
         [SerializeField] private string _clipStartEngine;
         [SerializeField] private string _clipEngineWork;
+
+        private AudioService _audioService;
+        public bool IsEngineWorking => _starterKey.IsEngineWorking;
 
         private void Awake()
         {

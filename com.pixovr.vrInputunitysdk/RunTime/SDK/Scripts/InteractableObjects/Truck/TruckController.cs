@@ -1,8 +1,6 @@
-using System;
 using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
-using PixoVR.Vrinput;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects.Truck

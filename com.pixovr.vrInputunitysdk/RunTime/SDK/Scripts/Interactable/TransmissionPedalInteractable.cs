@@ -1,4 +1,3 @@
-using _Project.Scripts.InteractableObjects.Keys;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
@@ -7,14 +6,12 @@ namespace PixoVR.Vrinput
 {
     public class TransmissionPedalInteractable : PedalInteractable
     {
-        [SerializeField] private StarterKey _keySwitch; 
         [SerializeField] private ItemsEnum _transmissionPushIn;
         [SerializeField] private ItemsEnum _transmissionReleased;
         [SerializeField] private ItemsEnum _transmissionPartiallyEngage;
         [SerializeField] private string _sfxEngineRev;
         [SerializeField] private string _sfxEngineRev_PartiallyEngaged;
-
-        private new void Awake()
+        private void Awake()
         {
             base.Awake();
             _pedal.PedalPressed += PedalOnPedalPushIn;
@@ -24,6 +21,10 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalReleased()
         {
+            // if (_keyInteractable.IsEngineWorking && (autoGearShifter.Drive || manualGearShifter.first)
+            // {
+            //     _audioService.PlayFX(_sfxEngineRev);
+            // }
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _transmissionReleased
@@ -32,7 +33,8 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPartiallyEngage()
         {
-            if (_keySwitch.IsEngineWorking)
+            if (_keyInteractable.IsEngineWorking)
+               // && (autoGearShifter.Drive || manualGearShifter.first)
             {
                 _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
             }
@@ -45,11 +47,6 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPushIn()
         {
-            if (_keySwitch.IsEngineWorking)
-            {
-                _audioService.PlayFX(_sfxEngineRev);
-            }
-
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _transmissionPushIn
@@ -57,7 +54,7 @@ namespace PixoVR.Vrinput
         }
         
 
-        public new void OnDestroy()
+        public void OnDestroy()
         {
             base.OnDestroy();
             _pedal.PedalPressed -= PedalOnPedalPushIn;
