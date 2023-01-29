@@ -20,16 +20,12 @@ namespace PixoVR.Event
         [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
         [SerializeField] private DistanceGrabbable _distanceGrabbable;
-        [SerializeField] private float _outlineDistance = 0.4f;
 
         private const int MinValue = 1;
         private const int MaxValue = 100;
 
-        private bool _outlineEnabled;
-        private bool _targeted;
-        private bool _forceHighlighted;
-
         private Grabbable[] _grabbables;
+        private bool _waitingForSelection;
 
         public virtual void Interactive(bool state)
         {
@@ -40,32 +36,6 @@ namespace PixoVR.Event
         public virtual void Awake()
         {
             _grabbables = GetComponentsInChildren<Grabbable>();
-
-            for (int i = 0; i < _grabbables.Length; i++)
-            {
-                _grabbables[i].onHighlight.AddListener(Highlighted);
-                _grabbables[i].onUnhighlight.AddListener(Unhighlight);
-            }
-        }
-
-        private void Unhighlight(Hand arg0, Grabbable arg1)
-        {
-            _targeted = false;
-
-            if (_outline != null && _outlineEnabled && !_forceHighlighted)
-            {
-                _outline.enabled = false;
-            }
-        }
-
-        private void Highlighted(Hand arg0, Grabbable arg1)
-        {
-            _targeted = true;
-
-            if (_outline != null && _outlineEnabled && !_forceHighlighted)
-            {
-                _outline.enabled = true;
-            }
         }
 
         public virtual void Active(bool state)
@@ -93,7 +63,7 @@ namespace PixoVR.Event
             }
         }
 
-        public virtual void Highlight(bool state, bool forceHighlighted = true)
+        public virtual void Highlight(bool state)
         {
             if (_outline == null)
             {
@@ -102,41 +72,67 @@ namespace PixoVR.Event
                 return;
             }
 
-            _outlineEnabled = state;
-            this._forceHighlighted = forceHighlighted;
-
-            if (state)
-            {
-                _outline.enabled = _forceHighlighted || _targeted;
-            }
-            else
-            {
-                _outline.enabled = false;
-            }
+            _outline.enabled = state;
         }
 
         public void WaitForSelection()
         {
-            if (_distanceGrabbable == null)
+            if (!_waitingForSelection)
             {
-                Debug.LogWarning("Grabbable is not exist");
+                _waitingForSelection = true;
 
-                return;
+                if (_distanceGrabbable == null && _grabbables == null)
+                {
+                    Debug.LogWarning("Grabbable is not exist");
+
+                    return;
+                }
+
+                _distanceGrabbable?.StartTargeting.AddListener(OnStartTargeting);
+
+                _distanceGrabbable?.StopTargeting.AddListener(OnStopTargeting);
+
+                for (int i = 0; i < _grabbables?.Length; i++)
+                {
+                    _grabbables[i].onHighlight.AddListener(OnStartTargeting);
+                    _grabbables[i].onUnhighlight.AddListener(OnStopTargeting);
+                }
             }
+        }
 
-            _distanceGrabbable.StartTargeting.AddListener(OnStartTargeting);
+        public void TurnOffWaitForSelection()
+        {
+            if (_waitingForSelection)
+            {
+                _waitingForSelection = false;
 
-            _distanceGrabbable.StopTargeting.AddListener(OnStopTargeting);
+                if (_distanceGrabbable == null && _grabbables == null)
+                {
+                    Debug.LogWarning("Grabbable is not exist");
+
+                    return;
+                }
+
+                _distanceGrabbable?.StartTargeting.RemoveListener(OnStartTargeting);
+
+                _distanceGrabbable?.StopTargeting.RemoveListener(OnStopTargeting);
+
+                for (int i = 0; i < _grabbables?.Length; i++)
+                {
+                    _grabbables[i].onHighlight.RemoveListener(OnStartTargeting);
+                    _grabbables[i].onUnhighlight.RemoveListener(OnStopTargeting);
+                }
+            }
         }
 
         private void OnStartTargeting(Hand hand, Grabbable grabbable)
         {
-            Highlighted(hand,grabbable);
+            Highlight(true);
         }
 
         private void OnStopTargeting(Hand hand, Grabbable grabbable)
         {
-            Unhighlight(hand,grabbable);
+            Highlight(false);
         }
 
         public virtual void OpenInspectionMenu(string quizId)

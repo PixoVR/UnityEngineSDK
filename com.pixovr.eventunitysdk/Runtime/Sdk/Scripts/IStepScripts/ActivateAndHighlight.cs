@@ -16,7 +16,6 @@ namespace PixoVR.Event
         )
         {
             Debug.Log("ActivateAndHighlight : IStep");
-            var scenarioState = StatesService.GetState<ScenarioState>();
 
             if (interactables != null)
             {
@@ -24,7 +23,7 @@ namespace PixoVR.Event
                 {
                     item.Interactive(true);
 
-                    item.Highlight(true, !scenarioState.isEvaluation);
+                    item.Highlight(true);
                 }
             }
 

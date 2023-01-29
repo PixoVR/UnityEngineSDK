@@ -17,11 +17,10 @@ namespace PixoVR.Event
         )
         {
             Debug.Log("HighlightObject : IStep");
-            var scenarioState = StatesService.GetState<ScenarioState>();
 
             foreach (var item in interactables)
             {
-                item.Highlight(true, !scenarioState.isEvaluation);
+                item.Highlight(true);
             }
 
             FunctionFinished();
