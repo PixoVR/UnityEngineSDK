@@ -7,22 +7,16 @@ using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
 
-public class ControlTestDoorsAutomatic : MonoBehaviour
+public class ControlTestDoorsAutomatic : BaseLobbyDoor
 {
-    [SerializeField] private Scenario _scenario;
     [SerializeField] private Grabbable _leftDoorGrabbable;
     [SerializeField] private Grabbable _rightDoorGrabbable;
-    [SerializeField] private int _openAngle = 100;
     [SerializeField] private float _openDuration = 2;
-    [SerializeField] private bool _isLoadScenarioScene = true;
-    
-    private SceneLoader _sceneLoader;
-    private bool _isDoorOpen;
     private Sequence _openSequence;
 
-    private void Start()
+    public override void Start()
     {
-        _sceneLoader = ServiceLocator.Resolve<SceneLoader>();
+        base.Start();
         GenerateOpenSequence();
     }
 
@@ -61,20 +55,8 @@ public class ControlTestDoorsAutomatic : MonoBehaviour
 
         _isDoorOpen = true;
         DisableGrabbable();
-        
-        _openSequence.OnComplete(() =>
-        {
-            if (_isLoadScenarioScene)
-            {
-                StatesService.SaveState(new ScenarioState()
-                {
-                    CurrentScenario = _scenario
-                });
-
-                _sceneLoader.LoadScene(Scene.Scenario);
-            }
-        });
-            
+        RaiseOnDoorOpenStartedEvent();
+        _openSequence.OnComplete(DoorOpenHandle);
         _openSequence.PlayForward();
     }
 
