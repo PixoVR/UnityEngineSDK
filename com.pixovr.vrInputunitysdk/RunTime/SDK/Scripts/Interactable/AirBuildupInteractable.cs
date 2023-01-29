@@ -20,11 +20,11 @@ namespace PixoVR.Vrinput
 
         private int _psiValue = 100;
 
-        private int _firstRangeTime = 5;
+        private int _firstRangeTime = 4;
 
-        private int _secondRangeTime = 45;
+        private int _correctRangeTime = 45;
 
-        private int _secondBrokenRangeTime = 25;
+        private int _brokenRangeTime = 25;
 
         private void Start()
         {
@@ -42,13 +42,11 @@ namespace PixoVR.Vrinput
             {
                 _airNeedle.MaxAnimationTime = _firstRangeTime;
 
-                _airNeedle.SetValue(_psiValue, new List<ValueAction>() 
+                _airNeedle.SetValue(_firstRange, new List<ValueAction>()
                 {
-                    new ValueAction(_firstRange,() => 
+                    new ValueAction(_firstRange,() =>
                     {
-                          _airNeedle.MaxAnimationTime = IsBroken ? _secondBrokenRangeTime : _secondRangeTime;
-
-                         _airNeedle.MaxAnimationTime = _firstRangeTime;
+                          _airNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
 
                          _airNeedle.SetValue(_psiValue);
                     }),

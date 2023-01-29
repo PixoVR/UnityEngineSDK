@@ -15,18 +15,21 @@ namespace PixoVR.Vrinput
         [SerializeField] private ObjectAxisRotator _airNeedle;
         [SerializeField] private int _airNeedleCorrect;
         [SerializeField] private int _airNeedleBroken;
-        private AudioService _audioService;
 
-        [SerializeField]
-        private BrakePedal _breakPedal;
+        [SerializeField] private BrakePedal _breakPedal;
 
         private int _currentPSIValue = 90;
 
-        private int _psiRangeValue = 60;
+        private AudioService _audioService;
+
+        /// <summary>
+        /// Value after which the value stops falling by 5 psi per pump
+        /// </summary>
+        private int _minPSIRangeValue = 60;
 
         private int _pumpedDownPSIValue = 25;
 
-        private int _pumpedUpPSIValue = 20;
+        private int _defaultPumpPSIValue = 20;
 
         private bool _lowAirAlarmFXPlayed;
 
@@ -63,9 +66,9 @@ namespace PixoVR.Vrinput
 
         private void OnBreakPedalPumpedDown()
         {
-            if (_currentPSIValue <= _psiRangeValue)
+            if (_currentPSIValue <= _minPSIRangeValue)
             {
-                _pumpedDownPSIValue = _pumpedUpPSIValue;
+                _pumpedDownPSIValue = _defaultPumpPSIValue;
 
                 if (!_lowAirAlarmFXPlayed)
                 {
@@ -82,7 +85,7 @@ namespace PixoVR.Vrinput
 
         private void OnBreakPedalPumpedUp()
         {
-            _currentPSIValue += _pumpedUpPSIValue;
+            _currentPSIValue += _defaultPumpPSIValue;
 
             _airNeedle.SetValue(_currentPSIValue);
         }
