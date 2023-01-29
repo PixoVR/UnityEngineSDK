@@ -7,7 +7,6 @@ namespace PixoVR.Vrinput
 {
     public class ThrottlePedalInteractable : PedalInteractable
     {
-        [SerializeField] private StarterKey _keySwitch; 
         [SerializeField] private ItemsEnum _throttlePushIn;
         [SerializeField] private ItemsEnum _throttlePariallyEngage;
         [SerializeField] private ItemsEnum _throttleReleased;
@@ -24,7 +23,7 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPartiallyEngaged()
         {
-            if (_keySwitch.engineWorking)
+            if (_keyInteractable.IsEngineWorking)
             {
                 _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
             }
@@ -45,7 +44,7 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPushIn()
         {
-            if (_keySwitch.engineWorking)
+            if (_keyInteractable.IsEngineWorking)
             {
                 _audioService.PlayFX(_sfxEngineRev);
             }

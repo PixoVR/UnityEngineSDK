@@ -6,8 +6,8 @@ using UnityEngine;
 
 public class WheelChock : MonoBehaviour
 {
-    [SerializeField] private Vector3 correctPosition;
-    [SerializeField] private Vector3 brokenPosition;
+    [SerializeField] private Transform correctTransform;
+    [SerializeField] private Transform brokenTransform;
     [SerializeField] private string _clipWheelChock;
     
     private AudioService _audioService;
@@ -18,7 +18,7 @@ public class WheelChock : MonoBehaviour
 
     private WheelChockArea _currentWheelChockArea;
 
-    public event Action<bool> OnWheelChockReleaseOnArea;
+    public event Action<bool, bool> OnWheelChockReleaseOnArea;
 
     public event Action OnWheelChockReleaseOnGround;
 
@@ -56,13 +56,13 @@ public class WheelChock : MonoBehaviour
 
     public void SetBrokenPosition()
     {
-        transform.position = brokenPosition;
+        transform.position = brokenTransform.position;
         OnWheelChockReleaseOnGround?.Invoke();
     }
 
     public void SetCorrectPosition()
     {
-        transform.position = correctPosition;
+        transform.position = correctTransform.position;
     }
     
     private void OnChockGrab(Hand hand, Grabbable grabbable)
@@ -81,7 +81,7 @@ public class WheelChock : MonoBehaviour
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect);
+            OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect, _currentWheelChockArea.IsNearWheel);
             _audioService.PlayFX(_clipWheelChock);
         }
 
@@ -114,7 +114,7 @@ public class WheelChock : MonoBehaviour
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect);
+            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel );
         }
     }
 

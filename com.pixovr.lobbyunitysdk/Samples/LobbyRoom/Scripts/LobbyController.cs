@@ -19,7 +19,11 @@ namespace Lobby_Unity_Sdk.Samples.LobbyRoom.Scripts
                 else
                     videoPlayer.Play();
             });
-            rewind.onClick.AddListener(() => { videoPlayer.frame = 0; });
+            rewind.onClick.AddListener(() =>
+            {
+                videoPlayer.frame = 0;
+                videoPlayer.Play();
+            });
         }
 
         public void PauseIntroVideo()

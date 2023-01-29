@@ -8,6 +8,7 @@ using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
+    [RequireComponent(typeof(RegisterItem))]
     public abstract class InteractableClass : MonoBehaviour
     {
         public ItemsEnum ItemId;

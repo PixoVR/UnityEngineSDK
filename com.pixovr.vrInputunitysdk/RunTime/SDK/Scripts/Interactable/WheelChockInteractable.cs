@@ -1,5 +1,4 @@
 using System;
-using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
 
@@ -8,10 +7,9 @@ namespace PixoVR.Vrinput
     public class WheelChockInteractable : InteractableClass
     {
         [SerializeField] private WheelChock _wheelChock;
-        [SerializeField] private ItemsEnum _onCorrectPosition;
-        [SerializeField] private ItemsEnum _onIncorrectPosition;
 
         public event Action OnWheelChockPlaced;
+        public event Action OnWheelChockPlacedIncorrect;
 
         public override void Awake()
         {
@@ -52,40 +50,27 @@ namespace PixoVR.Vrinput
             _wheelChock.SetCorrectPosition();
         }
 
-        private void WheelChockOnArea(bool isChockOnCorrectArea)
+        private void WheelChockOnArea(bool isChockOnCorrectArea, bool isChockNearWheel)
         {
-                //TODO  
-                // please let this comment stay now
-                // we don't need event from wheelChocks separately
-                //in this module
-                //we interested in state of two wheelChocks  
-            if (isChockOnCorrectArea) 
+            if (isChockNearWheel && isChockOnCorrectArea)
             {
-                // EventBetter.Raise(new TriggeredItemEvent()
-                // {
-                //     item = _onCorrectPosition
-                // });
                 IsBroken = false;
                 OnWheelChockPlaced?.Invoke();
             }
+            else if (isChockNearWheel) 
+            {
+                IsBroken = true;
+                OnWheelChockPlacedIncorrect?.Invoke();
+            }
             else
             {
-                // EventBetter.Raise(new TriggeredItemEvent()
-                // {
-                //     item = _onIncorrectPosition
-                // });
                 IsBroken = true;
                 OnWheelChockPlaced?.Invoke();
-                
             }
         }
 
         private void WheelChockOnGround()
         {
-            // EventBetter.Raise(new TriggeredItemEvent()
-            // {
-            //     item = _onIncorrectPosition
-            // });
             IsBroken = true;
             OnWheelChockPlaced?.Invoke();
         }

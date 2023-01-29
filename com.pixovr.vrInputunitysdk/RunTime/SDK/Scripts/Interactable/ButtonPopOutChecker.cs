@@ -1,10 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using _Project.Scripts.InteractableObjects.Buttons;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace PixoVR.Vrinput
 {
@@ -14,6 +12,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private ButtonHandler _trailerSuplyButton;
         [SerializeField] private ItemsEnum buttonPopOutCheckerBroken;
         [SerializeField] private ItemsEnum buttonPopOutCheckerCorrect;
+        
         
         public override void Interactive(bool state)
         {
@@ -52,7 +51,6 @@ namespace PixoVR.Vrinput
         
         private void ButtonStatus()
         {
-            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = IsBroken ? buttonPopOutCheckerBroken : buttonPopOutCheckerCorrect

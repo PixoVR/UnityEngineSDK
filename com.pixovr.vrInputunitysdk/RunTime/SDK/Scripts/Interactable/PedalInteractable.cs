@@ -8,6 +8,7 @@ namespace PixoVR.Vrinput
     public class PedalInteractable : InteractableClass
     {
         protected AudioService _audioService;
+        protected StarterKeyInteractable _keyInteractable;
         public Pedal _pedal;
         [SerializeField] private string _clipFX;
         
@@ -25,6 +26,7 @@ namespace PixoVR.Vrinput
 
         private void Start()
         {
+            _keyInteractable = ServiceLocator.Resolve<StarterKeyInteractable>();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
         

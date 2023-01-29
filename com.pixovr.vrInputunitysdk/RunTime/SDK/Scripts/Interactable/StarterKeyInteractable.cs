@@ -8,15 +8,17 @@ namespace PixoVR.Vrinput
 {
     public class StarterKeyInteractable : InteractableClass
     {
+        [SerializeField] private StarterKey _starterKey;
         [SerializeField] private ItemsEnum _turnOffState;
         [SerializeField] private ItemsEnum _turnONState;
         [SerializeField] private ItemsEnum _engineStarted;
 
-        [SerializeField] private StarterKey _starterKey;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private string _clipKeyTurnedOn;
         [SerializeField] private string _clipStartEngine;
         [SerializeField] private string _clipEngineWork;
+        
+        private AudioService _audioService;
+        public bool IsEngineWorking => _starterKey.IsEngineWorking;
 
         public override void Awake()
         {
@@ -46,25 +48,9 @@ namespace PixoVR.Vrinput
 
         private void StopFX()
         {
-            if (!_starterKey.engineWorking)
+            if (!_starterKey.IsEngineWorking)
             {
                 _audioService.StopAllFx();
-            }
-        }
-
-        private void StartedEngine(StartEngineType obj)
-        {
-            if (obj == StartEngineType.Successfully)
-            {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _engineStarted
-                });
-                _audioService.PlayFX(_clipEngineWork);
-            }
-            else
-            {
-                _audioService.PlayFX(_clipStartEngine);
             }
         }
 

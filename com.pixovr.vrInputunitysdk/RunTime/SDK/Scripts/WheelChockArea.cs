@@ -5,12 +5,15 @@ public class WheelChockArea : MonoBehaviour
 {
     private Outline _outline;
 
-    public bool IsCorrect { get { return _isCorrect; } }
+    public bool IsCorrect => _isCorrect;
+    public bool IsNearWheel => _nearWheel;
 
     public bool IsAvailable { get; set; } = true;
 
     [SerializeField]
     private bool _isCorrect;
+    [SerializeField]
+    private bool _nearWheel;
 
     [SerializeField]
     private MeshRenderer _meshRenderer;
