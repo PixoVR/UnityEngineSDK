@@ -11,8 +11,9 @@ namespace PixoVR.Vrinput
         private ConfigurableSteps gadgetlever;
         private Rigidbody rig;
 
-        public void Awake()
+        public override void Awake()
         {
+            base.Awake();
             gadgetlever = GetComponent<ConfigurableSteps>();
             rig = GetComponent<Rigidbody>();
         }

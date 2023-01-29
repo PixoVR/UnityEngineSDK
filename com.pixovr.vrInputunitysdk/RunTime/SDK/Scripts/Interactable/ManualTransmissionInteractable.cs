@@ -20,8 +20,10 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum gearShifterManual5;
         
         private AudioService _audioService;
-        private void Awake()
+        
+        public override void Awake()
         {
+            base.Awake();
             _manualTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
         }
         

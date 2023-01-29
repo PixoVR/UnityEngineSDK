@@ -17,8 +17,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private string clipAlreadyInspected;
         [SerializeField] private ItemsEnum[] items;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _brakeHandle.HandleOnDown += BrakeHandleOnHandleOnDown;
             _brakeHandle.HandleOnUp += BrakeHandleOnHandleOnUp;
 

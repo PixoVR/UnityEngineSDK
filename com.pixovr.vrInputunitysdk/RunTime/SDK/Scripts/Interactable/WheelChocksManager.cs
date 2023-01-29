@@ -14,8 +14,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _wheelChocksIncorrect;
         [SerializeField] private ItemsEnum _wheelChocksRemoved;
         
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _wheelChock1.OnWheelChockPlaced += CheckStatus;
             _wheelChock2.OnWheelChockPlaced += CheckStatus;
             _wheelChock2.OnWheelChockPlacedIncorrect += CheckStatusIncorrect;

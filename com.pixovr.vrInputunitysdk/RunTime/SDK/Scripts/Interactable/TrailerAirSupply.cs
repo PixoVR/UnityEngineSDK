@@ -14,16 +14,15 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _airSupplyIn;
         [SerializeField] private ItemsEnum _airSupplyOut;
         [SerializeField] private ItemsEnum _currentState;
-        
+
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
         
         private AudioService _audioService;
-        
-        
-        
-        private void Awake()
+
+        public override void Awake()
         {
+            base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();

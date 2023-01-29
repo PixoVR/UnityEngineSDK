@@ -18,8 +18,9 @@ namespace PixoVR.Vrinput
             _pedal.SetInteractionStatus(state);
         }
 
-        public void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _pedal.PedalSelected += PedalOnPedalSelected;
         }
 

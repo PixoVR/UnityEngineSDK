@@ -13,7 +13,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _sfxEngineRev;
         [SerializeField] private string _sfxEngineRev_PartiallyEngaged;
 
-        private void Awake()
+        public override void Awake()
         {
             base.Awake();
             _pedal.PedalPressed += PedalOnPedalPushIn;
