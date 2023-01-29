@@ -502,10 +502,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _scenario: 0
+  _isLoadScenarioScene: 0
+  _openAngle: 80
   _outsideDoorHandle: {fileID: 8666932676276624590}
   _insideDoorHandle: {fileID: 2320818268792727154}
   _pivot: {fileID: 7424689323686299342}
-  _isLoadScenarioScene: 1
 --- !u!1 &6000922592069448816
 GameObject:
   m_ObjectHideFlags: 0
