@@ -10,7 +10,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _brakePumped;
         [SerializeField] private ItemsEnum _brakeReleased;
         
-        private void Awake()
+        public override void Awake()
         {
             base.Awake();
             _pedal.PedalPressed += PedalOnPedalPushIn;

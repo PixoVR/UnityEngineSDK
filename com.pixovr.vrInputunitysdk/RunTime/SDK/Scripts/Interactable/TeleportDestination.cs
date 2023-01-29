@@ -11,8 +11,9 @@ namespace PixoVR.Vrinput
         private Camera mainCam;
         [SerializeField] private float minDist = 1f;
 
-        void Awake()
+        public override void Awake()
         {
+            base.Awake();
             mainCam = Camera.main;
         }
 

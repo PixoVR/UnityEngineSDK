@@ -18,8 +18,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _clipStartEngine;
         [SerializeField] private string _clipEngineWork;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
             // _starterKey.OnKeyOnStartEnginePosition += StartedEngine;

@@ -22,8 +22,9 @@ namespace PixoVR.Vrinput
 
         public bool IsPressed => _button.IsPressed;
         
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();

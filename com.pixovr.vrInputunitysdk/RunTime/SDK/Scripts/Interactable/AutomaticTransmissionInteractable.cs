@@ -19,8 +19,9 @@ namespace PixoVR.Vrinput
         
         private AudioService _audioService;
         
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _automaticTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
         }
         

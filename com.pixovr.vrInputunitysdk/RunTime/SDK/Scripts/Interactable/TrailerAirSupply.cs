@@ -20,8 +20,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _currentState;
 
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnPressed += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();

@@ -22,7 +22,7 @@ namespace PixoVR.Event
             Debug.Log("Not Sure is this needed");
         }
 
-        public override void Highlight(bool state)
+        public override void Highlight(bool state, bool forceHighlighted)
         {
             Debug.Log("Not Sure is this needed");
         }

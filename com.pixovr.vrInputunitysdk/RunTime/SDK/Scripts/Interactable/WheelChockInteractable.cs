@@ -13,8 +13,9 @@ namespace PixoVR.Vrinput
 
         public event Action OnWheelChockPlaced;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
         }
