@@ -12,7 +12,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private bool startScene;
         [SerializeField] private float delay = 1f;
         private FadeEffect fadeEffect;
-        private TeleportService teleportService;
+        protected TeleportService teleportService;
 
         private void Start()
         {
@@ -43,7 +43,7 @@ namespace PixoVR.Vrinput
             }
         }
 
-        private void Teleport()
+        protected virtual void  Teleport()
         {
             teleportService.Teleport(this.transform.position, this.transform.rotation);
         }
