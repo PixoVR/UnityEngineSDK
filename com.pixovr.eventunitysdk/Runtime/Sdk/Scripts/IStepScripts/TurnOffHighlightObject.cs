@@ -18,6 +18,7 @@ namespace PixoVR.Event
                 foreach (var item in interactables)
                 {
                     item.Highlight(false);
+                    item.TurnOffWaitForSelection();
                 }
             }
 
