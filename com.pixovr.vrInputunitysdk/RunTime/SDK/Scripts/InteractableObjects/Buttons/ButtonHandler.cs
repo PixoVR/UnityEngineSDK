@@ -90,9 +90,9 @@ namespace _Project.Scripts.InteractableObjects.Buttons
             OnPressed?.Invoke(isPressed);
         }
 
+        
         private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
         {
-            OnInteracted?.Invoke();
             _buttonUIPresenter.SetActive(true);
         }
         
@@ -103,6 +103,7 @@ namespace _Project.Scripts.InteractableObjects.Buttons
         
         private void ProcessOnGrab(Hand hand, Grabbable grabbable)
         {
+            OnInteracted?.Invoke();
             _needTrackMovement = true;
             _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             _buttonUIPresenter.SetActive(true);
