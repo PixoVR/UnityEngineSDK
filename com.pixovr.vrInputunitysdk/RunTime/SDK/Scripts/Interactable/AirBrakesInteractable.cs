@@ -36,7 +36,7 @@ namespace PixoVR.Vrinput
                 {
                     _airNeedle.SetValue(_airNeedleBroken);
 
-                    PlayFX();
+                    _audioService.PlayFX(_sfxAirLeak);
                 }
                 else
                 {
@@ -44,11 +44,6 @@ namespace PixoVR.Vrinput
                     _airNeedle.SetValue(_airNeedleCorrect);
                 }
             }
-        }
-
-        public void PlayFX()
-        {
-            _audioService.PlayFX(_sfxAirLeak);
         }
     }
 }

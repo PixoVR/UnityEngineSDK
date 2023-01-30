@@ -14,8 +14,6 @@ namespace PixoVR.Vrinput
         [SerializeField] private AudioClip _sfxAirLeak;
         [SerializeField] private ObjectAxisRotator _airNeedle;
 
-        private AudioService _audioService;
-
         private int _firstRange = 85;
 
         private int _psiValue = 100;
@@ -25,11 +23,6 @@ namespace PixoVR.Vrinput
         private int _correctRangeTime = 45;
 
         private int _brokenRangeTime = 25;
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
 
         public override void Interactive(bool state)
         {
@@ -52,11 +45,6 @@ namespace PixoVR.Vrinput
                     }),
                 });
             }
-        }
-
-        public void PlayFX()
-        {
-            _audioService.PlayFX(_sfxAirLeak);
         }
     }
 }
