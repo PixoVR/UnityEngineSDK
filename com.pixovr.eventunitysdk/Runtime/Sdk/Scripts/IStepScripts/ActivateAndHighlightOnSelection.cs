@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace PixoVR.Event
 {
-    public class TurnOffHighlightOnSelection : IStep
+    public class ActivateAndHighlightOnSelection : IStep
     {
         public event Action OnFunctionFinished;
 
@@ -14,9 +14,13 @@ namespace PixoVR.Event
 
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null, Action onStepSkipped = null)
         {
-            foreach (var interactable in interactables)
+            if (interactables != null)
             {
-                interactable.TurnOffWaitForSelection();
+                foreach (var interactable in interactables)
+                {
+                    interactable.Interactive(true);
+                    interactable.WaitForSelection();
+                }
             }
 
             OnFunctionFinished?.Invoke();
