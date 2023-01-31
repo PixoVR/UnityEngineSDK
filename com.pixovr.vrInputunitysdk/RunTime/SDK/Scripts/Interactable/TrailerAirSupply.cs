@@ -30,8 +30,7 @@ namespace PixoVR.Vrinput
         private void Awake()
         {
             _button.OnInteracted += InteractedWithButton;
-            _button.OnPressed += SelectedINorOUT;
-
+            _button.OnRelease += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();
         }
 
@@ -43,7 +42,7 @@ namespace PixoVR.Vrinput
         private void OnDestroy()
         {
             _button.OnInteracted -= InteractedWithButton;
-            _button.OnPressed -= SelectedINorOUT;
+            _button.OnRelease -= SelectedINorOUT;
         }
 
         public override void Interactive(bool state)
@@ -69,7 +68,7 @@ namespace PixoVR.Vrinput
 
         private void SelectedINorOUT(bool state)
         {
-            if (state)
+            if (_button.IsPressed)
             {
                 SelectedIN();
             }
