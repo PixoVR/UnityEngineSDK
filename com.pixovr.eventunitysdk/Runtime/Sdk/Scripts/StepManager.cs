@@ -200,14 +200,13 @@ namespace PixoVR.Event
                 case Function.TurnOffHighlightObject:
                     Debug.Log("case Function.TurnOffHighlightObject");
                     ExecuteFunction(new TurnOffHighlightObject(), stepItem, stepFunction);
-                    ExecuteFunction(new TurnOffHighlightOnSelection(), stepItem, stepFunction);
                     break;
                 case Function.ActivateAndHighlight:
                     Debug.Log("case Function.ActivateAndHighlight");
 
                     if (StatesService.GetState<ScenarioState>().isEvaluation)
                     {
-                        ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
+                        ExecuteFunction(new ActivateAndHighlightOnSelection(), stepItem, stepFunction);
                     }
                     else
                     {
@@ -218,7 +217,6 @@ namespace PixoVR.Event
                 case Function.DeactivateAndHighlightOff:
                     Debug.Log("case Function.DeactivateAndHighlightOff");
                     ExecuteFunction(new DeactivateAndHighlightOff(), stepItem, stepFunction);
-                    ExecuteFunction(new TurnOffHighlightOnSelection(), stepItem, stepFunction);
                     break;
                 case Function.PlayVoiceOver:
                     Debug.Log("case Function.PlayVoiceOver");

@@ -19,16 +19,16 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private Rigidbody _keyRigidbody;
 
         [SerializeField]
-        private float _minIgnitionAngle;
+        private int _minIgnitionAngle;
 
         [SerializeField]
-        private float _maxIgnitionAngle;
+        private int _maxIgnitionAngle;
 
         [SerializeField]
-        private float _minStartEngineAngle;
+        private int _minStartEngineAngle;
 
         [SerializeField]
-        private float _maxStartEngineAngle;
+        private int _maxStartEngineAngle;
 
         private const float _minCorrectStartEngineTime = 2;
 
