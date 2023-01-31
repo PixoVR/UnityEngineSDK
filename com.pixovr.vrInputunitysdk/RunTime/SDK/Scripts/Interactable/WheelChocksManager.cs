@@ -33,22 +33,23 @@ namespace PixoVR.Vrinput
         
         public override void TurnOnOffState(bool turnOn)
         {
-            if (turnOn)
-            {
-                if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
-                {
-                    StartCoroutine(TriggerEventOfStatus(_wheelChocksCorrect));
-                }
-                else if (_wheelChock1.IsBroken && _wheelChock2.IsBroken)
-                {
-                    StartCoroutine(TriggerEventOfStatus(_wheelChocksRemoved));
-                }                
-            }
+            if (turnOn) 
+                CheckStatus();
         }
 
         private void CheckStatus()
         {
-            TurnOnOffState(true);
+            if(_wheelChock1.IsGrabbing || _wheelChock2.IsGrabbing)
+                return;
+            
+            if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
+            {
+                StartCoroutine(TriggerEventOfStatus(_wheelChocksCorrect));
+            }
+            else if (_wheelChock1.IsBroken && _wheelChock2.IsBroken)
+            {
+                StartCoroutine(TriggerEventOfStatus(_wheelChocksRemoved));
+            }            
         }        
         
         private void CheckStatusIncorrect()

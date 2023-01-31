@@ -9,24 +9,19 @@ public class WheelChock : MonoBehaviour
     [SerializeField] private Transform correctTransform;
     [SerializeField] private Transform brokenTransform;
     [SerializeField] private string _clipWheelChock;
-    
-    private AudioService _audioService;
 
-    private Grabbable _grabbable;
-
-    private Rigidbody _rigidbody;
-
-    private WheelChockArea _currentWheelChockArea;
+    public bool IsGrabbing { get; private set; } = false;
 
     public event Action<bool, bool> OnWheelChockReleaseOnArea;
-
     public event Action OnWheelChockReleaseOnGround;
 
+    private AudioService _audioService;
+    private Grabbable _grabbable;
+    private Rigidbody _rigidbody;
+    private WheelChockArea _currentWheelChockArea;
+    
     private Vector3 _defaultPosition;
-
     private Vector3 _defaultRotation;
-
-    private bool wheelChockInHand = false;
 
     private void Awake()
     {
@@ -67,12 +62,12 @@ public class WheelChock : MonoBehaviour
     
     private void OnChockGrab(Hand hand, Grabbable grabbable)
     {
-        wheelChockInHand = true;
+        IsGrabbing = true;
     }
 
     private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
     {
-        wheelChockInHand = false;
+        IsGrabbing = false;
 
         if (_currentWheelChockArea != null)
         {
@@ -107,7 +102,7 @@ public class WheelChock : MonoBehaviour
 
         _currentWheelChockArea = wheelChockArea;
         
-        if (!wheelChockInHand)
+        if (!IsGrabbing)
         {
             _currentWheelChockArea.Hide();
 
