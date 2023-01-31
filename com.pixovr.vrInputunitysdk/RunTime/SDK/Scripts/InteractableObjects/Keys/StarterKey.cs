@@ -193,7 +193,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
                     OnStartEngineSuccessfully?.Invoke();
                 }
 
-                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _maxIgnitionAngle+20), 0.1f);
+                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _maxIgnitionAngle), 0.1f);
             }
 
             OnStopGrabKeyReleased?.Invoke();
