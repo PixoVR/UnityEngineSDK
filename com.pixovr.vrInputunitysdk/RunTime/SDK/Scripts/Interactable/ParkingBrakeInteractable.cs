@@ -25,7 +25,7 @@ namespace PixoVR.Vrinput
         {
             base.Awake();
             _button.OnInteracted += InteractedWithButton;
-            _button.OnPressed += SelectedINorOUT;
+            _button.OnRelease += SelectedINorOUT;
             _boxCollider.GetComponent<BoxCollider>();
         }
         
@@ -37,28 +37,19 @@ namespace PixoVR.Vrinput
         private void OnDestroy()
         {
             _button.OnInteracted -= InteractedWithButton;
-            _button.OnPressed -= SelectedINorOUT;
+            _button.OnRelease -= SelectedINorOUT;
         }
         
-        private void SelectedINorOUT(bool state)
+        private void SelectedINorOUT()
         {
-            if (state)
+            if (_button.IsPressed)
             {
                 SelectedIN();
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _parkingBrakeIn
-                });
             }
             else
             {
                 SelectedOUT();
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = _parkingBrakeOut
-                });
             }
-
         }
         
         public override void Interactive(bool state)
