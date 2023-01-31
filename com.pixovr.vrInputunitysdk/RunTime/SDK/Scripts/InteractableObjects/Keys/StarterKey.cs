@@ -3,6 +3,7 @@ using PixoVR.Audio;
 using PixoVR.Core;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -29,6 +30,13 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         [SerializeField]
         private int _maxStartEngineAngle;
+        
+        [SerializeField]
+        private GameObject _dashBoardCheck;
+        
+        [SerializeField]
+        private List<GameObject> _dashBoardEngineONIcons;
+        
 
         private const float _minCorrectStartEngineTime = 2;
 
@@ -37,6 +45,8 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private Coroutine _startEngineCountdownCoroutine;
 
         private Coroutine _checkStarting;
+        
+        private Coroutine _checkingDashBoard;
 
         private float _startEngineTime;
 
@@ -53,6 +63,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         public event Action OnStopGrabKeyReleased;
 
         private KeyState _keyState;
+        private KeyState _previosKeyState;
 
         public bool IsEngineWorking { private set; get; }
 
@@ -68,6 +79,12 @@ namespace _Project.Scripts.InteractableObjects.Keys
         {
             _keyGrabbable.OnHighlightEvent += ProcessOnHighlight;
             _keyGrabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
+            
+            foreach (var icon in _dashBoardEngineONIcons)
+            {
+                icon.SetActive(true);
+            }
+            _dashBoardCheck.SetActive(false);
         }
 
         private void OnEnable()
@@ -80,6 +97,8 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private void OnDisable()
         {
+            StopCoroutine(_checkingDashBoard);
+            
             _keyGrabbable.OnReleaseEvent -= OnKeyReleased;
             _keyGrabbable.OnGrabEvent -= OnKeyGrabbed;
             _keyGrabbable.OnHighlightEvent -= ProcessOnHighlight;
@@ -115,10 +134,22 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
                 IsEngineWorking = false;
                 OnKeyInIgnitionPosition?.Invoke();
-              
+                foreach (var icon in _dashBoardEngineONIcons)
+                {
+                    icon.SetActive(true);
+                }
+
+                if (_previosKeyState != KeyState.Ingnition)
+                {
+                    _checkingDashBoard = StartCoroutine(DashBoardStart());
+                }
+
+                
                 _keyGrabbable.ForceHandsRelease();
             }
         }
+
+
 
         public void SetInteractive(bool isInteractive)
         {
@@ -135,9 +166,23 @@ namespace _Project.Scripts.InteractableObjects.Keys
             if (_keyState != KeyState.Off && IsKeyInOffPosition())
             {
                 _keyState = KeyState.Off;
+                _previosKeyState = KeyState.Off;
 
                 IsEngineWorking = false;
-                OnKeyOnOffPosition();
+                OnKeyOnOffPosition?.Invoke();
+                
+                foreach (var icon in _dashBoardEngineONIcons)
+                {
+                    icon.SetActive(false);
+                }
+                _dashBoardCheck.SetActive(false);
+
+            }
+
+            if (IsKeyInIgnitionPosition())
+            {
+                _keyState = KeyState.Ingnition;
+                _previosKeyState = KeyState.Ingnition;
             }
 
             if (IsKeyInStartEnginePosition())
@@ -148,7 +193,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
                     OnStartEngineSuccessfully?.Invoke();
                 }
 
-                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _minIgnitionAngle), 0.1f);
+                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _maxIgnitionAngle), 0.1f);
             }
 
             OnStopGrabKeyReleased?.Invoke();
@@ -231,8 +276,19 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
             IsEngineWorking = true;
             OnStartEngineSuccessfully?.Invoke();
-
+            
             _keyGrabbable.ForceHandsRelease();
+        }
+        
+        private IEnumerator DashBoardStart()
+        {
+            _dashBoardCheck.SetActive(true);
+            yield return new WaitForSeconds(1f);
+            _dashBoardCheck.SetActive(false);
+            foreach (var icon in _dashBoardEngineONIcons)
+            {
+                icon.SetActive(true);
+            }
         }
 
         private void ProcessOnHighlight(Hand hand, Grabbable grabbable)
