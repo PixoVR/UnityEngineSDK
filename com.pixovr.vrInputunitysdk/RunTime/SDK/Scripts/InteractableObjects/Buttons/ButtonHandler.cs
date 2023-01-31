@@ -26,6 +26,7 @@ namespace _Project.Scripts.InteractableObjects.Buttons
         public bool IsPressed { get; private set; }
         public bool IsInteractive { get; private set; }
         public event Action<bool> OnPressed;
+        public event Action OnRelease;
         public event Action OnInteracted;
 
         private bool _needTrackMovement;
@@ -113,6 +114,7 @@ namespace _Project.Scripts.InteractableObjects.Buttons
             _needTrackMovement = false;
             _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             _buttonUIPresenter.SetActive(false);
+            OnRelease?.Invoke();
         }
 
         private void OnEnable()
