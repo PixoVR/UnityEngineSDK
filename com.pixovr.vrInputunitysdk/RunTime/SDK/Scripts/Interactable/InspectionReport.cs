@@ -55,15 +55,19 @@ namespace PixoVR.Vrinput
         {
             for (int i = 1; i < interactables.Count; i++)
             {
-                if (!interactables[i].IsBroken) continue;
+                //we need mark only broken inspected elements
+                if (!interactables[i].IsBroken || !interactables[i].isInspected) continue;
 
                 foreach (var mark in _checkMarksList)
                 {
-                    foreach (var itemId in mark.ItemsList)
+                    if (mark.State == InspectionReportCheckMark.CheckMarkState.Off)
                     {
-                        if (interactables[i].ItemId == itemId)
+                        foreach (var itemId in mark.ItemsList)
                         {
-                            mark.SetState(InspectionReportCheckMark.CheckMarkState.On);
+                            if (interactables[i].ItemId == itemId)
+                            {
+                                mark.SetState(InspectionReportCheckMark.CheckMarkState.On);
+                            }
                         }
                     }
                 }
