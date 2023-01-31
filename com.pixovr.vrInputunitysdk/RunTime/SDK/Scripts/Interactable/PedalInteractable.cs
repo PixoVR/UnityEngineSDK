@@ -24,6 +24,12 @@ namespace PixoVR.Vrinput
             _pedal.PedalSelected += PedalOnPedalSelected;
         }
 
+        public override void TurnOnOffState(bool turnOn)
+        {
+            if(!turnOn)
+                _pedal.Release();
+        }
+
         private void Start()
         {
             _keyInteractable = ServiceLocator.Resolve<StarterKeyInteractable>();
