@@ -3,6 +3,7 @@ using PixoVR.Audio;
 using PixoVR.Core;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -34,7 +35,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private GameObject _dashBoardCheck;
         
         [SerializeField]
-        private GameObject[] _dashBoardEngineONIcons;
+        private List<GameObject> _dashBoardEngineONIcons;
         
 
         private const float _minCorrectStartEngineTime = 2;
