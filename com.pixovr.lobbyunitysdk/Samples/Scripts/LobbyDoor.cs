@@ -5,34 +5,11 @@ using PixoVR.Event;
 using System;
 using UnityEngine;
 
-public class LobbyDoor : MonoBehaviour
+public class LobbyDoor : BaseLobbyDoor
 {
-    [SerializeField]
-    private Scenario _scenario;
-
-    [SerializeField]
-    private PhysicsGadgetLever _outsideDoorHandle;
-
-    [SerializeField]
-    private PhysicsGadgetLever _insideDoorHandle;
-
-    [SerializeField]
-    private Transform _pivot;
-    
-    [SerializeField]
-    private int _openAngle = 45;
-
-    private SceneLoader _sceneLoader;
-
-    private bool _isDoorOpen;
-
-    [SerializeField]
-    private bool _isLoadScenarioScene = true;
-
-    private void Start()
-    {
-        _sceneLoader = ServiceLocator.Resolve<SceneLoader>();
-    }
+    [SerializeField] private PhysicsGadgetLever _outsideDoorHandle;
+    [SerializeField] private PhysicsGadgetLever _insideDoorHandle;
+    [SerializeField] private Transform _pivot;
 
     private void OnEnable()
     {
@@ -52,18 +29,8 @@ public class LobbyDoor : MonoBehaviour
 
         RemoveJointFromHandles();
 
-        _pivot.DOLocalRotate(new Vector3(0, _openAngle, 0), 2f).OnComplete(() =>
-        {
-            if (_isLoadScenarioScene)
-            {
-                StatesService.SaveState(new ScenarioState() 
-                {
-                    CurrentScenario = _scenario 
-                }); 
-
-                _sceneLoader.LoadScene(Scene.Scenario);
-            }
-        });
+        RaiseOnDoorOpenStartedEvent();
+        _pivot.DOLocalRotate(new Vector3(0, _openAngle, 0), 2f).OnComplete(DoorOpenHandle);
     }
 
     private void RemoveJointFromHandles()

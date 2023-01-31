@@ -11,7 +11,7 @@ namespace PixoVR.Vrinput
     public class AirBrakesInteractable : InteractableClass
     {
         [SerializeField] protected GameObject[] offStateModels;
-        [SerializeField] private AudioClip _sfxAirLeak;
+        [SerializeField] private string _sfxAirLeak;
         [SerializeField] private ObjectAxisRotator _airNeedle;
         [SerializeField] private float _airNeedleCorrect;
         [SerializeField] private float _airNeedleBroken;
@@ -36,7 +36,7 @@ namespace PixoVR.Vrinput
                 {
                     _airNeedle.SetValue(_airNeedleBroken);
 
-                    _audioService.PlayFX(_sfxAirLeak);
+                    _audioService.PlayFX(_sfxAirLeak, true);
                 }
                 else
                 {

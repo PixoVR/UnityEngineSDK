@@ -18,8 +18,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private AudioService _audioService;
         [SerializeField] private Grabbable grabable;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _turnSignal.HandleOnDown += TurnSignalOnHandleOnDown;
             _turnSignal.HandleOnBack += TurnSignalOnHandleOnToward;
             _turnSignal.HandleOnUp += TurnSignalOnHandleOnUp;

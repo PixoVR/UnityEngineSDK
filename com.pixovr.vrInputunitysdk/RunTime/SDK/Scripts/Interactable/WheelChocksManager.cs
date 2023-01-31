@@ -14,16 +14,21 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _wheelChocksIncorrect;
         [SerializeField] private ItemsEnum _wheelChocksRemoved;
         
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _wheelChock1.OnWheelChockPlaced += CheckStatus;
             _wheelChock2.OnWheelChockPlaced += CheckStatus;
+            _wheelChock2.OnWheelChockPlacedIncorrect += CheckStatusIncorrect;
+            _wheelChock1.OnWheelChockPlacedIncorrect += CheckStatusIncorrect;
         }
         
         private void OnDestroy()
         {
             _wheelChock1.OnWheelChockPlaced -= CheckStatus;
             _wheelChock2.OnWheelChockPlaced -= CheckStatus;
+            _wheelChock2.OnWheelChockPlacedIncorrect -= CheckStatusIncorrect;
+            _wheelChock1.OnWheelChockPlacedIncorrect -= CheckStatusIncorrect;
         }
         
         public override void TurnOnOffState(bool turnOn)
@@ -38,16 +43,17 @@ namespace PixoVR.Vrinput
                 {
                     StartCoroutine(TriggerEventOfStatus(_wheelChocksRemoved));
                 }                
-                // else if (_wheelChock1.IsBroken || _wheelChock2.IsBroken)
-                // {
-                //     StartCoroutine(TriggerEventOfStatus(_wheelChocksIncorrect));
-                // }
             }
         }
 
         private void CheckStatus()
         {
             TurnOnOffState(true);
+        }        
+        
+        private void CheckStatusIncorrect()
+        {
+            StartCoroutine(TriggerEventOfStatus(_wheelChocksIncorrect));
         }
 
         private IEnumerator TriggerEventOfStatus(ItemsEnum status)

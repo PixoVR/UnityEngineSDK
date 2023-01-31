@@ -10,24 +10,22 @@ namespace PixoVR.Vrinput
 {
     public class TrailerAirSupply : InteractableClass
     {
-        private const int AIR_PSI_AFTER_BUTTON_PRESSING = 110;
-
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private BoxCollider _boxCollider;
-        
+
         [SerializeField] private ItemsEnum _airSupplyIn;
         [SerializeField] private ItemsEnum _airSupplyOut;
         [SerializeField] private ItemsEnum _currentState;
-        
+
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
-        
+        [SerializeField] private int _airPSIAfterButtonPress = 110;
+
         private AudioService _audioService;
-        
-        
-        
 
         [SerializeField] private ObjectAxisRotator _airNeedle;
+
+        private bool _isAirPSIChanged;
 
         private void Awake()
         {
@@ -36,12 +34,12 @@ namespace PixoVR.Vrinput
 
             _boxCollider.GetComponent<BoxCollider>();
         }
-        
+
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
-        
+
         private void OnDestroy()
         {
             _button.OnInteracted -= InteractedWithButton;
@@ -68,7 +66,7 @@ namespace PixoVR.Vrinput
                 }
             }
         }
-        
+
         private void SelectedINorOUT(bool state)
         {
             if (state)
@@ -97,7 +95,13 @@ namespace PixoVR.Vrinput
             _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
 
-            _airNeedle.SetValue(AIR_PSI_AFTER_BUTTON_PRESSING);
+            //TODO move to separate interactable
+            if (!_isAirPSIChanged)
+            {
+                _isAirPSIChanged = true;
+
+                _airNeedle.SetValue(_airPSIAfterButtonPress);
+            }
 
             EventBetter.Raise(new TriggeredItemEvent()
             {

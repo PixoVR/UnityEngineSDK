@@ -10,8 +10,9 @@ namespace PixoVR.Vrinput
         [SerializeField]
         private Button[] buttons;
         private RegisterItem[] lamps;
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             for (int i = 0; i < buttons.Length; i++)
             {
                 int step = i;

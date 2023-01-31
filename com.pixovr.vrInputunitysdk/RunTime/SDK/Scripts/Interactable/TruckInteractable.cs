@@ -10,8 +10,9 @@ namespace PixoVR.Vrinput
         [SerializeField] private ParkingBrakeInteractable _parkingBrakeInteractable;
         [SerializeField] private BrakePedalInteractable _brakePedalInteractable;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _brakePedalInteractable._pedal.PedalPressed += Brake;
         }
 

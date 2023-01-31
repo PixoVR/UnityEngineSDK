@@ -8,9 +8,10 @@ using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
+    [RequireComponent(typeof(RegisterItem))]
     public abstract class InteractableClass : MonoBehaviour
     {
-        public ItemsEnum ItemId; 
+        public ItemsEnum ItemId;
         public bool IsActive;
         public bool IsBroken;
         public bool isInspected = false;
@@ -22,13 +23,19 @@ namespace PixoVR.Event
 
         private const int MinValue = 1;
         private const int MaxValue = 100;
-        
 
-    
+        private Grabbable[] _grabbables;
+        private bool _waitingForSelection;
+
         public virtual void Interactive(bool state)
         {
             IsActive = state;
             ShowModels();
+        }
+
+        public virtual void Awake()
+        {
+            _grabbables = GetComponentsInChildren<Grabbable>();
         }
 
         public virtual void Active(bool state)
@@ -40,14 +47,15 @@ namespace PixoVR.Event
         {
             if (correctModels.Length > 0)
             {
-                correctModels[(int)ModelState.NORMAL].SetActive(true);
+                correctModels[(int) ModelState.NORMAL].SetActive(true);
             }
 
-            if ((IsBroken)&&(correctModels.Length > 1))
+            if ((IsBroken) && (correctModels.Length > 1))
             {
-                correctModels[(int)ModelState.NORMAL].SetActive(false);
+                correctModels[(int) ModelState.NORMAL].SetActive(false);
 
                 int randIndex = Random.Range(1, correctModels.Length);
+
                 for (int i = 1; i < correctModels.Length; i++)
                 {
                     correctModels[i].SetActive(i == randIndex);
@@ -60,23 +68,61 @@ namespace PixoVR.Event
             if (_outline == null)
             {
                 Debug.LogWarning("Outline is not exist");
+
                 return;
             }
-            
+
             _outline.enabled = state;
         }
-        
+
         public void WaitForSelection()
         {
-            if (_distanceGrabbable == null)
+            if (!_waitingForSelection)
             {
-                Debug.LogWarning("Grabbable is not exist");
-                return;
+                _waitingForSelection = true;
+
+                if (_distanceGrabbable == null && _grabbables == null)
+                {
+                    Debug.LogWarning("Grabbable is not exist");
+
+                    return;
+                }
+
+                _distanceGrabbable?.StartTargeting.AddListener(OnStartTargeting);
+
+                _distanceGrabbable?.StopTargeting.AddListener(OnStopTargeting);
+
+                for (int i = 0; i < _grabbables?.Length; i++)
+                {
+                    _grabbables[i].onHighlight.AddListener(OnStartTargeting);
+                    _grabbables[i].onUnhighlight.AddListener(OnStopTargeting);
+                }
             }
+        }
 
-            _distanceGrabbable.StartTargeting.AddListener(OnStartTargeting);
+        public void TurnOffWaitForSelection()
+        {
+            if (_waitingForSelection)
+            {
+                _waitingForSelection = false;
 
-            _distanceGrabbable.StopTargeting.AddListener(OnStopTargeting);
+                if (_distanceGrabbable == null && _grabbables == null)
+                {
+                    Debug.LogWarning("Grabbable is not exist");
+
+                    return;
+                }
+
+                _distanceGrabbable?.StartTargeting.RemoveListener(OnStartTargeting);
+
+                _distanceGrabbable?.StopTargeting.RemoveListener(OnStopTargeting);
+
+                for (int i = 0; i < _grabbables?.Length; i++)
+                {
+                    _grabbables[i].onHighlight.RemoveListener(OnStartTargeting);
+                    _grabbables[i].onUnhighlight.RemoveListener(OnStopTargeting);
+                }
+            }
         }
 
         private void OnStartTargeting(Hand hand, Grabbable grabbable)
@@ -90,21 +136,17 @@ namespace PixoVR.Event
         }
 
         public virtual void OpenInspectionMenu(string quizId)
-        {
-        }        
-        
+        { }
+
         public virtual void OpenInteractionMenu()
-        {
-        }
-        
+        { }
+
         public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
-        {
-        }
+        { }
 
         public virtual void SetDefaultState()
-        {
-        }
-        
+        { }
+
         public virtual void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(MinValue, MaxValue) <= percentBroke;
@@ -117,19 +159,19 @@ namespace PixoVR.Event
 
         public virtual void Execute()
         {
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = ItemId
-            });
-        }
-        
-        public virtual void ActivateSetCallback(Action callback)
-        {
+            EventBetter.Raise(
+                              new TriggeredItemEvent()
+                              {
+                                  item = ItemId
+                              }
+                             );
         }
 
+        public virtual void ActivateSetCallback(Action callback)
+        { }
+
         public virtual void TurnOnOffState(bool turnOn)
-        {
-        }
+        { }
 
         public virtual void RepairElement()
         {
@@ -137,7 +179,7 @@ namespace PixoVR.Event
             isInspected = true;
             ShowModels();
         }
-        
+
         public virtual void SetInspected()
         {
             isInspected = true;

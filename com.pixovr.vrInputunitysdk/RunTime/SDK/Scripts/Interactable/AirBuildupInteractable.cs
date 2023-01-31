@@ -11,7 +11,6 @@ namespace PixoVR.Vrinput
     public class AirBuildupInteractable : InteractableClass
     {
         [SerializeField] protected GameObject[] offStateModels;
-        [SerializeField] private AudioClip _sfxAirLeak;
         [SerializeField] private ObjectAxisRotator _airNeedle;
 
         private int _firstRange = 85;

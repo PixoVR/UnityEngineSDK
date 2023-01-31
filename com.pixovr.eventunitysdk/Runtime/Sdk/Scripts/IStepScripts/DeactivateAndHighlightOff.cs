@@ -20,6 +20,7 @@ namespace PixoVR.Event
                 {
                     item.Interactive(false);
                     item.Highlight(false);
+                    item.TurnOffWaitForSelection();
                 }
             }
 
