@@ -29,8 +29,9 @@ namespace PixoVR.Vrinput
             _boxCollider.GetComponent<BoxCollider>();
         }
         
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
 

@@ -8,6 +8,7 @@ namespace PixoVR.Vrinput
 {
     public class StarterKeyInteractable : InteractableClass
     {
+        
         [SerializeField] private StarterKey _starterKey;
         [SerializeField] private ItemsEnum _turnOffState;
         [SerializeField] private ItemsEnum _turnONState;
@@ -41,8 +42,9 @@ namespace PixoVR.Vrinput
             _starterKey.OnStopGrabKeyReleased -= StopFX;
         }
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
 

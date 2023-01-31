@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 73621673}
   - component: {fileID: 73621672}
   - component: {fileID: 73621678}
-  - component: {fileID: 2771123607278710516}
   m_Layer: 0
   m_Name: QuestionIcon
   m_TagString: Untagged
@@ -199,18 +198,6 @@ MonoBehaviour:
   _distanceGrabbable: {fileID: 0}
   canvasGroup: {fileID: 73621677}
   button: {fileID: 73621672}
---- !u!114 &2771123607278710516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 73621670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce6cf3b030a8eb046889011145e108de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &65109896318626746
 GameObject:
   m_ObjectHideFlags: 0
@@ -1514,7 +1501,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4626889821911797273}
   - component: {fileID: 5789013119881212471}
-  - component: {fileID: 1179362891}
   m_Layer: 0
   m_Name: QuizDisplay
   m_TagString: Untagged
@@ -1581,18 +1567,6 @@ MonoBehaviour:
   sfxClick: {fileID: 8300000, guid: fee71802ef98b894ca08b2af8dabb40f, type: 3}
   currentQuestionIndex: 0
   selectedAnswerOptionID: 5
---- !u!114 &1179362891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5313999811979284707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce6cf3b030a8eb046889011145e108de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &5730729458984378608
 GameObject:
   m_ObjectHideFlags: 0

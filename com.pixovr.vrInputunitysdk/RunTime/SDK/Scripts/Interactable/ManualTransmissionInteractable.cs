@@ -27,8 +27,9 @@ namespace PixoVR.Vrinput
             _manualTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
         }
         
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
         

@@ -26,8 +26,9 @@ namespace PixoVR.Vrinput
             _bungeeCord.SetActive(false);
         }
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             audioService = ServiceLocator.Resolve<AudioService>();
         }
 

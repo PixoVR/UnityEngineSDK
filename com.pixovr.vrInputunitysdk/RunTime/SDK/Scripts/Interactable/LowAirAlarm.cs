@@ -17,8 +17,9 @@ namespace PixoVR.Vrinput
         private AudioService _audioService;
 
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
         

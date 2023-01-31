@@ -11,7 +11,8 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _transmissionPartiallyEngage;
         [SerializeField] private string _sfxEngineRev;
         [SerializeField] private string _sfxEngineRev_PartiallyEngaged;
-        private void Awake()
+
+        public override void Awake()
         {
             base.Awake();
             _pedal.PedalPressed += PedalOnPedalPushIn;
@@ -54,7 +55,7 @@ namespace PixoVR.Vrinput
         }
         
 
-        public void OnDestroy()
+        public new void OnDestroy()
         {
             base.OnDestroy();
             _pedal.PedalPressed -= PedalOnPedalPushIn;

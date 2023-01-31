@@ -157,14 +157,14 @@ namespace PixoVR.Event
 
         private void StartFunction(StepItem stepItem)
         {
-            Debug.LogError(
+            Debug.Log(
                            "StartFunction__ " + _currentStepID + " _isLastFunctionInStep  " +
                            _isLastFunctionInStep.ToString() + "currentFunc" + _currentFunctionID
                           );
 
             StepFunction stepFunction = stepItem.functionsStep[_currentFunctionID];
 
-            Debug.LogError(
+            Debug.Log(
                            "_isLastFunctionInStep__  " +
                            ((stepItem.functionsStep.Count - _currentFunctionID) == 1).ToString()
                           );
@@ -327,11 +327,11 @@ namespace PixoVR.Event
                 ++stepId;
                 int temp = stepId;
                 string tempStepID = _currentStepID;
-                Debug.LogError("BEFORE SUBSRIBE STEP_ID " + stepId + " _currentFunctionID:  " + _currentFunctionID);
+                Debug.Log("BEFORE SUBSRIBE STEP_ID " + stepId + " _currentFunctionID:  " + _currentFunctionID);
 
                 step.OnFunctionFinished += () =>
                                            {
-                                               Debug.LogError(
+                                               Debug.Log(
                                                               "incremented temp " + temp + " tempStepID:  " + tempStepID
                                                              );
 

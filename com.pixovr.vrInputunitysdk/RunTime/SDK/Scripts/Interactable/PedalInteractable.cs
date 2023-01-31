@@ -30,8 +30,9 @@ namespace PixoVR.Vrinput
                 _pedal.Release();
         }
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _keyInteractable = ServiceLocator.Resolve<StarterKeyInteractable>();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }

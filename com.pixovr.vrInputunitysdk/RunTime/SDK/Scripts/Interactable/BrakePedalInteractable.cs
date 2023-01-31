@@ -43,7 +43,7 @@ namespace PixoVR.Vrinput
         }
         
 
-        public void OnDestroy()
+        public new void OnDestroy()
         {
             base.OnDestroy();
             _pedal.PedalPressed -= PedalOnPedalPushIn;

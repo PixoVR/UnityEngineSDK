@@ -44,8 +44,9 @@ namespace PixoVR.Event
         private bool answerSaved = false;
         public int selectedAnswerOptionID = 5;
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
 

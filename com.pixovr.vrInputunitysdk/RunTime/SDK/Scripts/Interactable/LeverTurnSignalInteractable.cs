@@ -28,8 +28,9 @@ namespace PixoVR.Vrinput
             _turnSignal.HandleOnDefault += TurnSignalOnHandleOnDefault;
         }
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             _audioService = ServiceLocator.Resolve<AudioService>();
         }
 

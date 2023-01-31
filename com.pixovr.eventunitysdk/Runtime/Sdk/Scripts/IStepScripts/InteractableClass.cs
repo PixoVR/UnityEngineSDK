@@ -8,7 +8,6 @@ using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
-    [RequireComponent(typeof(RegisterItem))]
     public abstract class InteractableClass : MonoBehaviour
     {
         public ItemsEnum ItemId;
@@ -38,6 +37,19 @@ namespace PixoVR.Event
             _grabbables = GetComponentsInChildren<Grabbable>();
         }
 
+        public virtual void Start()
+        {
+            if (!StepManager.isListen)
+            {
+                EventBetter.Listen(this, (WaitStepManager msg) => { Register(); });
+            }
+            else
+            {
+                Register();
+            }
+        }
+
+
         public virtual void Active(bool state)
         {
             IsActive = state;
@@ -47,12 +59,12 @@ namespace PixoVR.Event
         {
             if (correctModels.Length > 0)
             {
-                correctModels[(int) ModelState.NORMAL].SetActive(true);
+                correctModels[(int)ModelState.NORMAL].SetActive(true);
             }
 
             if ((IsBroken) && (correctModels.Length > 1))
             {
-                correctModels[(int) ModelState.NORMAL].SetActive(false);
+                correctModels[(int)ModelState.NORMAL].SetActive(false);
 
                 int randIndex = Random.Range(1, correctModels.Length);
 
@@ -136,16 +148,20 @@ namespace PixoVR.Event
         }
 
         public virtual void OpenInspectionMenu(string quizId)
-        { }
+        {
+        }
 
         public virtual void OpenInteractionMenu()
-        { }
+        {
+        }
 
         public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
-        { }
+        {
+        }
 
         public virtual void SetDefaultState()
-        { }
+        {
+        }
 
         public virtual void GenerateBreakdown(int percentBroke)
         {
@@ -160,18 +176,20 @@ namespace PixoVR.Event
         public virtual void Execute()
         {
             EventBetter.Raise(
-                              new TriggeredItemEvent()
-                              {
-                                  item = ItemId
-                              }
-                             );
+                new TriggeredItemEvent()
+                {
+                    item = ItemId
+                }
+            );
         }
 
         public virtual void ActivateSetCallback(Action callback)
-        { }
+        {
+        }
 
         public virtual void TurnOnOffState(bool turnOn)
-        { }
+        {
+        }
 
         public virtual void RepairElement()
         {
@@ -183,6 +201,36 @@ namespace PixoVR.Event
         public virtual void SetInspected()
         {
             isInspected = true;
+        }
+
+        private void Register()
+        {
+            if (ItemId >= 0)
+            {
+                Register(ItemId, this);
+            }
+
+            foreach (var item in StepsId)
+            {
+                if (item != ItemId)
+                {
+                    Register(item, this);
+                }
+            }
+        }
+
+        public void Register(ItemsEnum itemId, InteractableClass interactableClassItem)
+        {
+            if ((int)itemId < 0)
+            {
+                return;
+            }
+
+            EventBetter.Raise(new ItemInformation()
+            {
+                Item = itemId,
+                InteractableClass = interactableClassItem
+            });
         }
     }
 

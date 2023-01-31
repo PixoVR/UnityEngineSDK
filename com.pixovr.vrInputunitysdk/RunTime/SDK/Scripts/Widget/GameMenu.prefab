@@ -377,7 +377,6 @@ GameObject:
   - component: {fileID: 3289061869834982016}
   - component: {fileID: 3398837435727802058}
   - component: {fileID: 25585700399051329}
-  - component: {fileID: 1710514048657161666}
   - component: {fileID: 25585700399051333}
   m_Layer: 0
   m_Name: GameMenu
@@ -468,18 +467,6 @@ MonoBehaviour:
   _confirmationPopup: {fileID: 7546963903537284197}
   _scoringUI: {fileID: 0}
   _gameMenuInter: {fileID: 25585700399051333}
---- !u!114 &1710514048657161666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3185825663073542746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce6cf3b030a8eb046889011145e108de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &25585700399051333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1672,6 +1659,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5659963168525969165, guid: 7c7193a2ddfacb44d890920367e2bca7,
+        type: 3}
+      propertyPath: m_BlockingMask.m_Bits
+      value: 4026540279
       objectReference: {fileID: 0}
     - target: {fileID: 5701400259097352151, guid: 7c7193a2ddfacb44d890920367e2bca7,
         type: 3}

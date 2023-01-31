@@ -14,8 +14,9 @@ namespace PixoVR.Vrinput
         private FadeEffect fadeEffect;
         protected TeleportService teleportService;
 
-        private void Start()
+        public override void Start()
         {
+            base.Start();
             StartCoroutine(StartRespawn());
         }
         

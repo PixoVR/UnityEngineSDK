@@ -12,8 +12,10 @@ namespace PixoVR.Vrinput
         private Vector3 closedPosition;
         private Quaternion closedRotation;
         [SerializeField] private Rigidbody[] rigs;
-        void Start()
+        
+        public override void Start()
         {
+            base.Start();
             closedPosition = transform.position;
             closedRotation = transform.rotation;
         }

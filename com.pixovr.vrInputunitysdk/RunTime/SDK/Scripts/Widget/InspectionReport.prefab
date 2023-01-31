@@ -610,7 +610,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3643286305577312372}
   - component: {fileID: 3643286305577312377}
-  - component: {fileID: 3643286305577312378}
   m_Layer: 0
   m_Name: InspectionReport
   m_TagString: Untagged
@@ -672,19 +671,6 @@ MonoBehaviour:
   _nearWaypoint: {fileID: 7033078218512700749}
   _finishInspection: {fileID: 5263569409060661203}
   _useNearWaipoint: 1
---- !u!114 &3643286305577312378
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3643286305577312373}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce6cf3b030a8eb046889011145e108de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  interactableClassItem: {fileID: 3643286305577312377}
 --- !u!1 &4226183099809921726
 GameObject:
   m_ObjectHideFlags: 0
