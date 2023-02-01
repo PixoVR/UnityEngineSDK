@@ -37,7 +37,7 @@ namespace PixoVR.Event
         private InteractableClass itemInQuestion;
         private ItemsEnum itemIdInQuestion;
         private bool isItemBroken;
-        public bool IsShouldWaitForEndingVO =  false;
+        private bool IsShouldWaitForEndingVO =  false;
 
         private bool isSelectedCorrectAnswer;
         private AudioService _audioService;
