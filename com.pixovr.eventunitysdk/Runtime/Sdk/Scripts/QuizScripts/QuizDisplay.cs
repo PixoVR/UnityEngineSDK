@@ -185,6 +185,7 @@ namespace PixoVR.Event
                 extension.AddSimple("Correct Answer", $"{questionInformation.GetCorrectAnswer()}");
                 extension.AddSimple("Given Answer", $"{questionInformation.GetSelectedAnswer()}");
                 extension.AddSimple("Earned Score", $"{questionInformation.GetEarnedScoring()}");
+                extension.AddSimple("Max Score", $"{questionInformation.GetMaxScoring()}");
 
                 customSessionStatement.context.extensions = new Extensions(extension.ToJObject());
 
