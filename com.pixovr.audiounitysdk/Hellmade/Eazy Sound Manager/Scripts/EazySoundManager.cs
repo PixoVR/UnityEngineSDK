@@ -691,6 +691,11 @@ namespace Hellmade.Sound
             return PlayAudio(Audio.AudioType.Sound, clip, 1f, loop, false, 0f, 0f, -1f, null);
         }
 
+        public static int PlaySound(AudioClip clip,float volume, bool loop)
+        {
+            return PlayAudio(Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, null);
+        }
+
         /// <summary>
         /// Play a sound fx
         /// </summary>

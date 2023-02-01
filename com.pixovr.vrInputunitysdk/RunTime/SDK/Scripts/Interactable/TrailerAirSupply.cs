@@ -66,7 +66,7 @@ namespace PixoVR.Vrinput
             }
         }
 
-        private void SelectedINorOUT(bool state)
+        private void SelectedINorOUT()
         {
             if (_button.IsPressed)
             {

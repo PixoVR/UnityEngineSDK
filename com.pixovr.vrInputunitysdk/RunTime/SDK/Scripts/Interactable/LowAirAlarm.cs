@@ -40,21 +40,10 @@ namespace PixoVR.Vrinput
 
         public override void TurnOnOffState(bool state)
         {
-            _currentPSIValue = _airNeedleCorrect;
-
             if (state)
             {
                 _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
-
-                if (IsBroken)
-                {
-                    _airNeedle.SetValue(_airNeedleBroken);
-                }
-                else
-                {
-                    _airNeedle.SetValue(_currentPSIValue);
-                }
             }
 
             else
@@ -74,7 +63,7 @@ namespace PixoVR.Vrinput
                 {
                     _lowAirAlarmFXPlayed = true;
 
-                    _audioService.PlayFX(_airAlarmSFX, true);
+                    _audioService.PlayFX(_airAlarmSFX, 0.4f, true);
                 }
             }
 
