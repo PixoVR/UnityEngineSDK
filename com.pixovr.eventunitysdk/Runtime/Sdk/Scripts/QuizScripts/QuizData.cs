@@ -54,7 +54,6 @@ namespace PixoVR.Event
         public string VO_ID_Incorrect_AdditionalBroken;
         [SerializeField] private string CorrectAnswer;
         [SerializeField] private string SelectedAnswer;
-        [SerializeField] private bool IsAnswerCorrect = false;
 
         public string GetSelectedAnswer()
         {
@@ -73,27 +72,17 @@ namespace PixoVR.Event
 
         public bool GetIsAnswerCorrect()
         {
-            return IsAnswerCorrect;
+            return SelectedAnswer == GetCorrectAnswer() && SelectedAnswer != String.Empty;
         }
 
         public int GetEarnedScoring()
         {
-            return IsAnswerCorrect ? Scoring : 0;
+            return GetIsAnswerCorrect() ? Scoring : 0;
         }
 
-        public int GetMaxScoring()
-        {
-            return Scoring;
-        }
-        
         public void SetSelectedAnswer(string userAnswer)
         {
             SelectedAnswer = userAnswer;
-        }
-        
-        public void SetCorrectnessSelectedAnswer(bool isCorrect)
-        {
-            IsAnswerCorrect = isCorrect;
         }
     }
 }

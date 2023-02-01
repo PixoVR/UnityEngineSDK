@@ -84,7 +84,6 @@ namespace PixoVR.Event
                 {
                     question.SetCorrectAnswer(string.Empty);
                     question.SetSelectedAnswer(string.Empty);
-                    question.SetCorrectnessSelectedAnswer(false);
                 }
             }
         }
@@ -116,7 +115,6 @@ namespace PixoVR.Event
                     answerSaved = true;
 
                     questionInformation.SetSelectedAnswer(selectedAnswer);
-                    questionInformation.SetCorrectnessSelectedAnswer(isSelectedCorrectAnswer);
                 }
 
 
@@ -185,7 +183,7 @@ namespace PixoVR.Event
                 extension.AddSimple("Correct Answer", $"{questionInformation.GetCorrectAnswer()}");
                 extension.AddSimple("Given Answer", $"{questionInformation.GetSelectedAnswer()}");
                 extension.AddSimple("Earned Score", $"{questionInformation.GetEarnedScoring()}");
-                extension.AddSimple("Max Score", $"{questionInformation.GetMaxScoring()}");
+                extension.AddSimple("Max Score", $"{questionInformation.Scoring}");
 
                 customSessionStatement.context.extensions = new Extensions(extension.ToJObject());
 
