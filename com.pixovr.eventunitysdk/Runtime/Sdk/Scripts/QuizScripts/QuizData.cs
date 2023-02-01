@@ -80,6 +80,11 @@ namespace PixoVR.Event
         {
             return IsAnswerCorrect ? Scoring : 0;
         }
+
+        public int GetMaxScoring()
+        {
+            return Scoring;
+        }
         
         public void SetSelectedAnswer(string userAnswer)
         {

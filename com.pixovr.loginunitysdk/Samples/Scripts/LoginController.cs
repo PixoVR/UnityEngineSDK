@@ -57,6 +57,8 @@ namespace PixoVR.Login.Samples
             var login = PlayerPrefs.GetString("login", string.Empty);
             var password = PlayerPrefs.GetString("password", string.Empty);
 
+            Debug.Log($"SavedCredsTest::TryGetRememberedCredentials login {login} password {!string.IsNullOrEmpty(password)}");
+            
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password)) return;
 
             _loginScreen.ShowRememberedCredentials(login, password);
@@ -66,6 +68,7 @@ namespace PixoVR.Login.Samples
         private void OnRememberMeToggleValueChanged(bool isToggleOn)
         {
             isRememberCredentials = isToggleOn;
+            Debug.Log($"SavedCredsTest::OnRememberMeToggleValueChanged isRememberCredentials {isRememberCredentials}");
         }
 
         private void OnLoginButtonClicked(string login, string password)
@@ -73,10 +76,18 @@ namespace PixoVR.Login.Samples
             ApexSystem.Instance.OnLoginSuccess.AddListener(OnLoginSuccess);
             ApexSystem.Instance.OnLoginFailed.AddListener(OnLoginError);
 
+            Debug.Log($"SavedCredsTest::OnLoginButtonClicked isRememberCredentials {isRememberCredentials}");
+            
             if (isRememberCredentials)
             {
                 PlayerPrefs.SetString("login", login);
                 PlayerPrefs.SetString("password", password);
+                
+                //for testing only, remove when remember me is fixed
+                var savedLogin = PlayerPrefs.GetString("login", string.Empty);
+                var savedPassword = PlayerPrefs.GetString("password", string.Empty);
+                Debug.Log($"SavedCredsTest::OnLoginButtonClicked " +
+                          $"savedLogin {savedLogin} savedPassword {!string.IsNullOrEmpty(savedPassword)}");
             }
 
             StatesService.SaveState(new ApexSessionState());
