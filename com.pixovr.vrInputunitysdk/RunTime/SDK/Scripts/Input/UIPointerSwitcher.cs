@@ -10,7 +10,7 @@ public class UIPointerSwitcher : MonoBehaviour
     [SerializeField] private GameObject _leftUIPointer;
     [SerializeField] private PointerSwitcher _leftGrabPointerSwitcher;
     
-    void Start()
+    private void Start()
     {
         _leftGrabPointerSwitcher.OnStartPointing += OnLeftStartPointing;
         _leftGrabPointerSwitcher.OnStopPointing += OnLeftStopPointing;
