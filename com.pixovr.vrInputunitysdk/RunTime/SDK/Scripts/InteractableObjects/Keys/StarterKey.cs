@@ -283,7 +283,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private IEnumerator DashBoardStart()
         {
             _dashBoardCheck.SetActive(true);
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2f);
             _dashBoardCheck.SetActive(false);
             foreach (var icon in _dashBoardEngineONIcons)
             {
