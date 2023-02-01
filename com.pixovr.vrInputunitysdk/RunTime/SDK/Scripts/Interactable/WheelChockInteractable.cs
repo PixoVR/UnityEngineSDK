@@ -11,6 +11,8 @@ namespace PixoVR.Vrinput
         public event Action OnWheelChockPlaced;
         public event Action OnWheelChockPlacedIncorrect;
 
+        public bool IsGrabbing => _wheelChock.IsGrabbing;
+
         public override void Awake()
         {
             base.Awake();
