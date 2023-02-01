@@ -278,7 +278,8 @@ namespace PixoVR.Event
             if (isVoMustFinished)
             {
                 IsShouldWaitForEndingVO = true;
-                Interactive(false);
+                _canvasGroup.interactable = false;
+                _confirmButton.interactable = false;
                 _audioService.RepeatableAudioStopped += Hide;
             }
             else
