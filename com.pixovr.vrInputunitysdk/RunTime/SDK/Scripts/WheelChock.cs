@@ -1,5 +1,6 @@
 using Autohand;
 using System;
+using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
@@ -19,7 +20,8 @@ public class WheelChock : MonoBehaviour
     private Grabbable _grabbable;
     private Rigidbody _rigidbody;
     private WheelChockArea _currentWheelChockArea;
-    
+    private int _countHandsOnChock;
+
     private Vector3 _defaultPosition;
     private Vector3 _defaultRotation;
 
@@ -63,12 +65,20 @@ public class WheelChock : MonoBehaviour
     private void OnChockGrab(Hand hand, Grabbable grabbable)
     {
         IsGrabbing = true;
+        _countHandsOnChock++;
     }
 
     private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
     {
-        IsGrabbing = false;
+        if (_countHandsOnChock > 1)
+        {
+            _countHandsOnChock--;
+            return;
+        }
 
+        IsGrabbing = false;
+        _countHandsOnChock--;
+        
         if (_currentWheelChockArea != null)
         {
             _currentWheelChockArea.Hide();
