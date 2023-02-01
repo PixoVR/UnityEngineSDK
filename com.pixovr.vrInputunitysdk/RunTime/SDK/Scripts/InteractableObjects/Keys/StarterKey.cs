@@ -97,7 +97,10 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private void OnDisable()
         {
-            StopCoroutine(_checkingDashBoard);
+            if (_checkingDashBoard != null)
+            {
+                StopCoroutine(_checkingDashBoard);
+            }
             
             _keyGrabbable.OnReleaseEvent -= OnKeyReleased;
             _keyGrabbable.OnGrabEvent -= OnKeyGrabbed;
@@ -143,13 +146,10 @@ namespace _Project.Scripts.InteractableObjects.Keys
                 {
                     _checkingDashBoard = StartCoroutine(DashBoardStart());
                 }
-
                 
                 _keyGrabbable.ForceHandsRelease();
             }
         }
-
-
 
         public void SetInteractive(bool isInteractive)
         {
