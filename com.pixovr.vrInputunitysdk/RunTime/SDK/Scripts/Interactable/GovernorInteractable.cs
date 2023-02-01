@@ -18,17 +18,16 @@ namespace PixoVR.Vrinput
             {
                 if (IsBroken)
                 {
+                    _airNeedle.MaxAnimationTime = 120;
+
                     _airNeedle.SetValue(_airNeedleBroken);
                 }
                 else
                 {
-                
+                    _airNeedle.MaxAnimationTime = 60;
+
                     _airNeedle.SetValue(_airNeedleCorrect);
                 }
-            }
-            else
-            {
-                _airNeedle.SetValue(0f);
             }
         }
         

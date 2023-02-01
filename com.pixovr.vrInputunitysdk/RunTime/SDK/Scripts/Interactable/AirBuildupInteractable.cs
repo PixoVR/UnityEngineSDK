@@ -11,18 +11,18 @@ namespace PixoVR.Vrinput
     public class AirBuildupInteractable : InteractableClass
     {
         [SerializeField] protected GameObject[] offStateModels;
-        [SerializeField] private AudioClip _sfxAirLeak;
         [SerializeField] private ObjectAxisRotator _airNeedle;
-        [SerializeField] private float _airNeedleCorrect;
-        [SerializeField] private float _airNeedleBroken;
-        
-        private AudioService _audioService;
-        
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
-        
+
+        private int _firstRange = 85;
+
+        private int _psiValue = 100;
+
+        private int _firstRangeTime = 4;
+
+        private int _correctRangeTime = 45;
+
+        private int _brokenRangeTime = 25;
+
         public override void Interactive(bool state)
         {
             IsActive = state;
@@ -32,43 +32,18 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                foreach (var model in correctModels)
-                {
-                    model.SetActive(!IsBroken);
-                }
-                foreach (var model in brokenModels)
-                {
-                    model.SetActive(IsBroken);
-                }
+                _airNeedle.MaxAnimationTime = _firstRangeTime;
 
-                foreach (var model in offStateModels)
+                _airNeedle.SetValue(_firstRange, new List<ValueAction>()
                 {
-                    model.SetActive(false);
-                }
-                
-                if (IsBroken)
-                {
-                    _airNeedle.SetValue(_airNeedleBroken);
-                    PlayFX();
-                }
-                else
-                {
-                
-                    _airNeedle.SetValue(_airNeedleCorrect);
-                }
+                    new ValueAction(_firstRange,() =>
+                    {
+                          _airNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
+
+                         _airNeedle.SetValue(_psiValue);
+                    }),
+                });
             }
-            else
-            {
-                foreach (var model in offStateModels)
-                {
-                    model.SetActive(true);
-                }
-            }
-        }
-        
-        public void PlayFX()
-        {
-            _audioService.PlayFX(_sfxAirLeak);
         }
     }
 }

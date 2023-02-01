@@ -1,8 +1,11 @@
+using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
+using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace PixoVR.Vrinput
 {
@@ -16,16 +19,19 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _clipKeyTurnedOn;
         [SerializeField] private string _clipStartEngine;
         [SerializeField] private string _clipEngineWork;
-        
+
+        [SerializeField] private string _airAlarmFx;
+
+        [SerializeField] private ObjectAxisRotator _airNeedle;
+
+        private int _psiRange = 80;
         private AudioService _audioService;
         public bool IsEngineWorking => _starterKey.IsEngineWorking;
 
-        public override void Awake()
+        private void Awake()
         {
-            base.Awake();
             _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
-            // _starterKey.OnKeyOnStartEnginePosition += StartedEngine;
             _starterKey.OnStartEngineSuccessfully += StartedEngine;
             _starterKey.OnStartEngineUnsuccessfully += StartingEngine;
             _starterKey.OnStopGrabKeyReleased += StopFX;
@@ -35,7 +41,6 @@ namespace PixoVR.Vrinput
         {
             _starterKey.OnKeyInIgnitionPosition -= KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition -= KeyTurnedOff;
-            // _starterKey.OnKeyOnStartEnginePosition -= StartedEngine;
             _starterKey.OnStartEngineSuccessfully -= StartedEngine;
             _starterKey.OnStartEngineUnsuccessfully -= StartingEngine;
             _starterKey.OnStopGrabKeyReleased -= StopFX;
@@ -61,6 +66,15 @@ namespace PixoVR.Vrinput
             {
                 item = _engineStarted
             });
+
+            _airNeedle.SetValue(_psiRange, new List<ValueAction>()
+            {
+                new ValueAction(65, () =>
+                {
+                     _audioService.StopFx(_airAlarmFx);
+                })
+            });
+
             _audioService.PlayFX(_clipEngineWork);
         }
 

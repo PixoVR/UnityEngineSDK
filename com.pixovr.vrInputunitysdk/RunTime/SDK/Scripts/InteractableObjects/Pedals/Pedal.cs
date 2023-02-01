@@ -1,6 +1,8 @@
 using Autohand;
 using DG.Tweening;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PixoVR.Vrinput
@@ -11,7 +13,7 @@ namespace PixoVR.Vrinput
     {
         private DistanceGrabbable _distanceGrabbable;
         private BoxCollider _boxCollider;
-        
+
         [SerializeField] protected PedalActionsPanel _pedalActionPanel;
 
         [SerializeReference] protected int _pushInAngle;
@@ -21,18 +23,22 @@ namespace PixoVR.Vrinput
         public event Action PedalPressed;
 
         public event Action PedalReleased;
-        
+
         public event Action<PedalState> OnCompleteAction;
 
         public event Action PedalPartiallyEngaged;
 
         public event Action PedalPumped;
 
+        public event Action PedalPumpedUp;
+
+        public event Action PedalPumpedDown;
+
         public PedalState CurrentPedalState { get; private set; } = PedalState.RELEASE;
 
         private PedalActionsSequencesFactory _pedalActionsSequencesFactory;
         private Sequence _sequence;
-        
+
         private void Awake()
         {
             _boxCollider = GetComponent<BoxCollider>();
@@ -69,7 +75,7 @@ namespace PixoVR.Vrinput
             RunPedalAction(PedalState.RELEASE);
         }
 
-        public void OnActionButtonClicked(PedalStates pedalStates)
+        public virtual void OnActionButtonClicked(PedalStates pedalStates)
         {
             _pedalActionPanel.gameObject.SetActive(false);
 
@@ -81,10 +87,18 @@ namespace PixoVR.Vrinput
         private void RunPedalAction(PedalState pedalState)
         {
             _sequence?.Kill();
+
+            var pedalSubStatesActions = new Dictionary<PedalSubState, Action>
+            {
+                { PedalSubState.PumpDown, OnPedalPumpedDown },
+                { PedalSubState.PumpUp, OnPedalPumpedUp }
+            };
+
             _sequence = _pedalActionsSequencesFactory.GetSequence(pedalState, () =>
             {
                 OnCompleteAction?.Invoke(pedalState);
-            });
+            }, pedalSubStatesActions);
+
             CurrentPedalState = pedalState;
             _sequence.Play();
             GeneratePedalActionEvent(pedalState);
@@ -94,20 +108,34 @@ namespace PixoVR.Vrinput
         {
             switch (pedalState)
             {
-                case PedalState.PUSH_IN: PedalPressed?.Invoke();
+                case PedalState.PUSH_IN:
+                    PedalPressed?.Invoke();
                     break;
-                case PedalState.RELEASE: PedalReleased?.Invoke();
+                case PedalState.RELEASE:
+                    PedalReleased?.Invoke();
                     break;
-                case PedalState.PARTIALLY_ENGAGE: PedalPartiallyEngaged?.Invoke();
+                case PedalState.PARTIALLY_ENGAGE:
+                    PedalPartiallyEngaged?.Invoke();
                     break;
-                case PedalState.PUMP: PedalPumped?.Invoke();
+                case PedalState.PUMP:
+                    PedalPumped?.Invoke();
                     break;
                 default:
                     break;
             }
         }
+
+        private void OnPedalPumpedDown()
+        {
+            PedalPumpedDown?.Invoke();
+        }
+
+        private void OnPedalPumpedUp()
+        {
+            PedalPumpedUp?.Invoke();
+        }
     }
-    
+
     public class PedalStates
     {
         public string Name;
@@ -120,6 +148,12 @@ namespace PixoVR.Vrinput
         RELEASE,
         PARTIALLY_ENGAGE,
         PUMP
+    }
+
+    public enum PedalSubState
+    {
+        PumpDown,
+        PumpUp,
     }
 }
 
