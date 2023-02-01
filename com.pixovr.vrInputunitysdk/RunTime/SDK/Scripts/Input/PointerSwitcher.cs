@@ -16,10 +16,10 @@ namespace PixoVR.Vrinput
         [SerializeField] private PointerSwitcher _anotherHand;
         [SerializeField] private CommonButton[] _pointerSwitchButtons;
         [SerializeField] private CommonButton _selectInput;
-
-        private bool _isPointing;
-        private bool _isSelecting;
         
+        private bool _isSelecting;
+        public bool IsPointing { get; private set; }
+
         public bool ButtonPressed { get; private set; }
 
         private void OnEnable()
@@ -38,7 +38,7 @@ namespace PixoVR.Vrinput
             {
                 ButtonPressed = true;
 
-                if (!_isPointing)
+                if (!IsPointing)
                 {
                     EnablePointer();
                 }
@@ -78,14 +78,14 @@ namespace PixoVR.Vrinput
 
         public void EnablePointer()
         {
-            _isPointing = true;
+            IsPointing = true;
             _pointGrab.StartPointing();
             OnStartPointing?.Invoke();
         }
 
         public void DisablePointer()
         {
-            _isPointing = false;
+            IsPointing = false;
             _pointGrab.StopPointing();
             OnStopPointing?.Invoke();
         }
