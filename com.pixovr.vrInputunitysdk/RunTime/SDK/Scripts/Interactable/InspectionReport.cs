@@ -61,6 +61,8 @@ namespace PixoVR.Vrinput
 
         public void SetCheckMarksOnReport()
         {
+            _satisfactoryCheckMark.SetActive(true);
+            
             foreach (var mark in _checkMarksList)
             {
                 if (mark.State == InspectionReportCheckMark.CheckMarkState.Off)
