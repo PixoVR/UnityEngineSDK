@@ -11,7 +11,8 @@ namespace PixoVR.Vrinput
     public class AirBuildupInteractable : InteractableClass
     {
         [SerializeField] protected GameObject[] offStateModels;
-        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
+        [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
 
         private int _firstRange = 85;
 
@@ -23,6 +24,8 @@ namespace PixoVR.Vrinput
 
         private int _brokenRangeTime = 25;
 
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
+
         public override void Interactive(bool state)
         {
             IsActive = state;
@@ -32,15 +35,26 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                _airNeedle.MaxAnimationTime = _firstRangeTime;
+                _primaryAirNeedle.MaxAnimationTime = _firstRangeTime;
+                _secondaryAirNeedle.MaxAnimationTime = _firstRangeTime;
 
-                _airNeedle.SetValue(_firstRange, new List<ValueAction>()
+                _primaryAirNeedle.SetValue(_firstRange, new List<ValueAction>()
                 {
                     new ValueAction(_firstRange,() =>
                     {
-                          _airNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
+                          _primaryAirNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
 
-                         _airNeedle.SetValue(_psiValue);
+                         _primaryAirNeedle.SetValue(_psiValue);
+                    }),
+                });
+
+                _secondaryAirNeedle.SetValue(_firstRange - SECONDARY_PSI_DIFFERENCE, new List<ValueAction>()
+                {
+                    new ValueAction(_firstRange - SECONDARY_PSI_DIFFERENCE,() =>
+                    {
+                          _secondaryAirNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
+
+                         _secondaryAirNeedle.SetValue(_psiValue - SECONDARY_PSI_DIFFERENCE);
                     }),
                 });
             }

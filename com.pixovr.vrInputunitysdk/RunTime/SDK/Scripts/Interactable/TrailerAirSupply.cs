@@ -19,11 +19,9 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
-        [SerializeField] private int _airPSIAfterButtonPress = 110;
 
         private AudioService _audioService;
 
-        [SerializeField] private ObjectAxisRotator _airNeedle;
 
         private bool _isAirPSIChanged;
 
@@ -94,14 +92,6 @@ namespace PixoVR.Vrinput
         {
             _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
-
-            //TODO move to separate interactable
-            if (!_isAirPSIChanged)
-            {
-                _isAirPSIChanged = true;
-
-                _airNeedle.SetValue(_airPSIAfterButtonPress);
-            }
 
             EventBetter.Raise(new TriggeredItemEvent()
             {

@@ -16,17 +16,12 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _parkingBrakeIn;
         [SerializeField] private ItemsEnum _parkingBrakeOut;
         [SerializeField] private ItemsEnum _currentState;
-        [SerializeField] private int _airPSIAfterButtonPress = 90;
 
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
 
         private AudioService _audioService;
         public bool IsPressed => _button.IsPressed;
-        
-        [SerializeField] private ObjectAxisRotator _airNeedle;
-
-        private bool _airPSIChanged;
 
         public override void Awake()
         {
@@ -94,14 +89,6 @@ namespace PixoVR.Vrinput
         private void SelectedIN()
         {
             _audioService.PlayFX(_sfxButtonIN);
-
-            //TOOD Move to interactable
-            if (!_airPSIChanged)
-            {
-                _airPSIChanged = true;
-
-                _airNeedle.SetValue(_airPSIAfterButtonPress);
-            }
 
             _currentState = _parkingBrakeIn;
 
