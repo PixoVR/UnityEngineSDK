@@ -3576,11 +3576,16 @@ PrefabInstance:
     - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
         type: 3}
       propertyPath: ItemsList.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
         type: 3}
       propertyPath: ItemsList.Array.data[0]
+      value: 159
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[1]
       value: 146
       objectReference: {fileID: 0}
     m_RemovedComponents: []

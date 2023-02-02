@@ -61,8 +61,6 @@ namespace PixoVR.Vrinput
 
         public void SetCheckMarksOnReport()
         {
-            //we need mark only broken inspected elements
-
             foreach (var mark in _checkMarksList)
             {
                 if (mark.State == InspectionReportCheckMark.CheckMarkState.Off)
@@ -70,9 +68,11 @@ namespace PixoVR.Vrinput
                     foreach (var itemId in mark.ItemsList)
                     {
                         var interactableItem = _stepManager.GetGameObjectByID(itemId);
-                        if (!interactableItem.IsBroken || !interactableItem.isInspected) continue;
 
-                        mark.SetState(InspectionReportCheckMark.CheckMarkState.On);
+                        if (interactableItem.IsBroken && interactableItem.isInspected)
+                        {
+                            mark.SetState(InspectionReportCheckMark.CheckMarkState.On);
+                        }
                     }
                 }
             }
