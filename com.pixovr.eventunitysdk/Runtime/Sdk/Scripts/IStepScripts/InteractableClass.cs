@@ -192,14 +192,12 @@ namespace PixoVR.Event
                 _distanceGrabbable.enabled = isEnabled;
             }
 
-            
             if (_grabbables != null)
             {
                 for (int i = 0; i < _grabbables?.Length; i++)
-            {
-                _grabbables[i].enabled = isEnabled;
-            }
-                
+                {
+                    _grabbables[i].enabled = isEnabled;
+                }
             }
         }
     }
