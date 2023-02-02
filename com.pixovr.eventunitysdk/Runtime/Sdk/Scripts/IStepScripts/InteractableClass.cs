@@ -194,7 +194,7 @@ namespace PixoVR.Event
 
             if (_grabbables != null)
             {
-                for (int i = 0; i < _grabbables?.Length; i++)
+                for (int i = 0; i < _grabbables.Length; i++)
                 {
                     _grabbables[i].enabled = isEnabled;
                 }
