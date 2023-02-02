@@ -27,6 +27,7 @@ namespace PixoVR.Vrinput
 
         private int _pumpedUpPSIValue = 20;
 
+
         public override void Interactive(bool state)
         {
             base.Interactive(state);
@@ -42,12 +43,6 @@ namespace PixoVR.Vrinput
 
                 _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
-
-                if (IsBroken)
-                {
-                    _brakeButton.SetPressed(true);
-                    _trailerSuplyButton.SetPressed(true);
-                }
             }
             else
             {
@@ -58,7 +53,6 @@ namespace PixoVR.Vrinput
 
         public override void RepairElement()
         {
-
         }
 
         private IEnumerator TriggerEventOfStatus()
@@ -81,8 +75,11 @@ namespace PixoVR.Vrinput
             {
                 _pumpedDownPSIValue = _pumpedUpPSIValue;
 
-                _brakeButton.SetPressed(false);
-                _trailerSuplyButton.SetPressed(false);
+                if (!IsBroken)
+                {
+                    _brakeButton.SetPressed(false);
+                    _trailerSuplyButton.SetPressed(false);
+                }
             }
 
             _currentPSIValue -= _pumpedDownPSIValue;
@@ -98,6 +95,5 @@ namespace PixoVR.Vrinput
             _primaryAirNeedle.SetValue(_currentPSIValue);
             _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
-
     }
 }
