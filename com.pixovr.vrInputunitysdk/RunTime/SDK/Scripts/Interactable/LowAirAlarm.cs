@@ -12,9 +12,12 @@ namespace PixoVR.Vrinput
     public class LowAirAlarm : InteractableClass
     {
         [SerializeField] private string _airAlarmSFX;
-        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
+        [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
         [SerializeField] private int _airNeedleCorrect;
         [SerializeField] private int _airNeedleBroken;
+
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
 
         [SerializeField] private BrakePedal _breakPedal;
 
@@ -69,14 +72,16 @@ namespace PixoVR.Vrinput
 
             _currentPSIValue -= _pumpedDownPSIValue;
 
-            _airNeedle.SetValue(_currentPSIValue);
+            _primaryAirNeedle.SetValue(_currentPSIValue);
+            _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
 
         private void OnBreakPedalPumpedUp()
         {
             _currentPSIValue += _defaultPumpPSIValue;
 
-            _airNeedle.SetValue(_currentPSIValue);
+            _primaryAirNeedle.SetValue(_currentPSIValue);
+            _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
     }
 }

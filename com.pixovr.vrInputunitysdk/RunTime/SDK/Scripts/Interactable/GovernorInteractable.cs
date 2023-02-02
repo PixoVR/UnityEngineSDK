@@ -8,25 +8,32 @@ namespace PixoVR.Vrinput
 {
     public class GovernorInteractable : InteractableClass
     {
-        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
+        [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
         [SerializeField] private float _airNeedleCorrect;
         [SerializeField] private float _airNeedleBroken;
-        
+
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
+
         public override void TurnOnOffState(bool state)
         {
             if (state)
             {
                 if (IsBroken)
                 {
-                    _airNeedle.MaxAnimationTime = 120;
+                    _primaryAirNeedle.MaxAnimationTime = 120;
+                    _secondaryAirNeedle.MaxAnimationTime = 120;
 
-                    _airNeedle.SetValue(_airNeedleBroken);
+                    _primaryAirNeedle.SetValue(_airNeedleBroken);
+                    _secondaryAirNeedle.SetValue(_airNeedleBroken - SECONDARY_PSI_DIFFERENCE);
                 }
                 else
                 {
-                    _airNeedle.MaxAnimationTime = 60;
+                    _primaryAirNeedle.MaxAnimationTime = 60;
+                    _secondaryAirNeedle.MaxAnimationTime = 60;
 
-                    _airNeedle.SetValue(_airNeedleCorrect);
+                    _primaryAirNeedle.SetValue(_airNeedleCorrect);
+                    _secondaryAirNeedle.SetValue(_airNeedleCorrect - SECONDARY_PSI_DIFFERENCE);
                 }
             }
         }

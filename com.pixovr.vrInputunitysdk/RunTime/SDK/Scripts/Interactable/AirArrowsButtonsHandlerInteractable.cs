@@ -26,6 +26,8 @@ namespace PixoVR.Vrinput
 
         private bool _isBrakeButtonPressed;
 
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
+
         public override void TurnOnOffState(bool turnOn)
         {
             base.TurnOnOffState(turnOn);
@@ -54,8 +56,8 @@ namespace PixoVR.Vrinput
 
             if (isPressed)
             {
-                _secondaryAirNeedle.SetValue(_trailerSuplyButtonPsiRange[_currentTrailerSuplyButtonRangeIndex]);
                 _primaryAirNeedle.SetValue(_trailerSuplyButtonPsiRange[_currentTrailerSuplyButtonRangeIndex]);
+                _secondaryAirNeedle.SetValue(_trailerSuplyButtonPsiRange[_currentTrailerSuplyButtonRangeIndex] - SECONDARY_PSI_DIFFERENCE);
 
                 _currentTrailerSuplyButtonRangeIndex++;
             }
@@ -69,8 +71,8 @@ namespace PixoVR.Vrinput
 
             if (isPressed)
             {
-                _secondaryAirNeedle.SetValue(_brakeButtonPsiRange[_currentBrakeButtonPsiRangeIndex]);
                 _primaryAirNeedle.SetValue(_brakeButtonPsiRange[_currentBrakeButtonPsiRangeIndex]);
+                _secondaryAirNeedle.SetValue(_brakeButtonPsiRange[_currentBrakeButtonPsiRangeIndex] - SECONDARY_PSI_DIFFERENCE);
 
                 _currentBrakeButtonPsiRangeIndex++;
             }

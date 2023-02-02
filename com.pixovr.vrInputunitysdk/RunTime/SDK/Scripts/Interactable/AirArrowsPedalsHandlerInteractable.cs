@@ -25,6 +25,8 @@ namespace PixoVR.Vrinput
 
         private bool _isPedalPressed = false;
 
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
+
         public override void TurnOnOffState(bool turnOn)
         {
             base.TurnOnOffState(turnOn);
@@ -50,18 +52,23 @@ namespace PixoVR.Vrinput
 
             if (_psiRange[_currentPsiRangeIndex] <= _pumpingPsiValue)
             {
-                _secondaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex],
+                _primaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex],
                     new List<ValueAction>()
                     {
-                        new ValueAction(_pumpingPsiValue, StartAirPumping)
+                        new ValueAction(_psiRange[_currentPsiRangeIndex], StartAirPumping)
                     });
 
-                _primaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex]);
+                _secondaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex] - SECONDARY_PSI_DIFFERENCE,
+                    new List<ValueAction>()
+                    {
+                        new ValueAction(_psiRange[_currentPsiRangeIndex]  - SECONDARY_PSI_DIFFERENCE, StartAirPumping)
+                    });
             }
+
             else
             {
-                _secondaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex]);
                 _primaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex]);
+                _secondaryAirNeedle.SetValue(_psiRange[_currentPsiRangeIndex] - SECONDARY_PSI_DIFFERENCE);
             }
 
             _currentPsiRangeIndex++;
@@ -69,7 +76,7 @@ namespace PixoVR.Vrinput
         private void StartAirPumping()
         {
             _secondaryAirNeedle.SetValue(_afterPumpingPsiValue);
-            _primaryAirNeedle.SetValue(_afterPumpingPsiValue);
+            _primaryAirNeedle.SetValue(_afterPumpingPsiValue - SECONDARY_PSI_DIFFERENCE);
         }
     }
 }
