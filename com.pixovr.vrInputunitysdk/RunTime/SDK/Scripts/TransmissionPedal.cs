@@ -14,7 +14,7 @@ namespace PixoVR.Vrinput
 
             _pedalActionPanel.Init("TRANSMISSION PEDAL", new PedalStates[3]
             {
-                new PedalStates(){Name = "PUSH IN" , PedalState = PedalState.PUSH_IN},
+                new PedalStates(){Name = "PRESS" , PedalState = PedalState.PUSH_IN},
                 new PedalStates(){Name = "RELEASE" , PedalState = PedalState.RELEASE},
                 new PedalStates(){Name = "PARTIALLY ENGAGE" , PedalState = PedalState.PARTIALLY_ENGAGE},
             },
