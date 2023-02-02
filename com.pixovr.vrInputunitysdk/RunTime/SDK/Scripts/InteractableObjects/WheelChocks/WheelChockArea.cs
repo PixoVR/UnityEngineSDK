@@ -25,6 +25,11 @@ public class WheelChockArea : MonoBehaviour
         _outline.enabled = false;
     }
 
+    public void SetWheelChock(WheelChock wheelChock)
+    {
+        wheelChock.SetChock(transform.position, transform.rotation);
+    }
+
     public void ShowOutline()
     {
         _outline.enabled = true;
@@ -41,8 +46,6 @@ public class WheelChockArea : MonoBehaviour
 
         if (wheelChock == null) return;
 
-        // ShowOutline();
-
         wheelChock.SetIntersectWithArea(this);
     }
 
@@ -51,8 +54,6 @@ public class WheelChockArea : MonoBehaviour
         var wheelChock = other.GetComponent<WheelChock>();
 
         if (wheelChock == null) return;
-
-        HideOutline();
 
         wheelChock.RemoveIntersectWithArea(this);
     }
