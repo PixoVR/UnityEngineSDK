@@ -123,8 +123,8 @@ public class WheelChock : MonoBehaviour
         }
     }
 
-    public void SetInteractiveStatus(bool state)
+    public void SetGrabbableStatus(bool state)
     {
-        _rigidbody.isKinematic = !state;
+        _grabbable.enabled = state;
     }
 }
