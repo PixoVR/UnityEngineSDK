@@ -97,7 +97,10 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private void OnDisable()
         {
-            StopCoroutine(_checkingDashBoard);
+            if (_checkingDashBoard != null)
+            {
+                StopCoroutine(_checkingDashBoard);
+            }
             
             _keyGrabbable.OnReleaseEvent -= OnKeyReleased;
             _keyGrabbable.OnGrabEvent -= OnKeyGrabbed;
@@ -143,13 +146,10 @@ namespace _Project.Scripts.InteractableObjects.Keys
                 {
                     _checkingDashBoard = StartCoroutine(DashBoardStart());
                 }
-
                 
                 _keyGrabbable.ForceHandsRelease();
             }
         }
-
-
 
         public void SetInteractive(bool isInteractive)
         {
@@ -283,7 +283,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private IEnumerator DashBoardStart()
         {
             _dashBoardCheck.SetActive(true);
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2f);
             _dashBoardCheck.SetActive(false);
             foreach (var icon in _dashBoardEngineONIcons)
             {
