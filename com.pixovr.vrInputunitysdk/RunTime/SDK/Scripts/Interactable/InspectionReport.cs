@@ -72,16 +72,9 @@ namespace PixoVR.Vrinput
                         if (interactableItem.IsBroken && interactableItem.isInspected)
                         {
                             mark.SetState(InspectionReportCheckMark.CheckMarkState.On);
+                            _satisfactoryCheckMark.SetActive(false);
                         }
                     }
-                }
-            }
-
-            foreach (var mark in _checkMarksList)
-            {
-                if (mark.State == InspectionReportCheckMark.CheckMarkState.On)
-                {
-                    _satisfactoryCheckMark.SetActive(false);
                 }
             }
         }
