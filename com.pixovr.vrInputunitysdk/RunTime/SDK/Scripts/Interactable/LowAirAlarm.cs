@@ -68,7 +68,7 @@ namespace PixoVR.Vrinput
 
                     if (!IsBroken)
                     {
-                        _audioService.PlayFX(_airAlarmSFX, 0.4f, true);
+                        _audioService.PlayFX(_airAlarmSFX, 0.4f, false);
                     }
                 }
             }
