@@ -3,7 +3,7 @@
     [System.Serializable]
     public enum ItemsEnum
     {
-        None = -1,
+        NONE = -1,
         SKIP_STEP =200,
         START_POSITION = 0,
         TELEPORT_MARKER_DOOR01 = 3,
@@ -82,6 +82,8 @@
         TRUCK = 156,
         LEGS = 158,
         
+        AIR_ARROWS_BUTTONS_HANDLER_INTERACTABLE = 300,
+        AIR_ARROWS_PEDALS_HANDLER_INTERACTABLE = 301,
 
         //---//
         LeverTurnSignal = 5,
@@ -177,11 +179,6 @@
         GameMenu = 84,
         TeleportMarkerNearGameMenu = 86,
         ALREADY_INSPECTED = 87,
-        ItemLAST = 88,
-
-        // -- --
-        AIR_ARROWS_BUTTONS_HANDLER_INTERACTABLE = 300,
-        AIR_ARROWS_PEDALS_HANDLER_INTERACTABLE = 301,
-
+        ItemLAST = 88
     }
 }

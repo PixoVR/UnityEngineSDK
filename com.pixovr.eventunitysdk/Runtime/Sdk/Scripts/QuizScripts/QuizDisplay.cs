@@ -120,7 +120,7 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.None)
+                    if (itemIdInQuestion != ItemsEnum.NONE)
                     {
                         SetInspectedMark(questionInformation.BreakableObjectID);
                     }
@@ -144,7 +144,7 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.None)
+                    if (itemIdInQuestion != ItemsEnum.NONE)
                     {
                         SetInspectedMark(questionInformation.BreakableObjectID);
                     }
@@ -235,7 +235,7 @@ namespace PixoVR.Event
             }
 
             isItemBroken = false;
-            if (itemIdInQuestion != ItemsEnum.None)
+            if (itemIdInQuestion != ItemsEnum.NONE)
             {
                 itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
                 isItemBroken = itemInQuestion.IsBroken;
@@ -316,7 +316,7 @@ namespace PixoVR.Event
             _audioService.StopAllVoiceOvers();
 
             QuestionInformation questionInformation = currentQuiz.Questions[currentQuestionIndex];
-            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
+            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.NONE)
             {
                 if (isSelectedCorrectAnswer) //TODO
                 {
