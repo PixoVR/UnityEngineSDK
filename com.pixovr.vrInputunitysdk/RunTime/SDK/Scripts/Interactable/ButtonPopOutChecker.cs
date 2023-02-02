@@ -43,6 +43,12 @@ namespace PixoVR.Vrinput
 
                 _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
+                
+                if (!IsBroken)
+                {
+                    _brakeButton.SetPressed(false);
+                    _trailerSuplyButton.SetPressed(false);
+                }
             }
             else
             {
