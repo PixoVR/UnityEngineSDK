@@ -5,14 +5,14 @@ using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
 using _Project.Scripts.InteractableObjects.Common;
+using Autohand;
 
 namespace PixoVR.Vrinput
 {
     public class TrailerAirSupply : InteractableClass
     {
         [SerializeField] private ButtonHandler _button;
-        [SerializeField] private BoxCollider _boxCollider;
-
+        [SerializeField] private HandTouchEvent _handTouchEvent;
         [SerializeField] private ItemsEnum _airSupplyIn;
         [SerializeField] private ItemsEnum _airSupplyOut;
         [SerializeField] private ItemsEnum _currentState;
@@ -22,11 +22,14 @@ namespace PixoVR.Vrinput
 
         private AudioService _audioService;
 
-        private void Awake()
+
+        private bool _isAirPSIChanged;
+
+        public override void Awake()
         {
+            base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
-            _boxCollider.GetComponent<BoxCollider>();
         }
 
         private void Start()
@@ -43,7 +46,8 @@ namespace PixoVR.Vrinput
         public override void Interactive(bool state)
         {
             base.Interactive(state);
-            _boxCollider.enabled = state;
+            SetGrabEnabled(state);
+            _handTouchEvent.enabled = !state;
         }
 
         public override void TurnOnOffState(bool state)
