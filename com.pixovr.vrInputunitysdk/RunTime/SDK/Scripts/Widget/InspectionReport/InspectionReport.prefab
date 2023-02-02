@@ -1082,6 +1082,7 @@ MonoBehaviour:
   _outline: {fileID: 0}
   _distanceGrabbable: {fileID: 0}
   _canvasGroup: {fileID: 1901692037384571471}
+  _stepManager: {fileID: 0}
   _checkMarksList:
   - {fileID: 7656944055093960680}
   - {fileID: 3655403093312027621}
@@ -3567,6 +3568,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: AirCompressor
       objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: State
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[0]
+      value: 146
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b6f4457f586d440f95d924efd329c8e, type: 3}
 --- !u!224 &5854208486548130367 stripped
@@ -5353,6 +5369,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: AirLines
       objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: State
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[0]
+      value: 145
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b6f4457f586d440f95d924efd329c8e, type: 3}
 --- !u!224 &704290153507024434 stripped
@@ -5788,6 +5819,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Brakes
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: State
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[0]
+      value: 108
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[1]
+      value: 115
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b6f4457f586d440f95d924efd329c8e, type: 3}
@@ -8255,6 +8306,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: BrakesService
       objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: State
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[0]
+      value: 115
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b6f4457f586d440f95d924efd329c8e, type: 3}
 --- !u!114 &1415612898626886761 stripped
@@ -9944,6 +10010,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: BrakeAccesories
       objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: State
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[0]
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[1]
+      value: 151
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b6f4457f586d440f95d924efd329c8e, type: 3}
 --- !u!114 &282359218869417851 stripped
@@ -10491,6 +10577,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Brakes,Parking
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: State
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105640605843386357, guid: 1b6f4457f586d440f95d924efd329c8e,
+        type: 3}
+      propertyPath: ItemsList.Array.data[0]
+      value: 108
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b6f4457f586d440f95d924efd329c8e, type: 3}
