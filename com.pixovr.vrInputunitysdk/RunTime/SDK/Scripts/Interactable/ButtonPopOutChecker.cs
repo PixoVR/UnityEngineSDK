@@ -14,7 +14,10 @@ namespace PixoVR.Vrinput
         [SerializeField] private BrakePedal _breakPedal;
         [SerializeField] private ItemsEnum buttonPopOutCheckerBroken;
         [SerializeField] private ItemsEnum buttonPopOutCheckerCorrect;
-        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
+        [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
+
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
 
         private int _currentPSIValue = 90;
 
@@ -34,7 +37,8 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                _airNeedle.MaxAnimationTime = 1f;
+                _primaryAirNeedle.MaxAnimationTime = 1f;
+                _secondaryAirNeedle.MaxAnimationTime = 1f;
 
                 _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
@@ -83,14 +87,16 @@ namespace PixoVR.Vrinput
 
             _currentPSIValue -= _pumpedDownPSIValue;
 
-            _airNeedle.SetValue(_currentPSIValue);
+            _primaryAirNeedle.SetValue(_currentPSIValue);
+            _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
 
         private void OnBreakPedalPumpedUp()
         {
             _currentPSIValue += _pumpedUpPSIValue;
 
-            _airNeedle.SetValue(_currentPSIValue);
+            _primaryAirNeedle.SetValue(_currentPSIValue);
+            _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
 
     }
