@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,14 +20,14 @@ namespace PixoVR.Vrinput
             foreach (var actionButton in _actionsButtons)
             {
                 actionButton.UnsubscribeButton();
-                actionButton.SetButtonActive(false);
+                actionButton.SetButtonSelected(false);
             }
 
             for (int i = 0; i < pedalsActions.Length; i++)
             {
                 _actionsButtons[i].PedalStates = pedalsActions[i];
                 _actionsButtons[i].ButtonText.text = pedalsActions[i].Name;
-                _actionsButtons[i].SetButtonActive(pedalsActions[i].PedalState == activePedalState);
+                _actionsButtons[i].SetButtonSelected(pedalsActions[i].PedalState == activePedalState);
                 _actionsButtons[i].SubscribeButton();
                 _actionsButtons[i].ButtonClicked += OnActionButtonClicked;
             }
@@ -47,14 +45,17 @@ namespace PixoVR.Vrinput
         [HideInInspector] public PedalStates PedalStates;
 
         [SerializeField] private Button _button;
+        [SerializeField] private Color _defaultButtonColor;
+        [SerializeField] private Color _selectedButtonColor;
 
         public TextMeshProUGUI ButtonText;
 
         public event Action<PedalStates> ButtonClicked;
 
-        public void SetButtonActive(bool isActive)
+        public void SetButtonSelected(bool isSelected)
         {
-            ButtonText.color = isActive ? Color.white : Color.black; 
+            ButtonText.color = isSelected ? Color.white : Color.black;
+            _button.targetGraphic.color = isSelected ? _selectedButtonColor : _defaultButtonColor;
         }
 
         public void SubscribeButton()
@@ -69,7 +70,7 @@ namespace PixoVR.Vrinput
 
         private void OnButtonClicked()
         {
-            SetButtonActive(true);
+            SetButtonSelected(true);
             ButtonClicked.Invoke(PedalStates);
         }
     }

@@ -522,13 +522,11 @@ namespace PixoVR.Event
                 if (isActionCorrect)
                 {
                     question.SetSelectedAnswer(correctAns);
-                    question.SetCorrectnessSelectedAnswer(true);
                 }
                 else
                 {
                     var inCorrectAns = question.OptionsAnswers[question.CorrectAnswerID_Broken[0]];
                     question.SetSelectedAnswer(inCorrectAns);
-                    question.SetCorrectnessSelectedAnswer(false);
                 }
             }
         }
