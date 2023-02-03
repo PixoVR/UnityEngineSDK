@@ -1,145 +1,209 @@
 using Autohand;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
+using _Project.Scripts.InteractableObjects.Common;
 using PixoVR.Audio;
 using PixoVR.Core;
 using UnityEngine;
 
-public class WheelChock : MonoBehaviour
+namespace _Project.Scripts.InteractableObjects.Truck.WheelChocks
 {
-    [SerializeField] private Transform correctTransform;
-    [SerializeField] private Transform brokenTransform;
-    [SerializeField] private string _clipWheelChock;
-
-    public bool IsGrabbing { get; private set; } = false;
-
-    public event Action<bool, bool> OnWheelChockReleaseOnArea;
-    public event Action OnWheelChockReleaseOnGround;
-
-    private AudioService _audioService;
-    private Grabbable _grabbable;
-    private Rigidbody _rigidbody;
-    private WheelChockArea _currentWheelChockArea;
-    private int _countHandsOnChock;
-
-    private void Awake()
+    public class WheelChock : MonoBehaviour
     {
-        _grabbable = GetComponent<Grabbable>();
-        _rigidbody = GetComponent<Rigidbody>();
-        FreezeChock();
-    }
+        [SerializeField] private string _clipWheelChock;
 
-    private void Start()
-    {
-        _audioService = ServiceLocator.Resolve<AudioService>();
-    }
+        public bool IsGrabbing { get; private set; } = false;
 
-    private void OnEnable()
-    {
-        _grabbable.OnGrabEvent += OnChockGrab;
-        _grabbable.OnReleaseEvent += OnWheelChockReleased;
-    }
+        public event Action<bool, bool> OnWheelChockReleaseOnArea;
+        public event Action OnWheelChockReleaseOnGround;
+        public event Action<WheelChock> OnBrokenToGround;
 
-    private void OnDisable()
-    {
-        _grabbable.OnReleaseEvent -= OnWheelChockReleased;
-        _grabbable.OnGrabEvent -= OnChockGrab;
-    }
+        public bool HasTarget => _currentWheelChockArea != null;
+        
+        private AudioService _audioService;
+        private Grabbable _grabbable;
+        private Rigidbody _rigidbody;
+        private WheelChockArea _currentWheelChockArea;
+        private int _countHandsOnChock;
+        private CancellationTokenSource _cancellationTokenSource = new();
 
-    public void SetBrokenPosition()
-    {
-        transform.position = brokenTransform.position;
-        OnWheelChockReleaseOnGround?.Invoke();
-    }
-
-    public void SetCorrectPosition()
-    {
-        transform.position = correctTransform.position;
-    }
-    
-    private void OnChockGrab(Hand hand, Grabbable grabbable)
-    {
-        IsGrabbing = true;
-        _countHandsOnChock++;
-        UnfreezeChock();
-    }
-
-    private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
-    {
-        if (_countHandsOnChock > 1)
+        public bool NeedTest;
+        
+        private void Awake()
         {
-            _countHandsOnChock--;
-            return;
+            _grabbable = GetComponent<Grabbable>();
+            _rigidbody = GetComponent<Rigidbody>();
+            FreezeChock();
         }
 
-        IsGrabbing = false;
-        _countHandsOnChock--;
-
-        if (_currentWheelChockArea != null)
+        private async void Start()
         {
-            _currentWheelChockArea.Hide();
-            _currentWheelChockArea.SetWheelChock(this);
+            _audioService = ServiceLocator.Resolve<AudioService>();
 
-            OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect, _currentWheelChockArea.IsNearWheel);
+            if (NeedTest)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(10));
+                transform.position += Vector3.one;
+                _currentWheelChockArea = null;
+                UnfreezeChock();
+                OnWheelChockReleased(null, null);
+            }
+        }
+
+        private void OnEnable()
+        {
+            _grabbable.OnGrabEvent += OnChockGrab;
+            _grabbable.OnReleaseEvent += OnWheelChockReleased;
+        }
+
+        private void OnDisable()
+        {
+            _grabbable.OnReleaseEvent -= OnWheelChockReleased;
+            _grabbable.OnGrabEvent -= OnChockGrab;
+        }
+        
+        private void OnChockGrab(Hand hand, Grabbable grabbable)
+        {
+            IsGrabbing = true;
+            _countHandsOnChock++;
+            
+            if(_currentWheelChockArea != null)
+                _currentWheelChockArea.RemoveWheelChock();
+            
+            _currentWheelChockArea = null;
+            RecreateToken();
+            UnfreezeChock();
+        }
+
+        private async void OnWheelChockReleased(Hand hand, Grabbable grabbable)
+        {
+            if (_countHandsOnChock > 1)
+            {
+                _countHandsOnChock--;
+                return;
+            }
+
+            RecreateToken();
+            IsGrabbing = false;
+            _countHandsOnChock--;
+
+            if (_currentWheelChockArea != null)
+            {
+                SetChockToArea(_currentWheelChockArea);
+                OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect, _currentWheelChockArea.IsNearWheel);
+            }
+            else
+            {
+                var token = _cancellationTokenSource.Token;
+                await WaitUntilChockDown(token);
+                
+                if(token.IsCancellationRequested) return;
+                
+                OnWheelChockReleaseOnGround?.Invoke();
+                OnBrokenToGround?.Invoke(this);
+            }
+        }
+
+        private async Task WaitUntilChockDown(CancellationToken token)
+        {
+            bool positionUnstable = true;
+            bool rotationUnstable = true;
+
+            var previousPosition = transform.position;
+            var previousRotation = transform.rotation;
+
+            await Task.Delay(TimeSpan.FromSeconds(0.1f), token);
+            
+            while (positionUnstable || rotationUnstable)
+            {
+                if(token.IsCancellationRequested) return;
+                
+                await Task.Delay(TimeSpan.FromSeconds(0.1f), token);
+                positionUnstable = Vector3.Distance(previousPosition, transform.position) > GrabableConstans.ACCURACY;
+                rotationUnstable = Quaternion.Angle(previousRotation, transform.rotation) > GrabableConstans.ACCURACY;
+                previousPosition = transform.position;
+                previousRotation = transform.rotation;
+            }
+        }
+
+        public void SetChockPosition(Vector3 position, Quaternion rotation)
+        {
+            RecreateToken();
+            transform.position = position;
+            transform.rotation = rotation;
+            FreezeChock();
+        }
+
+        public void PlayChockSound()
+        {
             _audioService.PlayFX(_clipWheelChock);
         }
 
-        else
+        public void RemoveIntersectWithArea(WheelChockArea wheelChockArea)
         {
-            OnWheelChockReleaseOnGround?.Invoke();
+            if (_currentWheelChockArea != wheelChockArea) return;
+
+            wheelChockArea.RemoveWheelChock();
+            _currentWheelChockArea = null;
         }
-    }
 
-    public void SetChock(Vector3 position, Quaternion rotation)
-    {
-        transform.position = position;
-        transform.rotation = rotation;
-        FreezeChock();
-    }
-
-    public void RemoveIntersectWithArea(WheelChockArea wheelChockArea)
-    {
-        if (_currentWheelChockArea != wheelChockArea) return;
-        
-        wheelChockArea.Show();
-        _currentWheelChockArea = null;
-    }
-
-    public void SetIntersectWithArea(WheelChockArea wheelChockArea)
-    {
-        if (!wheelChockArea.IsAvailable) return;
-
-        _currentWheelChockArea = wheelChockArea;
-        
-        if (!IsGrabbing)
+        public void SetIntersectWithArea(WheelChockArea wheelChockArea)
         {
-            _currentWheelChockArea.Hide();
-            _currentWheelChockArea.SetWheelChock(this);
+            if (_currentWheelChockArea != null) return;
 
-            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel );
+            _currentWheelChockArea = wheelChockArea;
+
+            if (!IsGrabbing)
+            {
+                SetChockToArea(wheelChockArea);
+                OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel);
+            }
         }
-    }
 
-    public void SetInteractiveStatus(bool state)
-    {
-        _rigidbody.isKinematic = !state;
-    }
+        public void SetChockArea(WheelChockArea wheelChockArea)
+        {
+            if(_currentWheelChockArea != null && _currentWheelChockArea != wheelChockArea)
+                _currentWheelChockArea.RemoveWheelChock();
+            
+            _currentWheelChockArea = wheelChockArea;
+            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel);
+        }
 
-    private void SetChockToArea(WheelChockArea wheelChockArea)
-    {
-        wheelChockArea.Hide();
-        wheelChockArea.SetWheelChock(this);
+        private void SetChockToArea(WheelChockArea wheelChockArea)
+        {
+            _currentWheelChockArea = wheelChockArea;
+            wheelChockArea.SetWheelChock(this);
+            _audioService.PlayFX(_clipWheelChock);
+        }
 
-        OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel);
-        _audioService.PlayFX(_clipWheelChock);
-    }
+        private void FreezeChock()
+        {
+            _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+        }
 
-    private void FreezeChock()
-    {
-        _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
-    }
-    
-    private void UnfreezeChock()
-    {
-        _rigidbody.constraints = RigidbodyConstraints.None;
+        private void UnfreezeChock()
+        {
+            _rigidbody.constraints = RigidbodyConstraints.None;
+        }
+        
+        public void SetGrabbableStatus(bool state)
+        {
+            _grabbable.enabled = state;
+        }
+
+        private void RecreateToken()
+        {
+            if(!_cancellationTokenSource.IsCancellationRequested)
+                _cancellationTokenSource.Cancel();
+            
+            _cancellationTokenSource.Dispose();
+            _cancellationTokenSource = new();
+        }
+
+        private void OnDestroy()
+        {
+            RecreateToken();
+        }
     }
 }

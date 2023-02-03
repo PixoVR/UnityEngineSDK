@@ -1,4 +1,5 @@
 using System;
+using _Project.Scripts.InteractableObjects.Truck.WheelChocks;
 using PixoVR.Event;
 using UnityEngine;
 
@@ -7,6 +8,8 @@ namespace PixoVR.Vrinput
     public class WheelChockInteractable : InteractableClass
     {
         [SerializeField] private WheelChock _wheelChock;
+        [SerializeField] private WheelChockArea _correctArea;
+        [SerializeField] private WheelChockArea _brokenArea;
 
         public event Action OnWheelChockPlaced;
         public event Action OnWheelChockPlacedIncorrect;
@@ -37,11 +40,11 @@ namespace PixoVR.Vrinput
             base.GenerateBreakdown(percentBroke);
             if (IsBroken)
             {
-                _wheelChock.SetBrokenPosition();
+                _brokenArea.SetWheelChock(_wheelChock);
             }
             else
             {
-                _wheelChock.SetCorrectPosition();
+                _correctArea.SetWheelChock(_wheelChock);
             }
         }
 
@@ -49,7 +52,7 @@ namespace PixoVR.Vrinput
         {
             IsBroken = false;
             isInspected = true;
-            _wheelChock.SetCorrectPosition();
+            _correctArea.SetWheelChock(_wheelChock);            
         }
 
         private void WheelChockOnArea(bool isChockOnCorrectArea, bool isChockNearWheel)

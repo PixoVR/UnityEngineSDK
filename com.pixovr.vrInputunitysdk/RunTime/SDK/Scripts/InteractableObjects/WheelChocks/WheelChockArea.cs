@@ -1,74 +1,96 @@
+using System;
 using JJKeller;
 using UnityEngine;
 
-public class WheelChockArea : MonoBehaviour
+namespace _Project.Scripts.InteractableObjects.Truck.WheelChocks
 {
-    private Outline _outline;
-
-    public bool IsCorrect => _isCorrect;
-    public bool IsNearWheel => _nearWheel;
-
-    public bool IsAvailable { get; set; } = true;
-
-    [SerializeField]
-    private bool _isCorrect;
-    [SerializeField]
-    private bool _nearWheel;
-
-    [SerializeField]
-    private MeshRenderer _meshRenderer;
-
-    private void Start()
+    public class WheelChockArea : MonoBehaviour
     {
-        _outline = GetComponent<Outline>();
+        private Outline _outline;
 
-        _outline.enabled = false;
-    }
+        public bool IsCorrect => _isCorrect;
+        public bool IsNearWheel => _nearWheel;
 
-    public void SetWheelChock(WheelChock wheelChock)
-    {
-        wheelChock.SetChock(transform.position, transform.rotation);
-    }
+        public bool IsAvailable { get; private set; } = true;
 
-    public void ShowOutline()
-    {
-        _outline.enabled = true;
-    }
+        [SerializeField] private bool _isCorrect;
+        [SerializeField] private bool _nearWheel;
 
-    public void HideOutline()
-    {
-        _outline.enabled = false;
-    }
+        [SerializeField] private MeshRenderer _meshRenderer;
 
-    private void OnTriggerEnter(Collider other)
-    {
-        var wheelChock = other.GetComponent<WheelChock>();
+        private void Start()
+        {
+            _outline = GetComponent<Outline>();
+            _outline.enabled = false;
+        }
 
-        if (wheelChock == null) return;
+        public void SetWheelChock(WheelChock wheelChock, bool needPlaySound = false)
+        {
+            Hide();
+            wheelChock.SetChockPosition(transform.position, transform.rotation);
+            wheelChock.SetChockArea(this);
+            
+            IsAvailable = false;
+            
+            if(needPlaySound)
+                wheelChock.PlayChockSound();
+        }
 
-        wheelChock.SetIntersectWithArea(this);
-    }
+        public void RemoveWheelChock()
+        {
+            Show();
+            IsAvailable = true;
+        }
 
-    private void OnTriggerExit(Collider other)
-    {
-        var wheelChock = other.GetComponent<WheelChock>();
+        public void ShowOutline()
+        {
+            _outline.enabled = true;
+        }
 
-        if (wheelChock == null) return;
+        public void HideOutline()
+        {
+            _outline.enabled = false;
+        }
+        
+        private void OnTriggerEnter(Collider other)
+        {
+            ProcessTriggerCollision(other);
+        }
+        
+        private void OnTriggerStay(Collider other)
+        {
+            ProcessTriggerCollision(other);
+        }
 
-        wheelChock.RemoveIntersectWithArea(this);
-    }
+        private void ProcessTriggerCollision(Collider other)
+        {
+            var wheelChock = other.GetComponent<WheelChock>();
 
-    public void Show()
-    {
-        IsAvailable = true;
+            if (wheelChock == null 
+                || !IsAvailable
+                || wheelChock.HasTarget) 
+                return;
 
-        _meshRenderer.enabled = true;
-    }
+            wheelChock.SetIntersectWithArea(this);
+        }
 
-    public void Hide()
-    {
-        _meshRenderer.enabled = false;
+        private void OnTriggerExit(Collider other)
+        {
+            var wheelChock = other.GetComponent<WheelChock>();
 
-        IsAvailable = false;
+            if (wheelChock == null) return;
+
+            wheelChock.RemoveIntersectWithArea(this);
+        }
+
+        public void Show()
+        {
+            _meshRenderer.enabled = true;
+        }
+
+        public void Hide()
+        {
+            _meshRenderer.enabled = false;
+        }
     }
 }
