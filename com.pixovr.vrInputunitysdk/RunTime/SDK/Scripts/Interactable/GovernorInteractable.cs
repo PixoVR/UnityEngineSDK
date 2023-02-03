@@ -36,7 +36,12 @@ namespace PixoVR.Vrinput
                     _secondaryAirNeedle.SetValue(_airNeedleCorrect - SECONDARY_PSI_DIFFERENCE);
                 }
             }
-        }
-        
+
+            else
+            {
+                _primaryAirNeedle.MaxAnimationTime = 1;
+                _secondaryAirNeedle.MaxAnimationTime = 1;
+            }
+        } 
     }
 }

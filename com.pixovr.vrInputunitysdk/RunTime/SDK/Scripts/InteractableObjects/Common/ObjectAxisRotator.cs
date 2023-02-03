@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using DG.Tweening;
 using PixoVR.Vrinput;
 using UnityEngine;
 
@@ -48,21 +49,24 @@ namespace _Project.Scripts.InteractableObjects.Common
             targetRotation.eulerAngles = CreateTargetRotationVector(angel);
             var deriv = Quaternion.identity;
 
-            var restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
-            var neededTime = _maxAnimationTime * restRotation / _maxAngel;
+            //var restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
+            //var neededTime = _maxAnimationTime * restRotation / _maxAngel;
 
             var previousValue = CurrentValue;
             List<ValueAction> restValueActions = new List<ValueAction>();
-            
-            if(valueActions != null)
+
+            if (valueActions != null)
                 restValueActions.AddRange(valueActions);
-            
-            while (restRotation > AMINATION_MOVING_ACCURACY)
+
+            float startTime = Time.timeSinceLevelLoad;
+            var startRotation = transform.localRotation;
+            while (Time.timeSinceLevelLoad - startTime < _maxAnimationTime)
             {
-                if(cancellationTokenSource.IsCancellationRequested) return;
-                
-                transform.localRotation = QuaternionUtils.SmoothDamp(transform.localRotation, targetRotation, ref deriv, neededTime);
-                restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
+                if (cancellationTokenSource.IsCancellationRequested) return;
+
+                transform.localRotation = Quaternion.Slerp(startRotation, targetRotation, (Time.timeSinceLevelLoad - startTime) / _maxAnimationTime);
+                // transform.localRotation = QuaternionUtils.SmoothDamp(transform.localRotation, targetRotation, ref deriv, neededTime);
+                //restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
                 await Task.Yield();
 
                 var currentRotationAngel = GetCurrentRotationAngel();
@@ -70,14 +74,14 @@ namespace _Project.Scripts.InteractableObjects.Common
                 previousValue = CurrentValue;
                 CurrentValue = (_maxValue - _minValue) * currentNormalizedValue + _minValue;
 
-                if(valueActions != null)
+                if (valueActions != null)
                     restValueActions = GenerateValueActionEvents(CurrentValue, previousValue, restValueActions);
             }
 
             CurrentValue = value;
             transform.localRotation = targetRotation;
 
-            if(valueActions != null)
+            if (valueActions != null)
                 restValueActions = GenerateValueActionEvents(CurrentValue, previousValue, restValueActions);
         }
 

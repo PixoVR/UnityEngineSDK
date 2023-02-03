@@ -157,17 +157,7 @@ namespace PixoVR.Event
 
         private void StartFunction(StepItem stepItem)
         {
-            Debug.LogError(
-                           "StartFunction__ " + _currentStepID + " _isLastFunctionInStep  " +
-                           _isLastFunctionInStep.ToString() + "currentFunc" + _currentFunctionID
-                          );
-
             StepFunction stepFunction = stepItem.functionsStep[_currentFunctionID];
-
-            Debug.LogError(
-                           "_isLastFunctionInStep__  " +
-                           ((stepItem.functionsStep.Count - _currentFunctionID) == 1).ToString()
-                          );
 
             _isLastFunctionInStep = (stepItem.functionsStep.Count - _currentFunctionID) == 1;
             isWaitForUserChoice = false;
