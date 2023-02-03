@@ -41,6 +41,11 @@ namespace PixoVR.Vrinput
             }
         }
 
+        public void StopTimer()
+        {
+            _panelTimer.StopTimer();
+        }
+
         private void OnComplete()
         {
             EventBetter.Raise(new TriggeredItemEvent()
