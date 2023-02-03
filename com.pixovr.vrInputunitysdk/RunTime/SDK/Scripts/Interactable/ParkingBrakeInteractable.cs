@@ -28,6 +28,7 @@ namespace PixoVR.Vrinput
             base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
+            _button.OnPressed += OnButtonPressed;
         }
         
         private void Start()
@@ -39,8 +40,17 @@ namespace PixoVR.Vrinput
         {
             _button.OnInteracted -= InteractedWithButton;
             _button.OnRelease -= SelectedINorOUT;
+            _button.OnPressed -= OnButtonPressed;
         }
-        
+
+        private void OnButtonPressed(bool isPressed)
+        {
+            EventBetter.Raise(new ParkingBreaksValueChanged()
+            {
+                IsOn = isPressed
+            });
+        }
+
         private void SelectedINorOUT()
         {
             if (_button.IsPressed)
@@ -67,10 +77,18 @@ namespace PixoVR.Vrinput
             {
                 if (IsBroken)
                 {
+                    EventBetter.Raise(new ParkingBreaksValueChanged()
+                    {
+                        IsOn = true
+                    });
                     _button.SetPressed(true);
                 }
                 else
                 {
+                    EventBetter.Raise(new ParkingBreaksValueChanged()
+                    {
+                        IsOn = false
+                    });
                     _button.SetPressed(false);
                 }
             }
@@ -80,6 +98,12 @@ namespace PixoVR.Vrinput
         {
             _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _parkingBrakeOut;
+            
+            EventBetter.Raise(new ParkingBreaksValueChanged()
+            {
+                IsOn = false
+            });
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeOut
@@ -92,6 +116,11 @@ namespace PixoVR.Vrinput
 
             _currentState = _parkingBrakeIn;
 
+            EventBetter.Raise(new ParkingBreaksValueChanged()
+            {
+                IsOn = true
+            });
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _parkingBrakeIn

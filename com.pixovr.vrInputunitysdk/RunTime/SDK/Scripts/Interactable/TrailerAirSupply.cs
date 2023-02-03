@@ -1,3 +1,4 @@
+using System;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -30,6 +31,7 @@ namespace PixoVR.Vrinput
             base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
+            _button.OnPressed += OnButtonPressed;
         }
 
         private void Start()
@@ -41,6 +43,7 @@ namespace PixoVR.Vrinput
         {
             _button.OnInteracted -= InteractedWithButton;
             _button.OnRelease -= SelectedINorOUT;
+            _button.OnPressed -= OnButtonPressed;
         }
 
         public override void Interactive(bool state)
@@ -56,15 +59,31 @@ namespace PixoVR.Vrinput
             {
                 if (IsBroken)
                 {
+                    EventBetter.Raise(new AirSupplyValueChanged()
+                    {
+                        IsOn = true
+                    });
                     _button.SetPressed(true);
                 }
                 else
                 {
+                    EventBetter.Raise(new AirSupplyValueChanged()
+                    {
+                        IsOn = false
+                    });
                     _button.SetPressed(false);
                 }
             }
         }
 
+        private void OnButtonPressed(bool isPressed)
+        {
+            EventBetter.Raise(new AirSupplyValueChanged()
+            {
+                IsOn = isPressed
+            });
+        }
+        
         private void SelectedINorOUT()
         {
             if (_button.IsPressed)
@@ -82,6 +101,11 @@ namespace PixoVR.Vrinput
             _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _airSupplyOut;
 
+            EventBetter.Raise(new AirSupplyValueChanged()
+            {
+                IsOn = false
+            });
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _airSupplyOut
@@ -93,6 +117,11 @@ namespace PixoVR.Vrinput
             _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
 
+            EventBetter.Raise(new AirSupplyValueChanged()
+            {
+                IsOn = true
+            });
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _airSupplyIn
