@@ -37,6 +37,7 @@ namespace PixoVR.Event
         private InteractableClass itemInQuestion;
         private ItemsEnum itemIdInQuestion;
         private bool isItemBroken;
+        private bool IsShouldWaitForEndingVO =  false;
 
         private bool isSelectedCorrectAnswer;
         private AudioService _audioService;
@@ -120,7 +121,7 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.None)
+                    if (itemIdInQuestion != ItemsEnum.NONE)
                     {
                         SetInspectedMark(questionInformation.BreakableObjectID);
                     }
@@ -144,16 +145,16 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.None)
+                    if (itemIdInQuestion != ItemsEnum.NONE)
                     {
                         SetInspectedMark(questionInformation.BreakableObjectID);
                     }
                     answerSaved = false;
-                    EventBetter.Raise(new TriggeredItemEvent()
+
+                    if (!IsShouldWaitForEndingVO)
                     {
-                        item = ItemId
-                    });
-                    Hide();
+                        Hide();
+                    }
                 }
                 else
                 {
@@ -235,7 +236,7 @@ namespace PixoVR.Event
             }
 
             isItemBroken = false;
-            if (itemIdInQuestion != ItemsEnum.None)
+            if (itemIdInQuestion != ItemsEnum.NONE)
             {
                 itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
                 isItemBroken = itemInQuestion.IsBroken;
@@ -272,8 +273,20 @@ namespace PixoVR.Event
             }
         }
 
-        private void PlayVoiceOver(string idVo)
+        private void PlayVoiceOver(string idVo, bool isVoMustFinished = false)
         {
+            if (isVoMustFinished)
+            {
+                IsShouldWaitForEndingVO = true;
+                _canvasGroup.interactable = false;
+                _confirmButton.interactable = false;
+                _audioService.RepeatableAudioStopped += Hide;
+            }
+            else
+            {
+                IsShouldWaitForEndingVO = false;
+            }
+
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
             var guideModeState = StatesService.GetState<GuideModeState>();
@@ -316,7 +329,7 @@ namespace PixoVR.Event
             _audioService.StopAllVoiceOvers();
 
             QuestionInformation questionInformation = currentQuiz.Questions[currentQuestionIndex];
-            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
+            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.NONE)
             {
                 if (isSelectedCorrectAnswer) //TODO
                 {
@@ -329,7 +342,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
+                        PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
                     }
                 }
                 else
@@ -359,7 +372,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken);
+                            PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken, true);
                         }
                     }
                     else
@@ -384,7 +397,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
+                            PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
                         }
                     }
                     else
@@ -404,6 +417,13 @@ namespace PixoVR.Event
 
         private void Hide()
         {
+            IsShouldWaitForEndingVO = false;
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = ItemId
+            });
+            
+            _audioService.RepeatableAudioStopped -= Hide;
             _confirmButton.interactable = false;
             Interactive(false);
         }

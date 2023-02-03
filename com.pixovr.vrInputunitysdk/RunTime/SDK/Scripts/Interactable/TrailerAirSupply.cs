@@ -5,33 +5,31 @@ using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
 using _Project.Scripts.InteractableObjects.Common;
+using Autohand;
 
 namespace PixoVR.Vrinput
 {
     public class TrailerAirSupply : InteractableClass
     {
         [SerializeField] private ButtonHandler _button;
-        [SerializeField] private BoxCollider _boxCollider;
-
+        [SerializeField] private HandTouchEvent _handTouchEvent;
         [SerializeField] private ItemsEnum _airSupplyIn;
         [SerializeField] private ItemsEnum _airSupplyOut;
         [SerializeField] private ItemsEnum _currentState;
 
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
-        [SerializeField] private int _airPSIAfterButtonPress = 110;
 
         private AudioService _audioService;
 
-        [SerializeField] private ObjectAxisRotator _airNeedle;
 
         private bool _isAirPSIChanged;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
-            _boxCollider.GetComponent<BoxCollider>();
         }
 
         private void Start()
@@ -48,7 +46,8 @@ namespace PixoVR.Vrinput
         public override void Interactive(bool state)
         {
             base.Interactive(state);
-            _boxCollider.enabled = state;
+            SetGrabEnabled(state);
+            _handTouchEvent.enabled = !state;
         }
 
         public override void TurnOnOffState(bool state)
@@ -93,14 +92,6 @@ namespace PixoVR.Vrinput
         {
             _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
-
-            //TODO move to separate interactable
-            if (!_isAirPSIChanged)
-            {
-                _isAirPSIChanged = true;
-
-                _airNeedle.SetValue(_airPSIAfterButtonPress);
-            }
 
             EventBetter.Raise(new TriggeredItemEvent()
             {

@@ -124,8 +124,6 @@ namespace _Project.Scripts.InteractableObjects.Keys
             }
         }
 
-
-
         public void SetInteractive(bool isInteractive)
         {
             _keyGrabbable.enabled = isInteractive;

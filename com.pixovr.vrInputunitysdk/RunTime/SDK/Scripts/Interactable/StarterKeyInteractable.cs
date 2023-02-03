@@ -22,7 +22,12 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private string _airAlarmFx;
 
-        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
+        [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
+
+        private int _stopAlarmPsiValue = 65;
+
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
 
         private int _psiRange = 80;
         private AudioService _audioService;
@@ -67,13 +72,16 @@ namespace PixoVR.Vrinput
                 item = _engineStarted
             });
 
-            _airNeedle.SetValue(_psiRange, new List<ValueAction>()
+            _primaryAirNeedle.SetValue(_psiRange, new List<ValueAction>()
             {
-                new ValueAction(65, () =>
+                new ValueAction(_stopAlarmPsiValue, () =>
                 {
                      _audioService.StopFx(_airAlarmFx);
                 })
             });
+
+
+            _secondaryAirNeedle.SetValue(_psiRange - SECONDARY_PSI_DIFFERENCE);
 
             _audioService.PlayFX(_clipEngineWork);
         }

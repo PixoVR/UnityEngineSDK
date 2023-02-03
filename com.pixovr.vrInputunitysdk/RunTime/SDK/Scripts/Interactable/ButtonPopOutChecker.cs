@@ -14,7 +14,10 @@ namespace PixoVR.Vrinput
         [SerializeField] private BrakePedal _breakPedal;
         [SerializeField] private ItemsEnum buttonPopOutCheckerBroken;
         [SerializeField] private ItemsEnum buttonPopOutCheckerCorrect;
-        [SerializeField] private ObjectAxisRotator _airNeedle;
+        [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
+        [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
+
+        private const int SECONDARY_PSI_DIFFERENCE = 5;
 
         private int _currentPSIValue = 90;
 
@@ -23,6 +26,7 @@ namespace PixoVR.Vrinput
         private int _pumpedDownPSIValue = 25;
 
         private int _pumpedUpPSIValue = 20;
+
 
         public override void Interactive(bool state)
         {
@@ -34,15 +38,16 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                _airNeedle.MaxAnimationTime = 1f;
+                _primaryAirNeedle.MaxAnimationTime = 1f;
+                _secondaryAirNeedle.MaxAnimationTime = 1f;
 
                 _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
-
-                if (IsBroken)
+                
+                if (!IsBroken)
                 {
-                    _brakeButton.SetPressed(true);
-                    _trailerSuplyButton.SetPressed(true);
+                    _brakeButton.SetPressed(false);
+                    _trailerSuplyButton.SetPressed(false);
                 }
             }
             else
@@ -54,7 +59,6 @@ namespace PixoVR.Vrinput
 
         public override void RepairElement()
         {
-
         }
 
         private IEnumerator TriggerEventOfStatus()
@@ -77,21 +81,25 @@ namespace PixoVR.Vrinput
             {
                 _pumpedDownPSIValue = _pumpedUpPSIValue;
 
-                _brakeButton.SetPressed(false);
-                _trailerSuplyButton.SetPressed(false);
+                if (!IsBroken)
+                {
+                    _brakeButton.SetPressed(false);
+                    _trailerSuplyButton.SetPressed(false);
+                }
             }
 
             _currentPSIValue -= _pumpedDownPSIValue;
 
-            _airNeedle.SetValue(_currentPSIValue);
+            _primaryAirNeedle.SetValue(_currentPSIValue);
+            _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
 
         private void OnBreakPedalPumpedUp()
         {
             _currentPSIValue += _pumpedUpPSIValue;
 
-            _airNeedle.SetValue(_currentPSIValue);
+            _primaryAirNeedle.SetValue(_currentPSIValue);
+            _secondaryAirNeedle.SetValue(_currentPSIValue - SECONDARY_PSI_DIFFERENCE);
         }
-
     }
 }

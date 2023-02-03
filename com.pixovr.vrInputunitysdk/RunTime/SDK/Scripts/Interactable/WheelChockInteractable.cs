@@ -29,7 +29,7 @@ namespace PixoVR.Vrinput
         public override void Interactive(bool state)
         {
             base.Interactive(state);
-            _wheelChock.SetInteractiveStatus(state);
+            _wheelChock.SetGrabbableStatus(state);
         }
 
         public override void GenerateBreakdown(int percentBroke)
