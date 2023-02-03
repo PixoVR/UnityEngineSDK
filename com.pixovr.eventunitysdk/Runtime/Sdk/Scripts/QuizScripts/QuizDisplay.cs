@@ -275,7 +275,10 @@ namespace PixoVR.Event
 
         private void PlayVoiceOver(string idVo, bool isVoMustFinished = false)
         {
-            if (isVoMustFinished)
+            
+            var guideModeState = StatesService.GetState<GuideModeState>();
+            
+            if (isVoMustFinished && guideModeState!=null && guideModeState.IsModeActive )
             {
                 IsShouldWaitForEndingVO = true;
                 _canvasGroup.interactable = false;
@@ -289,7 +292,6 @@ namespace PixoVR.Event
 
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
-            var guideModeState = StatesService.GetState<GuideModeState>();
 
             if (!guideModeState.IsModeActive)
             {
