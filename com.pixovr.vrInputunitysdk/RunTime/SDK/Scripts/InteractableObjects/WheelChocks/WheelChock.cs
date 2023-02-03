@@ -88,7 +88,7 @@ namespace _Project.Scripts.InteractableObjects.Truck.WheelChocks
             IsGrabbing = false;
             _countHandsOnChock--;
 
-            if (_currentWheelChockArea != null)
+            if (_currentWheelChockArea != null && _currentWheelChockArea.IsAvailable)
             {
                 SetChockToArea(_currentWheelChockArea);
                 OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect, _currentWheelChockArea.IsNearWheel);
@@ -144,20 +144,34 @@ namespace _Project.Scripts.InteractableObjects.Truck.WheelChocks
         {
             if (_currentWheelChockArea != wheelChockArea) return;
 
-            wheelChockArea.RemoveWheelChock();
+            // if(_currentWheelChockArea.IsAvailable)
+            // wheelChockArea.RemoveWheelChock();
             _currentWheelChockArea = null;
         }
 
-        public void SetIntersectWithArea(WheelChockArea wheelChockArea)
+        public async void SetIntersectWithArea(WheelChockArea wheelChockArea)
         {
             if (_currentWheelChockArea != null) return;
-
+            
             _currentWheelChockArea = wheelChockArea;
 
             if (!IsGrabbing)
             {
-                SetChockToArea(wheelChockArea);
-                OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel);
+                if (wheelChockArea.IsAvailable)
+                {
+                    SetChockToArea(wheelChockArea);
+                    OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel);
+                }
+                else
+                {
+                    var token = _cancellationTokenSource.Token;
+                    await WaitUntilChockDown(token);
+                
+                    if(token.IsCancellationRequested) return;
+                
+                    OnWheelChockReleaseOnGround?.Invoke();
+                    OnBrokenToGround?.Invoke(this);
+                }
             }
         }
 

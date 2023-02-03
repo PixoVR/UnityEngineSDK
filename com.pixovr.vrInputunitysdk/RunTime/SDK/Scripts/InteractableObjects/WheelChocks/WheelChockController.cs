@@ -27,21 +27,9 @@ namespace _Project.Scripts.InteractableObjects.Truck.WheelChocks
         {
             await Task.Delay(TimeSpan.FromSeconds(_timeAwaitingChockOnGround), _cancellationTokenSource.Token);
 
-            var occupiedArea = _wheelAreas.FirstOrDefault(x => !x.IsAvailable);
-
-            WheelChockArea area = null;
+            if(wheelChock.IsGrabbing) return;
             
-            if (occupiedArea != null)
-            {
-                area = !occupiedArea.IsCorrect ? 
-                    _wheelAreas.Where(x => x.IsCorrect).FirstOrDefault()
-                    : _wheelAreas.Where(x => !x.IsCorrect && !x.IsNearWheel).FirstOrDefault();
-            }
-            else
-            {
-                area = _wheelAreas.Where(x => !x.IsCorrect && !x.IsNearWheel).FirstOrDefault();
-            }
-            
+            var area = _wheelAreas.Where(x => !x.IsCorrect && !x.IsNearWheel && x.IsAvailable).FirstOrDefault();
             area?.SetWheelChock(wheelChock, true);
         }
 
