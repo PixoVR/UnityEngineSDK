@@ -452,8 +452,6 @@ MonoBehaviour:
   jointedBodies: []
   heldIgnoreColliders:
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   pullApartBreakOnly: 1
   showEvents: 1
   onGrab:
@@ -858,11 +856,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _scenario: 0
+  _isLoadScenarioScene: 0
+  _openAngle: 100
   _leftDoorGrabbable: {fileID: 8464382311542630305}
   _rightDoorGrabbable: {fileID: 8464382312478596848}
-  _openAngle: 100
   _openDuration: 2
-  _isLoadScenarioScene: 0
 --- !u!1 &8464382311726724041
 GameObject:
   m_ObjectHideFlags: 0
@@ -1451,8 +1449,6 @@ MonoBehaviour:
   customGrabJoint: {fileID: 0}
   jointedBodies: []
   heldIgnoreColliders:
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 0}
   pullApartBreakOnly: 1
   showEvents: 1
