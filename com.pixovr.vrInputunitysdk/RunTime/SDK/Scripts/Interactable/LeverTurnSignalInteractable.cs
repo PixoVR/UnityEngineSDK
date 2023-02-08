@@ -12,12 +12,14 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private TurnSignal _turnSignal;
         public List<LeverStates> leverStates;
-        [SerializeField] private StepManager _stepManager;
         [SerializeField] private string clipTurnSignal;
         [SerializeField] private string clipAlreadyInspected;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private Grabbable grabable;
 
+        private AudioService _audioService;
+        private StepManager _stepManager;
+
+        
         public override void Awake()
         {
             base.Awake();
@@ -31,6 +33,7 @@ namespace PixoVR.Vrinput
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
+            _stepManager = ServiceLocator.Resolve<StepManager>();
         }
 
         private void OnDestroy()

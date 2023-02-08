@@ -11,12 +11,14 @@ namespace PixoVR.Vrinput
         [SerializeField] private BrakeHandle _brakeHandle;
         [SerializeField] private GameObject _bungeeCord;
         [SerializeField] private Grabbable grabable;
-        [SerializeField] private AudioService audioService;
-        [SerializeField] private StepManager stepManager;
         [SerializeField] private string clipJonnyBar;
         [SerializeField] private string clipAlreadyInspected;
         [SerializeField] private ItemsEnum[] items;
 
+        private AudioService _audioService;
+        private StepManager _stepManager;
+        
+        
         public override void Awake()
         {
             base.Awake();
@@ -28,7 +30,8 @@ namespace PixoVR.Vrinput
 
         private void Start()
         {
-            audioService = ServiceLocator.Resolve<AudioService>();
+            _audioService = ServiceLocator.Resolve<AudioService>();
+            _stepManager = ServiceLocator.Resolve<StepManager>();
         }
 
         private void OnDestroy()
@@ -43,7 +46,7 @@ namespace PixoVR.Vrinput
 
             foreach (var item in items)
             {
-                stepManager.GetGameObjectByID(item).Interactive(false);
+                _stepManager.GetGameObjectByID(item).Interactive(false);
             }
 
             EventBetter.Raise(new TriggeredItemEvent()
@@ -59,10 +62,10 @@ namespace PixoVR.Vrinput
             
             foreach (var item in items)
             {
-                stepManager.GetGameObjectByID(item).Interactive(true);
+                _stepManager.GetGameObjectByID(item).Interactive(true);
                 if (!isComplete)
                 {
-                    isComplete = stepManager.GetGameObjectByID(item).isInspected;
+                    isComplete = _stepManager.GetGameObjectByID(item).isInspected;
                 }
             }
 
@@ -80,10 +83,10 @@ namespace PixoVR.Vrinput
                     item = ItemsEnum.ALREADY_INSPECTED
                 });
                 
-                audioService.PlayVoice(clipAlreadyInspected);
+                _audioService.PlayVoice(clipAlreadyInspected);
             }
 
-            audioService.PlayFX(clipJonnyBar);
+            _audioService.PlayFX(clipJonnyBar);
         }
 
         public override void SetDefaultState()
@@ -92,7 +95,7 @@ namespace PixoVR.Vrinput
             _bungeeCord.SetActive(false);
             foreach (var item in items)
             {
-                stepManager.GetGameObjectByID(item).Interactive(false);
+                _stepManager.GetGameObjectByID(item).Interactive(false);
             }
         }
 
