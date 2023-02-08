@@ -24,16 +24,16 @@ public class BaseLobbyDoor : MonoBehaviour
     {
         OnDoorOpenStarted?.Invoke();
     }
-
+    
     public virtual void DoorOpenHandle()
     {
         OnDoorOpenFinished?.Invoke();
             
         if (_isLoadScenarioScene)
         {
-            StatesService.SaveState(new ScenarioState() 
+            EventBetter.Raise(new ScenarioSelectedEvent() 
             {
-                CurrentScenario = _scenario 
+                Scenario = _scenario
             }); 
 
             _sceneLoader.LoadScene(Scene.Scenario);
