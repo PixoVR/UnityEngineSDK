@@ -8144,7 +8144,7 @@ PrefabInstance:
     - target: {fileID: 7024222255063748088, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7562125996097213186, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
@@ -12736,6 +12736,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa6ddcc04fcf6f04b89edae47f33277b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1454982201280445644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3855188677880936988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f44cb2743cf8441aa094662d1cc4c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voiceOverDublicatePanelTriggers:
+  - {fileID: 1682198681}
+  - {fileID: 1905786857}
 --- !u!114 &3855188677880936990 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8834320319295017360, guid: fdc3ba53f4e81a040b0471bbbafbb10a,
