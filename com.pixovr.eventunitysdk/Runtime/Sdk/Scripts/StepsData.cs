@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-    [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
+   // [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
