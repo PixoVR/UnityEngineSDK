@@ -982,8 +982,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1.5856458, y: 1.9197533, z: 0.05}
-  m_Center: {x: 0.84, y: 0.78, z: 0.09}
+  m_Size: {x: 1.5856459, y: 1.9197533, z: 0.054260254}
+  m_Center: {x: 0.84000003, y: 0.7800001, z: 0.045125723}
 --- !u!59 &2013238699714501851
 HingeJoint:
   m_ObjectHideFlags: 0
