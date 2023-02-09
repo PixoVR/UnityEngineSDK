@@ -19,7 +19,6 @@ namespace PixoVR.Event
         [SerializeField] private NearWaypoint _nearWaypoint;
         [SerializeField] private bool _useNearWaypoint = false;
         [SerializeField] private QuizData _quizData;
-        [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
         [SerializeField] private AnswerOption[] _answerOptions;
         [SerializeField] private Button _confirmButton;
@@ -29,9 +28,11 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
         [SerializeField] private AudioClip sfxClick;
-
-        private Quiz currentQuiz;
         [SerializeField] private int currentQuestionIndex;
+        [Space]
+        [SerializeField] private bool _objectsShouldBeRepaired = false;
+        
+        private Quiz currentQuiz;
         private string selectedAnswer;
         private string correctAnswer;
         private InteractableClass itemInQuestion;
@@ -41,13 +42,16 @@ namespace PixoVR.Event
 
         private bool isSelectedCorrectAnswer;
         private AudioService _audioService;
+        private StepManager _stepManager;
         private bool _isAlreadySubscribed = false;
         private bool answerSaved = false;
+        [Space]
         public int selectedAnswerOptionID = 5;
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
+            _stepManager = ServiceLocator.Resolve<StepManager>();
         }
 
         private void OnEnable()
@@ -123,7 +127,14 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.NONE)
                     {
-                        SetInspectedMark(questionInformation.BreakableObjectID);
+                        if (_objectsShouldBeRepaired)
+                        {
+                            RepairObject(questionInformation.BreakableObjectID);
+                        }
+                        else
+                        {
+                            SetInspectedMark(questionInformation.BreakableObjectID);
+                        }
                     }
                     answerSaved = false;
                     currentQuestionIndex += 1;
@@ -147,7 +158,14 @@ namespace PixoVR.Event
                 {
                     if (itemIdInQuestion != ItemsEnum.NONE)
                     {
-                        SetInspectedMark(questionInformation.BreakableObjectID);
+                        if (_objectsShouldBeRepaired)
+                        {
+                            RepairObject(questionInformation.BreakableObjectID);
+                        }
+                        else
+                        {
+                            SetInspectedMark(questionInformation.BreakableObjectID);
+                        }
                     }
                     answerSaved = false;
 
@@ -210,11 +228,17 @@ namespace PixoVR.Event
 
         private void RepairObject(ItemsEnum itemId)
         {
+            if(_stepManager == null)
+                _stepManager = ServiceLocator.Resolve<StepManager>();
+            
             _stepManager.GetGameObjectByID(itemId).RepairElement();
         }
         
         private void SetInspectedMark(ItemsEnum itemId)
         {
+            if(_stepManager == null)
+                _stepManager = ServiceLocator.Resolve<StepManager>();
+                
             _stepManager.GetGameObjectByID(itemId).SetInspected();
         }
 
@@ -369,10 +393,18 @@ namespace PixoVR.Event
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer);
+                            if (_objectsShouldBeRepaired)
+                            {
+                                _audioService.PlayFX(sfxFixBrokenItem);
+                            }
                         }
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken, true);
+                            if (_objectsShouldBeRepaired)
+                            {
+                                _audioService.PlayFX(sfxFixBrokenItem);
+                            }
                         }
                     }
                     else
@@ -449,6 +481,7 @@ namespace PixoVR.Event
             SetAnswersOptions(currentQuiz.Questions[0]);
         }
 
+        
         public override void Interactive(bool state)
         {
             IsActive = state;
