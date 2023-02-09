@@ -90,7 +90,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
             _keyGrabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
         }
 
-        private async void Update()
+        private void Update()
         {
             _previousKeyAngel = _currentKeyAngel;
             _currentKeyAngel = _key.transform.eulerAngles.z;
