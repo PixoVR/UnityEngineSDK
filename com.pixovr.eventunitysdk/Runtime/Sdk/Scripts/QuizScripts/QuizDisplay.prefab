@@ -199,7 +199,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5947676179706873040}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -500,7 +500,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4181172542853149940}
   - component: {fileID: 4030369193287765929}
-  - component: {fileID: 7972451062482301322}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -560,19 +559,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &7972451062482301322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3812742432295920214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AllowSwitchOff: 1
 --- !u!1 &4578684888059286915
 GameObject:
   m_ObjectHideFlags: 0
@@ -830,7 +816,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1965966587239943951}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -1147,7 +1133,7 @@ MonoBehaviour:
   sfxIncorrectAnswer: {fileID: 8300000, guid: fb62181b69506354ba75ac25565b38fe, type: 3}
   sfxFixBrokenItem: {fileID: 8300000, guid: 12f22c4f730c1f84d90d9b78ca457024, type: 3}
   sfxClick: {fileID: 8300000, guid: fee71802ef98b894ca08b2af8dabb40f, type: 3}
-  currentQuestion: 0
+  currentQuestionIndex: 0
   selectedAnswerOptionID: 5
 --- !u!114 &1179362891
 MonoBehaviour:
@@ -1541,7 +1527,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8218568137747974915}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2009,7 +1995,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 545269000284757623}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []

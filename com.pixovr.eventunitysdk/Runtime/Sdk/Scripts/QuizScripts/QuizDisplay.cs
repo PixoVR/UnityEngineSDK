@@ -41,7 +41,7 @@ namespace PixoVR.Event
         private AudioService _audioService;
         private bool _isAlreadySubscribed = false;
         private bool answerSaved = false;
-        public int selectedAnswerOptionID = 5;
+        public int selectedAnswerOptionID = Int32.MaxValue;
 
         private void Start()
         {
@@ -198,8 +198,16 @@ namespace PixoVR.Event
             _audioService.PlayFX(sfxClick);
             selectedAnswer = selectedAns;
             isSelectedCorrectAnswer = isCorrect;
-            selectedAnswerOptionID = optionID;
             _confirmButton.interactable = true;
+
+            if (selectedAnswerOptionID == optionID) return;
+
+            if (selectedAnswerOptionID < _answerOptions.Length)
+            {
+                _answerOptions[selectedAnswerOptionID].SetSelected(false);
+            }
+
+            selectedAnswerOptionID = optionID;
         }
 
         private void RepairObject(ItemsEnum itemId)
@@ -244,6 +252,7 @@ namespace PixoVR.Event
             {
                 if (i < optionsAnswers.Count)
                 {
+                    _answerOptions[i].SetSelected(false);
                     _answerOptions[i].SetText(optionsAnswers[i]);
                     _answerOptions[i].SetCorrectOnNot(false);
                 }
