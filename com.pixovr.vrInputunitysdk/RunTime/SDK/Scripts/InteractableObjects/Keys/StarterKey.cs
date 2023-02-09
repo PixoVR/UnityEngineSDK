@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using PixoVR.Vrinput;
 using UnityEngine;
 
 namespace _Project.Scripts.InteractableObjects.Keys
@@ -20,10 +21,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private Rigidbody _keyRigidbody;
 
         [SerializeField]
-        private int _minIgnitionAngle;
-
-        [SerializeField]
-        private int _maxIgnitionAngle;
+        private int _ignitionAngle;
 
         [SerializeField]
         private int _minStartEngineAngle;
@@ -56,6 +54,9 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private KeyState _keyState;
         private KeyState _previosKeyState;
+        
+        private float _currentKeyAngel;
+        private float _previousKeyAngel;
 
         public bool IsEngineWorking { private set; get; }
 
@@ -89,11 +90,14 @@ namespace _Project.Scripts.InteractableObjects.Keys
             _keyGrabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
         }
 
-        private void Update()
+        private async void Update()
         {
-            if (!_isKeyGrabbed) return;
+            _previousKeyAngel = _currentKeyAngel;
+            _currentKeyAngel = _key.transform.eulerAngles.z;
 
             var value = _physicsGadgetHingeAngleReader.GetValue();
+
+            if (!_isKeyGrabbed) return;
 
             _keyUIPresenter.SetAngle(value);
 
@@ -119,8 +123,8 @@ namespace _Project.Scripts.InteractableObjects.Keys
                 IsEngineWorking = false;
                 OnKeyInIgnitionPosition?.Invoke();
 
-
                 _keyGrabbable.ForceHandsRelease();
+                _key.transform.DORotate(_key.transform.eulerAngles.SetCoordinates(z: _ignitionAngle), 0.1f);
             }
         }
 
@@ -159,7 +163,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
                     OnStartEngineSuccessfully?.Invoke();
                 }
 
-                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _maxIgnitionAngle), 0.1f);
+                _key.transform.DORotate(new Vector3(_key.transform.eulerAngles.x, _key.transform.eulerAngles.y, _ignitionAngle), 0.1f);
             }
 
             OnStopGrabKeyReleased?.Invoke();
@@ -210,8 +214,14 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private bool IsKeyInIgnitionPosition()
         {
-            return _key.transform.eulerAngles.z > _minIgnitionAngle
-                        && _key.transform.eulerAngles.z < _maxIgnitionAngle;
+            return IsReachedTarget(_currentKeyAngel, _previousKeyAngel, _ignitionAngle);
+        }
+        
+        private bool IsReachedTarget(float currentValue, float previousValue, float targetValue)
+        {
+            return currentValue > previousValue
+                ? targetValue > previousValue && targetValue < currentValue
+                : targetValue < previousValue && targetValue > currentValue;
         }
 
         private IEnumerator StartEngineCountdown()
