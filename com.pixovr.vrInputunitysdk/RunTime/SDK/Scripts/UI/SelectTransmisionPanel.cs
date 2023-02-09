@@ -30,6 +30,7 @@ namespace PixoVR.Vrinput
         {
             foreach (var scenarioButton in _scenarioButtons)
             {
+                scenarioButton.ResetTextColor();
                 scenarioButton.UnsubscribeButton();
 
                 scenarioButton.ScenarioButtonClicked -= OnScenarioButtonClicked;

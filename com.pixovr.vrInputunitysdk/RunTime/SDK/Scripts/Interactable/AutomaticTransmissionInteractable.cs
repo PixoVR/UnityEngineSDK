@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using _Project.Scripts.InteractableObjects.AutomaticTransmission;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -10,23 +8,29 @@ namespace PixoVR.Vrinput
 {
     public class AutomaticTransmissionInteractable : InteractableClass
     {
-        [SerializeField] private AutomaticTransmissionHandler _automaticTransmissionHandler;
-        [SerializeField] private AudioService _audioService;
+        [SerializeField] private AutomaticTransmissionHandler _automaticTransmissionHandler; 
         [SerializeField] private string _clipFX;
-
         [SerializeField] private ItemsEnum gearShifterAutomaticDrive;
         [SerializeField] private ItemsEnum gearShifterAutomaticReverse;
         [SerializeField] private ItemsEnum gearShifterAutomaticParking;
         [SerializeField] private ItemsEnum gearShifterAutomaticNeutral;
         
-        private void Awake()
+        private AudioService _audioService;
+        
+        public override void Awake()
         {
-            _automaticTransmissionHandler.OnStateChange += TransmissionHandlerStateChanged;
+            base.Awake();
+            _automaticTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
+        }
+        
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
         }
         
         private void OnDestroy()
         {
-            _automaticTransmissionHandler.OnStateChange -= TransmissionHandlerStateChanged;
+            _automaticTransmissionHandler.OnRelease -= TransmissionHandlerStateChanged;
         }
         
         public override void Interactive(bool state)
@@ -35,9 +39,9 @@ namespace PixoVR.Vrinput
             _automaticTransmissionHandler.SetInteractionStatus(state);
         }
         
-        private void TransmissionHandlerStateChanged(AutomaticTransmissionState obj)
+        private void TransmissionHandlerStateChanged()
         {
-            switch (obj)
+            switch (_automaticTransmissionHandler.State)
             {
                 case AutomaticTransmissionState.Drive:
                     EventBetter.Raise(new TriggeredItemEvent()

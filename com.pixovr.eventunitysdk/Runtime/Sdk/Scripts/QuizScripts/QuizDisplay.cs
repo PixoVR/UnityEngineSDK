@@ -17,8 +17,8 @@ namespace PixoVR.Event
         [Space]
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private NearWaypoint _nearWaypoint;
+        [SerializeField] private bool _useNearWaypoint = false;
         [SerializeField] private QuizData _quizData;
-        [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
         [SerializeField] private AnswerOption[] _answerOptions;
         [SerializeField] private Button _confirmButton;
@@ -28,29 +28,36 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
         [SerializeField] private AudioClip sfxClick;
-
-        private Quiz currentQuiz;
         [SerializeField] private int currentQuestionIndex;
+        [Space]
+        [SerializeField] private bool _objectsShouldBeRepaired = false;
+        [SerializeField] private bool _correectAnswerShouldBeCleanedForNone = false;
+        
+        private Quiz currentQuiz;
         private string selectedAnswer;
         private string correctAnswer;
         private InteractableClass itemInQuestion;
         private ItemsEnum itemIdInQuestion;
         private bool isItemBroken;
+        private bool IsShouldWaitForEndingVO =  false;
 
         private bool isSelectedCorrectAnswer;
         private AudioService _audioService;
+        private StepManager _stepManager;
         private bool _isAlreadySubscribed = false;
         private bool answerSaved = false;
+        [Space]
         public int selectedAnswerOptionID = 5;
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
+            _stepManager = ServiceLocator.Resolve<StepManager>();
         }
 
         private void OnEnable()
         {
-            var quizData = StatesService<QuizData>.GetState();
+            var quizData = StatesService.GetState<QuizData>();
 
             if (quizData != null)
             {
@@ -83,7 +90,6 @@ namespace PixoVR.Event
                 {
                     question.SetCorrectAnswer(string.Empty);
                     question.SetSelectedAnswer(string.Empty);
-                    question.SetCorrectnessSelectedAnswer(false);
                 }
             }
         }
@@ -106,7 +112,7 @@ namespace PixoVR.Event
 
             var questionInformation = currentQuiz.Questions[currentQuestionIndex];
 
-            var apexSessionState = StatesService<ApexSessionState>.GetState(true);
+            var apexSessionState = StatesService.GetState<ApexSessionState>(true);
 
             if (!IsLastQuestion())
             {
@@ -115,15 +121,21 @@ namespace PixoVR.Event
                     answerSaved = true;
 
                     questionInformation.SetSelectedAnswer(selectedAnswer);
-                    questionInformation.SetCorrectnessSelectedAnswer(isSelectedCorrectAnswer);
                 }
 
 
                 if (isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.None)
+                    if (itemIdInQuestion != ItemsEnum.NONE)
                     {
-                        RepairObject(questionInformation.BreakableObjectID);
+                        if (_objectsShouldBeRepaired)
+                        {
+                            RepairObject(questionInformation.BreakableObjectID);
+                        }
+                        else
+                        {
+                            SetInspectedMark(questionInformation.BreakableObjectID);
+                        }
                     }
                     answerSaved = false;
                     currentQuestionIndex += 1;
@@ -145,16 +157,23 @@ namespace PixoVR.Event
 
                 if (isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.None)
+                    if (itemIdInQuestion != ItemsEnum.NONE)
                     {
-                        RepairObject(questionInformation.BreakableObjectID);
+                        if (_objectsShouldBeRepaired)
+                        {
+                            RepairObject(questionInformation.BreakableObjectID);
+                        }
+                        else
+                        {
+                            SetInspectedMark(questionInformation.BreakableObjectID);
+                        }
                     }
                     answerSaved = false;
-                    EventBetter.Raise(new TriggeredItemEvent()
+
+                    if (!IsShouldWaitForEndingVO)
                     {
-                        item = ItemId
-                    });
-                    Hide();
+                        Hide();
+                    }
                 }
                 else
                 {
@@ -184,6 +203,7 @@ namespace PixoVR.Event
                 extension.AddSimple("Correct Answer", $"{questionInformation.GetCorrectAnswer()}");
                 extension.AddSimple("Given Answer", $"{questionInformation.GetSelectedAnswer()}");
                 extension.AddSimple("Earned Score", $"{questionInformation.GetEarnedScoring()}");
+                extension.AddSimple("Max Score", $"{questionInformation.Scoring}");
 
                 customSessionStatement.context.extensions = new Extensions(extension.ToJObject());
 
@@ -209,7 +229,18 @@ namespace PixoVR.Event
 
         private void RepairObject(ItemsEnum itemId)
         {
+            if(_stepManager == null)
+                _stepManager = ServiceLocator.Resolve<StepManager>();
+            
             _stepManager.GetGameObjectByID(itemId).RepairElement();
+        }
+        
+        private void SetInspectedMark(ItemsEnum itemId)
+        {
+            if(_stepManager == null)
+                _stepManager = ServiceLocator.Resolve<StepManager>();
+                
+            _stepManager.GetGameObjectByID(itemId).SetInspected();
         }
 
         private void SetQuestionInformation()
@@ -230,7 +261,7 @@ namespace PixoVR.Event
             }
 
             isItemBroken = false;
-            if (itemIdInQuestion != ItemsEnum.None)
+            if (itemIdInQuestion != ItemsEnum.NONE)
             {
                 itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
                 isItemBroken = itemInQuestion.IsBroken;
@@ -249,6 +280,7 @@ namespace PixoVR.Event
             {
                 if (i < optionsAnswers.Count)
                 {
+                    _answerOptions[i].SetSelected(false);
                     _answerOptions[i].SetText(optionsAnswers[i]);
                     _answerOptions[i].SetCorrectOnNot(false);
                 }
@@ -266,11 +298,23 @@ namespace PixoVR.Event
             }
         }
 
-        private void PlayVoiceOver(string idVo)
+        private void PlayVoiceOver(string idVo, bool isVoMustFinished = false)
         {
+            if (isVoMustFinished)
+            {
+                IsShouldWaitForEndingVO = true;
+                _canvasGroup.interactable = false;
+                _confirmButton.interactable = false;
+                _audioService.RepeatableAudioStopped += Hide;
+            }
+            else
+            {
+                IsShouldWaitForEndingVO = false;
+            }
+
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
-            var guideModeState = StatesService<GuideModeState>.GetState();
+            var guideModeState = StatesService.GetState<GuideModeState>();
 
             if (!guideModeState.IsModeActive)
             {
@@ -310,7 +354,7 @@ namespace PixoVR.Event
             _audioService.StopAllVoiceOvers();
 
             QuestionInformation questionInformation = currentQuiz.Questions[currentQuestionIndex];
-            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.None)
+            if (itemInQuestion == null || (itemIdInQuestion == ItemsEnum.NONE && _correectAnswerShouldBeCleanedForNone))
             {
                 if (isSelectedCorrectAnswer) //TODO
                 {
@@ -323,7 +367,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
+                        PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
                     }
                 }
                 else
@@ -350,12 +394,18 @@ namespace PixoVR.Event
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer);
-                            _audioService.PlayFX(sfxFixBrokenItem);
+                            if (_objectsShouldBeRepaired)
+                            {
+                                _audioService.PlayFX(sfxFixBrokenItem);
+                            }
                         }
                         else
                         {
-                            PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken);
-                            _audioService.PlayFX(sfxFixBrokenItem);
+                            PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken, true);
+                            if (_objectsShouldBeRepaired)
+                            {
+                                _audioService.PlayFX(sfxFixBrokenItem);
+                            }
                         }
                     }
                     else
@@ -380,7 +430,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken);
+                            PlayVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
                         }
                     }
                     else
@@ -400,6 +450,13 @@ namespace PixoVR.Event
 
         private void Hide()
         {
+            IsShouldWaitForEndingVO = false;
+            EventBetter.Raise(new TriggeredItemEvent()
+            {
+                item = ItemId
+            });
+            
+            _audioService.RepeatableAudioStopped -= Hide;
             _confirmButton.interactable = false;
             Interactive(false);
         }
@@ -425,6 +482,7 @@ namespace PixoVR.Event
             SetAnswersOptions(currentQuiz.Questions[0]);
         }
 
+        
         public override void Interactive(bool state)
         {
             IsActive = state;
@@ -432,7 +490,7 @@ namespace PixoVR.Event
             _canvasGroup.blocksRaycasts = state;
             _canvasGroup.interactable = state;
             _confirmButton.interactable = false;
-            if (state)
+            if (state && _useNearWaypoint)
             {
                 _nearWaypoint.CheckNearestPoint();
             }

@@ -1,28 +1,28 @@
 using Autohand;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using PixoVR.Event;
+using PixoVR.Audio;
+using PixoVR.Core;
 using UnityEngine;
 
 public class WheelChock : MonoBehaviour
 {
-    [SerializeField] private Vector3 correctPosition;
+    [SerializeField] private Transform correctTransform;
+    [SerializeField] private Transform brokenTransform;
+    [SerializeField] private string _clipWheelChock;
 
-    [SerializeField] private Vector3 brokenPosition;
+    public bool IsGrabbing { get; private set; } = false;
 
-    private Grabbable _grabbable;
-
-    private Rigidbody _rigidbody;
-
-    private WheelChockArea _currentWheelChockArea;
-
-    public event Action OnWheelChockReleaseOnArea;
-
+    public event Action<bool, bool> OnWheelChockReleaseOnArea;
     public event Action OnWheelChockReleaseOnGround;
 
-    private Vector3 _defaultPosition;
+    private AudioService _audioService;
+    private Grabbable _grabbable;
+    private Rigidbody _rigidbody;
+    private WheelChockArea _currentWheelChockArea;
+    private int _countHandsOnChock;
 
+    private Vector3 _defaultPosition;
     private Vector3 _defaultRotation;
 
     private void Awake()
@@ -35,41 +35,61 @@ public class WheelChock : MonoBehaviour
     {
         _defaultPosition = transform.position;
         _defaultRotation = transform.rotation.eulerAngles;
+        _audioService = ServiceLocator.Resolve<AudioService>();
     }
 
     private void OnEnable()
     {
         _grabbable.OnReleaseEvent += OnWheelChockReleased;
+        _grabbable.OnGrabEvent += OnChockGrab;
     }
+
 
     private void OnDisable()
     {
         _grabbable.OnReleaseEvent -= OnWheelChockReleased;
+        _grabbable.OnGrabEvent -= OnChockGrab;
     }
 
     public void SetBrokenPosition()
     {
-        transform.position = brokenPosition;
+        transform.position = brokenTransform.position;
+        OnWheelChockReleaseOnGround?.Invoke();
     }
 
     public void SetCorrectPosition()
     {
-        transform.position = correctPosition;
+        transform.position = correctTransform.position;
+    }
+    
+    private void OnChockGrab(Hand hand, Grabbable grabbable)
+    {
+        IsGrabbing = true;
+        _countHandsOnChock++;
     }
 
     private void OnWheelChockReleased(Hand hand, Grabbable grabbable)
     {
+        if (_countHandsOnChock > 1)
+        {
+            _countHandsOnChock--;
+            return;
+        }
+
+        IsGrabbing = false;
+        _countHandsOnChock--;
+        
         if (_currentWheelChockArea != null)
         {
-            _currentWheelChockArea.gameObject.SetActive(false);
+            _currentWheelChockArea.Hide();
 
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke();
-
-            _rigidbody.isKinematic = true;
+            OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect, _currentWheelChockArea.IsNearWheel);
+            _audioService.PlayFX(_clipWheelChock);
         }
+
         else
         {
             OnWheelChockReleaseOnGround?.Invoke();
@@ -79,13 +99,32 @@ public class WheelChock : MonoBehaviour
         }
     }
 
-    public void SetIntersectWithArea(WheelChockArea wheelChockArea)
+    public void RemoveIntersectWithArea(WheelChockArea wheelChockArea)
     {
-        _currentWheelChockArea = wheelChockArea;
+        if (_currentWheelChockArea != wheelChockArea) return;
+
+        wheelChockArea.Show();
     }
 
-    public void SetInteractiveStatus(bool state)
+    public void SetIntersectWithArea(WheelChockArea wheelChockArea)
     {
-        _rigidbody.isKinematic = !state;
+        if (!wheelChockArea.IsAvailable) return;
+
+        _currentWheelChockArea = wheelChockArea;
+        
+        if (!IsGrabbing)
+        {
+            _currentWheelChockArea.Hide();
+
+            transform.position = _currentWheelChockArea.transform.position;
+            transform.rotation = _currentWheelChockArea.transform.rotation;
+
+            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel );
+        }
+    }
+
+    public void SetGrabbableStatus(bool state)
+    {
+        _grabbable.enabled = state;
     }
 }

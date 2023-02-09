@@ -27,16 +27,16 @@ namespace PixoVR.Event
         {
             _scenario = scenario;
 
-            StatesService<ScenarioState>.SaveState(new ScenarioState()
+            StatesService.SaveState(new ScenarioState()
             {
                 CurrentScenario = _scenario
             });
 
             var scenarios = scenariosData.GetScenarioInfo(_scenario);
 
-            StatesService<StepsData>.SaveState(scenarios.StepsDataLink);
-            StatesService<QuizData>.SaveState(scenarios.QuizData);
-            StatesService<VoiceOverData>.SaveState(scenarios.VoiceOverData);
+            StatesService.SaveState(scenarios.StepsDataLink);
+            StatesService.SaveState(scenarios.QuizData);
+            StatesService.SaveState(scenarios.VoiceOverData);
         }
     }
 

@@ -9,7 +9,6 @@ namespace PixoVR.Vrinput
     public class ManualTransmissionInteractable : InteractableClass
     {
         [SerializeField] private ManualTransmissionHandler _manualTransmissionHandler;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private string _clipFX;
         
         [SerializeField] private ItemsEnum gearShifterManualN;
@@ -20,14 +19,22 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum gearShifterManual4;
         [SerializeField] private ItemsEnum gearShifterManual5;
         
-        private void Awake()
+        private AudioService _audioService;
+        
+        public override void Awake()
         {
-            _manualTransmissionHandler.OnStateChange += TransmissionHandlerStateChanged;
+            base.Awake();
+            _manualTransmissionHandler.OnRelease += TransmissionHandlerStateChanged;
+        }
+        
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
         }
         
         private void OnDestroy()
         {
-            _manualTransmissionHandler.OnStateChange -= TransmissionHandlerStateChanged;
+            _manualTransmissionHandler.OnRelease -= TransmissionHandlerStateChanged;
         }
         
         public override void Interactive(bool state)
@@ -36,9 +43,9 @@ namespace PixoVR.Vrinput
             _manualTransmissionHandler.SetInteractionStatus(state);
         }
         
-        private void TransmissionHandlerStateChanged(ManualTransmissionState obj)
+        private void TransmissionHandlerStateChanged()
         {
-            switch (obj)
+            switch (_manualTransmissionHandler.State)
             {
                 case ManualTransmissionState.Neutral:
                     EventBetter.Raise(new TriggeredItemEvent()

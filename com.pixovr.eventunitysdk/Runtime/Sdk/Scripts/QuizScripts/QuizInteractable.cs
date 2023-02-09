@@ -14,11 +14,6 @@ namespace PixoVR.Event
         public override void OpenInspectionMenu(string quizId)
         {
             _quizData.GetQuizItem(quizId);
-            
-            
-            
-            
-            
         }
     }
 }

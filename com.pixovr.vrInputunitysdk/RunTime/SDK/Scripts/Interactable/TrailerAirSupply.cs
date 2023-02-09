@@ -1,88 +1,130 @@
-using Autohand;
+using System;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
 using _Project.Scripts.InteractableObjects.Buttons;
 using UnityEngine;
 using UnityEngine.UI;
+using _Project.Scripts.InteractableObjects.Common;
+using Autohand;
 
 namespace PixoVR.Vrinput
 {
     public class TrailerAirSupply : InteractableClass
     {
         [SerializeField] private ButtonHandler _button;
-        [SerializeField] private AudioService _audioService;
-        // [SerializeField] private GameObject _UI;
-        // [SerializeField] private Button _buttonIN;
-        // [SerializeField] private Button _buttonOUT;
-        [SerializeField] private BoxCollider _boxCollider;
-        
-        
+        [SerializeField] private HandTouchEvent _handTouchEvent;
+        [SerializeField] private ItemsEnum _airSupplyIn;
+        [SerializeField] private ItemsEnum _airSupplyOut;
         [SerializeField] private ItemsEnum _currentState;
 
+        [SerializeField] private string _sfxButtonIN;
+        [SerializeField] private string _sfxButtonOUT;
 
-        private void Awake()
+        private AudioService _audioService;
+
+
+        private bool _isAirPSIChanged;
+
+        public override void Awake()
         {
+            base.Awake();
             _button.OnInteracted += InteractedWithButton;
-            _button.OnPressed += SelectedINorOUT;
-            _boxCollider.GetComponent<BoxCollider>();
+            _button.OnRelease += SelectedINorOUT;
+            _button.OnPressed += OnButtonPressed;
         }
-        
+
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+
         private void OnDestroy()
         {
             _button.OnInteracted -= InteractedWithButton;
-            _button.OnPressed -= SelectedINorOUT;
-            // _button.OnPressed.RemoveListener(InteractedWithButton);
-            // _buttonIN.onClick.RemoveListener(SelectedIN);
-            // _buttonOUT.onClick.RemoveListener(SelectedOUT);
+            _button.OnRelease -= SelectedINorOUT;
+            _button.OnPressed -= OnButtonPressed;
         }
-        
+
         public override void Interactive(bool state)
         {
             base.Interactive(state);
-            _boxCollider.enabled = state;
+            SetGrabEnabled(state);
+            _handTouchEvent.enabled = !state;
         }
 
-        private void SelectedINorOUT(bool state)
+        public override void TurnOnOffState(bool state)
         {
             if (state)
             {
-                EventBetter.Raise(new TriggeredItemEvent()
+                if (IsBroken)
                 {
-                    item = ItemsEnum.TRAILER_AIR_SUPPLY_IN
-                });
+                    EventBetter.Raise(new AirSupplyValueChanged()
+                    {
+                        IsOn = true
+                    });
+                    _button.SetPressed(true);
+                }
+                else
+                {
+                    EventBetter.Raise(new AirSupplyValueChanged()
+                    {
+                        IsOn = false
+                    });
+                    _button.SetPressed(false);
+                }
+            }
+        }
+
+        private void OnButtonPressed(bool isPressed)
+        {
+            EventBetter.Raise(new AirSupplyValueChanged()
+            {
+                IsOn = isPressed
+            });
+        }
+        
+        private void SelectedINorOUT()
+        {
+            if (_button.IsPressed)
+            {
+                SelectedIN();
             }
             else
             {
-                EventBetter.Raise(new TriggeredItemEvent()
-                {
-                    item = ItemsEnum.TRAILER_AIR_SUPPLY_OUT
-                });
+                SelectedOUT();
             }
-
         }
 
         private void SelectedOUT()
         {
-            // _buttonIN.interactable = true;
-            // _buttonOUT.interactable = false;
-            // _UI.SetActive(false);
-            _currentState = ItemsEnum.TRAILER_AIR_SUPPLY_OUT;
+            _audioService.PlayFX(_sfxButtonOUT);
+            _currentState = _airSupplyOut;
+
+            EventBetter.Raise(new AirSupplyValueChanged()
+            {
+                IsOn = false
+            });
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = ItemsEnum.TRAILER_AIR_SUPPLY_OUT
+                item = _airSupplyOut
             });
         }
 
         private void SelectedIN()
         {
-            // _buttonIN.interactable = false;
-            // _buttonOUT.interactable = true;
-            // _UI.SetActive(false);
-            // _currentState = ItemsEnum.TRAILER_AIR_SUPPLY_IN;
+            _audioService.PlayFX(_sfxButtonIN);
+            _currentState = _airSupplyIn;
+
+            EventBetter.Raise(new AirSupplyValueChanged()
+            {
+                IsOn = true
+            });
+            
             EventBetter.Raise(new TriggeredItemEvent()
             {
-                item = ItemsEnum.TRAILER_AIR_SUPPLY_IN
+                item = _airSupplyIn
             });
         }
 
@@ -93,12 +135,5 @@ namespace PixoVR.Vrinput
                 item = ItemId
             });
         }
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-            // _UI.SetActive(false);
-        }
-
     }
 }

@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,56 +11,52 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private ActionButton[] _actionsButtons = new ActionButton[3];
 
-        public event Action<PedalAction> ActionButtonClicked;
+        public event Action<PedalStates> ActionButtonClicked;
 
-        public void Init(string headerText, PedalAction[] pedalsActions)
+        public void Init(string headerText, PedalStates[] pedalsActions, PedalState activePedalState)
         {
             _panelHeaderText.text = headerText;
 
             foreach (var actionButton in _actionsButtons)
             {
                 actionButton.UnsubscribeButton();
+                actionButton.SetButtonSelected(false);
             }
 
             for (int i = 0; i < pedalsActions.Length; i++)
             {
-                _actionsButtons[i].PedalAction = pedalsActions[i];
+                _actionsButtons[i].PedalStates = pedalsActions[i];
                 _actionsButtons[i].ButtonText.text = pedalsActions[i].Name;
+                _actionsButtons[i].SetButtonSelected(pedalsActions[i].PedalState == activePedalState);
                 _actionsButtons[i].SubscribeButton();
                 _actionsButtons[i].ButtonClicked += OnActionButtonClicked;
             }
         }
 
-        private void OnActionButtonClicked(PedalAction pedalAction)
+        private void OnActionButtonClicked(PedalStates pedalStates)
         {
-            ActionButtonClicked?.Invoke(pedalAction);
+            ActionButtonClicked?.Invoke(pedalStates);
         }
-    }
-
-    public class PedalAction
-    {
-        public string Name;
-        public ActionState ActionState;
-    }
-
-    public enum ActionState
-    {
-        PUSH_IN,
-        RELEASE,
-        PARTIALLY_ENGAGE,
-        PUMP
     }
 
     [Serializable]
     class ActionButton
     {
-        [HideInInspector] public PedalAction PedalAction;
+        [HideInInspector] public PedalStates PedalStates;
 
         [SerializeField] private Button _button;
+        [SerializeField] private Color _defaultButtonColor;
+        [SerializeField] private Color _selectedButtonColor;
 
         public TextMeshProUGUI ButtonText;
 
-        public event Action<PedalAction> ButtonClicked;
+        public event Action<PedalStates> ButtonClicked;
+
+        public void SetButtonSelected(bool isSelected)
+        {
+            ButtonText.color = isSelected ? Color.white : Color.black;
+            _button.targetGraphic.color = isSelected ? _selectedButtonColor : _defaultButtonColor;
+        }
 
         public void SubscribeButton()
         {
@@ -76,7 +70,8 @@ namespace PixoVR.Vrinput
 
         private void OnButtonClicked()
         {
-            ButtonClicked.Invoke(PedalAction);
+            SetButtonSelected(true);
+            ButtonClicked.Invoke(PedalStates);
         }
     }
 }

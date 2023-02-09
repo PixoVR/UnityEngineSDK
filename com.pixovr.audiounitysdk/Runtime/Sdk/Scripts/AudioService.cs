@@ -11,9 +11,6 @@ namespace PixoVR.Audio
         [SerializeField] private VoiceOverData voices;
         [SerializeField] private VoiceOverData soundsFx;
 
-        private readonly List<int> _playingAudiosIDs = new List<int>();
-        private readonly List<int> _playingFxIDs = new List<int>();
-
         public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
 
         private const float _soundRepeatDelay = 30;
@@ -52,8 +49,50 @@ namespace PixoVR.Audio
             }
 
             var soundId = EazySoundManager.PlaySound(clip);
+        }
 
-            _playingFxIDs.Add(soundId);
+        public void PlayFX(string fxName, bool loop)
+        {
+            var clip = soundsFx.GetAudioClipVO(fxName);
+
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found " + fxName);
+                return;
+            }
+
+            var soundId = EazySoundManager.PlaySound(clip, loop);
+        }
+
+        public void PlayFX(string fxName, float volume, bool loop)
+        {
+            var clip = soundsFx.GetAudioClipVO(fxName);
+
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found " + fxName);
+                return;
+            }
+
+            var soundId = EazySoundManager.PlaySound(clip, volume, loop);
+        }
+
+        public void StopFx(string fxName)
+        {
+            var clip = soundsFx.GetAudioClipVO(fxName);
+
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found " + fxName);
+                return;
+            }
+
+            var audio = EazySoundManager.GetAudio(clip);
+
+            if (audio != null)
+            {
+                audio.Stop();
+            }
         }
 
         public void PlayFX(AudioClip clip)
@@ -64,13 +103,12 @@ namespace PixoVR.Audio
             }
 
             var soundId = EazySoundManager.PlaySound(clip);
-            _playingFxIDs.Add(soundId);
         }
 
         public void PlayOnlyOneFX(string fxName)
         {
             StopAllFx();
-            _playingFxIDs.Clear();
+
             var clip = soundsFx.GetAudioClipVO(fxName);
 
             if (clip == null)
@@ -80,24 +118,18 @@ namespace PixoVR.Audio
             }
 
             var soundId = EazySoundManager.PlaySound(clip);
-            _playingFxIDs.Add(soundId);
         }
 
         public void StopPlaying()
         {
-            _playingFxIDs.Clear();
-
             StopAllFx();
         }
 
         public void PlayOnlyOneFX(AudioClip clip)
         {
-            _playingFxIDs.Clear();
-
             StopAllFx();
 
-            var soundId = EazySoundManager.PlaySound(clip);
-            _playingFxIDs.Add(soundId);
+            EazySoundManager.PlaySound(clip);
         }
 
         public void PlayVoice(string voiceOver)
@@ -119,8 +151,6 @@ namespace PixoVR.Audio
             var soundId = PlayMusicWithParams(clip);
 
             _lastStartedVO = EazySoundManager.GetAudio(soundId);
-
-            _playingAudiosIDs.Add(soundId);
         }
 
         public void PlayRepeatable(string voiceOverName)
@@ -237,15 +267,11 @@ namespace PixoVR.Audio
         public void StopAllVoiceOvers()
         {
             EazySoundManager.StopAllMusic();
-
-            _playingAudiosIDs.Clear();
         }
 
         public void StopAllFx()
         {
             EazySoundManager.StopAllSounds();
-
-            _playingFxIDs.Clear();
         }
 
         public void SetRepeatableSoundVolume(float volume)

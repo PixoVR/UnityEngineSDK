@@ -12,6 +12,7 @@ namespace _Project.Scripts.InteractableObjects.Legs
         [SerializeField] private Transform _rootTransforms;
         [SerializeField] private List<Transform> _targetsTransforms;
         [SerializeField] private Transform _rotationTransform;
+        [SerializeField] private MeshRenderer _meshRenderer;
         [SerializeField] private float _maxMovingHeight;
         [SerializeField] private AnimationCurve _heightMovingCurve;
         [SerializeField] private float _maxSwitchingHeight;
@@ -30,6 +31,12 @@ namespace _Project.Scripts.InteractableObjects.Legs
         {
             _basePosition = transform.position;
             _baseRotation = _rotationTransform.rotation;
+            // SetVisible(false);
+        }
+
+        public void SetVisible(bool isVisible)
+        {
+            _meshRenderer.enabled = isVisible;
         }
 
         public async Task MoveToTarget(int targetIndex, float movingTime)

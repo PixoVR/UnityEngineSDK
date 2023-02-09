@@ -12,14 +12,17 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private TurnSignal _turnSignal;
         public List<LeverStates> leverStates;
-        [SerializeField] private StepManager _stepManager;
         [SerializeField] private string clipTurnSignal;
         [SerializeField] private string clipAlreadyInspected;
-        [SerializeField] private AudioService _audioService;
         [SerializeField] private Grabbable grabable;
 
-        private void Awake()
+        private AudioService _audioService;
+        private StepManager _stepManager;
+
+        
+        public override void Awake()
         {
+            base.Awake();
             _turnSignal.HandleOnDown += TurnSignalOnHandleOnDown;
             _turnSignal.HandleOnBack += TurnSignalOnHandleOnToward;
             _turnSignal.HandleOnUp += TurnSignalOnHandleOnUp;
@@ -30,6 +33,7 @@ namespace PixoVR.Vrinput
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
+            _stepManager = ServiceLocator.Resolve<StepManager>();
         }
 
         private void OnDestroy()
@@ -133,7 +137,7 @@ namespace PixoVR.Vrinput
         private void PlayVoiceOver(string idVo)
         {
             var voiceOverData = _audioService.GetOverOverData(idVo);
-            var guideModeState = StatesService<GuideModeState>.GetState();
+            var guideModeState = StatesService.GetState<GuideModeState>();
 
             if (!guideModeState.IsModeActive)
             {

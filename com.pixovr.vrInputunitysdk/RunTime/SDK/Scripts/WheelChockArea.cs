@@ -5,6 +5,19 @@ public class WheelChockArea : MonoBehaviour
 {
     private Outline _outline;
 
+    public bool IsCorrect => _isCorrect;
+    public bool IsNearWheel => _nearWheel;
+
+    public bool IsAvailable { get; set; } = true;
+
+    [SerializeField]
+    private bool _isCorrect;
+    [SerializeField]
+    private bool _nearWheel;
+
+    [SerializeField]
+    private MeshRenderer _meshRenderer;
+
     private void Start()
     {
         _outline = GetComponent<Outline>();
@@ -41,6 +54,20 @@ public class WheelChockArea : MonoBehaviour
 
         HideOutline();
 
-        wheelChock.SetIntersectWithArea(null);
+        wheelChock.RemoveIntersectWithArea(this);
+    }
+
+    public void Show()
+    {
+        IsAvailable = true;
+
+        _meshRenderer.enabled = true;
+    }
+
+    public void Hide()
+    {
+        _meshRenderer.enabled = false;
+
+        IsAvailable = false;
     }
 }

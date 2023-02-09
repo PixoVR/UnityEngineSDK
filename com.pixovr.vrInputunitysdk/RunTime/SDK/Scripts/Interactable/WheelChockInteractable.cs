@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using PixoVR.Audio;
-using PixoVR.Core;
+using System;
 using PixoVR.Event;
 using UnityEngine;
 
@@ -10,34 +7,34 @@ namespace PixoVR.Vrinput
     public class WheelChockInteractable : InteractableClass
     {
         [SerializeField] private WheelChock _wheelChock;
-        [SerializeField] private AudioService _audioService;
-        [SerializeField] private string _clipWheelChock;
-        [SerializeField] private ItemsEnum _onRightPosition;
-        
-        private void Awake()
+
+        public event Action OnWheelChockPlaced;
+        public event Action OnWheelChockPlacedIncorrect;
+
+        public bool IsGrabbing => _wheelChock.IsGrabbing;
+
+        public override void Awake()
         {
+            base.Awake();
             _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
+            _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
         }
-        
-        private void Start()
-        {
-            _audioService = ServiceLocator.Resolve<AudioService>();
-        }
-        
+
         private void OnDestroy()
         {
             _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnArea;
+            _wheelChock.OnWheelChockReleaseOnGround -= WheelChockOnGround;
         }
 
         public override void Interactive(bool state)
         {
             base.Interactive(state);
-            _wheelChock.SetInteractiveStatus(state);
+            _wheelChock.SetGrabbableStatus(state);
         }
 
         public override void GenerateBreakdown(int percentBroke)
         {
-            IsBroken = Random.Range(0, 100) >= percentBroke;
+            base.GenerateBreakdown(percentBroke);
             if (IsBroken)
             {
                 _wheelChock.SetBrokenPosition();
@@ -47,22 +44,37 @@ namespace PixoVR.Vrinput
                 _wheelChock.SetCorrectPosition();
             }
         }
-        
+
         public override void RepairElement()
         {
             IsBroken = false;
             isInspected = true;
             _wheelChock.SetCorrectPosition();
         }
-        
-        private void WheelChockOnArea()
+
+        private void WheelChockOnArea(bool isChockOnCorrectArea, bool isChockNearWheel)
         {
-            EventBetter.Raise(new TriggeredItemEvent()
+            if (isChockNearWheel && isChockOnCorrectArea)
             {
-                item = _onRightPosition
-            });
-            
-            _audioService.PlayFX(_clipWheelChock);
+                IsBroken = false;
+                OnWheelChockPlaced?.Invoke();
+            }
+            else if (isChockNearWheel) 
+            {
+                IsBroken = true;
+                OnWheelChockPlacedIncorrect?.Invoke();
+            }
+            else
+            {
+                IsBroken = true;
+                OnWheelChockPlaced?.Invoke();
+            }
+        }
+
+        private void WheelChockOnGround()
+        {
+            IsBroken = true;
+            OnWheelChockPlaced?.Invoke();
         }
     }
 }

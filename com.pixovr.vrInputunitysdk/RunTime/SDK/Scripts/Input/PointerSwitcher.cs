@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using Autohand;
 using Autohand.Demo;
 using UnityEngine;
@@ -6,74 +8,86 @@ namespace PixoVR.Vrinput
 {
     public class PointerSwitcher : MonoBehaviour
     {
-        [SerializeField]
-        private HandDistanceGrabber _pointGrab;
-
-        [SerializeField]
-        private XRHandControllerLink _controllerLink;
-
-        [SerializeField]
-        private XRHandControllerLink _pointerControllerLink;
-
-        [SerializeField]
-        private CommonButton pointerSwitchButton;
-
-        [SerializeField]
-        private CommonButton selectInput;
- 
-        private static bool _isPointing;
+        public event Action OnStartPointing;
+        public event Action OnStopPointing;
+        
+        [SerializeField] private HandDistanceGrabber _pointGrab;
+        [SerializeField] private XRHandControllerLink _thisHand;
+        [SerializeField] private PointerSwitcher _anotherHand;
+        [SerializeField] private CommonButton[] _pointerSwitchButtons;
+        [SerializeField] private CommonButton _selectInput;
+        
         private bool _isSelecting;
+        public bool IsPointing { get; private set; }
 
-        private bool _buttonPressed;
+        public bool ButtonPressed { get; private set; }
 
+        private void OnEnable()
+        {
+            _anotherHand.OnStartPointing += OnAnotherHandPointerSwitched;
+        }
+
+        private void OnDisable()
+        {
+            _anotherHand.OnStartPointing -= OnAnotherHandPointerSwitched;
+        }
+        
         private void Update()
         {
-            if (_controllerLink.ButtonPressed(pointerSwitchButton) && !_buttonPressed)
+            if (AnyPointerSwitchButtonPressed() && !ButtonPressed)
             {
-                _buttonPressed = true;
+                ButtonPressed = true;
 
-                if (!_isPointing)
+                if (!IsPointing)
                 {
-                    _isPointing = true;
-
-                    _pointGrab.StartPointing();
+                    EnablePointer();
                 }
                 else
                 {
-                    _isPointing = false;
-
-                    _pointGrab.StopPointing();
+                    DisablePointer();
                 }
             }
 
-            if (!_controllerLink.ButtonPressed(pointerSwitchButton) && _buttonPressed)
+            if (!AnyPointerSwitchButtonPressed() && ButtonPressed)
             {
-                _buttonPressed = false;
+                ButtonPressed = false;
             }
 
             
-            if (_controllerLink.ButtonPressed(selectInput) && !_isSelecting) {
+            if (_thisHand.ButtonPressed(_selectInput) && !_isSelecting) 
+            {
                 _isSelecting = true;
                 _pointGrab.SelectTarget();
             }
-            if (!_controllerLink.ButtonPressed(selectInput) && _isSelecting){
+            if (!_thisHand.ButtonPressed(_selectInput) && _isSelecting)
+            {
                 _isSelecting = false;
                 _pointGrab.CancelSelect();
             }
         }
-        
+
+        private bool AnyPointerSwitchButtonPressed()
+        {
+            return _pointerSwitchButtons.Any(button => _thisHand.ButtonPressed(button));
+        }
+
+        private void OnAnotherHandPointerSwitched()
+        {
+            DisablePointer();
+        }
+
         public void EnablePointer()
         {
-            _isPointing = true;
-
+            IsPointing = true;
             _pointGrab.StartPointing();
+            OnStartPointing?.Invoke();
         }
 
         public void DisablePointer()
         {
-            _isPointing = false;
-
+            IsPointing = false;
             _pointGrab.StopPointing();
+            OnStopPointing?.Invoke();
         }
     }
 }
