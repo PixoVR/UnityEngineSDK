@@ -1565,7 +1565,6 @@ MonoBehaviour:
   _nearWaypoint: {fileID: 510017343}
   _useNearWaypoint: 0
   _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
-  _stepManager: {fileID: 0}
   _questionText: {fileID: 7658210769432607427}
   _answerOptions:
   - {fileID: 8434115796316101354}
@@ -1580,6 +1579,8 @@ MonoBehaviour:
   sfxFixBrokenItem: {fileID: 8300000, guid: 12f22c4f730c1f84d90d9b78ca457024, type: 3}
   sfxClick: {fileID: 8300000, guid: fee71802ef98b894ca08b2af8dabb40f, type: 3}
   currentQuestionIndex: 0
+  _objectsShouldBeRepaired: 0
+  _correectAnswerShouldBeCleanedForNone: 0
   selectedAnswerOptionID: 5
 --- !u!114 &1179362891
 MonoBehaviour:

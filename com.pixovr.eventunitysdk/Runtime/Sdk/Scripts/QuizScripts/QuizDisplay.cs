@@ -31,6 +31,7 @@ namespace PixoVR.Event
         [SerializeField] private int currentQuestionIndex;
         [Space]
         [SerializeField] private bool _objectsShouldBeRepaired = false;
+        [SerializeField] private bool _correectAnswerShouldBeCleanedForNone = false;
         
         private Quiz currentQuiz;
         private string selectedAnswer;
@@ -353,7 +354,7 @@ namespace PixoVR.Event
             _audioService.StopAllVoiceOvers();
 
             QuestionInformation questionInformation = currentQuiz.Questions[currentQuestionIndex];
-            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.NONE)
+            if (itemInQuestion == null || (itemIdInQuestion == ItemsEnum.NONE && _correectAnswerShouldBeCleanedForNone))
             {
                 if (isSelectedCorrectAnswer) //TODO
                 {
