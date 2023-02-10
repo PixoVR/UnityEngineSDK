@@ -12,7 +12,7 @@ namespace PixoVR.Event
     public class QuizData : ScriptableObject
     {
         public List<Quiz> ListOfQuizzes;
-        
+
         public Quiz GetQuizItem(string quizID = "")
         {
             if (quizID.Trim() == string.Empty)
@@ -25,7 +25,7 @@ namespace PixoVR.Event
             return quiz;
         }
     }
-    
+
     [Serializable]
     public class Quiz
     {
@@ -33,7 +33,7 @@ namespace PixoVR.Event
         [Space]
         public List<QuestionInformation> Questions;
     }
-    
+
     [Serializable]
     public class QuestionInformation
     {
@@ -49,9 +49,10 @@ namespace PixoVR.Event
         public string VO_ID_RightAnswer_NotBroken;
         public string VO_ID_Incorrect_NotBroken;
         public string VO_ID_RightAnswerBroken;
-        public string VO_ID_Incorrect_Broken;        
+        public string VO_ID_Incorrect_Broken;
         public string VO_ID_RightAnswerAdditionalBroken;
         public string VO_ID_Incorrect_AdditionalBroken;
+
         [SerializeField] private string CorrectAnswer;
         [SerializeField] private string SelectedAnswer;
 
@@ -59,7 +60,7 @@ namespace PixoVR.Event
         {
             return SelectedAnswer;
         }
-        
+
         public string GetCorrectAnswer()
         {
             return CorrectAnswer;
@@ -72,7 +73,7 @@ namespace PixoVR.Event
 
         public bool GetIsAnswerCorrect()
         {
-            return SelectedAnswer == GetCorrectAnswer() && SelectedAnswer != String.Empty;
+            return SelectedAnswer == GetCorrectAnswer() && SelectedAnswer != string.Empty;
         }
 
         public int GetEarnedScoring()
@@ -83,6 +84,12 @@ namespace PixoVR.Event
         public void SetSelectedAnswer(string userAnswer)
         {
             SelectedAnswer = userAnswer;
+        }
+
+        public void ClearAnswers()
+        {
+            SelectedAnswer = string.Empty;
+            CorrectAnswer = string.Empty;
         }
     }
 }

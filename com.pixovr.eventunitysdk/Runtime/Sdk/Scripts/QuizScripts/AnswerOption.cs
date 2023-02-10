@@ -12,7 +12,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private bool isAnswerCorrect;
         public int toggleID;
 
-        public event Action<Toggle, string, bool, int> ToggleChanged;
+        public event Action<string, bool, int> ToggleSelected;
 
         private void Start()
         {
@@ -21,26 +21,25 @@ namespace PixoVR.Vrinput
 
         private void OnEnable()
         {
-            toggle.onValueChanged.AddListener((isToggleSelected) =>
-            {
-                SetTextColor(isToggleSelected);
-                Changed(toggle);
-            });
+            toggle.onValueChanged.AddListener(OnToggleSelected);
         }
 
         private void OnDisable()
         {
-            toggle.onValueChanged.RemoveListener((isToggleSelected) => { Changed(toggle); });
+            toggle.onValueChanged.RemoveListener(OnToggleSelected);
         }
 
-        public void Changed(Toggle toggle)
+        private void OnToggleSelected(bool isSelected)
         {
-            ToggleChanged?.Invoke(toggle, answerOption.text, isAnswerCorrect, toggleID);
+            SetTextColor(isSelected);
+
+            ToggleSelected?.Invoke(answerOption.text, isAnswerCorrect, toggleID);
         }
 
         public void SetSelected(bool isSelected)
         {
-            toggle.isOn = isSelected;
+            toggle.SetIsOnWithoutNotify(isSelected);
+
             SetTextColor(isSelected);
         }
 
@@ -49,25 +48,14 @@ namespace PixoVR.Vrinput
             answerOption.text = option;
         }
 
-        public bool IsCorrect()
-        {
-            return isAnswerCorrect;
-        }
-
-        public void SetCorrectOnNot(bool isCorrect)
+        public void SetCorrectnes(bool isCorrect)
         {
             isAnswerCorrect = isCorrect;
-        }
-
-        public void ActivateGameObject(bool activate)
-        {
-            gameObject.SetActive(activate);
         }
 
         private void SetTextColor(bool isSelected)
         {
             answerOption.color = isSelected ? Color.white : Color.black;
-
         }
     }
 }
