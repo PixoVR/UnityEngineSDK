@@ -1,9 +1,6 @@
 using Autohand;
-using PixoVR.Audio;
-using PixoVR.Core;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using DG.Tweening;
 using PixoVR.Vrinput;
 using UnityEngine;
@@ -96,10 +93,9 @@ namespace _Project.Scripts.InteractableObjects.Keys
             _currentKeyAngle = _key.transform.eulerAngles.z;
 
             var value = _physicsGadgetHingeAngleReader.GetValue();
+            _keyUIPresenter.SetAngle(value);
 
             if (!_isKeyGrabbed) return;
-
-            _keyUIPresenter.SetAngle(value);
 
             _starter.transform.eulerAngles = _key.transform.eulerAngles;
 
