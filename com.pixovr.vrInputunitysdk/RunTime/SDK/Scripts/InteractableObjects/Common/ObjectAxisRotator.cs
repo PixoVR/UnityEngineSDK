@@ -44,9 +44,9 @@ namespace _Project.Scripts.InteractableObjects.Common
             var cancellationTokenSource = _cancellationTokenSource;
 
             var normalizedValue = (value - _minValue) / (_maxValue - _minValue);
-            var angel = -Mathf.Lerp(0, _maxAngel, normalizedValue);
+            var angle = -Mathf.Lerp(0, _maxAngel, normalizedValue);
             var targetRotation = Quaternion.identity;
-            targetRotation.eulerAngles = CreateTargetRotationVector(angel);
+            targetRotation.eulerAngles = CreateTargetRotationVector(angle);
             var deriv = Quaternion.identity;
 
             //var restRotation = Quaternion.Angle(transform.localRotation, targetRotation);
