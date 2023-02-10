@@ -55,8 +55,8 @@ namespace _Project.Scripts.InteractableObjects.Keys
         private KeyState _keyState;
         private KeyState _previosKeyState;
         
-        private float _currentKeyAngel;
-        private float _previousKeyAngel;
+        private float _currentKeyAngle;
+        private float _previousKeyAngle;
 
         public bool IsEngineWorking { private set; get; }
 
@@ -92,8 +92,8 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private void Update()
         {
-            _previousKeyAngel = _currentKeyAngel;
-            _currentKeyAngel = _key.transform.eulerAngles.z;
+            _previousKeyAngle = _currentKeyAngle;
+            _currentKeyAngle = _key.transform.eulerAngles.z;
 
             var value = _physicsGadgetHingeAngleReader.GetValue();
 
@@ -214,7 +214,7 @@ namespace _Project.Scripts.InteractableObjects.Keys
 
         private bool IsKeyInIgnitionPosition()
         {
-            return IsReachedTarget(_currentKeyAngel, _previousKeyAngel, _ignitionAngle);
+            return IsReachedTarget(_currentKeyAngle, _previousKeyAngle, _ignitionAngle);
         }
         
         private bool IsReachedTarget(float currentValue, float previousValue, float targetValue)
