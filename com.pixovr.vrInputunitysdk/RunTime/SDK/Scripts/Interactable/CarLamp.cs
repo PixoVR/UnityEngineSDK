@@ -13,10 +13,14 @@ namespace PixoVR.Vrinput
         [SerializeField] protected float blinkCorrectDelay = 0.3f;
         [SerializeField] protected bool ifBrokenTurnOff = true;
 
+        [SerializeField]
+        private bool _isBlinkingSynchronized;
+
         private CarBlinkingSynchronizator _carBlinkingSynchronizator;
 
         private Action _syncDelegate;
         private Action _syncOutDelegate;
+        private Coroutine _syncoutBlinkingCoroutine;
 
         private void Start()
         {
@@ -41,22 +45,75 @@ namespace PixoVR.Vrinput
                 model.SetActive(isActive && IsBroken && !ifBrokenTurnOff);
             }
 
-            _carBlinkingSynchronizator.SyncOut(_syncDelegate, _syncOutDelegate);
+            StopSyncoutCoroutine();
 
-            if (isActive && !IsBroken)
+            if (_isBlinkingSynchronized)
             {
-                _syncDelegate = delegate
-                {
-                    TurnOnOffState(true);
-                };
+                _carBlinkingSynchronizator.SyncOut(_syncDelegate, _syncOutDelegate);
 
-                _syncOutDelegate = delegate
+                if (isActive && !IsBroken)
                 {
-                    TurnOnOffState(false);
-                };
+                    _syncDelegate = delegate
+                    {
+                        TurnOnOffState(true);
+                    };
 
-                _carBlinkingSynchronizator.Sync(_syncDelegate, _syncOutDelegate);
+                    _syncOutDelegate = delegate
+                    {
+                        TurnOnOffState(false);
+                    };
+
+                    _carBlinkingSynchronizator.Sync(_syncDelegate, _syncOutDelegate);
+                }
             }
+
+            else
+            {
+                if (IsBroken)
+                {
+                    if (blinkBrokenDelay == 0)
+                    {
+                        TurnOnOffState(true);
+                    }
+                    else
+                    {
+                        _syncoutBlinkingCoroutine = StartCoroutine(StartSyncOutBlinking(blinkBrokenDelay));
+                    }
+                }
+
+                else
+                {
+                    if (blinkCorrectDelay == 0)
+                    {
+                        TurnOnOffState(true);
+                    }
+                    else
+                    {
+                        _syncoutBlinkingCoroutine = StartCoroutine(StartSyncOutBlinking(blinkCorrectDelay));
+                    }
+                }
+            }
+        }
+
+        private void StopSyncoutCoroutine()
+        {
+            if (_syncoutBlinkingCoroutine != null)
+            {
+                StopCoroutine(_syncoutBlinkingCoroutine);
+
+                _syncoutBlinkingCoroutine = null;
+            }
+        }
+
+        private IEnumerator StartSyncOutBlinking(float blinkingDelay)
+        {
+            TurnOnOffState(true);
+
+            yield return new WaitForSeconds(blinkingDelay);
+
+            TurnOnOffState(false);
+
+            yield return new WaitForSeconds(blinkingDelay);
         }
 
         public override void SetDefaultState()
