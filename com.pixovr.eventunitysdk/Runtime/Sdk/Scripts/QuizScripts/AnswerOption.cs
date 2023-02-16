@@ -14,6 +14,8 @@ namespace PixoVR.Vrinput
 
         public event Action<string, bool, int> ToggleSelected;
 
+        private bool _isSelected;
+        
         private void Start()
         {
             toggle = GetComponent<Toggle>();
@@ -31,15 +33,22 @@ namespace PixoVR.Vrinput
 
         private void OnToggleSelected(bool isSelected)
         {
-            SetTextColor(isSelected);
-
-            ToggleSelected?.Invoke(answerOption.text, isAnswerCorrect, toggleID);
+            if (!_isSelected)
+            {
+                _isSelected = isSelected;
+                SetTextColor(isSelected);
+                ToggleSelected?.Invoke(answerOption.text, isAnswerCorrect, toggleID);
+            }
+            else
+            {
+                toggle.SetIsOnWithoutNotify(true);
+            }
         }
 
         public void SetSelected(bool isSelected)
         {
+            _isSelected = isSelected;
             toggle.SetIsOnWithoutNotify(isSelected);
-
             SetTextColor(isSelected);
         }
 

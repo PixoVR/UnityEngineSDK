@@ -217,8 +217,16 @@ namespace PixoVR.Event
             _audioService.PlayFX(sfxClick);
             _selectedAnswer = selectedAnswer;
             _isSelectedCorrectAnswer = isCorrect;
-            _selectedAnswerOptionID = optionID;
             _confirmButton.interactable = true;
+            
+            if (_selectedAnswerOptionID == optionID) return;
+
+            if (_selectedAnswerOptionID < _answerOptions.Length)
+            {
+                _answerOptions[_selectedAnswerOptionID].SetSelected(false);
+            }
+
+            _selectedAnswerOptionID = optionID;
         }
 
         private void RepairObject(ItemsEnum itemId)
