@@ -7975,6 +7975,21 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3855188677880936977}
     m_Modifications:
+    - target: {fileID: 1679512695227435160, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892229445309724321, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2937492923268447549, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4272691646266181770, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_LocalPosition.z
@@ -8009,6 +8024,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: VoiceOverDublicatePanel (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7024222255063748088, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7024222255063748088, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
@@ -8095,6 +8115,16 @@ PrefabInstance:
       propertyPath: m_BlockingMask.m_Bits
       value: 4026540087
       objectReference: {fileID: 0}
+    - target: {fileID: 8636032881876160064, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636086888752103866, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a33726496dd0f64aaca389dbf598997, type: 3}
 --- !u!1 &7024222254046239626 stripped
@@ -8149,6 +8179,21 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3855188677880936977}
     m_Modifications:
+    - target: {fileID: 1679512695227435160, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2892229445309724321, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2937492923268447549, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5602358817942534322, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_Alpha
@@ -8168,6 +8213,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: VoiceOverDublicatePanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7024222255063748088, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7024222255063748088, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
@@ -8248,6 +8298,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_BlockingMask.m_Bits
       value: 4026540087
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636032881876160064, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8636086888752103866, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a33726496dd0f64aaca389dbf598997, type: 3}
