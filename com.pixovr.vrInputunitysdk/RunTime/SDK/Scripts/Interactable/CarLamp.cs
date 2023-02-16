@@ -107,13 +107,16 @@ namespace PixoVR.Vrinput
 
         private IEnumerator StartSyncOutBlinking(float blinkingDelay)
         {
-            TurnOnOffState(true);
+            while (true)
+            {
+                TurnOnOffState(false);
 
-            yield return new WaitForSeconds(blinkingDelay);
+                yield return new WaitForSeconds(blinkingDelay);
 
-            TurnOnOffState(false);
+                TurnOnOffState(true);
 
-            yield return new WaitForSeconds(blinkingDelay);
+                yield return new WaitForSeconds(blinkingDelay);
+            }
         }
 
         public override void SetDefaultState()
