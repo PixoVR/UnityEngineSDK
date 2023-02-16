@@ -10,7 +10,6 @@ namespace Scripts.UI.UIPositioningSystem
     {
         private Camera _camera;
         private Transform _cameraTransform;
-        [SerializeField] private TMP_Text _text;
 
         private const string UI_LAYER_NAME = "UI";
 
@@ -20,15 +19,12 @@ namespace Scripts.UI.UIPositioningSystem
             _cameraTransform = CameraSource.Camera.transform;
         }
 
-        private int intesectionCount;
         public void Update()
         {
             var movableUIElement = PingInCameraView();
             
             if (movableUIElement != null)
             {
-                intesectionCount++;
-                _text.SetText("movableUIElement " + intesectionCount);
                 movableUIElement.ProcessIntersection();
             }
         }
@@ -48,9 +44,7 @@ namespace Scripts.UI.UIPositioningSystem
                 directionBetween = directionBetween.normalized;
  
                 float distance = Vector3.Distance(_cameraTransform.position, transform.position);
- 
-                Debug.DrawRay(_cameraTransform.position, directionBetween * distance , Color.red);
-                
+
                 var layer_mask = LayerMask.GetMask(UI_LAYER_NAME);
                 
                 if(Physics.Raycast(_cameraTransform.position, directionBetween, out hitInfo, distance + 0.05f, layer_mask)) {
