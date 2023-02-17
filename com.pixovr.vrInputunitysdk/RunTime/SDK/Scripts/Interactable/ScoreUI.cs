@@ -3,38 +3,33 @@ using System.Collections;
 using UnityEngine;
 namespace PixoVR.Event
 {
+    //TODO Rewrite this to correct behaviour, use right functions for this logic
     public class ScoreUI : InteractableClass
     {
-        [Space] 
+        [Space]
         [SerializeField] private CanvasGroup canvasGroup;
-        public event Action OnWindowActivate;
-        public event Action OnWindowRecalculation;
 
-        public override void Interactive(bool state)
+        public event Action WindowInteracted;
+        public event Action WindowTurnOn;
+
+        public override void Interactive(bool isInteractive)
         {
-            if (state)
+            if (isInteractive)
             {
-                OnWindowActivate?.Invoke();
+                WindowInteracted?.Invoke();
             }
 
-            IsActive = state;
-            canvasGroup.alpha = state ? 1 : 0;
-            canvasGroup.blocksRaycasts = state;
-            canvasGroup.interactable = state;
+            IsActive = isInteractive;
+            canvasGroup.alpha = isInteractive ? 1 : 0;
+            canvasGroup.blocksRaycasts = isInteractive;
+            canvasGroup.interactable = isInteractive;
         }
 
-        IEnumerator InvokeEvent()
+        public override void TurnOnOffState(bool isTurnOn)
         {
-            yield return new WaitForSeconds(0.5f);
-            OnWindowRecalculation?.Invoke();
-        }
-
-
-        public override void TurnOnOffState(bool turnOn)
-        {
-            if (turnOn)
+            if (isTurnOn)
             {
-                StartCoroutine(InvokeEvent());
+                WindowTurnOn?.Invoke();
             }
         }
     }
