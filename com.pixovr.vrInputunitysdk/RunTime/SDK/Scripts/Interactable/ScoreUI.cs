@@ -25,11 +25,17 @@ namespace PixoVR.Event
             canvasGroup.interactable = isInteractive;
         }
 
+        IEnumerator InvokeEvent()
+        {
+            yield return new WaitForSeconds(0.5f);
+            WindowTurnOn?.Invoke();
+        }
+
         public override void TurnOnOffState(bool isTurnOn)
         {
             if (isTurnOn)
-            {
-                WindowTurnOn?.Invoke();
+            { 
+                StartCoroutine(InvokeEvent());
             }
         }
     }
