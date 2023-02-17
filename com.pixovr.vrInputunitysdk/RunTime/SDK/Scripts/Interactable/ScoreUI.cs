@@ -28,6 +28,7 @@ namespace PixoVR.Event
         IEnumerator InvokeEvent()
         {
             yield return new WaitForSeconds(0.5f);
+            //delay for the change step and then say which way should be next
             WindowTurnOn?.Invoke();
         }
 
