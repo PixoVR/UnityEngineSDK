@@ -1,6 +1,12 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text.RegularExpressions;
 using PixoVR.Event.Attributes;
+#if UNITY_EDITOR
+using PixoVR.Event.Editor;
+using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace PixoVR.Event
@@ -8,7 +14,28 @@ namespace PixoVR.Event
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsDataSO : ScriptableObject
     {
-        [ExtendedScriptableObject] public List<StepItemSO> listOfSteps;
+        [StepItemScriptableObject] public List<StepItemSO> listOfSteps;
+
+#if UNITY_EDITOR
+        public void Rebuild()
+        {
+            var scenarioPath = $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(this))}";
+
+            var stepsPath = $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}";
+
+            listOfSteps = new List<StepItemSO>();
+
+            // Find all Texture2Ds that have 'co' in their filename, that are labelled with 'architecture' and are placed in 'MyAwesomeProps' folder
+            string[] guids = AssetDatabase.FindAssets("t:StepItemSO", new[] {stepsPath});
+
+            foreach (string guid in guids)
+            {
+                listOfSteps.Add(AssetDatabase.LoadAssetAtPath<StepItemSO>(AssetDatabase.GUIDToAssetPath(guid)));
+            }
+
+            listOfSteps.Sort((s, s2) => String.Compare(s.stepID, s2.stepID, StringComparison.Ordinal));
+            EditorUtility.SetDirty(this);
+        }
 
         public StepItemSO GetStepItem(string stepID = "")
         {
@@ -28,8 +55,9 @@ namespace PixoVR.Event
             return null;
         }
 
-        private void OnValidate()
+        public void Validate()
         {
+            Rebuild();
             Debug.Log($"StepsData {name} validation begin");
 
             for (int i = 0; i < listOfSteps.Count; i++)
@@ -54,5 +82,6 @@ namespace PixoVR.Event
 
             Debug.Log($"StepsData {name} validation finish");
         }
+#endif
     }
 }

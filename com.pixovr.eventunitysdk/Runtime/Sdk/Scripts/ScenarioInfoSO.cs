@@ -9,5 +9,12 @@ namespace PixoVR.Event
         public StepsDataSO StepsDataLink;
         public VoiceOverData VoiceOverData;
         public QuizData QuizData;
+
+#if UNITY_EDITOR
+        public void Validate()
+        {
+            StepsDataLink?.Validate();
+        }
+#endif
     }
 }

@@ -9,6 +9,7 @@ namespace PixoVR.Event.Editor
     public class ScenarioEditorWindow : EditorWindow
     {
         public const string ScenarioRootPath = "Assets/ScenarioData";
+        public const string StepsDirectoryName = "Steps";
         public static ScenarioEditorWindow instance;
         private ScenariosDataSO _senariosData;
         private SerializedObject _selectedScenario;
@@ -109,7 +110,7 @@ namespace PixoVR.Event.Editor
                 AddScenario(_lastScenarioName);
             }
 
-            if (_selectedScenario != null)
+            if (_selectedScenario != null && _selectedScenario.targetObject != null)
             {
                 Rect scenarioRect = new Rect(
                                              scenariosListRect.x + scenariosListRect.width + defaultPadding,
@@ -181,16 +182,13 @@ namespace PixoVR.Event.Editor
 
                 if (!stepData.listOfSteps.Any(d => d.stepID.Equals(stepId)))
                 {
-                    var stepPath = $"{scenarioPath}/Steps/{stepId}.asset";
+                    var stepPath = $"{scenarioPath}/{StepsDirectoryName}/{stepId}.asset";
 
                     if (_senariosData != null)
                     {
                         var stepItem = ScriptableObject.CreateInstance<StepItemSO>();
                         stepItem.stepID = stepId;
                         AssetDatabase.CreateAsset(stepItem, stepPath);
-
-                        stepData.listOfSteps.Add(stepItem);
-                        EditorUtility.SetDirty(stepData);
                     }
                 }
                 else
@@ -202,6 +200,8 @@ namespace PixoVR.Event.Editor
             {
                 EditorUtility.DisplayDialog("Add Step Error", "Step id is empty", "ok");
             }
+
+            AssetDatabase.Refresh();
         }
 
         private void AddScenario(string name)
@@ -214,7 +214,7 @@ namespace PixoVR.Event.Editor
                 {
                     var scenarioInfoPath = $"{scenarioPath}/{name}ScenarioInfo.asset";
                     var scenarioStepDataPath = $"{scenarioPath}/{name}StepData.asset";
-                    var scenarioStepsPath = $"{ScenarioRootPath}/{name}/Steps";
+                    var scenarioStepsPath = $"{ScenarioRootPath}/{name}/{StepsDirectoryName}";
 
                     if (_senariosData != null)
                     {
@@ -243,6 +243,8 @@ namespace PixoVR.Event.Editor
             {
                 EditorUtility.DisplayDialog("Add Scenario Error", "Scenario name is empty", "ok");
             }
+
+            AssetDatabase.Refresh();
         }
 
         private void ToggleScenario(int i)
