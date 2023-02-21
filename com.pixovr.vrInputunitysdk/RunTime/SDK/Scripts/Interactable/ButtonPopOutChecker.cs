@@ -19,9 +19,7 @@ namespace PixoVR.Vrinput
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
 
-        private int _currentPSIValue = 90;
-        
-        private int _lowAirIndicationPSI = 60;
+        private int _currentPSIValue = 60;
 
         private int _minPSIValue = 25;
 
@@ -40,7 +38,6 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = false });
                 _primaryAirNeedle.MaxAnimationTime = 1f;
                 _secondaryAirNeedle.MaxAnimationTime = 1f;
 
@@ -89,11 +86,6 @@ namespace PixoVR.Vrinput
                     _brakeButton.SetPressed(false);
                     _trailerSuplyButton.SetPressed(false);
                 }
-            }
-
-            if (_currentPSIValue <= _lowAirIndicationPSI)
-            {
-                EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = true });
             }
 
             _currentPSIValue -= _pumpedDownPSIValue;
