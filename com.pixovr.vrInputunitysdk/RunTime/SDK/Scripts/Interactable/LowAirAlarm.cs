@@ -51,6 +51,8 @@ namespace PixoVR.Vrinput
 
             else
             {
+                EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = false });
+                _audioService.StopFx(_airAlarmSFX);
                 _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
             }
@@ -68,7 +70,8 @@ namespace PixoVR.Vrinput
 
                     if (!IsBroken)
                     {
-                        _audioService.PlayFX(_airAlarmSFX, 0.4f, false);
+                        EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = true });
+                        _audioService.PlayFX(_airAlarmSFX, 0.4f, true);
                     }
                 }
             }

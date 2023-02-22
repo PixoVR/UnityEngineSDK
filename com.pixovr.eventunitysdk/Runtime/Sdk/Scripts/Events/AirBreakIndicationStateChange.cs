@@ -1,6 +1,6 @@
 namespace PixoVR.Event
 {
-    public class AirSupplyValueChanged
+    public class AirBreakIndicationStateChange
     {
         public bool IsOn { get; set; }
     }
