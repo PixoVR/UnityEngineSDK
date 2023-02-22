@@ -10,18 +10,7 @@ namespace Scripts.UI.UIPositioningSystem
 
         private readonly List<ControlPointSignal> _controlPointSignals = new();
 
-        private bool _isActive = true;
-
-        public void SetActive(bool isActive)
-        {
-            _isActive = isActive;
-
-            if (!isActive)
-            {
-                _controlPointSignals.ForEach(x => x.InvokeOnDeactivate());
-                _controlPointSignals.Clear();
-            }
-        }
+        private bool _isActive = false;
 
         public void Start()
         {
@@ -40,6 +29,17 @@ namespace Scripts.UI.UIPositioningSystem
                 var controlPointSignal = new ControlPointSignal(transform); 
                 _controlPointSignals.Add(controlPointSignal);
                 movableUIElement.ProcessIntersection(controlPointSignal);
+            }
+        }
+        
+        public void SetActive(bool isActive)
+        {
+            _isActive = isActive;
+
+            if (!isActive)
+            {
+                _controlPointSignals.ForEach(x => x.InvokeOnDeactivate());
+                _controlPointSignals.Clear();
             }
         }
         

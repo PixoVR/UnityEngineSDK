@@ -59,6 +59,8 @@ namespace PixoVR.Event
             _quizData = StatesService.GetState<QuizData>();
 
             ClearAnswersHistory();
+            _visibilityControlPoints?.ForEach(x => x.SetActive(false));
+
         }
 
         private void SubscribeOnToggles()

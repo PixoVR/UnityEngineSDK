@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -14,7 +15,7 @@ namespace Scripts.UI.UIPositioningSystem
         [SerializeField] private Transform _borderPosition;
         [SerializeField] private RotationDirection _rotationDirection;
         [SerializeField] private float _targetAngel;
-        [SerializeField] private float _movingSpeed;
+        [SerializeField] private float _distance = 4;
 
         private const float MARGIN_OF_ROTATION_ANGEL = 0.5f;
 
@@ -26,13 +27,12 @@ namespace Scripts.UI.UIPositioningSystem
         private float TargetAngel =>
             _rotationDirection == RotationDirection.Left
                 ? _targetAngel < 0 ? _targetAngel : _targetAngel * -1
-                : _targetAngel > 0
-                    ? _targetAngel
-                    : _targetAngel * -1;
+                : _targetAngel > 0 ? _targetAngel : _targetAngel * -1;
 
-        private void Start()
+        private async void Start()
         {
             _previousPosition = _observableMovingTransform.position;
+            await Task.Delay(TimeSpan.FromSeconds(2), _cancellationTokenSource.Token);
             RotateToAngel(_targetAngel, _cancellationTokenSource.Token);
         }
 
@@ -121,37 +121,18 @@ namespace Scripts.UI.UIPositioningSystem
             controlPointSignal.OnDeactivate -= ProcessControlPointDeactivating;
             _controlPointSignals.Remove(controlPointSignal);
         }
-        
-        private async void RotateToAngel(CancellationToken token)
-        {
-            transform.LookAt(_cameraAxisTransform);
-            var currentAngel = CalculatePointAngel(transform.position);
-            
-            var totalRotationAngel = _targetAngel - currentAngel;
-            var rotationAngel = 0f;
-            var previousRotationAngel = 0f;
-            
-            while (Mathf.Abs(totalRotationAngel - rotationAngel) > 0.01f)
-            {
-                await Task.Yield();
-                
-                if(token.IsCancellationRequested)
-                    return;
 
-                rotationAngel = Mathf.LerpAngle(rotationAngel, totalRotationAngel, _movingSpeed * Time.deltaTime);
-                transform.RotateAround(_cameraAxisTransform.position, Vector3.up, rotationAngel - previousRotationAngel);
-                previousRotationAngel = rotationAngel;
-            }
-        }
-        
         private void RotateToAngel(float targetAngel, CancellationToken token)
         {
             transform.LookAt(_cameraAxisTransform);
-            var directionVector = (transform.position - _cameraAxisTransform.position).normalized.ProjectionToXZPlane();
+            var directionVector = GetDirection(transform.position);
             var currentAngel = Vector3.SignedAngle(_cameraAxisTransform.forward.ProjectionToXZPlane(), directionVector, Vector3.up);
             var rotationAngel = targetAngel - currentAngel;
             
             transform.RotateAround(_cameraAxisTransform.position, Vector3.up, rotationAngel);
+            var newDirectionVector = GetDirection(transform.position);
+
+            transform.position = _cameraAxisTransform.position + newDirectionVector.normalized * _distance;
         }
 
         private void OnDestroy()
