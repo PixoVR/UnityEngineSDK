@@ -454,7 +454,7 @@ namespace PixoVR.Event
             _confirmButton.interactable = false;
 
             Interactive(false);
-            _visibilityControlPoints?.ForEach(x => x.enabled = false);
+            _visibilityControlPoints?.ForEach(x => x.SetActive(false));
         }
 
         public override void OpenInspectionMenu(string quizID)
@@ -479,9 +479,8 @@ namespace PixoVR.Event
             _canvasGroup.blocksRaycasts = isInteractive;
             _canvasGroup.interactable = isInteractive;
 
-            _visibilityControlPoints?.ForEach(x => x.enabled = isInteractive);
+            _visibilityControlPoints?.ForEach(x => x.SetActive(isInteractive));
 
-            
             if (isInteractive)
             {
                 SubscribeOnToggles();
