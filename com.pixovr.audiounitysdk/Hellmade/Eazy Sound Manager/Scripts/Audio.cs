@@ -295,7 +295,6 @@ namespace Hellmade.Sound
         /// </summary>
         public float FadeOutSeconds { get; set; }
 
-        public event Action<Audio> AudioStopped;
 
         /// <summary>
         /// Enum representing the type of audio
@@ -577,11 +576,6 @@ namespace Hellmade.Sound
                         AudioSource.volume = Volume * EazySoundManager.GlobalUISoundsVolume * EazySoundManager.GlobalVolume;
                         break;
                     }
-            }
-
-            if (!AudioSource.isPlaying)
-            {
-                AudioStopped?.Invoke(this);
             }
 
             // Completely stop audio if it finished the process of stopping
