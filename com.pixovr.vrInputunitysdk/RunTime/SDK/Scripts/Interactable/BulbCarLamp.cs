@@ -5,6 +5,9 @@ namespace PixoVR.Vrinput
 {
     public class BulbCarLamp : InteractableClass
     {
+        [SerializeField] protected GameObject[] defaultCorrectModels;
+        [SerializeField] protected GameObject[] defaultBrokenModels;
+
         public override void Interactive(bool state)
         {
             IsActive = state;
@@ -33,8 +36,22 @@ namespace PixoVR.Vrinput
             {
                 model.SetActive(state && IsBroken);
             }
+
+            TurnOnVisibleStatus();
         }
 
+        private void TurnOnVisibleStatus()
+        {
+            foreach (var model in defaultCorrectModels)
+            {
+                model.SetActive(!IsBroken);
+            }
+            foreach (var model in defaultBrokenModels)
+            {
+                model.SetActive(IsBroken);
+            }
+        }
+        
         public override void SetDefaultState()
         {
             IsActive = true;
@@ -43,6 +60,7 @@ namespace PixoVR.Vrinput
         public override void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(0, 100) >= percentBroke;
+            TurnOnVisibleStatus();
         }
         
         public override void RepairElement()

@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
+using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
+
 
 namespace PixoVR.Vrinput
 {
@@ -10,47 +13,109 @@ namespace PixoVR.Vrinput
         [SerializeField] protected float blinkCorrectDelay = 0.3f;
         [SerializeField] protected bool ifBrokenTurnOff = true;
 
-        private Coroutine myCoroutine;
-        
+        [SerializeField]
+        private bool _isBlinkingSynchronized;
+
+        private CarBlinkingSynchronizator _carBlinkingSynchronizator;
+
+        private Action _syncDelegate;
+        private Action _syncOutDelegate;
+        private Coroutine _syncoutBlinkingCoroutine;
+
+        private void Start()
+        {
+            _carBlinkingSynchronizator = ServiceLocator.Resolve<CarBlinkingSynchronizator>();
+        }
+
         public override void Interactive(bool state)
         {
             IsActive = state;
             ActivateModel(state);
         }
 
-        private void ActivateModel(bool state)
+        private void ActivateModel(bool isActive)
         {
             foreach (var model in correctModels)
             {
-                model.SetActive(state && (!IsBroken || !ifBrokenTurnOff));
+                model.SetActive(isActive && (!IsBroken || !ifBrokenTurnOff));
             }
 
             foreach (var model in brokenModels)
             {
-                model.SetActive(state && IsBroken && !ifBrokenTurnOff);
+                model.SetActive(isActive && IsBroken && !ifBrokenTurnOff);
             }
 
-            float delay = IsBroken ? blinkBrokenDelay : blinkCorrectDelay;
+            StopSyncoutCoroutine();
 
-            if ((IsBroken && ifBrokenTurnOff) || (delay == 0))
+            if (_isBlinkingSynchronized)
             {
-                if (myCoroutine != null)
+                _carBlinkingSynchronizator.SyncOut(_syncDelegate, _syncOutDelegate);
+
+                if (isActive && !IsBroken)
                 {
-                    StopCoroutine(myCoroutine);
-                    myCoroutine = null;
+                    _syncDelegate = delegate
+                    {
+                        TurnOnOffState(true);
+                    };
+
+                    _syncOutDelegate = delegate
+                    {
+                        TurnOnOffState(false);
+                    };
+
+                    _carBlinkingSynchronizator.Sync(_syncDelegate, _syncOutDelegate);
+                }
+            }
+
+            else
+            {
+                if (IsBroken)
+                {
+                    if (blinkBrokenDelay == 0)
+                    {
+                        TurnOnOffState(true);
+                    }
+                    else
+                    {
+                        _syncoutBlinkingCoroutine = StartCoroutine(StartSyncOutBlinking(blinkBrokenDelay));
+                    }
                 }
 
-                return;
+                else
+                {
+                    if (blinkCorrectDelay == 0)
+                    {
+                        TurnOnOffState(true);
+                    }
+                    else
+                    {
+                        _syncoutBlinkingCoroutine = StartCoroutine(StartSyncOutBlinking(blinkCorrectDelay));
+                    }
+                }
             }
-            
-            if (myCoroutine != null)
+        }
+
+        private void StopSyncoutCoroutine()
+        {
+            if (_syncoutBlinkingCoroutine != null)
             {
-                StopCoroutine(myCoroutine);
-                myCoroutine = null;
+                StopCoroutine(_syncoutBlinkingCoroutine);
+
+                _syncoutBlinkingCoroutine = null;
             }
-            if (state)
+        }
+
+        private IEnumerator StartSyncOutBlinking(float blinkingDelay)
+        {
+            while (true)
             {
-                myCoroutine = StartCoroutine(Blink());
+                TurnOnOffState(false);
+
+                yield return new WaitForSeconds(blinkingDelay);
+
+                TurnOnOffState(true);
+
+                yield return new WaitForSeconds(blinkingDelay);
             }
         }
 
@@ -62,7 +127,7 @@ namespace PixoVR.Vrinput
 
         public override void GenerateBreakdown(int percentBroke)
         {
-            IsBroken = Random.Range(0, 100) >= percentBroke;
+            IsBroken = UnityEngine.Random.Range(0, 100) >= percentBroke;
         }
 
         public override void RepairElement()
@@ -82,22 +147,6 @@ namespace PixoVR.Vrinput
             foreach (var model in brokenModels)
             {
                 model.SetActive(turnOn && IsBroken && !ifBrokenTurnOff);
-            }
-        }
-
-        private IEnumerator Blink()
-        {
-            float delay = IsBroken ? blinkBrokenDelay : blinkCorrectDelay;
-
-            while (delay != 0f && IsActive)
-            {
-                TurnOnOffState(false);
-
-                yield return new WaitForSeconds(delay);
-
-                TurnOnOffState(true);
-
-                yield return new WaitForSeconds(delay);
             }
         }
     }

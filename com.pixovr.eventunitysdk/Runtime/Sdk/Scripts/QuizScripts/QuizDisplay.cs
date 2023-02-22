@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PixoVR.Vrinput;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -8,6 +9,7 @@ using TMPro;
 using UnityEngine.EventSystems;
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
+using Scripts.UI.UIPositioningSystem;
 using TinCan;
 
 namespace PixoVR.Event
@@ -27,6 +29,7 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
         [SerializeField] private AudioClip sfxClick;
+        [SerializeField] private List<VisibilityControlPoint> _visibilityControlPoints;
 
         [SerializeField] private int currentQuestionIndex;
         [Space]
@@ -105,7 +108,6 @@ namespace PixoVR.Event
                 if (!_isAnswerSaved)
                 {
                     _isAnswerSaved = true;
-
                     questionInformation.SetSelectedAnswer(_selectedAnswer);
                 }
 
@@ -215,8 +217,16 @@ namespace PixoVR.Event
             _audioService.PlayFX(sfxClick);
             _selectedAnswer = selectedAnswer;
             _isSelectedCorrectAnswer = isCorrect;
-            _selectedAnswerOptionID = optionID;
             _confirmButton.interactable = true;
+            
+            if (_selectedAnswerOptionID == optionID) return;
+
+            if (_selectedAnswerOptionID < _answerOptions.Length)
+            {
+                _answerOptions[_selectedAnswerOptionID].SetSelected(false);
+            }
+
+            _selectedAnswerOptionID = optionID;
         }
 
         private void RepairObject(ItemsEnum itemId)
@@ -444,6 +454,7 @@ namespace PixoVR.Event
             _confirmButton.interactable = false;
 
             Interactive(false);
+            _visibilityControlPoints?.ForEach(x => x.enabled = false);
         }
 
         public override void OpenInspectionMenu(string quizID)
@@ -468,6 +479,9 @@ namespace PixoVR.Event
             _canvasGroup.blocksRaycasts = isInteractive;
             _canvasGroup.interactable = isInteractive;
 
+            _visibilityControlPoints?.ForEach(x => x.enabled = isInteractive);
+
+            
             if (isInteractive)
             {
                 SubscribeOnToggles();

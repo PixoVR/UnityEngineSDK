@@ -76,7 +76,8 @@ namespace PixoVR.Vrinput
             var limitedEulerAngles = new Vector2(GetLimitedEulerXAngle(), GetLimitedEulerYAngle());
 
             var absoluteX = Mathf.Abs(limitedEulerAngles.x - _defaultRotation.x);
-            var absoluteY = Mathf.Abs(limitedEulerAngles.y - _defaultRotation.y);
+            var signedY = limitedEulerAngles.y - _defaultRotation.y;
+            var absoluteY = Mathf.Abs(signedY);
 
             if (absoluteX < _startingPositionRangeAngle && absoluteY < _startingPositionRangeAngle)
             {
@@ -95,7 +96,17 @@ namespace PixoVR.Vrinput
 
             if (absoluteY > absoluteX && _configurableJoint.angularXMotion == ConfigurableJointMotion.Limited)
             {
-                _configurableJoint.angularXMotion = ConfigurableJointMotion.Locked;
+                if (signedY <= 0)
+                {
+                    Vector3 fixedAngles = new Vector3(transform.eulerAngles.x, _defaultRotation.y,
+                        transform.eulerAngles.z);
+                    transform.eulerAngles = fixedAngles;
+                    _configurableJoint.angularYMotion = ConfigurableJointMotion.Locked;
+                }
+                else
+                {
+                    _configurableJoint.angularXMotion = ConfigurableJointMotion.Locked;
+                }
 
                 return;
             }

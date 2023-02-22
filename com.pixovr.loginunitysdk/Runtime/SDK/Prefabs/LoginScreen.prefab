@@ -435,8 +435,8 @@ MonoBehaviour:
   m_OnSelect:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: KeyboardController, PixoVR.LoginUnitySDK
+      - m_Target: {fileID: 9169843296937583144}
+        m_TargetAssemblyTypeName: PixoVR.Login.KeyboardController, PixoVR.LoginUnitySDK
         m_MethodName: SetInputField
         m_Mode: 2
         m_Arguments:
@@ -1925,8 +1925,8 @@ MonoBehaviour:
   m_OnSelect:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: KeyboardController, PixoVR.LoginUnitySDK
+      - m_Target: {fileID: 9169843296937583144}
+        m_TargetAssemblyTypeName: PixoVR.Login.KeyboardController, PixoVR.LoginUnitySDK
         m_MethodName: SetInputField
         m_Mode: 2
         m_Arguments:
@@ -6184,5 +6184,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59bd3c537f3828e47acfc64fb438cf68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &9169843296937583144 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6350360331007497631, guid: 964459335103cf648a7d451e95389a60,
+    type: 3}
+  m_PrefabInstance: {fileID: 2837497521475499959}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1719a83e0ff96d4c96e5ae8ae5fc6b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

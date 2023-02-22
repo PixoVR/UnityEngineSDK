@@ -19,7 +19,7 @@ namespace PixoVR.Vrinput
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
 
-        private int _currentPSIValue = 90;
+        private int _currentPSIValue = 60;
 
         private int _minPSIValue = 25;
 
