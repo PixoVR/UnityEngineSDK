@@ -1,7 +1,6 @@
 using Hellmade.Sound;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -10,6 +9,7 @@ namespace PixoVR.Audio
     {
         [SerializeField] private VoiceOverData voices;
         [SerializeField] private VoiceOverData soundsFx;
+        [SerializeField] private SpatialSoundSettings defaultSpatialSoundSettings;
 
         public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
 
@@ -85,6 +85,59 @@ namespace PixoVR.Audio
             }
 
             EazySoundManager.PlaySound(clip, volume, loop);
+        }
+        
+        public AudioSource PlaySpatiallyFX(string fxName, float volume, bool loop, Transform sourceTransform)
+        {
+            var voiceOverInfo = soundsFx.GetDataVO(fxName);
+
+            if (voiceOverInfo == null)
+            {
+                Debug.LogError("voice over info not found " + fxName);
+                return null;
+            }
+
+            var audioId = EazySoundManager.PlaySound(voiceOverInfo.voiceOver, volume, loop, transform);
+            var audioSource = EazySoundManager.GetAudio(audioId)?.AudioSource;
+            
+            var spatialSoundSettings = GetSpatialSoundSettings(voiceOverInfo);
+
+            if (spatialSoundSettings == null) return null;
+            
+            ConfigureAudioSource(audioSource, spatialSoundSettings);
+            
+            return audioSource;
+        }
+
+        private void ConfigureAudioSource(AudioSource audioSource, SpatialSoundSettings spatialSoundSettings)
+        {
+            audioSource.SetCustomCurve(AudioSourceCurveType.CustomRolloff, spatialSoundSettings.curve);
+            audioSource.rolloffMode = spatialSoundSettings.audioRolloffMode;
+            audioSource.spatialBlend = 1f;
+        }
+
+        private SpatialSoundSettings GetSpatialSoundSettings(VoiceOverInfo voiceOverInfo)
+        {
+            if (voiceOverInfo.UseSpatialSoundSettings)
+            {
+                if (voiceOverInfo.spatialSoundSettings != null)
+                    return voiceOverInfo.spatialSoundSettings;
+                else
+                {
+                    Debug.LogError("Can't use SpatialSoundSettings because it is null");
+                    return null;
+                }
+            }
+            else
+            {
+                if (defaultSpatialSoundSettings != null)
+                    return voiceOverInfo.spatialSoundSettings;
+                else
+                {
+                    Debug.LogError("defaultSpatialSoundSettings is null");
+                    return null;
+                }
+            }
         }
 
         public void StopFx(string fxName)

@@ -426,7 +426,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4026540279
 --- !u!223 &3398837435727802058
 Canvas:
   m_ObjectHideFlags: 0
@@ -481,9 +481,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b075c85d270f1374cbc9180f1a412023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nextScene: 
-  scenario: 0
-  scenariosData: {fileID: 11400000, guid: 9fe7b609fa08eb54d9f3b7f52b03a99d, type: 2}
 --- !u!114 &1710514048657161666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -496,7 +493,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce6cf3b030a8eb046889011145e108de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactableClassItem: {fileID: 25585700399051333}
 --- !u!114 &25585700399051333
 MonoBehaviour:
   m_ObjectHideFlags: 0

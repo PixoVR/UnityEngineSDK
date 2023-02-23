@@ -62,13 +62,4 @@ namespace PixoVR.Audio
             Debug.Log($"VoiceoverData {name} validation finish");
         }
     }
-
-    [System.Serializable]
-    public class VoiceOverInfo
-    {
-        public string id;
-        public AudioClip voiceOver;
-        public string voiceOverText;
-        public bool isGuided = true;
-    }
 }

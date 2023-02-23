@@ -34,6 +34,8 @@ namespace PixoVR.Vrinput
 
         public event Action PedalPumpedDown;
 
+        public float Value => CalculateCurrentValue();
+
         public PedalState CurrentPedalState { get; private set; } = PedalState.RELEASE;
 
         private PedalActionsSequencesFactory _pedalActionsSequencesFactory;
@@ -123,6 +125,12 @@ namespace PixoVR.Vrinput
                 default:
                     break;
             }
+        }
+        
+        private float CalculateCurrentValue()
+        {
+            var angel = transform.eulerAngles.y;
+            return angel / _pushInAngle;
         }
 
         private void OnPedalPumpedDown()
