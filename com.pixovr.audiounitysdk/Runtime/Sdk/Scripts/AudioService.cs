@@ -215,12 +215,12 @@ namespace PixoVR.Audio
 
         private void OnAudioStopped(Hellmade.Sound.Audio audio)
         {
-            if (LastPlayedRepeatableAudio.Audio == audio)
-            {
-                RepeatableAudioStopped?.Invoke();
+            if (LastPlayedRepeatableAudio == null) return;
+            if (LastPlayedRepeatableAudio.Audio != audio) return;
+                
+            RepeatableAudioStopped?.Invoke();
 
-                _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
-            }
+            _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
         }
 
         public void PlayLastRepeatable()
@@ -236,12 +236,8 @@ namespace PixoVR.Audio
 
         public void StopRepeatable()
         {
-            if (LastPlayedRepeatableAudio == null)
-            {
-                Debug.LogWarning("Repeatable sound is not exist");
-                return;
-            }
-
+            if (LastPlayedRepeatableAudio == null) return;
+            
             LastPlayedRepeatableAudio.Audio.Stop();
 
             if (_playRepeatableCoroutine != null)
@@ -250,6 +246,7 @@ namespace PixoVR.Audio
             }
 
             LastPlayedRepeatableAudio = null;
+            _playRepeatableCoroutine = null;
         }
 
         public void StopRepeatableTemporarily()
