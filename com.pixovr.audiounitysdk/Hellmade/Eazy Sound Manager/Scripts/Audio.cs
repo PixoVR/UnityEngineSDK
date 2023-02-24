@@ -589,7 +589,7 @@ namespace Hellmade.Sound
             }
 
             // Update playing status
-            if (AudioSource.isPlaying != IsPlaying && Application.isFocused)
+            if (AudioSource.isPlaying != IsPlaying && (Application.isFocused || Application.isEditor))
             {
                 IsPlaying = AudioSource.isPlaying;
             }
