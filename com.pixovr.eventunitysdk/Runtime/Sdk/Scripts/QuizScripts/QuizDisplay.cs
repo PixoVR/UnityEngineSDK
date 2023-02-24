@@ -51,12 +51,14 @@ namespace PixoVR.Event
 
         private AudioService _audioService;
         private StepManager _stepManager;
+        private ApexSessionState _apexSessionState;
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
             _stepManager = ServiceLocator.Resolve<StepManager>();
             _quizData = StatesService.GetState<QuizData>();
+            _apexSessionState = StatesService.GetState<ApexSessionState>(true);
 
             ClearAnswersHistory();
         }
@@ -100,8 +102,6 @@ namespace PixoVR.Event
             _confirmButton.interactable = false;
 
             var questionInformation = _currentQuiz.Questions[currentQuestionIndex];
-
-            var apexSessionState = StatesService.GetState<ApexSessionState>(true);
 
             if (!IsLastQuestion())
             {
@@ -171,40 +171,23 @@ namespace PixoVR.Event
                     EventSystem.current.SetSelectedGameObject(null);
                 }
             }
-
-            if (apexSessionState.IsLoggedIn)
-            {
-                SendApexEvents(questionInformation);
-            }
         }
 
-        private static void SendApexEvents(QuestionInformation questionInformation)
+        private void SendApexEvents(QuestionInformation questionInformation)
         {
-            var customSessionStatement = new Statement();
-
-            var extension = new Extension();
-
-            Verb sessionVerb = new Verb
+            if (!_apexSessionState.IsLoggedIn) return;
+            
+            var eventData = new Dictionary<string, string>
             {
-                id = ApexVerbs.SESSION_EVENT,
-                display = new LanguageMap()
+                { "Time", $"{DateTime.UtcNow}" },
+                { "Question", $"{questionInformation.Question}" },
+                { "Correct Answer", $"{questionInformation.GetCorrectAnswer()}" },
+                { "Given Answer", $"{questionInformation.GetSelectedAnswer()}" },
+                { "Earned Score", $"{questionInformation.GetEarnedScoring()}" },
+                { "Max Score", $"{questionInformation.Scoring}" }
             };
 
-            sessionVerb.display.Add("en", "Custom Session Event");
-
-            customSessionStatement.verb = sessionVerb;
-            customSessionStatement.context = new Context();
-
-            extension.AddSimple("Time", $"{DateTime.UtcNow}");
-            extension.AddSimple("Question", $"{questionInformation.Question}");
-            extension.AddSimple("Correct Answer", $"{questionInformation.GetCorrectAnswer()}");
-            extension.AddSimple("Given Answer", $"{questionInformation.GetSelectedAnswer()}");
-            extension.AddSimple("Earned Score", $"{questionInformation.GetEarnedScoring()}");
-            extension.AddSimple("Max Score", $"{questionInformation.Scoring}");
-
-            customSessionStatement.context.extensions = new Extensions(extension.ToJObject());
-
-            ApexSystem.SendSessionEvent(customSessionStatement);
+            ApexSystem.SendSessionEvent(eventData);
         }
 
         private bool IsLastQuestion()
