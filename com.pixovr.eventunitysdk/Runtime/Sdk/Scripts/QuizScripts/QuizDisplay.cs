@@ -62,7 +62,6 @@ namespace PixoVR.Event
 
             ClearAnswersHistory();
             _visibilityControlPoints?.ForEach(x => x.SetActive(false));
-
         }
 
         private void SubscribeOnToggles()
@@ -173,6 +172,8 @@ namespace PixoVR.Event
                     EventSystem.current.SetSelectedGameObject(null);
                 }
             }
+            
+            SendApexEvents(questionInformation);
         }
 
         private void SendApexEvents(QuestionInformation questionInformation)
