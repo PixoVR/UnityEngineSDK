@@ -1,5 +1,8 @@
-using System.Collections.Generic;
+using System;
+using System.Threading;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Scripts.UI.UIPositioningSystem
 {
@@ -8,9 +11,7 @@ namespace Scripts.UI.UIPositioningSystem
         private Camera _camera;
         private Transform _cameraTransform;
 
-        private readonly List<ControlPointSignal> _controlPointSignals = new();
-
-        private bool _isActive = false;
+        private const string UI_LAYER_NAME = "UI";
 
         public void Start()
         {
@@ -20,26 +21,11 @@ namespace Scripts.UI.UIPositioningSystem
 
         public void Update()
         {
-            if(!_isActive) return;
-            
             var movableUIElement = PingInCameraView();
             
             if (movableUIElement != null)
             {
-                var controlPointSignal = new ControlPointSignal(transform); 
-                _controlPointSignals.Add(controlPointSignal);
-                movableUIElement.ProcessIntersection(controlPointSignal);
-            }
-        }
-        
-        public void SetActive(bool isActive)
-        {
-            _isActive = isActive;
-
-            if (!isActive)
-            {
-                _controlPointSignals.ForEach(x => x.InvokeOnDeactivate());
-                _controlPointSignals.Clear();
+                movableUIElement.ProcessIntersection();
             }
         }
         
@@ -58,10 +44,10 @@ namespace Scripts.UI.UIPositioningSystem
                 directionBetween = directionBetween.normalized;
  
                 float distance = Vector3.Distance(_cameraTransform.position, transform.position);
- 
-                Debug.DrawRay(_cameraTransform.position, directionBetween * distance , Color.red);
+
+                var layer_mask = LayerMask.GetMask(UI_LAYER_NAME);
                 
-                if(Physics.Raycast(_cameraTransform.position, directionBetween, out hitInfo, distance + 0.05f)) {
+                if(Physics.Raycast(_cameraTransform.position, directionBetween, out hitInfo, distance + 0.05f, layer_mask)) {
                     if(hitInfo.point != transform.position) {
                         return hitInfo.collider.GetComponent<IMovableUIElement>();
                     }
