@@ -36,11 +36,6 @@ namespace _Project.Scripts.InteractableObjects.Buttons
             _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             _joint.connectedAnchor = _rigidbody.position + transform.forward.normalized * (_joint.linearLimit.limit);
             SetMaterialEmission(false);
-            
-            _grabbable.OnGrabEvent += ProcessOnGrab;
-            _grabbable.OnReleaseEvent += ProcessOnRelease;
-            _grabbable.OnHighlightEvent += ProcessOnHighlight;
-            _grabbable.OnUnhighlightEvent += ProcessOnUnhighlight;
         }
 
         public void SetInteractive(bool isInteractive)
@@ -126,14 +121,6 @@ namespace _Project.Scripts.InteractableObjects.Buttons
         }
         
         private void OnDisable()
-        {
-            _grabbable.OnGrabEvent -= ProcessOnGrab;
-            _grabbable.OnReleaseEvent -= ProcessOnRelease;
-            _grabbable.OnHighlightEvent -= ProcessOnHighlight;
-            _grabbable.OnUnhighlightEvent -= ProcessOnUnhighlight;
-        }
-        
-        private void OnDestroy()
         {
             _grabbable.OnGrabEvent -= ProcessOnGrab;
             _grabbable.OnReleaseEvent -= ProcessOnRelease;
