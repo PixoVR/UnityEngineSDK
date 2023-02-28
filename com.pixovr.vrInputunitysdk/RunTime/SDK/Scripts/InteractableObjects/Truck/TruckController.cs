@@ -93,7 +93,7 @@ namespace _Project.Scripts.InteractableObjects.Truck
                 var _engineSpeedValue = _engineOnTachometerValue 
                                         + (_engineMovementTachometerValue - _engineOnTachometerValue) * _accelerationSpeedNeedleCurve.Evaluate(ratio);
                 _engineTachometerNeedle.SetValue(_engineSpeedValue);
-                _speedNeedle.SetValue(_floorMover.CurrentSpeed * 3.6f);
+                _speedNeedle.SetValue(_floorMover.CurrentSpeed * 3f);
                 elapsedTime += Time.deltaTime;
                 await Task.Yield();
             }
