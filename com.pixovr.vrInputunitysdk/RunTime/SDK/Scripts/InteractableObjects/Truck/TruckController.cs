@@ -2,6 +2,7 @@ using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _Project.Scripts.InteractableObjects.Truck
 {
@@ -10,40 +11,65 @@ namespace _Project.Scripts.InteractableObjects.Truck
       
         [SerializeField] private StarterKey _starterKey;
         [SerializeField] private SceneMover _floorMover;
-        [SerializeField] private ObjectAxisRotator _engineSpeedNeedle;
+        [FormerlySerializedAs("_engineSpeedNeedle")] 
+        [SerializeField] private ObjectAxisRotator _engineTachometerNeedle;
         [SerializeField] private ObjectAxisRotator _speedNeedle;
         [SerializeField] private AnimationCurve _startEngineSpeedNeedleCurve;
         [SerializeField] private AnimationCurve _accelerationSpeedNeedleCurve;
         [SerializeField] private AnimationCurve _brakeSpeedNeedleCurve;
         [SerializeField] private float _startEngineTime;
-        [SerializeField] private float _engineSpeedDefaultValue;
-        [SerializeField] private float _engineSpeedMovementValue;
+        [FormerlySerializedAs("_engineSpeedDefaultValue")] 
+        [SerializeField] private float _engineOnTachometerValue;
+        [FormerlySerializedAs("_engineSpeedMovementValue")] 
+        [SerializeField] private float _engineMovementTachometerValue;
 
         public bool IsMoving => _floorMover.IsMoving;
 
         private void Start()
         {
-            _starterKey.OnStartEngineSuccessfully += StartTrack;
+            _starterKey.OnStartEngineSuccessfully += StartTruck;
         }
         
-        public async void StartTrack()
+        private void OnDestroy()
         {
-            var _engineSpeedNeedleMaxAnimationTime = _engineSpeedNeedle.MaxAnimationTime;
-            _engineSpeedNeedle.MaxAnimationTime = 0;
+            _starterKey.OnStartEngineSuccessfully -= StartTruck;
+        }
+        
+        public async void StartTruck()
+        {
+            if(!_starterKey.IsEngineWorking) return;
+            
+            var _engineSpeedNeedleMaxAnimationTime = _engineTachometerNeedle.MaxAnimationTime;
+            _engineTachometerNeedle.MaxAnimationTime = 0;
             
             var elapsedTime = 0f;
             
             while (elapsedTime <= _startEngineTime)
             {
                 var ratio = elapsedTime / _startEngineTime;
-                var _engineSpeedValue = _engineSpeedDefaultValue * _startEngineSpeedNeedleCurve.Evaluate(ratio);
-                _engineSpeedNeedle.SetValue(_engineSpeedValue);
+                var _engineSpeedValue = _engineOnTachometerValue * _startEngineSpeedNeedleCurve.Evaluate(ratio);
+                _engineTachometerNeedle.SetValue(_engineSpeedValue);
                 elapsedTime += Time.deltaTime;
                 await Task.Yield();
             }
             
-            _engineSpeedNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
+            _engineTachometerNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
         }
+        
+        public async void TachometerNeedleRiseUp()
+        {
+            if(!_starterKey.IsEngineWorking) return;
+            
+            _engineTachometerNeedle.SetValue(_engineMovementTachometerValue);
+        }
+        
+        public void TachometerNeedleGoDown()
+        {
+            if(!_starterKey.IsEngineWorking) return;
+            
+            _engineTachometerNeedle.SetValue(_engineOnTachometerValue);
+        }
+        
 
         /// <summary>
         /// 
@@ -52,63 +78,52 @@ namespace _Project.Scripts.InteractableObjects.Truck
         /// <param name="accelerationTime"></param>
         public async Task Move(float speed, float accelerationTime)
         {
+            if(!_starterKey.IsEngineWorking) return;
+            
             _floorMover.Move(speed, accelerationTime);
             
-            var _engineSpeedNeedleMaxAnimationTime = _engineSpeedNeedle.MaxAnimationTime;
-            _engineSpeedNeedle.MaxAnimationTime = 0;
+            var _engineSpeedNeedleMaxAnimationTime = _engineTachometerNeedle.MaxAnimationTime;
+            _engineTachometerNeedle.MaxAnimationTime = 0;
             
             var elapsedTime = 0f;
             
             while (elapsedTime <= accelerationTime)
             {
                 var ratio = elapsedTime / accelerationTime;
-                var _engineSpeedValue = _engineSpeedDefaultValue 
-                                        + (_engineSpeedMovementValue - _engineSpeedDefaultValue) * _accelerationSpeedNeedleCurve.Evaluate(ratio);
-                _engineSpeedNeedle.SetValue(_engineSpeedValue);
-                _speedNeedle.SetValue(_floorMover.CurrentSpeed / 1.6f);
+                var _engineSpeedValue = _engineOnTachometerValue 
+                                        + (_engineMovementTachometerValue - _engineOnTachometerValue) * _accelerationSpeedNeedleCurve.Evaluate(ratio);
+                _engineTachometerNeedle.SetValue(_engineSpeedValue);
+                _speedNeedle.SetValue(_floorMover.CurrentSpeed * 3.6f);
                 elapsedTime += Time.deltaTime;
                 await Task.Yield();
             }
             
-            _engineSpeedNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
+            _engineTachometerNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
         }
 
         public async Task Brake(float brakeTime)
         {
+            if(!_starterKey.IsEngineWorking) return;
+            
             _floorMover.Brake(brakeTime);
             
-            var _engineSpeedNeedleMaxAnimationTime = _engineSpeedNeedle.MaxAnimationTime;
-            _engineSpeedNeedle.MaxAnimationTime = 0;
+            var _engineSpeedNeedleMaxAnimationTime = _engineTachometerNeedle.MaxAnimationTime;
+            _engineTachometerNeedle.MaxAnimationTime = 0;
             
             var elapsedTime = 0f;
             
             while (elapsedTime <= brakeTime)
             {
                 var ratio = elapsedTime / brakeTime;
-                var _engineSpeedValue = _engineSpeedDefaultValue + 
-                                        (_engineSpeedMovementValue - _engineSpeedDefaultValue) * _brakeSpeedNeedleCurve.Evaluate(ratio);
-                _engineSpeedNeedle.SetValue(_engineSpeedValue);
+                var _engineSpeedValue = _engineOnTachometerValue + 
+                                        (_engineMovementTachometerValue - _engineOnTachometerValue) * _brakeSpeedNeedleCurve.Evaluate(ratio);
+                _engineTachometerNeedle.SetValue(_engineSpeedValue);
                 _speedNeedle.SetValue(_floorMover.CurrentSpeed / 1.6f);
                 elapsedTime += Time.deltaTime;
                 await Task.Yield();
             }
             
-            _engineSpeedNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
-        }
-
-        private void OnEnable()
-        {
-            _starterKey.OnStartEngineSuccessfully += StartTrack;
-        }
-        
-        private void OnDisable()
-        {
-            _starterKey.OnStartEngineSuccessfully -= StartTrack;
-        }
-        
-        private void OnDestroy()
-        {
-            _starterKey.OnStartEngineSuccessfully -= StartTrack;
+            _engineTachometerNeedle.MaxAnimationTime = _engineSpeedNeedleMaxAnimationTime;
         }
     }
 }
