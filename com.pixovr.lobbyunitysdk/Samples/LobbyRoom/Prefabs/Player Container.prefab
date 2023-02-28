@@ -8180,12 +8180,12 @@ PrefabInstance:
     - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
@@ -8195,7 +8195,7 @@ PrefabInstance:
     - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8523644971952897690, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
@@ -8257,32 +8257,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69da17724364f2bafed33a7c48e9f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraAxisTransform: {fileID: 477562666447811322}
-  _observableMovingTransform: {fileID: 3855188677880936977}
-  _autoHandPlayer: {fileID: 0}
-  _borderPosition: {fileID: 5396447455242449798}
-  _rotationDirection: 0
-  _image: {fileID: 8522912765556709120}
-  _targetAngel: 25
-  _movingSpeed: 0
+  _rotationAxisTransform: {fileID: 3855188677880936977}
+  _rotationStep: -1
 --- !u!224 &8413737180084407558 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8413737181214645108, guid: 7a33726496dd0f64aaca389dbf598997,
     type: 3}
   m_PrefabInstance: {fileID: 1134958194}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8522912765556709120 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8522912766602789234, guid: 7a33726496dd0f64aaca389dbf598997,
-    type: 3}
-  m_PrefabInstance: {fileID: 1134958194}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &123145833657669005
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8408,17 +8390,17 @@ PrefabInstance:
     - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
-        type: 3}
-      propertyPath: m_LocalRotation.y
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8413688082705162012, guid: 7a33726496dd0f64aaca389dbf598997,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8523644971952897690, guid: 7a33726496dd0f64aaca389dbf598997,
         type: 3}
@@ -8486,26 +8468,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69da17724364f2bafed33a7c48e9f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraAxisTransform: {fileID: 477562666447811322}
-  _observableMovingTransform: {fileID: 3855188677880936977}
-  _autoHandPlayer: {fileID: 0}
-  _borderPosition: {fileID: 7361547294093705339}
-  _rotationDirection: 1
-  _image: {fileID: 8643243841903416575}
-  _targetAngel: 25
-  _movingSpeed: 0
---- !u!114 &8643243841903416575 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8522912766602789234, guid: 7a33726496dd0f64aaca389dbf598997,
-    type: 3}
-  m_PrefabInstance: {fileID: 123145833657669005}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  _rotationAxisTransform: {fileID: 3855188677880936977}
+  _rotationStep: 1
 --- !u!1001 &397657205041236052
 PrefabInstance:
   m_ObjectHideFlags: 0
