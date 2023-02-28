@@ -23,7 +23,7 @@ public class TruckEngineAudio : MonoBehaviour
 
     private const float BASE_ENGINE_VOLUME = 0.3f;
     private const float ACCELERATED_ENGINE_VOLUME = 0.15f;
-    private const float BASE_OUTSIDE_ENGINE_VOLUME = 1f;
+    private const float BASE_OUTSIDE_ENGINE_VOLUME = 0.7f;
     private const float ACCELERATOR_PITCH_MODIFIER = 0.8f;
     private bool _userInsideCabin = false;
     private AudioService _audioService;
