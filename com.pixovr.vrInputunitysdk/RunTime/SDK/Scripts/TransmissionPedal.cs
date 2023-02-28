@@ -12,7 +12,7 @@ namespace PixoVR.Vrinput
         {
             base.OnPedalPulled(hand, grabbable);
 
-            _pedalActionPanel.Init("TRANSMISSION PEDAL", new PedalStates[3]
+            _pedalActionPanel.Init("CLUTCH PEDAL", new PedalStates[3]
             {
                 new PedalStates(){Name = "PRESS" , PedalState = PedalState.PUSH_IN},
                 new PedalStates(){Name = "RELEASE" , PedalState = PedalState.RELEASE},

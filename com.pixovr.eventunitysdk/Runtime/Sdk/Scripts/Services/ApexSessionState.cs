@@ -11,9 +11,5 @@ namespace PixoVR.Event
         public string Email { get; set; }
 
         public DateTime StartTime { get; set; }
-
-        public bool IsPass { get; set; }
-
-        public int Score { get; set; }
     }
 }

@@ -377,7 +377,12 @@ namespace PixoVR.Event
 
         private void RegisterTriggeredItems(ItemsEnum item)
         {
-            Debug.Log("RegisterClickOnItems  item : " + item.ToString());
+            Debug.Log("RegisterClickOnItems  item : " + item);
+
+            if (listOfTrigeredItems.Any(x => x == item))
+            {
+                Debug.LogWarning("Register items is exist");
+            }
 
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var function = stepItem.functionsStep.Last();

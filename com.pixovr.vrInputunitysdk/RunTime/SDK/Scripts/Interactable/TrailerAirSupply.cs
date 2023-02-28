@@ -59,7 +59,7 @@ namespace PixoVR.Vrinput
             {
                 if (IsBroken)
                 {
-                    EventBetter.Raise(new AirSupplyValueChanged()
+                    EventBetter.Raise(new AirSupplyButtonStateChanged()
                     {
                         IsOn = true
                     });
@@ -67,7 +67,7 @@ namespace PixoVR.Vrinput
                 }
                 else
                 {
-                    EventBetter.Raise(new AirSupplyValueChanged()
+                    EventBetter.Raise(new AirSupplyButtonStateChanged()
                     {
                         IsOn = false
                     });
@@ -78,7 +78,7 @@ namespace PixoVR.Vrinput
 
         private void OnButtonPressed(bool isPressed)
         {
-            EventBetter.Raise(new AirSupplyValueChanged()
+            EventBetter.Raise(new AirSupplyButtonStateChanged()
             {
                 IsOn = isPressed
             });
@@ -101,7 +101,7 @@ namespace PixoVR.Vrinput
             _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _airSupplyOut;
 
-            EventBetter.Raise(new AirSupplyValueChanged()
+            EventBetter.Raise(new AirSupplyButtonStateChanged()
             {
                 IsOn = false
             });
@@ -117,7 +117,7 @@ namespace PixoVR.Vrinput
             _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
 
-            EventBetter.Raise(new AirSupplyValueChanged()
+            EventBetter.Raise(new AirSupplyButtonStateChanged()
             {
                 IsOn = true
             });

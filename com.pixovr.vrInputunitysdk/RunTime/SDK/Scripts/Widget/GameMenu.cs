@@ -18,7 +18,7 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private ConfirmationPopup _confirmationPopup;
 
-        [SerializeField] private InteractableClass _scoringUI;
+        [SerializeField] private ScoreUI _scoringUI;
         
         [SerializeField] private GameMenuInter _gameMenuInter;
 
@@ -83,7 +83,6 @@ namespace PixoVR.Vrinput
                     ShowScoreUI();
                     _gameMenuInter.Execute();
                     _gameMenuInter.TurnOffModel();
-                    _scoringUI.TurnOnOffState(true);
                     _confirmationPopup.HidePopup();
                     _finishInspection.SetActive(false);
                     _restart.SetActive(true);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PixoVR.Vrinput;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -8,6 +9,7 @@ using TMPro;
 using UnityEngine.EventSystems;
 using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
+using Scripts.UI.UIPositioningSystem;
 using TinCan;
 
 namespace PixoVR.Event
@@ -17,9 +19,7 @@ namespace PixoVR.Event
         [Space]
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private NearWaypoint _nearWaypoint;
-        [SerializeField] private bool _useNearWaypoint = false;
         [SerializeField] private QuizData _quizData;
-        [SerializeField] private StepManager _stepManager;
         [SerializeField] private TMP_Text _questionText;
         [SerializeField] private AnswerOption[] _answerOptions;
         [SerializeField] private Button _confirmButton;
@@ -29,52 +29,55 @@ namespace PixoVR.Event
         [SerializeField] private AudioClip sfxIncorrectAnswer;
         [SerializeField] private AudioClip sfxFixBrokenItem;
         [SerializeField] private AudioClip sfxClick;
+        [SerializeField] private List<VisibilityControlPoint> _visibilityControlPoints;
 
-        private Quiz currentQuiz;
         [SerializeField] private int currentQuestionIndex;
-        private string selectedAnswer;
-        private string correctAnswer;
-        private InteractableClass itemInQuestion;
-        private ItemsEnum itemIdInQuestion;
-        private bool isItemBroken;
-        private bool IsShouldWaitForEndingVO =  false;
+        [Space]
+        [SerializeField] private bool _objectsShouldBeRepaired = false;
+        [SerializeField] private bool _correectAnswerShouldBeCleanedForNone = false;
+        [SerializeField] private bool _useNearWaypoint = false;
 
-        private bool isSelectedCorrectAnswer;
+        private Quiz _currentQuiz;
+        private string _selectedAnswer;
+        private InteractableClass _itemInQuestion;
+        private ItemsEnum _itemIdInQuestion;
+        private bool _isItemBroken;
+        private bool _isShouldWaitForEndingVO = false;
+
+        private bool _isSelectedCorrectAnswer;
+        private bool _isAnswerSaved = false;
+        [Space]
+        public int _selectedAnswerOptionID;
+
         private AudioService _audioService;
-        private bool _isAlreadySubscribed = false;
-        private bool answerSaved = false;
-        public int selectedAnswerOptionID = 5;
+        private StepManager _stepManager;
+        private ApexSessionState _apexSessionState;
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
-        }
+            _stepManager = ServiceLocator.Resolve<StepManager>();
+            _quizData = StatesService.GetState<QuizData>();
+            _apexSessionState = StatesService.GetState<ApexSessionState>(true);
 
-        private void OnEnable()
-        {
-            var quizData = StatesService.GetState<QuizData>();
-
-            if (quizData != null)
-            {
-                _quizData = quizData;
-            }
-
-            _confirmButton.interactable = false;
             ClearAnswersHistory();
-            SubscribeOnButtons();
         }
 
-        private void SubscribeOnButtons()
+        private void SubscribeOnToggles()
         {
-            if (_isAlreadySubscribed) return;
             for (int i = 0; i < _answerOptions.Length; i++)
             {
-                _answerOptions[i].ToggleChanged += OnToggleChanged;
+                _answerOptions[i].ToggleSelected += OnToggleSelected;
                 _answerOptions[i].toggleID = i;
             }
+        }
 
-            _confirmButton.onClick.AddListener(OnConfirmButtonClick);
-            _confirmButton.interactable = false;
+        private void UnsubscribeOnToggles()
+        {
+            for (int i = 0; i < _answerOptions.Length; i++)
+            {
+                _answerOptions[i].ToggleSelected -= OnToggleSelected;
+            }
         }
 
         private void ClearAnswersHistory()
@@ -83,50 +86,48 @@ namespace PixoVR.Event
             {
                 foreach (var question in quiz.Questions)
                 {
-                    question.SetCorrectAnswer(string.Empty);
-                    question.SetSelectedAnswer(string.Empty);
+                    question.ClearAnswers();
                 }
             }
         }
 
-        private void OnDisable()
-        {
-            _confirmButton.onClick.RemoveListener(OnConfirmButtonClick);
-        }
-
         private void OnConfirmButtonClick()
         {
-            if (selectedAnswerOptionID == 5) return;
-            PlayVoiceOverOrSFXOnContinue();
-            OnConfirmButtonAfterPlayMusic();
+            PlayAudio();
+            UpdateStepManager();
         }
 
-        private void OnConfirmButtonAfterPlayMusic()
+        private void UpdateStepManager()
         {
             _confirmButton.interactable = false;
 
-            var questionInformation = currentQuiz.Questions[currentQuestionIndex];
-
-            var apexSessionState = StatesService.GetState<ApexSessionState>(true);
+            var questionInformation = _currentQuiz.Questions[currentQuestionIndex];
 
             if (!IsLastQuestion())
             {
-                if (!answerSaved)
+                if (!_isAnswerSaved)
                 {
-                    answerSaved = true;
-
-                    questionInformation.SetSelectedAnswer(selectedAnswer);
+                    _isAnswerSaved = true;
+                    questionInformation.SetSelectedAnswer(_selectedAnswer);
                 }
 
-
-                if (isSelectedCorrectAnswer)
+                if (_isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.NONE)
+                    if (_itemIdInQuestion != ItemsEnum.NONE)
                     {
-                        SetInspectedMark(questionInformation.BreakableObjectID);
+                        if (_objectsShouldBeRepaired)
+                        {
+                            RepairObject(questionInformation.BreakableObjectID);
+                        }
+                        else
+                        {
+                            SetInspectedMark(questionInformation.BreakableObjectID);
+                        }
                     }
-                    answerSaved = false;
-                    currentQuestionIndex += 1;
+
+                    _isAnswerSaved = false;
+                    currentQuestionIndex++;
+
                     SetQuestionInformation();
                 }
                 else
@@ -137,21 +138,30 @@ namespace PixoVR.Event
 
             else
             {
-                if (!answerSaved)
+                if (!_isAnswerSaved)
                 {
-                    answerSaved = true;
-                    questionInformation.SetSelectedAnswer(selectedAnswer);
+                    _isAnswerSaved = true;
+                    questionInformation.SetSelectedAnswer(_selectedAnswer);
                 }
 
-                if (isSelectedCorrectAnswer)
+                if (_isSelectedCorrectAnswer)
                 {
-                    if (itemIdInQuestion != ItemsEnum.NONE)
+                    if (_itemIdInQuestion != ItemsEnum.NONE)
                     {
-                        SetInspectedMark(questionInformation.BreakableObjectID);
-                    }
-                    answerSaved = false;
+                        if (_objectsShouldBeRepaired)
+                        {
+                            RepairObject(questionInformation.BreakableObjectID);
+                        }
 
-                    if (!IsShouldWaitForEndingVO)
+                        else
+                        {
+                            SetInspectedMark(questionInformation.BreakableObjectID);
+                        }
+                    }
+
+                    _isAnswerSaved = false;
+
+                    if (!_isShouldWaitForEndingVO)
                     {
                         Hide();
                     }
@@ -161,58 +171,54 @@ namespace PixoVR.Event
                     EventSystem.current.SetSelectedGameObject(null);
                 }
             }
+            
+            SendApexEvents(questionInformation);
+        }
 
-            if (apexSessionState.IsLoggedIn)
+        private void SendApexEvents(QuestionInformation questionInformation)
+        {
+            if (!_apexSessionState.IsLoggedIn) return;
+            
+            var eventData = new Dictionary<string, string>
             {
-                var contextExtension = new Extension();
-                contextExtension.AddSimple("CompletedSessionTime", $"{DateTime.UtcNow}");
+                { "Time", $"{DateTime.UtcNow}" },
+                { "Question", $"{questionInformation.Question}" },
+                { "Correct Answer", $"{questionInformation.GetCorrectAnswer()}" },
+                { "Given Answer", $"{questionInformation.GetSelectedAnswer()}" },
+                { "Earned Score", $"{questionInformation.GetEarnedScoring()}" },
+                { "Max Score", $"{questionInformation.Scoring}" }
+            };
 
-                var customSessionStatement = new Statement();
-
-                var extension = new Extension();
-
-                Verb sessionVerb = new Verb();
-                sessionVerb.id = ApexVerbs.SESSION_EVENT;
-                sessionVerb.display = new LanguageMap();
-                sessionVerb.display.Add("en", "Custom Session Event");
-
-                customSessionStatement.verb = sessionVerb;
-                customSessionStatement.context = new Context();
-
-                extension.AddSimple("Time", $"{DateTime.UtcNow}");
-                extension.AddSimple("Question", $"{questionInformation.Question}");
-                extension.AddSimple("Correct Answer", $"{questionInformation.GetCorrectAnswer()}");
-                extension.AddSimple("Given Answer", $"{questionInformation.GetSelectedAnswer()}");
-                extension.AddSimple("Earned Score", $"{questionInformation.GetEarnedScoring()}");
-                extension.AddSimple("Max Score", $"{questionInformation.Scoring}");
-
-                customSessionStatement.context.extensions = new Extensions(extension.ToJObject());
-
-                ApexSystem.SendSessionEvent(customSessionStatement);
-            }
-
-            selectedAnswerOptionID = 5;
+            ApexSystem.SendSessionEvent(eventData);
         }
 
         private bool IsLastQuestion()
         {
-            return currentQuestionIndex == currentQuiz.Questions.Count - 1;
+            return currentQuestionIndex == _currentQuiz.Questions.Count - 1;
         }
 
-        private void OnToggleChanged(Toggle toggle, string selectedAns, bool isCorrect, int optionID)
+        private void OnToggleSelected(string selectedAnswer, bool isCorrect, int optionID)
         {
             _audioService.PlayFX(sfxClick);
-            selectedAnswer = selectedAns;
-            isSelectedCorrectAnswer = isCorrect;
-            selectedAnswerOptionID = optionID;
+            _selectedAnswer = selectedAnswer;
+            _isSelectedCorrectAnswer = isCorrect;
             _confirmButton.interactable = true;
+            
+            if (_selectedAnswerOptionID == optionID) return;
+
+            if (_selectedAnswerOptionID < _answerOptions.Length)
+            {
+                _answerOptions[_selectedAnswerOptionID].SetSelected(false);
+            }
+
+            _selectedAnswerOptionID = optionID;
         }
 
         private void RepairObject(ItemsEnum itemId)
         {
             _stepManager.GetGameObjectByID(itemId).RepairElement();
         }
-        
+
         private void SetInspectedMark(ItemsEnum itemId)
         {
             _stepManager.GetGameObjectByID(itemId).SetInspected();
@@ -221,55 +227,54 @@ namespace PixoVR.Event
         private void SetQuestionInformation()
         {
             _confirmButton.interactable = false;
-            SetQuestionText(currentQuiz.Questions[currentQuestionIndex].Question);
-            SetAnswersOptions(currentQuiz.Questions[currentQuestionIndex]);
+            SetQuestionText(_currentQuiz.Questions[currentQuestionIndex].Question);
+            SetAnswersOptions(_currentQuiz.Questions[currentQuestionIndex]);
         }
 
         private void SetAnswersOptions(QuestionInformation questionInformation)
         {
             var optionsAnswers = questionInformation.OptionsAnswers;
-            itemIdInQuestion = questionInformation.BreakableObjectID;
+            _itemIdInQuestion = questionInformation.BreakableObjectID;
             var VO_Description = questionInformation.VO_ID_DescriptionForAnswer;
-            if (VO_Description != String.Empty)
+            if (VO_Description != string.Empty)
             {
                 PlayVoiceOver(VO_Description);
             }
 
-            isItemBroken = false;
-            if (itemIdInQuestion != ItemsEnum.NONE)
+            _isItemBroken = false;
+
+            if (_itemIdInQuestion != ItemsEnum.NONE)
             {
-                itemInQuestion = _stepManager.GetGameObjectByID(itemIdInQuestion);
-                isItemBroken = itemInQuestion.IsBroken;
+                _itemInQuestion = _stepManager.GetGameObjectByID(_itemIdInQuestion);
+                _isItemBroken = _itemInQuestion.IsBroken;
             }
 
-            var correctAnswers = isItemBroken
+            var correctAnswers = _isItemBroken
                 ? questionInformation.CorrectAnswerID_Broken
                 : questionInformation.CorrectAnswerID_IfNotBroken;
 
-            foreach (var answerOption in _answerOptions)
-            {
-                answerOption.gameObject.SetActive(true);
-            }
-
             for (int i = 0; i < _answerOptions.Length; i++)
             {
+                _answerOptions[i].gameObject.SetActive(true);
+
                 if (i < optionsAnswers.Count)
                 {
                     _answerOptions[i].SetSelected(false);
                     _answerOptions[i].SetText(optionsAnswers[i]);
-                    _answerOptions[i].SetCorrectOnNot(false);
+                    _answerOptions[i].SetCorrectnes(false);
                 }
+
                 else
                 {
-                    _answerOptions[i].ActivateGameObject(false);
+                    _answerOptions[i].gameObject.SetActive(false);
                 }
             }
 
             foreach (var answer in correctAnswers)
             {
                 var answers = questionInformation.OptionsAnswers;
-                currentQuiz.Questions[currentQuestionIndex].SetCorrectAnswer(answers[answer]);
-                _answerOptions[answer].SetCorrectOnNot(true);
+                _currentQuiz.Questions[currentQuestionIndex].SetCorrectAnswer(answers[answer]);
+                _answerOptions[answer].SetCorrectnes(true);
             }
         }
 
@@ -280,15 +285,17 @@ namespace PixoVR.Event
             
             if (isVoMustFinished && guideModeState!=null && guideModeState.IsModeActive )
             {
-                IsShouldWaitForEndingVO = true;
+                _isShouldWaitForEndingVO = true;
                 _canvasGroup.interactable = false;
                 _confirmButton.interactable = false;
                 _audioService.RepeatableAudioStopped += Hide;
             }
             else
             {
-                IsShouldWaitForEndingVO = false;
+                _isShouldWaitForEndingVO = false;
             }
+
+            //TODO MOVE TO SCENARIO
 
             var voiceOverData = _audioService.GetOverOverData(idVo);
 
@@ -320,20 +327,16 @@ namespace PixoVR.Event
             _questionText.SetText(questionText);
         }
 
-        private void PlayVoiceOverOrSFXOnContinue()
+        private void PlayAudio()
         {
-            if (_audioService == null)
-            {
-                _audioService = ServiceLocator.Resolve<AudioService>();
-            }
-
             _audioService.StopPlaying();
             _audioService.StopAllVoiceOvers();
 
-            QuestionInformation questionInformation = currentQuiz.Questions[currentQuestionIndex];
-            if (itemInQuestion == null || itemIdInQuestion == ItemsEnum.NONE)
+            var questionInformation = _currentQuiz.Questions[currentQuestionIndex];
+
+            if (_itemInQuestion == null || (_itemIdInQuestion == ItemsEnum.NONE && _correectAnswerShouldBeCleanedForNone))
             {
-                if (isSelectedCorrectAnswer) //TODO
+                if (_isSelectedCorrectAnswer)
                 {
                     if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty)
                     {
@@ -364,17 +367,25 @@ namespace PixoVR.Event
             }
             else
             {
-                if (isItemBroken)
+                if (_isItemBroken)
                 {
-                    if (isSelectedCorrectAnswer)
+                    if (_isSelectedCorrectAnswer)
                     {
                         if (questionInformation.VO_ID_RightAnswerBroken == string.Empty)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer);
+                            if (_objectsShouldBeRepaired)
+                            {
+                                _audioService.PlayFX(sfxFixBrokenItem);
+                            }
                         }
                         else
                         {
                             PlayVoiceOver(questionInformation.VO_ID_RightAnswerBroken, true);
+                            if (_objectsShouldBeRepaired)
+                            {
+                                _audioService.PlayFX(sfxFixBrokenItem);
+                            }
                         }
                     }
                     else
@@ -391,7 +402,7 @@ namespace PixoVR.Event
                 }
                 else
                 {
-                    if (isSelectedCorrectAnswer)
+                    if (_isSelectedCorrectAnswer)
                     {
                         if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty)
                         {
@@ -419,20 +430,20 @@ namespace PixoVR.Event
 
         private void Hide()
         {
-            IsShouldWaitForEndingVO = false;
+            _isShouldWaitForEndingVO = false;
+
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
             });
-            
+
             _audioService.RepeatableAudioStopped -= Hide;
             _confirmButton.interactable = false;
-            Interactive(false);
-        }
 
-        public void SetMultiMode()
-        {
-            singleText.text = "(Select a multiple options)";
+            Interactive(false);
+            
+            
+            _visibilityControlPoints?.ForEach(x => x.enabled = false);
         }
 
         public override void OpenInspectionMenu(string quizID)
@@ -441,24 +452,40 @@ namespace PixoVR.Event
             Interactive(true);
             currentQuestionIndex = 0;
 
-            for (int i = 0; i < _answerOptions.Length; i++)
-            {
-                _answerOptions[i].ToggleChanged += OnToggleChanged;
-            }
-            currentQuiz = _quizData.GetQuizItem(quizID);
+            _currentQuiz = _quizData.GetQuizItem(quizID);
 
-            SetQuestionText(currentQuiz.Questions[0].Question);
-            SetAnswersOptions(currentQuiz.Questions[0]);
+            var firstQuestion = _currentQuiz.Questions[0];
+
+            SetQuestionText(firstQuestion.Question);
+            SetAnswersOptions(firstQuestion);
         }
 
-        public override void Interactive(bool state)
+
+        public override void Interactive(bool isInteractive)
         {
-            IsActive = state;
-            _canvasGroup.alpha = state ? 1 : 0;
-            _canvasGroup.blocksRaycasts = state;
-            _canvasGroup.interactable = state;
-            _confirmButton.interactable = false;
-            if (state && _useNearWaypoint)
+            IsActive = isInteractive;
+            _canvasGroup.alpha = isInteractive ? 1 : 0;
+            _canvasGroup.blocksRaycasts = isInteractive;
+            _canvasGroup.interactable = isInteractive;
+
+            _visibilityControlPoints?.ForEach(x => x.enabled = isInteractive);
+
+            if (isInteractive)
+            {
+                SubscribeOnToggles();
+
+                _confirmButton.onClick.AddListener(OnConfirmButtonClick);
+
+            }
+
+            else
+            {
+                UnsubscribeOnToggles();
+
+                _confirmButton.onClick.RemoveListener(OnConfirmButtonClick);
+            }
+
+            if (isInteractive && _useNearWaypoint)
             {
                 _nearWaypoint.CheckNearestPoint();
             }
