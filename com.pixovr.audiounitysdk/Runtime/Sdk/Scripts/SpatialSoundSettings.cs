@@ -7,8 +7,8 @@ namespace PixoVR.Audio
     [Serializable]
     public class SpatialSoundSettings
     {
+        public float minDistance;
         public float maxDistance;
         public AudioRolloffMode audioRolloffMode;
-        [CanBeNull] public AnimationCurve curve;
     }
 }

@@ -129,8 +129,8 @@ namespace PixoVR.Vrinput
         
         private float CalculateCurrentValue()
         {
-            var angel = transform.eulerAngles.y;
-            return angel / _pushInAngle;
+            var angle = transform.eulerAngles.z;
+            return angle / _pushInAngle;
         }
 
         private void OnPedalPumpedDown()
