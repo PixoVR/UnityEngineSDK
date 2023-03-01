@@ -46,7 +46,8 @@ public class TruckEngineAudio : MonoBehaviour
         });
         
         _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
-        _truckDoor.IsOpenChanged += DoorOpen;
+        _truckDoor.DoorOpen += OnDoorOpen;
+        _truckDoor.DoorClosed += OnDoorClosed;
         _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
         _starterKey.OnStopGrabKeyReleased += KeyReleased;
         _starterKey.OnStartEngineSuccessfully += StartedEngine;
@@ -58,7 +59,8 @@ public class TruckEngineAudio : MonoBehaviour
         EventBetter.Unlisten<PlayerOutsideCabinEvent>(this);
         EventBetter.Unlisten<PlayerInsideCabinEvent>(this);
         _starterKey.OnKeyInIgnitionPosition -= KeyTurnedOn;
-        _truckDoor.IsOpenChanged -= DoorOpen;
+        _truckDoor.DoorOpen -= OnDoorOpen;
+        _truckDoor.DoorClosed -= OnDoorClosed;
         _starterKey.OnKeyOnOffPosition -= KeyTurnedOff;
         _starterKey.OnStopGrabKeyReleased -= KeyReleased;
         _starterKey.OnStartEngineSuccessfully -= StartedEngine;
@@ -106,9 +108,14 @@ public class TruckEngineAudio : MonoBehaviour
         _audioService.PlayFX(_clipStartEngine);
     }
 
-    private void DoorOpen(bool open)
+    private void OnDoorOpen()
     {
-        SetEngineSoundBalance(open);
+        SetEngineSoundBalance(true);
+    }
+    
+    private void OnDoorClosed()
+    {
+        SetEngineSoundBalance();
     }
 
     private void StopEngineSound()
