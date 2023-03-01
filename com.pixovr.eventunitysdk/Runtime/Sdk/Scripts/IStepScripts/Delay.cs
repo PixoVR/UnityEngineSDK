@@ -13,8 +13,14 @@ namespace PixoVR.Event
         public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables = null,
             Action onStepSkipped = null)
         {
-            var seconds = Int32.Parse(function.value);
-            DelayInvoke(seconds);
+            if (int.TryParse(function.value, out int value))
+            {
+                DelayInvoke(value);
+            }
+            else
+            {
+                Debug.Log("Parse error. Use int number format");
+            }
         }
 
         private async void DelayInvoke(int delayInSeconds)
