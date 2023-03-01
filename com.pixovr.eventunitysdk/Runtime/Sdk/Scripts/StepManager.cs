@@ -289,6 +289,11 @@ namespace PixoVR.Event
                     ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
 
                     break;
+                case Function.Delay:
+                    Debug.Log("case Function.Delay");
+                    ExecuteFunction(new Delay(), stepItem, stepFunction);
+
+                    break;
                 default:
                     break;
             }

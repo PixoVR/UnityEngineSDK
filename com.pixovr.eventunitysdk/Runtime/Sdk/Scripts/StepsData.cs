@@ -105,6 +105,7 @@ namespace PixoVR.Event
         TurnOffObjects = 18,
         TurnOnObjects = 19,
         SetDefaultState = 21,
-        HighlightOnSelection = 22
+        HighlightOnSelection = 22,
+        Delay = 23
     }
 }
