@@ -10,7 +10,7 @@ public class GasPedal : Pedal
     {
         base.OnPedalPulled(hand, grabbable);
 
-        _pedalActionPanel.Init("ACCELERATOR PEDAL", new PedalStates[3]
+        _pedalActionPanel.Init("THROTTLE PEDAL", new PedalStates[3]
         {
             new PedalStates(){Name = "PRESS" , PedalState = PedalState.PUSH_IN},
             new PedalStates(){Name = "RELEASE" , PedalState = PedalState.RELEASE},

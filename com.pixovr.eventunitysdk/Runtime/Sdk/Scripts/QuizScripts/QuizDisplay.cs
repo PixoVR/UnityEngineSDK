@@ -283,7 +283,9 @@ namespace PixoVR.Event
             
             var guideModeState = StatesService.GetState<GuideModeState>();
             
-            if (isVoMustFinished && guideModeState!=null && guideModeState.IsModeActive )
+            if (guideModeState == null) return;
+            
+            if (isVoMustFinished && guideModeState.IsModeActive )
             {
                 _isShouldWaitForEndingVO = true;
                 _canvasGroup.interactable = false;

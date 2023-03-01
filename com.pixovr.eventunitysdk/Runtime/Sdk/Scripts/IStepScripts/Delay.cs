@@ -20,11 +20,12 @@ namespace PixoVR.Event
         private async void DelayInvoke(int delayInSeconds)
         {
             await Task.Delay(delayInSeconds * 1000);
-            OnFunctionFinished?.Invoke();
+            FunctionFinished();
         }
 
         public void FunctionFinished()
         {
+            OnFunctionFinished?.Invoke();
         }
     }
 }
