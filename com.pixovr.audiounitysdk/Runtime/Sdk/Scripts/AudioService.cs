@@ -1,7 +1,6 @@
 using Hellmade.Sound;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -10,6 +9,7 @@ namespace PixoVR.Audio
     {
         [SerializeField] private VoiceOverData voices;
         [SerializeField] private VoiceOverData soundsFx;
+        [SerializeField] private SpatialSoundSettings defaultSpatialSoundSettings;
 
         public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
 
@@ -85,6 +85,74 @@ namespace PixoVR.Audio
             }
 
             EazySoundManager.PlaySound(clip, volume, loop);
+        }
+        
+        public int PlaySpatiallyFX(string fxName, float volume, bool loop, Transform sourceTransform)
+        {
+            Debug.Log($"TestAudio PlaySpatiallyFX {fxName}");
+            var fxInfo = soundsFx.GetDataVO(fxName);
+
+            if (fxInfo == null)
+            {
+                Debug.LogError("voice over info not found " + fxName);
+                return -1;
+            }
+            
+            var audioId = EazySoundManager.PlaySound(fxInfo.voiceOver, volume, loop, sourceTransform);
+
+            var spatialSoundSettings = GetSpatialSoundSettings(fxInfo);
+            
+            if (spatialSoundSettings == null) return -1;
+            
+            ConfigureAudioSource(EazySoundManager.GetAudio(audioId), spatialSoundSettings);
+            
+            return audioId;
+        }
+
+        private void ConfigureAudioSource(Hellmade.Sound.Audio audio, SpatialSoundSettings spatialSoundSettings)
+        {
+            audio.RolloffMode = spatialSoundSettings.audioRolloffMode;
+            audio.Max3DDistance = spatialSoundSettings.maxDistance;
+            audio.Min3DDistance = spatialSoundSettings.minDistance;
+            audio.SpatialBlend = 1f;
+        }
+
+        private SpatialSoundSettings GetSpatialSoundSettings(VoiceOverInfo voiceOverInfo)
+        {
+            if (voiceOverInfo.UseSpatialSoundSettings)
+            {
+                if (voiceOverInfo.spatialSoundSettings != null)
+                    return voiceOverInfo.spatialSoundSettings;
+                else
+                {
+                    Debug.LogError("Can't use SpatialSoundSettings because it is null");
+                    return null;
+                }
+            }
+            else
+            {
+                if (defaultSpatialSoundSettings != null)
+                    return defaultSpatialSoundSettings;
+                else
+                {
+                    Debug.LogError("defaultSpatialSoundSettings is null");
+                    return null;
+                }
+            }
+        }
+
+        public void SetSfxVolume(int audioID, float volume)
+        {
+            EazySoundManager.GetAudio(audioID)?.SetVolume(volume);
+        }
+        
+        public void SetSfxPitch(int audioID, float pitch)
+        {
+            Hellmade.Sound.Audio audioInstance = EazySoundManager.GetAudio(audioID);
+            if (audioInstance != null)
+            {
+                audioInstance.Pitch = pitch;
+            }
         }
 
         public void StopFx(string fxName)
@@ -269,11 +337,13 @@ namespace PixoVR.Audio
 
         public void StopAllVoiceOvers()
         {
+            Debug.Log("TestAudio StopAllVoiceOvers");
             EazySoundManager.StopAllMusic();
         }
 
         public void StopAllFx()
         {
+            Debug.Log("TestAudio StopAllFx");
             EazySoundManager.StopAllSounds();
         }
 
