@@ -49,6 +49,8 @@ namespace PixoVR.Vrinput
             {
                 IsOn = isPressed
             });
+
+            _audioService.PlayFX(isPressed ? _sfxButtonIN : _sfxButtonOUT);
         }
 
         private void SelectedINorOUT()
@@ -96,7 +98,6 @@ namespace PixoVR.Vrinput
 
         private void SelectedOUT()
         {
-            _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _parkingBrakeOut;
             
             EventBetter.Raise(new ParkingBreaksValueChanged()
@@ -112,8 +113,6 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
-            _audioService.PlayFX(_sfxButtonIN);
-
             _currentState = _parkingBrakeIn;
 
             EventBetter.Raise(new ParkingBreaksValueChanged()

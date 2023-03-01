@@ -22,8 +22,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _sfxButtonOUT;
 
         private AudioService _audioService;
-
-
+        
         private bool _isAirPSIChanged;
 
         public override void Awake()
@@ -82,6 +81,8 @@ namespace PixoVR.Vrinput
             {
                 IsOn = isPressed
             });
+            
+            _audioService.PlayFX(isPressed ? _sfxButtonIN : _sfxButtonOUT);
         }
         
         private void SelectedINorOUT()
@@ -98,7 +99,6 @@ namespace PixoVR.Vrinput
 
         private void SelectedOUT()
         {
-            _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _airSupplyOut;
 
             EventBetter.Raise(new AirSupplyButtonStateChanged()
@@ -114,7 +114,6 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
-            _audioService.PlayFX(_sfxButtonIN);
             _currentState = _airSupplyIn;
 
             EventBetter.Raise(new AirSupplyButtonStateChanged()
