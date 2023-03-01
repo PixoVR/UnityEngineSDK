@@ -17,6 +17,9 @@ namespace PixoVR.Vrinput
 
         private AudioService _audioService;
 
+        public event Action DoorOpen; 
+        public event Action DoorClosed; 
+
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
@@ -38,12 +41,17 @@ namespace PixoVR.Vrinput
         private IEnumerator CloseTheDoor(Action callback)
         {
             yield return new WaitForSeconds(delayBeforeClose);
-            transform.DOLocalRotate(new Vector3(0, 0, 0), 0.5f).OnComplete(callback.Invoke);
+            transform.DOLocalRotate(Vector3.zero, 0.5f).OnComplete(() =>
+            {
+                DoorClosed?.Invoke();
+                callback?.Invoke();
+            });
         }
 
-        public void Open(Action callback)
+        private void Open(Action callback)
         {
             _collider.enabled = false;
+            DoorOpen?.Invoke();
             transform.DOLocalRotate(new Vector3(0, _openAngle, 0), 0.5f).OnComplete(() =>
             {
                 _collider.enabled = true;

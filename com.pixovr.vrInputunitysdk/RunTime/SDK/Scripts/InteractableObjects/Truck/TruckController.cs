@@ -1,6 +1,10 @@
+using System;
 using System.Threading.Tasks;
 using _Project.Scripts.InteractableObjects.Common;
 using _Project.Scripts.InteractableObjects.Keys;
+using PixoVR.Audio;
+using PixoVR.Core;
+using PixoVR.Vrinput;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -8,7 +12,6 @@ namespace _Project.Scripts.InteractableObjects.Truck
 {
     public class TruckController: MonoBehaviour
     {
-      
         [SerializeField] private StarterKey _starterKey;
         [SerializeField] private SceneMover _floorMover;
         [FormerlySerializedAs("_engineSpeedNeedle")] 
