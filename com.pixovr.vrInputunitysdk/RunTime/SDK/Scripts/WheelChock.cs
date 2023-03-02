@@ -139,14 +139,12 @@ public class WheelChock : MonoBehaviour
 
     private void FreezeChock()
     {
-        _rigidbody.isKinematic = true;
-        // _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+        _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
     }
 
     private void UnfreezeChock()
     {
-        _rigidbody.isKinematic = false;
-        // _rigidbody.constraints = RigidbodyConstraints.None;
+        _rigidbody.constraints = RigidbodyConstraints.None;
     }
 
     public void SetGrabbableStatus(bool state)
