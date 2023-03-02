@@ -1,23 +1,19 @@
+using System;
 using JJKeller;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class WheelChockArea : MonoBehaviour
 {
     private Outline _outline;
-
-    public bool IsCorrect => _isCorrect;
-    public bool IsNearWheel => _nearWheel;
+    public ChockAreaParam AreaParameter => areaParameter;
 
     public bool IsAvailable { get; set; } = true;
 
-    [SerializeField]
-    private bool _isCorrect;
-    [SerializeField]
-    private bool _nearWheel;
+    [SerializeField] private ChockAreaParam areaParameter;
 
-    [SerializeField]
-    private MeshRenderer _meshRenderer;
-
+    [SerializeField] private MeshRenderer _meshRenderer;
+    
     private void Start()
     {
         _outline = GetComponent<Outline>();
@@ -40,8 +36,6 @@ public class WheelChockArea : MonoBehaviour
         var wheelChock = other.GetComponent<WheelChock>();
 
         if (wheelChock == null) return;
-
-        // ShowOutline();
 
         wheelChock.SetIntersectWithArea(this);
     }
@@ -70,4 +64,12 @@ public class WheelChockArea : MonoBehaviour
 
         IsAvailable = false;
     }
+}
+
+[Serializable]
+public enum ChockAreaParam
+{
+    OFF_THE_WHEEL = 0,
+    FRONT_OF_DRIVE_WHEEL = 1,
+    BACK_OF_DRIVE_WHEEL = 2
 }

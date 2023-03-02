@@ -12,9 +12,10 @@ public class WheelChock : MonoBehaviour
     [SerializeField] private string _clipWheelChock;
 
     public bool IsGrabbing { get; private set; } = false;
+    public ChockAreaParam ChockAreaParam { get; private set; }
 
-    public event Action<bool, bool> OnWheelChockReleaseOnArea;
     public event Action OnWheelChockReleaseOnGround;
+    public event Action<ChockAreaParam> OnWheelChockReleaseOnAreaNew;
 
     private AudioService _audioService;
     private Grabbable _grabbable;
@@ -86,7 +87,8 @@ public class WheelChock : MonoBehaviour
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke(_currentWheelChockArea.IsCorrect, _currentWheelChockArea.IsNearWheel);
+            ChockAreaParam = _currentWheelChockArea.AreaParameter;
+            OnWheelChockReleaseOnAreaNew?.Invoke(_currentWheelChockArea.AreaParameter);
             _audioService.PlayFX(_clipWheelChock);
         }
 
@@ -111,6 +113,7 @@ public class WheelChock : MonoBehaviour
         if (!wheelChockArea.IsAvailable) return;
 
         _currentWheelChockArea = wheelChockArea;
+        ChockAreaParam = _currentWheelChockArea.AreaParameter;
         
         if (!IsGrabbing)
         {
@@ -119,7 +122,7 @@ public class WheelChock : MonoBehaviour
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
 
-            OnWheelChockReleaseOnArea?.Invoke(wheelChockArea.IsCorrect, wheelChockArea.IsNearWheel );
+            OnWheelChockReleaseOnAreaNew?.Invoke(_currentWheelChockArea.AreaParameter);
         }
     }
 
