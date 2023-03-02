@@ -48,17 +48,17 @@ namespace PixoVR.Audio
             return voiceOverData;
         }
 
-        public void PlayFX(string fxName)
+        public int PlayFX(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
 
             if (clip == null)
             {
                 Debug.LogError("audio clip not found " + fxName);
-                return;
+                return -1;
             }
 
-            EazySoundManager.PlaySound(clip);
+            return EazySoundManager.PlaySound(clip);
         }
 
         public void PlayFX(string fxName, bool loop)
@@ -171,6 +171,20 @@ namespace PixoVR.Audio
             {
                 audio.Stop();
             }
+        }
+
+        public void StopFxById(int fxId)
+        {
+            var audio = EazySoundManager.GetSoundAudio(fxId);
+
+            if (audio == null)
+            {
+                Debug.LogWarning($"Fx id - {fxId} is not exist");
+
+                return;
+            }
+            
+            audio.Stop();
         }
 
         public void PlayFX(AudioClip clip)
