@@ -115,7 +115,6 @@ public class WheelChock : MonoBehaviour
 
     public void RemoveIntersectWithArea(WheelChockArea wheelChockArea)
     {
-        if (_currentWheelChockArea != wheelChockArea) return;
         wheelChockArea.Show();
     }
 
