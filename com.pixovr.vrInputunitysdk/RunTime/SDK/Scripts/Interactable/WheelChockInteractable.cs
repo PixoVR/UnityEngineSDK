@@ -18,13 +18,13 @@ namespace PixoVR.Vrinput
         {
             base.Awake();
             _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
-            _wheelChock.OnWheelChockReleaseOnAreaNew += WheelChockOnAreaParam;
+            _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnAreaParam;
         }
 
         private void OnDestroy()
         {
             _wheelChock.OnWheelChockReleaseOnGround -= WheelChockOnGround;
-            _wheelChock.OnWheelChockReleaseOnAreaNew -= WheelChockOnAreaParam;
+            _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnAreaParam;
         }
 
 
@@ -61,25 +61,6 @@ namespace PixoVR.Vrinput
             {
                 IsBroken = false;
                 OnWheelChockPlaced?.Invoke();
-            }
-            else
-            {
-                IsBroken = true;
-                OnWheelChockPlaced?.Invoke();
-            }
-        }
-        
-        private void WheelChockOnArea(bool isChockOnCorrectArea, bool isChockNearWheel)
-        {
-            if (isChockNearWheel && isChockOnCorrectArea)
-            {
-                IsBroken = false;
-                OnWheelChockPlaced?.Invoke();
-            }
-            else if (isChockNearWheel) 
-            {
-                IsBroken = true;
-                // OnWheelChockPlacedIncorrect?.Invoke();
             }
             else
             {
