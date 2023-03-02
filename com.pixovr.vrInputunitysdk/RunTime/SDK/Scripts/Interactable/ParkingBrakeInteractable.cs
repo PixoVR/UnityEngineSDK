@@ -13,6 +13,7 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private HandTouchEvent _handTouchEvent;
+        [SerializeField] private GameObject _statePanel;
         [SerializeField] private ItemsEnum _parkingBrakeIn;
         [SerializeField] private ItemsEnum _parkingBrakeOut;
         [SerializeField] private ItemsEnum _currentState;
@@ -29,6 +30,8 @@ namespace PixoVR.Vrinput
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
             _button.OnPressed += OnButtonPressed;
+            _handTouchEvent.HandStartTouch.AddListener(OnTouchBegin);
+            _handTouchEvent.HandStopTouch.AddListener(OnTouchEnd);
         }
         
         private void Start()
@@ -41,6 +44,8 @@ namespace PixoVR.Vrinput
             _button.OnInteracted -= InteractedWithButton;
             _button.OnRelease -= SelectedINorOUT;
             _button.OnPressed -= OnButtonPressed;
+            _handTouchEvent.HandStartTouch.RemoveListener(OnTouchBegin);
+            _handTouchEvent.HandStopTouch.RemoveListener(OnTouchEnd);
         }
 
         private void OnButtonPressed(bool isPressed)
@@ -53,6 +58,16 @@ namespace PixoVR.Vrinput
             _audioService.PlayFX(isPressed ? _sfxButtonIN : _sfxButtonOUT);
         }
 
+        private void OnTouchBegin(Hand hand)
+        {
+            _statePanel.SetActive(true);
+        }
+
+        private void OnTouchEnd(Hand hand)
+        {
+            _statePanel.SetActive(false);
+        }
+        
         private void SelectedINorOUT()
         {
             if (_button.IsPressed)
