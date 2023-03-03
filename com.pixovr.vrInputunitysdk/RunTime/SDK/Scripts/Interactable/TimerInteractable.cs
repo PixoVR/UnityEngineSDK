@@ -11,8 +11,9 @@ namespace PixoVR.Vrinput
     public class TimerInteractable : InteractableClass
     {
         [SerializeField] private PanelTimer _panelTimer;
-        [SerializeField] private ItemsEnum _timerStoped;        
+        [SerializeField] private ItemsEnum _timerStoped;
         [SerializeField] private CanvasGroup _canvasGroup;
+
         public override void Interactive(bool state)
         {
             _panelTimer.StopTimer();
@@ -29,10 +30,8 @@ namespace PixoVR.Vrinput
             {
                 _panelTimer.StopTimer();
                 _panelTimer.Clean();
-                if (state)
-                {
-                    _panelTimer.StartTimer(60, OnComplete);
-                }
+
+                _panelTimer.StartTimer(60, OnComplete);
             }
             else
             {
