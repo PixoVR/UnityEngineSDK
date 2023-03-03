@@ -331,7 +331,6 @@ namespace PixoVR.Event
 
         private void PlayAudio()
         {
-            _audioService.StopPlaying();
             _audioService.StopAllVoiceOvers();
             
             var scenarioState = StatesService.GetState<ScenarioState>();
@@ -347,7 +346,7 @@ namespace PixoVR.Event
                     {
                         if (sfxCorrectAnswer != null)
                         {
-                            _audioService.PlayOnlyOneFX(sfxCorrectAnswer);
+                            _audioService.PlayFX(sfxCorrectAnswer);
                         }
                     }
                     else
@@ -400,7 +399,7 @@ namespace PixoVR.Event
                         if (questionInformation.VO_ID_Incorrect_Broken == string.Empty
                             || scenarioState.isEvaluation)
                         {
-                            _audioService.PlayOnlyOneFX(sfxIncorrectAnswer);
+                            _audioService.PlayFX(sfxIncorrectAnswer);
                         }
                         else
                         {
