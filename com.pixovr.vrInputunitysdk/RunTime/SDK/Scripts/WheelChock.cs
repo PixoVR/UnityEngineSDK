@@ -89,10 +89,10 @@ public class WheelChock : MonoBehaviour
 
         if (_currentWheelChockArea != null)
         {
-            _currentWheelChockArea.Hide();
+            _currentWheelChockArea.Show(false);
+            _currentWheelChockArea.SetAvailable(false);
 
-            transform.position = _currentWheelChockArea.transform.position;
-            transform.rotation = _currentWheelChockArea.transform.rotation;
+            SetWheelChockInArea(_currentWheelChockArea);
             ChockAreaParam = _currentWheelChockArea.AreaParameter;
             if (_previousWheelChockArea != _currentWheelChockArea)
             {
@@ -102,32 +102,34 @@ public class WheelChock : MonoBehaviour
             _audioService.PlayFX(_clipWheelChock);
         }
 
-        else
-        {
-            OnWheelChockReleaseOnGround?.Invoke();
-
-            transform.position = _defaultPosition;
-            transform.eulerAngles = _defaultRotation;
-        }
-
         _previousWheelChockArea = _currentWheelChockArea;
     }
 
     public void RemoveIntersectWithArea(WheelChockArea wheelChockArea)
     {
-        wheelChockArea.Show();
+        wheelChockArea.Show(true);
+        
+        if (_currentWheelChockArea != wheelChockArea) return;
+            
+        // wheelChockArea.SetAvailable(true);
     }
 
     public void SetIntersectWithArea(WheelChockArea wheelChockArea)
     {
         if (!wheelChockArea.IsAvailable) return;
 
+        if (_currentWheelChockArea != null)
+        {
+            _currentWheelChockArea.SetAvailable(true);
+        }
+
         _currentWheelChockArea = wheelChockArea;
         ChockAreaParam = _currentWheelChockArea.AreaParameter;
 
         if (!IsGrabbing)
         {
-            _currentWheelChockArea.Hide();
+            _currentWheelChockArea.SetAvailable(false);
+            _currentWheelChockArea.Show(false);
 
             transform.position = _currentWheelChockArea.transform.position;
             transform.rotation = _currentWheelChockArea.transform.rotation;
@@ -136,14 +138,20 @@ public class WheelChock : MonoBehaviour
         }
     }
 
+    private void SetWheelChockInArea(WheelChockArea area)
+    {
+        transform.position = area.transform.position;
+        transform.rotation = area.transform.rotation;
+    }
+
     private void FreezeChock()
     {
-        _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+        _rigidbody.isKinematic = true;
     }
 
     private void UnfreezeChock()
     {
-        _rigidbody.constraints = RigidbodyConstraints.None;
+        _rigidbody.isKinematic = false;
     }
 
     public void SetGrabbableStatus(bool state)

@@ -51,18 +51,14 @@ public class WheelChockArea : MonoBehaviour
         wheelChock.RemoveIntersectWithArea(this);
     }
 
-    public void Show()
+    public void Show(bool state)
     {
-        IsAvailable = true;
-
-        _meshRenderer.enabled = true;
+        _meshRenderer.enabled = state;
     }
-
-    public void Hide()
+    
+    public void SetAvailable(bool state)
     {
-        _meshRenderer.enabled = false;
-
-        IsAvailable = false;
+        IsAvailable = state;
     }
 }
 
