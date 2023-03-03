@@ -33,8 +33,7 @@ namespace PixoVR.Vrinput
         private const int MAX_BROKEN_TIME = 60;
 
         private TimerInteractable _timerInteractable;
-
-
+        
         private void Start()
         {
             _timerInteractable = ServiceLocator.Resolve<TimerInteractable>();
@@ -59,8 +58,7 @@ namespace PixoVR.Vrinput
                 {
                     new ValueAction(_firstRange,() =>
                     {
-                          _primaryAirNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
-
+                        _primaryAirNeedle.MaxAnimationTime = (IsBroken ? _brokenRangeTime : _correctRangeTime) - _firstRangeTime;
                          _primaryAirNeedle.SetValue(_psiValue,new List<ValueAction>()
                          {
                              new ValueAction(_psiValue,() =>
@@ -75,7 +73,7 @@ namespace PixoVR.Vrinput
                 {
                     new ValueAction(_firstRange - SECONDARY_PSI_DIFFERENCE,() =>
                     {
-                          _secondaryAirNeedle.MaxAnimationTime = IsBroken ? _brokenRangeTime : _correctRangeTime;
+                          _secondaryAirNeedle.MaxAnimationTime = (IsBroken ? _brokenRangeTime : _correctRangeTime) - _firstRangeTime;
 
                          _secondaryAirNeedle.SetValue(_psiValue - SECONDARY_PSI_DIFFERENCE);
                     }),
