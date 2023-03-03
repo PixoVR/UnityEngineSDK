@@ -120,10 +120,10 @@ public class TruckEngineAudio : MonoBehaviour
 
     private void StopEngineSound()
     {
+        _audioService.StopFx(_clipStartEngine);
         if (IsEngineStarted)
         {
             Debug.Log("TestAudio StopEngineSound");
-            _audioService.StopFx(_clipStartEngine);
             _audioService.StopFx(_workingEngineFx);
             _audioService.StopFx(_workingOutsideEngineFx);
         }

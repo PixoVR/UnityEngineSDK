@@ -23,6 +23,9 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
+        [SerializeField] private string _escapingGas;
+        
+        private AudioService _audioService;
 
         private const int HAND_OVER_WAIT_FOR_CORRECT = 1;
         private const int HAND_OVER_WAIT_FOR_INCORRECT = 1;
@@ -30,6 +33,7 @@ namespace PixoVR.Vrinput
         private AudioService _audioService;
         private Coroutine _handOverCoroutine;
         private bool _isAirPSIChanged;
+        private int _escapingGasFxId;
 
         public override void Awake()
         {
@@ -121,8 +125,20 @@ namespace PixoVR.Vrinput
             {
                 IsOn = isPressed
             });
-            
-            _audioService.PlayFX(isPressed ? _sfxButtonIN : _sfxButtonOUT);
+
+            if (isPressed)
+            {
+                _audioService.PlayFX(_sfxButtonIN);
+                
+                _escapingGasFxId = _audioService.PlayFX(_escapingGas);
+            }
+
+            else
+            {
+                _audioService.PlayFX(_sfxButtonOUT);
+                
+                _audioService.StopFxById(_escapingGasFxId);
+            }
         }
         
         private void SelectedINorOUT()
