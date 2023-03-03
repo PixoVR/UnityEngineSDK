@@ -393,6 +393,7 @@ namespace PixoVR.Event
             var function = stepItem.functionsStep.Last();
             var items = function.itemsForAction;
             var isItemCorrect = items.Any(s => s == item);
+            var isFirstItem = items[0] == item;
             listOfTrigeredItems.Add(item);
 
             var isActionAssessment = function.value != String.Empty;
@@ -419,10 +420,9 @@ namespace PixoVR.Event
                     }
                 }
 
-                if (isActionAssessment && _isLastFunctionInStep && item != ItemsEnum.TRAILER_AIR_SUPPLY &&
-                    item != ItemsEnum.PARKING_BRAKE)
+                if (isItemCorrect && isActionAssessment && _isLastFunctionInStep)
                 {
-                    SetActionResultInQuiz(function.value, isItemCorrect);
+                    SetActionResultInQuiz(function.value, isFirstItem);
                 }
             }
             else

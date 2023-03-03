@@ -25,8 +25,7 @@ namespace PixoVR.Vrinput
         
         [SerializeField] private string _escapingGas;
 
-        private const int HAND_OVER_WAIT_FOR_CORRECT = 1;
-        private const int HAND_OVER_WAIT_FOR_INCORRECT = 1;
+        private const float HAND_OVER_WAIT_TO_SUBMIT = 1.5f;
         
         private AudioService _audioService;
         private int _escapingGasFxId;
@@ -90,22 +89,29 @@ namespace PixoVR.Vrinput
 
         private void OnTouchBegin(Hand hand)
         {
-            StopHandOverCoroutine();
-            _handOverCoroutine = StartCoroutine(HandOverTimer());
+            if (IsActive)
+            {
+                StopHandOverCoroutine();
+                _handOverCoroutine = StartCoroutine(HandOverTimer());
+            }
+
             _statePanel.SetActive(true);
         }
 
         private void OnTouchEnd(Hand hand)
         {
-            StopHandOverCoroutine();
+            if (IsActive)
+            {
+                StopHandOverCoroutine();
+            }
             _statePanel.SetActive(false);
         }
 
         private IEnumerator HandOverTimer()
         {
-            yield return new WaitForSeconds(IsBroken ? HAND_OVER_WAIT_FOR_INCORRECT : HAND_OVER_WAIT_FOR_CORRECT);
+            yield return new WaitForSeconds(HAND_OVER_WAIT_TO_SUBMIT);
             
-           // SelectedINorOUT();
+            SelectedINorOUT();
         }
         
         private void SelectedINorOUT()
@@ -125,7 +131,10 @@ namespace PixoVR.Vrinput
             Debug.Log($"HandTouchDisabled::ParkingBreak {state}");
             base.Interactive(state);
             SetGrabEnabled(state);
-            _handTouchEvent.enabled = state;
+            if (!state)
+            {
+                StopHandOverCoroutine();
+            }
         }
 
 
@@ -185,10 +194,10 @@ namespace PixoVR.Vrinput
         private void InteractedWithButton()
         {
             StopHandOverCoroutine();
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = ItemId
-            });
+            // EventBetter.Raise(new TriggeredItemEvent()
+            // {
+            //     item = ItemId
+            // });
         }
         
     }
