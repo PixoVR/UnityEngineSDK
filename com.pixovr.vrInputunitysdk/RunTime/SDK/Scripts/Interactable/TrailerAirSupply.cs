@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -22,8 +24,11 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
 
-        private AudioService _audioService;
+        private const int HAND_OVER_WAIT_FOR_CORRECT = 1;
+        private const int HAND_OVER_WAIT_FOR_INCORRECT = 1;
         
+        private AudioService _audioService;
+        private Coroutine _handOverCoroutine;
         private bool _isAirPSIChanged;
 
         public override void Awake()
@@ -43,6 +48,7 @@ namespace PixoVR.Vrinput
 
         private void OnDestroy()
         {
+            StopHandOverCoroutine();
             _button.OnInteracted -= InteractedWithButton;
             _button.OnRelease -= SelectedINorOUT;
             _button.OnPressed -= OnButtonPressed;
@@ -50,11 +56,20 @@ namespace PixoVR.Vrinput
             _handTouchEvent.HandStopTouch.RemoveListener(OnTouchEnd);
         }
 
+        private void StopHandOverCoroutine()
+        {
+            if (_handOverCoroutine != null)
+            {
+                StopCoroutine(_handOverCoroutine);
+            }
+        }
+
         public override void Interactive(bool state)
         {
+            Debug.Log($"HandTouchDisabled::AirSupply {state}");
             base.Interactive(state);
             SetGrabEnabled(state);
-            _handTouchEvent.enabled = !state;
+            _handTouchEvent.enabled = state;
         }
 
         public override void TurnOnOffState(bool state)
@@ -82,12 +97,22 @@ namespace PixoVR.Vrinput
 
         private void OnTouchBegin(Hand hand)
         {
+            StopHandOverCoroutine();
+            _handOverCoroutine = StartCoroutine(HandOverTimer());
             _statePanel.SetActive(true);
         }
 
         private void OnTouchEnd(Hand hand)
         {
+            StopHandOverCoroutine();
             _statePanel.SetActive(false);
+        }
+
+        private IEnumerator HandOverTimer()
+        {
+            yield return new WaitForSeconds(IsBroken ? HAND_OVER_WAIT_FOR_INCORRECT : HAND_OVER_WAIT_FOR_CORRECT);
+            
+            //SelectedINorOUT();
         }
 
         private void OnButtonPressed(bool isPressed)
@@ -144,6 +169,7 @@ namespace PixoVR.Vrinput
 
         private void InteractedWithButton()
         {
+            StopHandOverCoroutine();
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = ItemId
