@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -23,7 +25,10 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _escapingGas;
         
         private AudioService _audioService;
+
+        private const float HAND_OVER_WAIT_TO_SUBMIT = 1f;
         
+        private Coroutine _handOverCoroutine;
         private bool _isAirPSIChanged;
         private int _escapingGasFxId;
 
@@ -33,6 +38,8 @@ namespace PixoVR.Vrinput
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
             _button.OnPressed += OnButtonPressed;
+            _handTouchEvent.HandStartTouch.AddListener(OnTouchBegin);
+            _handTouchEvent.HandStopTouch.AddListener(OnTouchEnd);
         }
 
         private void Start()
@@ -42,16 +49,31 @@ namespace PixoVR.Vrinput
 
         private void OnDestroy()
         {
+            StopHandOverCoroutine();
             _button.OnInteracted -= InteractedWithButton;
             _button.OnRelease -= SelectedINorOUT;
             _button.OnPressed -= OnButtonPressed;
+            _handTouchEvent.HandStartTouch.RemoveListener(OnTouchBegin);
+            _handTouchEvent.HandStopTouch.RemoveListener(OnTouchEnd);
+        }
+
+        private void StopHandOverCoroutine()
+        {
+            if (_handOverCoroutine != null)
+            {
+                StopCoroutine(_handOverCoroutine);
+            }
         }
 
         public override void Interactive(bool state)
         {
+            Debug.Log($"HandTouchDisabled::AirSupply {state}");
             base.Interactive(state);
             SetGrabEnabled(state);
-            _handTouchEvent.enabled = !state;
+            if (!state)
+            {
+                StopHandOverCoroutine();
+            }
         }
 
         public override void TurnOnOffState(bool state)
@@ -75,6 +97,30 @@ namespace PixoVR.Vrinput
                     _button.SetPressed(false);
                 }
             }
+        }
+
+        private void OnTouchBegin(Hand hand)
+        {
+            if (IsActive)
+            {
+                StopHandOverCoroutine();
+                _handOverCoroutine = StartCoroutine(HandOverTimer());
+            }
+        }
+
+        private void OnTouchEnd(Hand hand)
+        {
+            if (IsActive)
+            {
+                StopHandOverCoroutine();
+            }
+        }
+
+        private IEnumerator HandOverTimer()
+        {
+            yield return new WaitForSeconds(HAND_OVER_WAIT_TO_SUBMIT);
+            
+            SelectedINorOUT();
         }
 
         private void OnButtonPressed(bool isPressed)
@@ -143,10 +189,11 @@ namespace PixoVR.Vrinput
 
         private void InteractedWithButton()
         {
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = ItemId
-            });
+            StopHandOverCoroutine();
+            // EventBetter.Raise(new TriggeredItemEvent()
+            // {
+            //     item = ItemId
+            // });
         }
     }
 }
