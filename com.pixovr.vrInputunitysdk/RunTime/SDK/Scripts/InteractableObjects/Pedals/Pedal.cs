@@ -39,9 +39,9 @@ namespace PixoVR.Vrinput
         public PedalState CurrentPedalState { get; private set; } = PedalState.RELEASE;
 
         private PedalActionsSequencesFactory _pedalActionsSequencesFactory;
-        private Sequence _sequence;
+        protected Sequence _sequence;
 
-        private void Awake()
+        protected virtual void Awake()
         {
             _boxCollider = GetComponent<BoxCollider>();
             _distanceGrabbable = GetComponent<DistanceGrabbable>();
@@ -53,7 +53,7 @@ namespace PixoVR.Vrinput
             _distanceGrabbable.OnPull.AddListener(OnPedalPulled);
         }
 
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             _sequence.Kill();
             _distanceGrabbable.OnPull.RemoveListener(OnPedalPulled);
