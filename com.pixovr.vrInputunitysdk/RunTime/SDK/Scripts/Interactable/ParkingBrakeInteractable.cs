@@ -15,7 +15,6 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private ButtonHandler _button;
         [SerializeField] private HandTouchEvent _handTouchEvent;
-        [SerializeField] private GameObject _statePanel;
         [SerializeField] private ItemsEnum _parkingBrakeIn;
         [SerializeField] private ItemsEnum _parkingBrakeOut;
         [SerializeField] private ItemsEnum _currentState;
@@ -25,7 +24,7 @@ namespace PixoVR.Vrinput
         
         [SerializeField] private string _escapingGas;
 
-        private const float HAND_OVER_WAIT_TO_SUBMIT = 1.5f;
+        private const float HAND_OVER_WAIT_TO_SUBMIT = 1f;
         
         private AudioService _audioService;
         private int _escapingGasFxId;
@@ -94,8 +93,6 @@ namespace PixoVR.Vrinput
                 StopHandOverCoroutine();
                 _handOverCoroutine = StartCoroutine(HandOverTimer());
             }
-
-            _statePanel.SetActive(true);
         }
 
         private void OnTouchEnd(Hand hand)
@@ -104,7 +101,6 @@ namespace PixoVR.Vrinput
             {
                 StopHandOverCoroutine();
             }
-            _statePanel.SetActive(false);
         }
 
         private IEnumerator HandOverTimer()
