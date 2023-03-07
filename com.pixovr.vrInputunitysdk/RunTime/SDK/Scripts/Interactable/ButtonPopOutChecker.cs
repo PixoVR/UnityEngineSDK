@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using _Project.Scripts.InteractableObjects.Buttons;
 using _Project.Scripts.InteractableObjects.Common;
@@ -16,6 +17,8 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum buttonPopOutCheckerCorrect;
         [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
         [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
+        
+        private StarterKeyInteractable _keyInteractable;
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
 
@@ -27,6 +30,11 @@ namespace PixoVR.Vrinput
 
         private int _pumpedUpPSIValue = 20;
 
+
+        private void Start()
+        {
+            _keyInteractable = ServiceLocator.Resolve<StarterKeyInteractable>();
+        }
 
         public override void Interactive(bool state)
         {
@@ -81,7 +89,7 @@ namespace PixoVR.Vrinput
             {
                 _pumpedDownPSIValue = _pumpedUpPSIValue;
 
-                if (!IsBroken)
+                if (!IsBroken && !_keyInteractable.IsEngineWorking)
                 {
                     _brakeButton.SetPressed(false);
                     _trailerSuplyButton.SetPressed(false);
