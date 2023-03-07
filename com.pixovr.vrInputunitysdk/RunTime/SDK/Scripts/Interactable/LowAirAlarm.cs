@@ -18,6 +18,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private int _airNeedleBroken;
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
+        private const float AIR_ALARM_VOLUME = 0.2f;
 
         [SerializeField] private BrakePedal _breakPedal;
 
@@ -71,7 +72,7 @@ namespace PixoVR.Vrinput
                     if (!IsBroken)
                     {
                         EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = true });
-                        _audioService.PlayFX(_airAlarmSFX, 0.4f, true);
+                        _audioService.PlayFX(_airAlarmSFX, AIR_ALARM_VOLUME, true);
                     }
                 }
             }
