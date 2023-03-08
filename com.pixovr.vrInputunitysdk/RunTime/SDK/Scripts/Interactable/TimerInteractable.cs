@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using _Project.Scripts.InteractableObjects.PanelTiming;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -42,7 +39,7 @@ namespace PixoVR.Vrinput
 
         public void StopTimer()
         {
-            _panelTimer.StopTimer();
+            OnComplete();
         }
 
         private void OnComplete()

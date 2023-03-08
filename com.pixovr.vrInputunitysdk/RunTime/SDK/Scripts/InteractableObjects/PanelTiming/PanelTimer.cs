@@ -12,48 +12,65 @@ namespace _Project.Scripts.InteractableObjects.PanelTiming
 
         private bool isTicking;
         private CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
-        
-        public async Task StartTimer(float seconds, Action onComplete)
+
+        public async Task StartTimerAsync(float seconds, Action onComplete)
         {
-            if(isTicking) return;
+            if (isTicking) return;
 
             isTicking = true;
-            
+
             var elapsedTime = 0f;
             bool onCompleteWasInvoked = false;
 
-            var cancellationTokenSource = _cancellationTokenSource;
-            
-            while (!cancellationTokenSource.IsCancellationRequested)
+            try
             {
-                var elapsedTimeMilliseconds = (int)(elapsedTime * 1000);
-                var elapsedMillisecondsPart = elapsedTimeMilliseconds % 1000;
-                var elapsedSeconds = elapsedTimeMilliseconds / 1000;
-                var elapsedSecondsPart = elapsedSeconds % 60;
-                var elapsedMinutesPart = elapsedSeconds / 60;
-                
-                _text.text = $"{GetFormattedCounts(elapsedMinutesPart, 2)}" +
-                             $":{GetFormattedCounts(elapsedSecondsPart, 2)}" +
-                             $":{GetFormattedCounts(elapsedMillisecondsPart / 10, 2)}";
-
-                elapsedTime += Time.deltaTime;
-                await Task.Yield();
-
-                if (elapsedSeconds > seconds && !onCompleteWasInvoked)
+                while (!_cancellationTokenSource.IsCancellationRequested)
                 {
-                    onComplete?.Invoke();
-                    onCompleteWasInvoked = true;
+                    var elapsedTimeMilliseconds = (int)(elapsedTime * 1000);
+                    var elapsedMillisecondsPart = elapsedTimeMilliseconds % 1000;
+                    var elapsedSeconds = elapsedTimeMilliseconds / 1000;
+                    var elapsedSecondsPart = elapsedSeconds % 60;
+                    var elapsedMinutesPart = elapsedSeconds / 60;
+
+                    _text.text = $"{GetFormattedCounts(elapsedMinutesPart, 2)}" +
+                                 $":{GetFormattedCounts(elapsedSecondsPart, 2)}" +
+                                 $":{GetFormattedCounts(elapsedMillisecondsPart / 10, 2)}";
+
+                    elapsedTime += Time.deltaTime;
+                    await Task.Yield();
+
+                    if (elapsedSeconds > seconds && !onCompleteWasInvoked)
+                    {
+                        onComplete?.Invoke();
+                        onCompleteWasInvoked = true;
+                    }
                 }
             }
-
-            isTicking = false;
+            catch (OperationCanceledException)
+            {
+            }
+            finally
+            {
+                isTicking = false;
+            }
         }
 
         public void StopTimer()
         {
-            _cancellationTokenSource.Cancel();
-            _cancellationTokenSource.Dispose();
+            isTicking = false;
+            if (_cancellationTokenSource != null)
+            {
+                _cancellationTokenSource.Cancel();
+                _cancellationTokenSource.Dispose();
+                _cancellationTokenSource = null;
+            }
+        }
+
+        public void StartTimer(float seconds, Action onComplete)
+        {
             _cancellationTokenSource = new CancellationTokenSource();
+            
+            StartTimerAsync(seconds, onComplete);
         }
 
         public void Clean()
@@ -63,7 +80,7 @@ namespace _Project.Scripts.InteractableObjects.PanelTiming
 
         private void OnApplicationQuit()
         {
-            _cancellationTokenSource.Dispose();    
+            _cancellationTokenSource.Dispose();
         }
 
         private string GetFormattedCounts(int value, int numbersCount)
