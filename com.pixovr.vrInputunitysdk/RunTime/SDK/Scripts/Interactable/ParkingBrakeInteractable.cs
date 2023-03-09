@@ -68,7 +68,7 @@ namespace PixoVR.Vrinput
         {
             EventBetter.Raise(new ParkingBreaksValueChanged()
             {
-                IsOn = isPressed
+                IsPressed = isPressed
             });
 
             if (isPressed)
@@ -142,7 +142,7 @@ namespace PixoVR.Vrinput
                 {
                     EventBetter.Raise(new ParkingBreaksValueChanged()
                     {
-                        IsOn = true
+                        IsPressed = true
                     });
                     _button.SetPressed(true);
                 }
@@ -150,7 +150,7 @@ namespace PixoVR.Vrinput
                 {
                     EventBetter.Raise(new ParkingBreaksValueChanged()
                     {
-                        IsOn = false
+                        IsPressed = false
                     });
                     _button.SetPressed(false);
                 }
@@ -163,7 +163,7 @@ namespace PixoVR.Vrinput
             
             EventBetter.Raise(new ParkingBreaksValueChanged()
             {
-                IsOn = false
+                IsPressed = false
             });
             
             EventBetter.Raise(new TriggeredItemEvent()
@@ -178,7 +178,7 @@ namespace PixoVR.Vrinput
 
             EventBetter.Raise(new ParkingBreaksValueChanged()
             {
-                IsOn = true
+                IsPressed = true
             });
             
             EventBetter.Raise(new TriggeredItemEvent()
