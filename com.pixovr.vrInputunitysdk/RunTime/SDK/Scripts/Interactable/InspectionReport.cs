@@ -112,5 +112,21 @@ namespace PixoVR.Vrinput
                 }
             }
         }
+
+        #region Test
+
+        [ContextMenu("Show")]
+        public void Show()
+        {
+            Interactive(true);
+        }
+        
+        [ContextMenu("Hide")]
+        public void Hide()
+        {
+            Interactive(false);
+        }
+
+        #endregion
     }
 }
