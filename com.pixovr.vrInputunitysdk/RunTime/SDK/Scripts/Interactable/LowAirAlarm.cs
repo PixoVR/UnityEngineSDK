@@ -16,6 +16,7 @@ namespace PixoVR.Vrinput
         [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
         [SerializeField] private int _airNeedleCorrect;
         [SerializeField] private int _airNeedleBroken;
+        [SerializeField] private ItemsEnum _psi60ItemEvent;
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
         private const float AIR_ALARM_VOLUME = 0.2f;
@@ -67,6 +68,10 @@ namespace PixoVR.Vrinput
 
                 if (!_lowAirAlarmFXPlayed)
                 {
+                    EventBetter.Raise(new TriggeredItemEvent()
+                    {
+                        item = _psi60ItemEvent
+                    });
                     _lowAirAlarmFXPlayed = true;
 
                     if (!IsBroken)

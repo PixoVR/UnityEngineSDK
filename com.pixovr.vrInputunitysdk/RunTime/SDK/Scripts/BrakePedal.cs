@@ -9,7 +9,10 @@ namespace PixoVR.Vrinput
 {
     public class BrakePedal : Pedal
     {
-        [SerializeField] private ItemsEnum _trigerForPausePumping;
+        [Tooltip("Trigger for pause pumping when air 60 PSI")]
+        [SerializeField] private ItemsEnum _psi60ItemEvent;
+        [Tooltip("Trigger for pause pumping when air 40 PSI")]
+        [SerializeField] private ItemsEnum _psi40ItemEvent;
         [SerializeField] private ItemsEnum _trigerForContinuePumping;
 
         protected override void Awake()
@@ -28,7 +31,8 @@ namespace PixoVR.Vrinput
         {
             if(CurrentPedalState != PedalState.PUMP) return;
 
-            if (triggeredItem == _trigerForPausePumping)
+            if (triggeredItem == _psi40ItemEvent ||
+                triggeredItem == _psi60ItemEvent )
             {
                 _sequence.Pause();
             }
