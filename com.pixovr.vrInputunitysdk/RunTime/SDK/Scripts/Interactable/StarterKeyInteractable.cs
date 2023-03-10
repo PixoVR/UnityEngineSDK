@@ -29,7 +29,7 @@ namespace PixoVR.Vrinput
         private AudioService _audioService;
         public bool IsEngineWorking => _starterKey.IsEngineWorking;
 
-        private void Awake()
+        public override void Awake()
         {
             base.Awake();
             _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
