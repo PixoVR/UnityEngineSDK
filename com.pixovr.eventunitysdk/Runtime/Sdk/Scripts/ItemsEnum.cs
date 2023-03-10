@@ -78,6 +78,8 @@
         CHECK_GOVERNOR_CUTOUT = 146,
         DRIVERS_SIDE_WINDOW = 149,
         LOW_AIR_ALARM = 150,
+        LOW_AIR_60_PSI = 161,
+        LOW_AIR_40_PSI = 162,
         BUILDUP_CHECK = 159,
         
         TIMER = 154,
