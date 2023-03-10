@@ -31,6 +31,7 @@ namespace PixoVR.Vrinput
 
         private void Awake()
         {
+            base.Awake();
             _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
             _starterKey.OnStartEngineSuccessfully += StartedEngine;
