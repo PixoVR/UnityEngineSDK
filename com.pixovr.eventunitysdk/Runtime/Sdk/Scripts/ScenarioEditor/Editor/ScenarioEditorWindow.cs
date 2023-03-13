@@ -92,6 +92,8 @@ namespace PixoVR.Event.Editor
             }
 
             GUILayout.EndScrollView();
+            EditorGUILayout.Separator();
+
             EditorGUILayout.BeginHorizontal();
 
             _lastScenarioName = GUILayout.TextField(_lastScenarioName, GUILayout.Width(150));
@@ -116,6 +118,12 @@ namespace PixoVR.Event.Editor
 
                 EditorGUILayout.Space(5);
                 EditorGUILayout.BeginVertical();
+
+                EditorGUILayout.PropertyField(_selectedScenario.FindProperty("Scenario"));
+                EditorGUILayout.PropertyField(_selectedScenario.FindProperty("VoiceOverData"));
+                EditorGUILayout.PropertyField(_selectedScenario.FindProperty("QuizData"));
+                EditorGUILayout.Separator();
+
                 _curentFilter = EditorGUILayout.TextField("Find Step", _curentFilter, GUILayout.Width(300));
 
                 _stepdataScrollPosition = GUILayout.BeginScrollView(
@@ -170,6 +178,7 @@ namespace PixoVR.Event.Editor
                 }
 
                 GUILayout.EndScrollView();
+                EditorGUILayout.Separator();
                 EditorGUILayout.BeginHorizontal();
 
                 _lastStepName = GUILayout.TextField(_lastStepName, GUILayout.Width(150));
