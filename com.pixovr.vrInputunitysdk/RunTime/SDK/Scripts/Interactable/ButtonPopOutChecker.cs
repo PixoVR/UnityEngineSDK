@@ -28,7 +28,7 @@ namespace PixoVR.Vrinput
 
         private int _minPSIValue = 25;
 
-        private int _pumpedDownPSIValue = 25;
+        private int _pumpedDownPSIValue = 30;
 
         private int _pumpedUpPSIValue = 20;
 
