@@ -19,6 +19,7 @@ namespace PixoVR.Event.Editor
         private int _lastToggledScenario = -1;
         private Vector2 _stepdataScrollPosition;
         private Vector2 _scenariosScrollPosition;
+        private string _curentFilter;
 
         [MenuItem("Tools/PIXO/Scenario Editor")]
         public static void Open()
@@ -68,6 +69,7 @@ namespace PixoVR.Event.Editor
                                              );
 
             EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.BeginVertical();
 
             _scenariosScrollPosition = GUILayout.BeginScrollView(
                                                                  _scenariosScrollPosition,
@@ -90,30 +92,22 @@ namespace PixoVR.Event.Editor
             }
 
             GUILayout.EndScrollView();
+            EditorGUILayout.BeginHorizontal();
 
-            _lastScenarioName = GUI.TextField(
-                                              new Rect(
-                                                       scenariosListRect.max + new Vector2(-250, defaultPadding),
-                                                       new Vector2(190, buttonHeight)
-                                                      ),
-                                              _lastScenarioName
-                                             );
+            _lastScenarioName = GUILayout.TextField(_lastScenarioName, GUILayout.Width(150));
 
-            if (GUI.Button(
-                           new Rect(
-                                    scenariosListRect.max + new Vector2(-50, defaultPadding),
-                                    new Vector2(50, buttonHeight)
-                                   ),
-                           "Add"
-                          ))
+            if (GUILayout.Button("Add", GUILayout.Width(50)))
             {
                 AddScenario(_lastScenarioName);
             }
 
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.EndVertical();
+
             if (_selectedScenario != null && _selectedScenario.targetObject != null)
             {
                 Rect scenarioRect = new Rect(
-                                             scenariosListRect.x + scenariosListRect.width + defaultPadding,
+                                             0,
                                              defaultPadding,
                                              position.width - scenariosListRect.x - scenariosListRect.width -
                                              2 * defaultPadding,
@@ -121,6 +115,8 @@ namespace PixoVR.Event.Editor
                                             );
 
                 EditorGUILayout.Space(5);
+                EditorGUILayout.BeginVertical();
+                _curentFilter = EditorGUILayout.TextField("Find Step", _curentFilter, GUILayout.Width(300));
 
                 _stepdataScrollPosition = GUILayout.BeginScrollView(
                                                                     _stepdataScrollPosition,
@@ -134,41 +130,70 @@ namespace PixoVR.Event.Editor
                     new SerializedObject(_selectedScenario.FindProperty("StepsDataLink").objectReferenceValue)
                         .FindProperty("listOfSteps");
 
+                var buttonPosition = new Rect(scenarioRect.position, new Vector2(30, buttonHeight / 2));
+                buttonPosition.x += EditorGUIUtility.labelWidth;
+
+                string[] filterSplit = string.IsNullOrEmpty(_curentFilter) ? null : _curentFilter.Split(" ");
+
                 for (int i = 0; i < stepList.arraySize; i++)
                 {
-                    EditorGUILayout.PropertyField(
-                                                  stepList.GetArrayElementAtIndex(i),
-                                                  new GUIContent(
-                                                                 stepList.GetArrayElementAtIndex(i)
-                                                                         .objectReferenceValue.name
-                                                                ),
-                                                  true
-                                                 );
+                    var prop = stepList.GetArrayElementAtIndex(i);
+                    var elementName = stepList.GetArrayElementAtIndex(i).objectReferenceValue.name;
+
+                    bool passFilter = true;
+
+                    if (filterSplit != null)
+                    {
+                        for (int j = 0; j < filterSplit.Length; j++)
+                        {
+                            if (!elementName.Contains(filterSplit[j]))
+                            {
+                                passFilter = false;
+
+                                break;
+                            }
+                        }
+                    }
+
+                    if (passFilter)
+                    {
+                        EditorGUILayout.PropertyField(prop, new GUIContent(elementName), true);
+
+                        if (GUI.Button(buttonPosition, "X"))
+                        {
+                            RemoveStep(i);
+                        }
+
+                        buttonPosition.y +=
+                            EditorGUI.GetPropertyHeight(prop) + EditorGUIUtility.standardVerticalSpacing;
+                    }
                 }
 
                 GUILayout.EndScrollView();
+                EditorGUILayout.BeginHorizontal();
 
-                _lastStepName = GUI.TextField(
-                                              new Rect(
-                                                       scenarioRect.max + new Vector2(-250, defaultPadding),
-                                                       new Vector2(190, buttonHeight)
-                                                      ),
-                                              _lastStepName
-                                             );
+                _lastStepName = GUILayout.TextField(_lastStepName, GUILayout.Width(150));
 
-                if (GUI.Button(
-                               new Rect(
-                                        scenarioRect.max + new Vector2(-50, defaultPadding),
-                                        new Vector2(50, buttonHeight)
-                                       ),
-                               "Add"
-                              ))
+                if (GUILayout.Button("Add", GUILayout.Width(50)))
                 {
                     AddStep(_lastStepName);
                 }
+
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.EndVertical();
             }
 
             EditorGUILayout.EndHorizontal();
+        }
+
+        private void RemoveStep(int i)
+        {
+            var stepData = (_selectedScenario.targetObject as ScenarioInfoSO).StepsDataLink;
+
+            AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(stepData.listOfSteps[i]));
+            AssetDatabase.Refresh();
+            stepData.Validate();
         }
 
         private void AddStep(string stepId)
