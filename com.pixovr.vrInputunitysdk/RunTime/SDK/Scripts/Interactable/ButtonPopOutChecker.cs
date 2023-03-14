@@ -53,7 +53,7 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
-                _minPSIValue = Random.Range(25, 45);
+                _minPSIValue = Random.Range(30, 40);
                 _primaryAirNeedle.MaxAnimationTime = 1f;
                 _secondaryAirNeedle.MaxAnimationTime = 1f;
 
