@@ -24,7 +24,9 @@ namespace PixoVR.Vrinput
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
 
-        private int _currentPSIValue = 60;
+        private int _currentPSIValue;
+
+        private int _initialPSIValue = 60;
 
         private int _minPSIValue = 25;
 
@@ -32,12 +34,13 @@ namespace PixoVR.Vrinput
 
         private int _pumpedUpPSIValue = 20;
 
-        private bool _alreadySendEvent = false;
-
-
+        private bool _alreadySendEvent;
+        
         private void Start()
         {
             _keyInteractable = ServiceLocator.Resolve<StarterKeyInteractable>();
+            
+            _currentPSIValue = _initialPSIValue;
         }
 
         public override void Interactive(bool state)
@@ -106,6 +109,7 @@ namespace PixoVR.Vrinput
                     {
                         item = _psi40ItemEvent
                     });
+                    
                     _alreadySendEvent = true;
                 }
             }
@@ -118,6 +122,8 @@ namespace PixoVR.Vrinput
 
         private void OnBreakPedalPumpedUp()
         {
+            if(_currentPSIValue == _initialPSIValue) return;
+            
             _currentPSIValue += _pumpedUpPSIValue;
 
             _primaryAirNeedle.SetValue(_currentPSIValue);
