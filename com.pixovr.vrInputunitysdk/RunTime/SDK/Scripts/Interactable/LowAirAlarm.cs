@@ -26,7 +26,7 @@ namespace PixoVR.Vrinput
         private AudioService _audioService;
 
         /// <summary>
-        /// Value after which the value stops falling by 5 psi per pump
+        /// Value after which the value stops falling by 10 psi per pump
         /// </summary>
         private int _minPSIRangeValue = 60;
 
@@ -53,6 +53,7 @@ namespace PixoVR.Vrinput
             {
                 EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = false });
                 _audioService.StopFx(_airAlarmSFX);
+                
                 _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
             }
@@ -66,6 +67,9 @@ namespace PixoVR.Vrinput
 
                 if (!_lowAirAlarmFXPlayed)
                 {
+                    _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
+                    _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
+                    
                     EventBetter.Raise(new TriggeredItemEvent()
                     {
                         item = _psi60ItemEvent
