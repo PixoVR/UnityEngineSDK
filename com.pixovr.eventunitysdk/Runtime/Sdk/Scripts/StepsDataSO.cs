@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using PixoVR.Event.Attributes;
+using Sirenix.OdinInspector;
+using Sirenix.Utilities.Editor;
 #if UNITY_EDITOR
 using PixoVR.Event.Editor;
 using UnityEditor;
@@ -14,9 +17,158 @@ namespace PixoVR.Event
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsDataSO : ScriptableObject
     {
-        [StepItemScriptableObject] public List<StepItemSO> listOfSteps;
+        [InlineEditor, Searchable,
+         ListDrawerSettings(
+                               CustomRemoveElementFunction = "Remove",
+                               CustomRemoveIndexFunction = "RemoveAt",
+                               CustomAddFunction = "Add",
+                               OnBeginListElementGUI = "OnBeginListElementGUI"
+                           ), DisableContextMenu(DisableForCollectionElements = true, DisableForMember = false),]
+        public List<StepItemSO> listOfSteps;
 
 #if UNITY_EDITOR
+        public void Add()
+        {
+            TextInputDialogue.ShowDialogue(
+                                           "Enter ID for new step",
+                                           stepId =>
+                                           {
+                                               if (!string.IsNullOrEmpty(stepId))
+                                               {
+                                                   var stepData = this;
+
+                                                   var scenarioPath =
+                                                       $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(this))}";
+
+                                                   if (!stepData.listOfSteps.Any(d => d.item.stepID.Equals(stepId)))
+                                                   {
+                                                       var stepPath =
+                                                           $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}/{stepId}.asset";
+
+                                                       var stepItem = ScriptableObject.CreateInstance<StepItemSO>();
+                                                       stepItem.item.stepID = stepId;
+                                                       AssetDatabase.CreateAsset(stepItem, stepPath);
+                                                   }
+                                                   else
+                                                   {
+                                                       EditorUtility.DisplayDialog(
+                                                            "Add Step Error",
+                                                            "Step id exist!",
+                                                            "ok"
+                                                           );
+                                                   }
+                                               }
+                                               else
+                                               {
+                                                   EditorUtility.DisplayDialog(
+                                                                               "Add Step Error",
+                                                                               "Step id is empty",
+                                                                               "ok"
+                                                                              );
+                                               }
+
+                                               AssetDatabase.Refresh();
+                                           }
+                                          );
+        }
+
+        public void RemoveAt(int index)
+        {
+            AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(this.listOfSteps[index]));
+            AssetDatabase.Refresh();
+            Validate();
+        }
+
+        public void Remove(StepItemSO item)
+        {
+            RemoveAt(listOfSteps.IndexOf(item));
+        }
+
+        public void OnBeginListElementGUI(int index)
+        {
+            if (SirenixEditorGUI.ToolbarButton("Duplicate"))
+            {
+                TextInputDialogue.ShowDialogue(
+                                               "Enter ID for new step",
+                                               stepId =>
+                                               {
+                                                   if (!string.IsNullOrEmpty(stepId))
+                                                   {
+                                                       var stepData = this;
+
+                                                       var scenarioPath =
+                                                           $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(this))}";
+
+                                                       if (!stepData.listOfSteps.Any(d => d.item.stepID.Equals(stepId)))
+                                                       {
+                                                           var stepPath =
+                                                               $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}/{stepId}.asset";
+
+                                                           var stepItem =
+                                                               ScriptableObject.Instantiate(listOfSteps[index]);
+
+                                                           stepItem.item.stepID = stepId;
+                                                           AssetDatabase.CreateAsset(stepItem, stepPath);
+                                                       }
+                                                       else
+                                                       {
+                                                           EditorUtility.DisplayDialog(
+                                                                "Add Step Error",
+                                                                "Step id exist!",
+                                                                "ok"
+                                                               );
+                                                       }
+                                                   }
+                                                   else
+                                                   {
+                                                       EditorUtility.DisplayDialog(
+                                                            "Add Step Error",
+                                                            "Step id is empty",
+                                                            "ok"
+                                                           );
+                                                   }
+
+                                                   AssetDatabase.Refresh();
+                                               }
+                                              );
+            }
+
+            if (SirenixEditorGUI.ToolbarButton("Rename"))
+            {
+                TextInputDialogue.ShowDialogue(
+                                               "Enter new ID name",
+                                               stepId =>
+                                               {
+                                                   var step = listOfSteps[index];
+
+                                                   if (string.IsNullOrEmpty(stepId) || !step.ValidateID(stepId))
+
+                                                   {
+                                                       EditorUtility.DisplayDialog(
+                                                            "Rename Error",
+                                                            "Invalid step ID: " + stepId,
+                                                            "ok"
+                                                           );
+                                                   }
+                                                   else
+
+                                                   {
+                                                       EditorUtility.SetDirty(step);
+                                                       AssetDatabase.SaveAssetIfDirty(step);
+                                                       AssetDatabase.Refresh();
+
+                                                       AssetDatabase.RenameAsset(
+                                                            AssetDatabase.GetAssetPath(step),
+                                                            stepId
+                                                           );
+
+                                                       AssetDatabase.Refresh();
+                                                   }
+                                               }
+                                              );
+            }
+        }
+
         public void Rebuild()
         {
             var scenarioPath = $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(this))}";
