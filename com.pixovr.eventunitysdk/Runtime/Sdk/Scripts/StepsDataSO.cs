@@ -86,6 +86,8 @@ namespace PixoVR.Event
 
         public void OnBeginListElementGUI(int index)
         {
+            SirenixEditorGUI.BeginHorizontalToolbar();
+
             if (SirenixEditorGUI.ToolbarButton("Duplicate"))
             {
                 TextInputDialogue.ShowDialogue(
@@ -167,6 +169,8 @@ namespace PixoVR.Event
                                                }
                                               );
             }
+
+            SirenixEditorGUI.EndHorizontalToolbar();
         }
 
         public void Rebuild()
