@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-   // [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
+    [Obsolete("Use StepsDataSO instead")]
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
@@ -28,18 +28,21 @@ namespace PixoVR.Event
 
             return null;
         }
-        
+
         private void OnValidate()
         {
             Debug.Log($"StepsData {name} validation begin");
+
             for (int i = 0; i < listOfSteps.Count; i++)
             {
                 var v1 = listOfSteps[i].stepID;
+
                 if (Regex.IsMatch(v1, @"\p{IsCyrillic}"))
                 {
                     Debug.LogError($"StepsData {v1} Cyrillic symbol presented!!");
                 }
-                for (int j = i+1; j < listOfSteps.Count; j++)
+
+                for (int j = i + 1; j < listOfSteps.Count; j++)
                 {
                     var v2 = listOfSteps[j].stepID;
 
@@ -49,6 +52,7 @@ namespace PixoVR.Event
                     }
                 }
             }
+
             Debug.Log($"StepsData {name} validation finish");
         }
     }
@@ -56,27 +60,29 @@ namespace PixoVR.Event
     [Serializable]
     public class StepItem
     {
-        [SerializeField] public string stepID;
-        [Space]
-        [SerializeField] public List<StepFunction> functionsStep;
-        [SerializeField] public bool waitForUserAction;
-        [SerializeField] public List<string> nextSteps;
-        [SerializeField] public string voiceOverIDWrongAction;
+        public string stepID;
+        [Space] public List<StepFunction> functionsStep;
+        public bool waitForUserAction;
+        [StepIDDropdown] public List<string> nextSteps;
+        public string voiceOverIDWrongAction;
     }
 
     [Serializable]
     public class StepFunction
     {
         [SerializeField] public Function function;
+
         [Space]
         [FormerlySerializedAs("voiceOver")] // TODO remove in future
-        [SerializeField] public string value;
+        [SerializeField]
+        public string value;
+
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
 
         public int GetFunctionId()
         {
-            return (int)function;
+            return (int) function;
         }
     }
 

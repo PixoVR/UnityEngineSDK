@@ -61,7 +61,7 @@ namespace PixoVR.Event.Editor
         {
             if (m_currentStepID == null)
             {
-                m_currentStepID = (property.objectReferenceValue as StepItemSO).stepID;
+                m_currentStepID = (property.objectReferenceValue as StepItemSO).item.stepID;
             }
 
             EditorGUI.BeginProperty(position, label, property);
@@ -84,7 +84,7 @@ namespace PixoVR.Event.Editor
             }
 
             var propertyRect = Rect.zero;
-            var guiContent = new GUIContent((property.objectReferenceValue as StepItemSO).stepID);
+            var guiContent = new GUIContent((property.objectReferenceValue as StepItemSO).item.stepID);
 
             var foldoutRect = new Rect(
                                        position.x,

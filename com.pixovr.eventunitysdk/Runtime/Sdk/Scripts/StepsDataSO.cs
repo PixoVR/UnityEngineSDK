@@ -33,22 +33,22 @@ namespace PixoVR.Event
                 listOfSteps.Add(AssetDatabase.LoadAssetAtPath<StepItemSO>(AssetDatabase.GUIDToAssetPath(guid)));
             }
 
-            listOfSteps.Sort((s, s2) => String.Compare(s.stepID, s2.stepID, StringComparison.Ordinal));
+            listOfSteps.Sort((s, s2) => String.Compare(s.item.stepID, s2.item.stepID, StringComparison.Ordinal));
             EditorUtility.SetDirty(this);
         }
 
-        public StepItemSO GetStepItem(string stepID = "")
+        public StepItem GetStepItem(string stepID = "")
         {
             if (stepID == string.Empty)
             {
-                return listOfSteps[0];
+                return listOfSteps[0].item;
             }
 
             for (int i = 0; i < listOfSteps.Count; i++)
             {
-                if (listOfSteps[i].stepID == stepID)
+                if (listOfSteps[i].item.stepID == stepID)
                 {
-                    return listOfSteps[i];
+                    return listOfSteps[i].item;
                 }
             }
 
@@ -62,7 +62,8 @@ namespace PixoVR.Event
 
             for (int i = 0; i < listOfSteps.Count; i++)
             {
-                var v1 = listOfSteps[i].stepID;
+                listOfSteps[i].Validate();
+                var v1 = listOfSteps[i].item.stepID;
 
                 if (Regex.IsMatch(v1, @"\p{IsCyrillic}"))
                 {
@@ -71,7 +72,7 @@ namespace PixoVR.Event
 
                 for (int j = i + 1; j < listOfSteps.Count; j++)
                 {
-                    var v2 = listOfSteps[j].stepID;
+                    var v2 = listOfSteps[j].item.stepID;
 
                     if (v1.Equals(v2))
                     {

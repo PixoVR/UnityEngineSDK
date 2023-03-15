@@ -6,7 +6,7 @@ namespace PixoVR.Event
 {
     public class ScenariosController : MonoBehaviour
     {
-        [SerializeField] private ScenariosData scenariosData;
+        [SerializeField] private ScenariosDataSO scenariosData;
 
         private Scenario _scenario;
 

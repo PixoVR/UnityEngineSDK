@@ -214,14 +214,14 @@ namespace PixoVR.Event.Editor
                 var scenarioPath =
                     $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(_selectedScenario.targetObject))}";
 
-                if (!stepData.listOfSteps.Any(d => d.stepID.Equals(stepId)))
+                if (!stepData.listOfSteps.Any(d => d.item.stepID.Equals(stepId)))
                 {
                     var stepPath = $"{scenarioPath}/{StepsDirectoryName}/{stepId}.asset";
 
                     if (_senariosData != null)
                     {
                         var stepItem = ScriptableObject.CreateInstance<StepItemSO>();
-                        stepItem.stepID = stepId;
+                        stepItem.item.stepID = stepId;
                         AssetDatabase.CreateAsset(stepItem, stepPath);
                     }
                 }

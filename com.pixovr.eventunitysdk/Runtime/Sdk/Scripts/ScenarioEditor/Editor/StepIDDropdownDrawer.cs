@@ -11,25 +11,25 @@ namespace PixoVR.Event.Editor
     {
         private string[] namesCache;
 
-        public override VisualElement CreatePropertyGUI(SerializedProperty property)
-        {
-            namesCache = ItemIDsSettings.GetOrCreateSettings().itemIds.Select(i => i.name).ToArray();
-
-            return base.CreatePropertyGUI(property);
-        }
-
         public override void OnGUI(Rect rect, SerializedProperty property, GUIContent label)
         {
             var stepItemSo = property.serializedObject.targetObject as StepItemSO;
 
-            namesCache = stepItemSo.dataOwner.listOfSteps.ConvertAll(s => s.stepID).ToArray();
+            if (stepItemSo == null)
+            {
+                base.OnGUI(rect, property, label);
+
+                return;
+            }
+
+            namesCache = stepItemSo.dataOwner.listOfSteps.ConvertAll(s => s.item.stepID).ToArray();
 
             int currentIndex = 0;
             var currentValue = property.stringValue;
 
             for (int i = 0; i < stepItemSo.dataOwner.listOfSteps.Count; i++)
             {
-                if (currentValue == stepItemSo.dataOwner.listOfSteps[i].stepID)
+                if (currentValue == stepItemSo.dataOwner.listOfSteps[i].item.stepID)
                 {
                     currentIndex = i;
 

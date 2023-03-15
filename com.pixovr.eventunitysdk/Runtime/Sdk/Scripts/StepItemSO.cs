@@ -11,19 +11,12 @@ namespace PixoVR.Event
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Step", fileName = "Step", order = 2)]
     public class StepItemSO : ScriptableObject
     {
-        [SerializeField] public string stepID;
-
-        [Space] [SerializeField] public List<StepFunction> functionsStep;
-
-        [SerializeField] public bool waitForUserAction;
-
-        [SerializeField, StepIDDropdown] public List<string> nextSteps;
-        [SerializeField] public string voiceOverIDWrongAction;
+        public StepItem item = new StepItem();
 
 #if UNITY_EDITOR
-        public StepsDataSO dataOwner;
+        [HideInInspector] public StepsDataSO dataOwner;
 
-        private void OnValidate()
+        public void Validate()
         {
             var stepDataPath = Path.GetDirectoryName(Path.GetDirectoryName(AssetDatabase.GetAssetPath(this)));
 
@@ -46,7 +39,7 @@ namespace PixoVR.Event
             foreach (string guid in guids)
             {
                 return !AssetDatabase.LoadAssetAtPath<StepsDataSO>(AssetDatabase.GUIDToAssetPath(guid))
-                                     .listOfSteps.Any(s => s.stepID.Equals(currentStepID));
+                                     .listOfSteps.Any(s => item.stepID.Equals(currentStepID));
             }
 
             return false;

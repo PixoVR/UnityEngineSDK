@@ -6,7 +6,7 @@ namespace PixoVR.Event
 {
     public class ScenariosDataSO : ScriptableObject
     {
-        [SerializeField] public List<ScenarioInfoSO> listOfScenariosInfo;
+        [SerializeField] public List<ScenarioInfoSO> listOfScenariosInfo = new List<ScenarioInfoSO>();
 
         public ScenarioInfoSO GetScenarioInfo(Scenario scenario)
         {

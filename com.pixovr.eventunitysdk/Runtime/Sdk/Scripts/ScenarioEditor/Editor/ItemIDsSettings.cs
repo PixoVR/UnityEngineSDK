@@ -15,7 +15,7 @@ class ItemIDsSettings : ScriptableObject
         public string name;
         public int id;
     }
-    
+
     public const string settingsPath = "Assets/Resources/ItemIDsSettings.asset";
     public List<ItemID> itemIds;
 
@@ -27,12 +27,14 @@ class ItemIDsSettings : ScriptableObject
         {
             settings = CreateInstance<ItemIDsSettings>();
             settings.itemIds = new List<ItemID>();
-           var names = Enum.GetNames(typeof(int));
+            //TODO: remote itemID enum
+            var names = Enum.GetNames(typeof(ItemID));
 
-           for (int i = 0; i < names.Length; i++)
-           {
-               settings.itemIds.Add(new ItemID(){name = names[i],id = (int)Enum.Parse<int>(names[i])});
-           }
+            for (int i = 0; i < names.Length; i++)
+            {
+                settings.itemIds.Add(new ItemID() {name = names[i], id = (int) Enum.Parse<int>(names[i])});
+            }
+
             CheckOrCreateAssetsPath(settingsPath);
             AssetDatabase.CreateAsset(settings, settingsPath);
             AssetDatabase.SaveAssets();
