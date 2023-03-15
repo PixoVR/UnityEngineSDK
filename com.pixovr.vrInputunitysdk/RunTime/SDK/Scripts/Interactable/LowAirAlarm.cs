@@ -14,10 +14,10 @@ namespace PixoVR.Vrinput
         [SerializeField] private string _airAlarmSFX;
         [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
         [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
-        [SerializeField] private int _airNeedleCorrect;
-        [SerializeField] private int _airNeedleBroken;
+        [SerializeField] private ItemsEnum _psi60ItemEvent;
 
         private const int SECONDARY_PSI_DIFFERENCE = 5;
+        private const float AIR_ALARM_VOLUME = 0.2f;
 
         [SerializeField] private BrakePedal _breakPedal;
 
@@ -26,11 +26,11 @@ namespace PixoVR.Vrinput
         private AudioService _audioService;
 
         /// <summary>
-        /// Value after which the value stops falling by 5 psi per pump
+        /// Value after which the value stops falling by 10 psi per pump
         /// </summary>
         private int _minPSIRangeValue = 60;
 
-        private int _pumpedDownPSIValue = 25;
+        private int _pumpedDownPSIValue = 30;
 
         private int _defaultPumpPSIValue = 20;
 
@@ -51,6 +51,9 @@ namespace PixoVR.Vrinput
 
             else
             {
+                EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = false });
+                _audioService.StopFx(_airAlarmSFX);
+                
                 _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
             }
@@ -64,11 +67,20 @@ namespace PixoVR.Vrinput
 
                 if (!_lowAirAlarmFXPlayed)
                 {
+                    _breakPedal.PedalPumpedUp -= OnBreakPedalPumpedUp;
+                    _breakPedal.PedalPumpedDown -= OnBreakPedalPumpedDown;
+                    
+                    EventBetter.Raise(new TriggeredItemEvent()
+                    {
+                        item = _psi60ItemEvent
+                    });
+                    
                     _lowAirAlarmFXPlayed = true;
 
                     if (!IsBroken)
                     {
-                        _audioService.PlayFX(_airAlarmSFX, 0.4f, false);
+                        EventBetter.Raise(new AirBreakIndicationStateChange() { IsOn = true });
+                        _audioService.PlayFX(_airAlarmSFX, AIR_ALARM_VOLUME, true);
                     }
                 }
             }

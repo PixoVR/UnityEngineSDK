@@ -19,42 +19,44 @@ namespace PixoVR.Vrinput
             base.Awake();
             _wheelChock1.OnWheelChockPlaced += CheckStatus;
             _wheelChock2.OnWheelChockPlaced += CheckStatus;
-            _wheelChock2.OnWheelChockPlacedIncorrect += CheckStatusIncorrect;
-            _wheelChock1.OnWheelChockPlacedIncorrect += CheckStatusIncorrect;
         }
         
         private void OnDestroy()
         {
             _wheelChock1.OnWheelChockPlaced -= CheckStatus;
             _wheelChock2.OnWheelChockPlaced -= CheckStatus;
-            _wheelChock2.OnWheelChockPlacedIncorrect -= CheckStatusIncorrect;
-            _wheelChock1.OnWheelChockPlacedIncorrect -= CheckStatusIncorrect;
         }
         
         public override void TurnOnOffState(bool turnOn)
         {
-            if (turnOn) 
+            if (turnOn)
                 CheckStatus();
         }
 
         private void CheckStatus()
         {
-            if(_wheelChock1.IsGrabbing || _wheelChock2.IsGrabbing)
+            if (_wheelChock1.IsGrabbing || _wheelChock2.IsGrabbing)
                 return;
-            
-            if (!_wheelChock1.IsBroken && !_wheelChock2.IsBroken)
+
+            if ((_wheelChock1.ChockParameter == ChockAreaParam.BACK_OF_DRIVE_WHEEL
+                 && _wheelChock2.ChockParameter == ChockAreaParam.FRONT_OF_DRIVE_WHEEL)
+                || (_wheelChock1.ChockParameter == ChockAreaParam.FRONT_OF_DRIVE_WHEEL
+                    && _wheelChock2.ChockParameter == ChockAreaParam.BACK_OF_DRIVE_WHEEL))
             {
                 StartCoroutine(TriggerEventOfStatus(_wheelChocksCorrect));
             }
-            else if (_wheelChock1.IsBroken && _wheelChock2.IsBroken)
+            else if (_wheelChock1.ChockParameter == ChockAreaParam.OFF_THE_WHEEL
+                     && _wheelChock2.ChockParameter == ChockAreaParam.OFF_THE_WHEEL)
             {
                 StartCoroutine(TriggerEventOfStatus(_wheelChocksRemoved));
-            }            
-        }        
-        
-        private void CheckStatusIncorrect()
-        {
-            StartCoroutine(TriggerEventOfStatus(_wheelChocksIncorrect));
+            }
+            else if ((_wheelChock1.ChockParameter == ChockAreaParam.BACK_OF_DRIVE_WHEEL
+                     && _wheelChock2.ChockParameter == ChockAreaParam.BACK_OF_DRIVE_WHEEL)
+                    || (_wheelChock1.ChockParameter == ChockAreaParam.FRONT_OF_DRIVE_WHEEL
+                        && _wheelChock2.ChockParameter == ChockAreaParam.FRONT_OF_DRIVE_WHEEL))
+            {
+                StartCoroutine(TriggerEventOfStatus(_wheelChocksIncorrect));
+            }
         }
 
         private IEnumerator TriggerEventOfStatus(ItemsEnum status)

@@ -4,7 +4,13 @@
     public enum ItemsEnum
     {
         NONE = -1,
-        SKIP_STEP =200,
+     
+        LEFT_TURN_SIGNAL_NEXT = 89,
+        RIGHT_TURN_SIGNAL_NEXT = 90,
+        HIGH_BEAM_NEXT = 91,
+        STOP_LIGHTS_NEXT = 92,
+        
+        SKIP_STEP = 200,
         START_POSITION = 0,
         TELEPORT_MARKER_DOOR01 = 3,
         DOOR_CABIN = 29,
@@ -72,6 +78,8 @@
         CHECK_GOVERNOR_CUTOUT = 146,
         DRIVERS_SIDE_WINDOW = 149,
         LOW_AIR_ALARM = 150,
+        LOW_AIR_60_PSI = 161,
+        LOW_AIR_40_PSI = 162,
         BUILDUP_CHECK = 159,
         
         TIMER = 154,
@@ -86,7 +94,7 @@
         AIR_ARROWS_BUTTONS_HANDLER_INTERACTABLE = 300,
         AIR_ARROWS_PEDALS_HANDLER_INTERACTABLE = 301,
 
-        //---//
+        //--Lights Inspection--//
         LeverTurnSignal = 5,
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
@@ -150,10 +158,13 @@
         TrailerSideLightRight = 54,
 
         // -- --
-        ScoreUI = 22,
-        ScoringPass = 81,
-        ScoringFail = 82,
-        ScoringNotFull = 83,
+        SCORE_UI = 22,
+        SCORING_PASS = 81,
+        SCORING_FAIL = 82,
+        SCORING_NOT_FULL = 83,
+        
+
+        
         CheckmarkHeadLight = 24,
         TransitToScene_01 = 25,
         TransitToScene_02 = 27,
@@ -175,10 +186,11 @@
         LaserToolLh = 2,
         DoorOpened = 36,
         UIHideIndicators = 34,
+        
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
-        GameMenu = 84,
-        TeleportMarkerNearGameMenu = 86,
+        GAME_MENU = 84,
+        TELEPORT_MARKER_NEAR_GAME_MENU = 86,
         ALREADY_INSPECTED = 87,
         ItemLAST = 88
     }

@@ -10,8 +10,6 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _throttlePushIn;
         [SerializeField] private ItemsEnum _throttlePariallyEngage;
         [SerializeField] private ItemsEnum _throttleReleased;
-        [SerializeField] private string _sfxEngineRev;
-        [SerializeField] private string _sfxEngineRev_PartiallyEngaged;
 
         public override void Awake()
         {
@@ -23,11 +21,6 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPartiallyEngaged()
         {
-            if (_keyInteractable.IsEngineWorking)
-            {
-                _audioService.PlayFX(_sfxEngineRev_PartiallyEngaged);
-            }
-            
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _throttlePariallyEngage
@@ -44,11 +37,6 @@ namespace PixoVR.Vrinput
 
         private void PedalOnPedalPushIn()
         {
-            if (_keyInteractable.IsEngineWorking)
-            {
-                _audioService.PlayFX(_sfxEngineRev);
-            }
-
             EventBetter.Raise(new TriggeredItemEvent()
             {
                 item = _throttlePushIn

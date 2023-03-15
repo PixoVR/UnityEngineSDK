@@ -10,13 +10,13 @@ namespace PixoVR.Vrinput
     public class InspectionReport : InteractableClass
     {
         [Space] [SerializeField] private CanvasGroup _canvasGroup;
-        [SerializeField] private StepManager _stepManager;
         [SerializeField] private List<InspectionReportCheckMark> _checkMarksList;
         [SerializeField] private GameObject _satisfactoryCheckMark;
         [SerializeField] private NearWaypoint _nearWaypoint;
         [SerializeField] private Button _finishInspection;
         [SerializeField] private bool _useNearWaipoint;
 
+        private StepManager _stepManager;
         private void OnEnable()
         {
             _finishInspection.onClick.AddListener(OnFinishButtonClick);
@@ -112,5 +112,21 @@ namespace PixoVR.Vrinput
                 }
             }
         }
+
+        #region Test
+
+        [ContextMenu("Show")]
+        public void Show()
+        {
+            Interactive(true);
+        }
+        
+        [ContextMenu("Hide")]
+        public void Hide()
+        {
+            Interactive(false);
+        }
+
+        #endregion
     }
 }

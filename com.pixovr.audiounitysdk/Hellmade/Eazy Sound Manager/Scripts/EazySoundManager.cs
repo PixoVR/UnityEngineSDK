@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using System.Linq;
+using System;
 
 namespace Hellmade.Sound
 {
@@ -56,6 +57,8 @@ namespace Hellmade.Sound
         private static Dictionary<int, Audio> soundsAudio;
         private static Dictionary<int, Audio> UISoundsAudio;
         private static Dictionary<int, Audio> audioPool;
+
+        public static event Action<Audio> AudioStopped;
 
         private static bool initialized = false;
 
@@ -189,6 +192,7 @@ namespace Hellmade.Sound
         {
             // Go through all audios and update them
             List<int> keys = new List<int>(audioDict.Keys);
+
             foreach (int key in keys)
             {
                 Audio audio = audioDict[key];
@@ -197,6 +201,8 @@ namespace Hellmade.Sound
                 // Remove it if it is no longer active (playing)
                 if (!audio.IsPlaying && !audio.Paused)
                 {
+                    AudioStopped?.Invoke(audio);
+
                     Destroy(audio.AudioSource);
 
                     // Add it to the audio pool in case it needs to be referenced in the future

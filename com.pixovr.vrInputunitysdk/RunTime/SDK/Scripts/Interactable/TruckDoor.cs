@@ -12,17 +12,24 @@ namespace PixoVR.Vrinput
     {
         [SerializeField] private float _openAngle;
         [SerializeField] private string clipFx;
-        private AudioService audioService;
         [SerializeField] private float delayBeforeClose;
         [SerializeField] private Collider _collider;
 
+        private AudioService _audioService;
+
+        public event Action DoorOpen; 
+        public event Action DoorClosed; 
+
+        private void Start()
+        {
+            _audioService = ServiceLocator.Resolve<AudioService>();
+        }
+
         public override void PlayForwardAnimation(bool playForward, Action callback)
         {
-            audioService= (audioService == null) ? ServiceLocator.Resolve<AudioService>() : audioService;
-            audioService.PlayFX(clipFx);
-            
             if (playForward)
             {
+                _audioService.PlayFX(clipFx);
                 Open(callback);
             }
             else
@@ -30,28 +37,22 @@ namespace PixoVR.Vrinput
                 StartCoroutine(CloseTheDoor(callback));
             }
         }
-        
+
         private IEnumerator CloseTheDoor(Action callback)
         {
             yield return new WaitForSeconds(delayBeforeClose);
-            transform.DOLocalRotate(new Vector3(0, 0, 0), 1f).OnComplete(callback.Invoke);
-
-        }
-        
-        public void Open(Action callback)
-        {
-            _collider.enabled = false;
-            transform.DOLocalRotate(new Vector3(0, _openAngle, 0), 1f).OnComplete(() =>
+            transform.DOLocalRotate(Vector3.zero, 0.5f).OnComplete(() =>
             {
-                _collider.enabled = true;
+                DoorClosed?.Invoke();
                 callback?.Invoke();
             });
         }
 
-        public void Close(Action callback)
+        private void Open(Action callback)
         {
             _collider.enabled = false;
-            transform.DOLocalRotate(new Vector3(0, 0, 0), 1f).OnComplete(() =>
+            DoorOpen?.Invoke();
+            transform.DOLocalRotate(new Vector3(0, _openAngle, 0), 0.5f).OnComplete(() =>
             {
                 _collider.enabled = true;
                 callback?.Invoke();

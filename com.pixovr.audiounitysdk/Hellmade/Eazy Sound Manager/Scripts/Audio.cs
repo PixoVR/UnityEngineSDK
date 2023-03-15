@@ -295,7 +295,6 @@ namespace Hellmade.Sound
         /// </summary>
         public float FadeOutSeconds { get; set; }
 
-        public event Action<Audio> AudioStopped;
 
         /// <summary>
         /// Enum representing the type of audio
@@ -579,11 +578,6 @@ namespace Hellmade.Sound
                     }
             }
 
-            if (!AudioSource.isPlaying)
-            {
-                AudioStopped?.Invoke(this);
-            }
-
             // Completely stop audio if it finished the process of stopping
             if (Volume == 0f && Stopping)
             {
@@ -595,7 +589,7 @@ namespace Hellmade.Sound
             }
 
             // Update playing status
-            if (AudioSource.isPlaying != IsPlaying && Application.isFocused)
+            if (AudioSource.isPlaying != IsPlaying && (Application.isFocused || Application.isEditor))
             {
                 IsPlaying = AudioSource.isPlaying;
             }

@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using _Project.Scripts.InteractableObjects.Buttons;
 using _Project.Scripts.InteractableObjects.Common;
 using PixoVR.Core;
 using PixoVR.Event;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace PixoVR.Vrinput
 {
@@ -14,19 +16,32 @@ namespace PixoVR.Vrinput
         [SerializeField] private BrakePedal _breakPedal;
         [SerializeField] private ItemsEnum buttonPopOutCheckerBroken;
         [SerializeField] private ItemsEnum buttonPopOutCheckerCorrect;
+        [SerializeField] private ItemsEnum _psi40ItemEvent;
         [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
         [SerializeField] private ObjectAxisRotator _secondaryAirNeedle;
 
+        private StarterKeyInteractable _keyInteractable;
+
         private const int SECONDARY_PSI_DIFFERENCE = 5;
 
-        private int _currentPSIValue = 90;
+        private int _currentPSIValue;
+
+        private int _initialPSIValue = 60;
 
         private int _minPSIValue = 25;
 
-        private int _pumpedDownPSIValue = 25;
+        private int _pumpedDownPSIValue = 30;
 
         private int _pumpedUpPSIValue = 20;
 
+        private bool _alreadySendEvent;
+        
+        private void Start()
+        {
+            _keyInteractable = ServiceLocator.Resolve<StarterKeyInteractable>();
+            
+            _currentPSIValue = _initialPSIValue;
+        }
 
         public override void Interactive(bool state)
         {
@@ -38,17 +53,12 @@ namespace PixoVR.Vrinput
         {
             if (state)
             {
+                _minPSIValue = Random.Range(30, 40);
                 _primaryAirNeedle.MaxAnimationTime = 1f;
                 _secondaryAirNeedle.MaxAnimationTime = 1f;
 
                 _breakPedal.PedalPumpedUp += OnBreakPedalPumpedUp;
                 _breakPedal.PedalPumpedDown += OnBreakPedalPumpedDown;
-                
-                if (!IsBroken)
-                {
-                    _brakeButton.SetPressed(false);
-                    _trailerSuplyButton.SetPressed(false);
-                }
             }
             else
             {
@@ -79,12 +89,28 @@ namespace PixoVR.Vrinput
         {
             if (_currentPSIValue <= _minPSIValue)
             {
-                _pumpedDownPSIValue = _pumpedUpPSIValue;
-
                 if (!IsBroken)
                 {
                     _brakeButton.SetPressed(false);
                     _trailerSuplyButton.SetPressed(false);
+                }
+
+                _pumpedDownPSIValue = _pumpedUpPSIValue;
+
+                if (!IsBroken && !_keyInteractable.IsEngineWorking)
+                {
+                    _brakeButton.SetPressed(false);
+                    _trailerSuplyButton.SetPressed(false);
+                }
+
+                if (!_alreadySendEvent)
+                {
+                    EventBetter.Raise(new TriggeredItemEvent()
+                    {
+                        item = _psi40ItemEvent
+                    });
+                    
+                    _alreadySendEvent = true;
                 }
             }
 
@@ -96,6 +122,8 @@ namespace PixoVR.Vrinput
 
         private void OnBreakPedalPumpedUp()
         {
+            if(_currentPSIValue == _initialPSIValue) return;
+            
             _currentPSIValue += _pumpedUpPSIValue;
 
             _primaryAirNeedle.SetValue(_currentPSIValue);

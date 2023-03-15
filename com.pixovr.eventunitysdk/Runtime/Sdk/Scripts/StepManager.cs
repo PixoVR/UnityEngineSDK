@@ -289,6 +289,11 @@ namespace PixoVR.Event
                     ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
 
                     break;
+                case Function.Delay:
+                    Debug.Log("case Function.Delay");
+                    ExecuteFunction(new Delay(), stepItem, stepFunction);
+
+                    break;
                 default:
                     break;
             }
@@ -377,12 +382,18 @@ namespace PixoVR.Event
 
         private void RegisterTriggeredItems(ItemsEnum item)
         {
-            Debug.Log("RegisterClickOnItems  item : " + item.ToString());
+            Debug.Log("RegisterClickOnItems  item : " + item);
+
+            if (listOfTrigeredItems.Any(x => x == item))
+            {
+                Debug.LogWarning("Register items is exist");
+            }
 
             var stepItem = _stepsData.GetStepItem(_currentStepID);
             var function = stepItem.functionsStep.Last();
             var items = function.itemsForAction;
             var isItemCorrect = items.Any(s => s == item);
+            var isFirstItem = items[0] == item;
             listOfTrigeredItems.Add(item);
 
             var isActionAssessment = function.value != String.Empty;
@@ -409,10 +420,9 @@ namespace PixoVR.Event
                     }
                 }
 
-                if (isActionAssessment && _isLastFunctionInStep && item != ItemsEnum.TRAILER_AIR_SUPPLY &&
-                    item != ItemsEnum.PARKING_BRAKE)
+                if (isItemCorrect && isActionAssessment && _isLastFunctionInStep)
                 {
-                    SetActionResultInQuiz(function.value, isItemCorrect);
+                    SetActionResultInQuiz(function.value, isFirstItem);
                 }
             }
             else

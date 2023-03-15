@@ -1235,11 +1235,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 3824469572775310442}
     m_Modifications:
-    - target: {fileID: 4422712297296680303, guid: 6ad22cd382416674989847c8a5900251,
-        type: 3}
-      propertyPath: m_fontStyle
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5107184692958063974, guid: 6ad22cd382416674989847c8a5900251,
         type: 3}
       propertyPath: m_Name
@@ -1263,7 +1258,7 @@ PrefabInstance:
     - target: {fileID: 5596722851142154204, guid: 6ad22cd382416674989847c8a5900251,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.159
+      value: -0.19
       objectReference: {fileID: 0}
     - target: {fileID: 5596722851142154204, guid: 6ad22cd382416674989847c8a5900251,
         type: 3}

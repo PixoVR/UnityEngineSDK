@@ -31,9 +31,9 @@ namespace PixoVR.Vrinput
             IsActive = state;
         }
 
-        public override void TurnOnOffState(bool state)
+        public override void TurnOnOffState(bool isTurnOn)
         {
-            if (state)
+            if (isTurnOn)
             {
                 if (IsBroken)
                 {
@@ -47,6 +47,11 @@ namespace PixoVR.Vrinput
                     _primaryAirNeedle.SetValue(_airNeedleCorrect);
                     _secondaryAirNeedle.SetValue(_airNeedleCorrect - SECONDARY_PSI_DIFFERENCE);
                 }
+            }
+            
+            else
+            {
+                _audioService.StopFx(_sfxAirLeak);
             }
         }
     }

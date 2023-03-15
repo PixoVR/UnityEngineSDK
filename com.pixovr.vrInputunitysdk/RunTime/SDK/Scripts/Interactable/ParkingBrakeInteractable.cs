@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using PixoVR.Audio;
 using PixoVR.Core;
 using PixoVR.Event;
@@ -19,8 +21,14 @@ namespace PixoVR.Vrinput
 
         [SerializeField] private string _sfxButtonIN;
         [SerializeField] private string _sfxButtonOUT;
+        
+        [SerializeField] private string _escapingGas;
 
+        private const float HAND_OVER_WAIT_TO_SUBMIT = 1f;
+        
         private AudioService _audioService;
+        private int _escapingGasFxId;
+        private Coroutine _handOverCoroutine;
         public bool IsPressed => _button.IsPressed;
 
         public override void Awake()
@@ -29,6 +37,8 @@ namespace PixoVR.Vrinput
             _button.OnInteracted += InteractedWithButton;
             _button.OnRelease += SelectedINorOUT;
             _button.OnPressed += OnButtonPressed;
+            _handTouchEvent.HandStartTouch.AddListener(OnTouchBegin);
+            _handTouchEvent.HandStopTouch.AddListener(OnTouchEnd);
         }
         
         private void Start()
@@ -38,19 +48,68 @@ namespace PixoVR.Vrinput
 
         private void OnDestroy()
         {
+            StopHandOverCoroutine();
             _button.OnInteracted -= InteractedWithButton;
             _button.OnRelease -= SelectedINorOUT;
             _button.OnPressed -= OnButtonPressed;
+            _handTouchEvent.HandStartTouch.RemoveListener(OnTouchBegin);
+            _handTouchEvent.HandStopTouch.RemoveListener(OnTouchEnd);
         }
 
+        private void StopHandOverCoroutine()
+        {
+            if (_handOverCoroutine != null)
+            {
+                StopCoroutine(_handOverCoroutine);
+            }
+        }
+        
         private void OnButtonPressed(bool isPressed)
         {
             EventBetter.Raise(new ParkingBreaksValueChanged()
             {
-                IsOn = isPressed
+                IsPressed = isPressed
             });
+
+            if (isPressed)
+            {
+                _audioService.PlayFX(_sfxButtonIN);
+                
+                _escapingGasFxId = _audioService.PlayFX(_escapingGas);
+            }
+
+            else
+            {
+                _audioService.PlayFX(_sfxButtonOUT);
+                
+                _audioService.StopFxById(_escapingGasFxId);
+            }
         }
 
+        private void OnTouchBegin(Hand hand)
+        {
+            if (IsActive)
+            {
+                StopHandOverCoroutine();
+                _handOverCoroutine = StartCoroutine(HandOverTimer());
+            }
+        }
+
+        private void OnTouchEnd(Hand hand)
+        {
+            if (IsActive)
+            {
+                StopHandOverCoroutine();
+            }
+        }
+
+        private IEnumerator HandOverTimer()
+        {
+            yield return new WaitForSeconds(HAND_OVER_WAIT_TO_SUBMIT);
+            
+            SelectedINorOUT();
+        }
+        
         private void SelectedINorOUT()
         {
             if (_button.IsPressed)
@@ -65,9 +124,13 @@ namespace PixoVR.Vrinput
         
         public override void Interactive(bool state)
         {
+            Debug.Log($"HandTouchDisabled::ParkingBreak {state}");
             base.Interactive(state);
             SetGrabEnabled(state);
-            _handTouchEvent.enabled = !state;
+            if (!state)
+            {
+                StopHandOverCoroutine();
+            }
         }
 
 
@@ -79,7 +142,7 @@ namespace PixoVR.Vrinput
                 {
                     EventBetter.Raise(new ParkingBreaksValueChanged()
                     {
-                        IsOn = true
+                        IsPressed = true
                     });
                     _button.SetPressed(true);
                 }
@@ -87,7 +150,7 @@ namespace PixoVR.Vrinput
                 {
                     EventBetter.Raise(new ParkingBreaksValueChanged()
                     {
-                        IsOn = false
+                        IsPressed = false
                     });
                     _button.SetPressed(false);
                 }
@@ -96,12 +159,11 @@ namespace PixoVR.Vrinput
 
         private void SelectedOUT()
         {
-            _audioService.PlayFX(_sfxButtonOUT);
             _currentState = _parkingBrakeOut;
             
             EventBetter.Raise(new ParkingBreaksValueChanged()
             {
-                IsOn = false
+                IsPressed = false
             });
             
             EventBetter.Raise(new TriggeredItemEvent()
@@ -112,13 +174,11 @@ namespace PixoVR.Vrinput
 
         private void SelectedIN()
         {
-            _audioService.PlayFX(_sfxButtonIN);
-
             _currentState = _parkingBrakeIn;
 
             EventBetter.Raise(new ParkingBreaksValueChanged()
             {
-                IsOn = true
+                IsPressed = true
             });
             
             EventBetter.Raise(new TriggeredItemEvent()
@@ -129,10 +189,11 @@ namespace PixoVR.Vrinput
 
         private void InteractedWithButton()
         {
-            EventBetter.Raise(new TriggeredItemEvent()
-            {
-                item = ItemId
-            });
+            StopHandOverCoroutine();
+            // EventBetter.Raise(new TriggeredItemEvent()
+            // {
+            //     item = ItemId
+            // });
         }
         
     }

@@ -9,22 +9,24 @@ namespace PixoVR.Vrinput
         [SerializeField] private WheelChock _wheelChock;
 
         public event Action OnWheelChockPlaced;
-        public event Action OnWheelChockPlacedIncorrect;
-
+        
         public bool IsGrabbing => _wheelChock.IsGrabbing;
+        public ChockAreaParam ChockParameter => _wheelChock.ChockAreaParam;
+        
 
         public override void Awake()
         {
             base.Awake();
-            _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround += WheelChockOnGround;
+            _wheelChock.OnWheelChockReleaseOnArea += WheelChockOnAreaParam;
         }
 
         private void OnDestroy()
         {
-            _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnArea;
             _wheelChock.OnWheelChockReleaseOnGround -= WheelChockOnGround;
+            _wheelChock.OnWheelChockReleaseOnArea -= WheelChockOnAreaParam;
         }
+
 
         public override void Interactive(bool state)
         {
@@ -52,17 +54,13 @@ namespace PixoVR.Vrinput
             _wheelChock.SetCorrectPosition();
         }
 
-        private void WheelChockOnArea(bool isChockOnCorrectArea, bool isChockNearWheel)
+        private void WheelChockOnAreaParam(ChockAreaParam areaParam)
         {
-            if (isChockNearWheel && isChockOnCorrectArea)
+            if (areaParam == ChockAreaParam.BACK_OF_DRIVE_WHEEL 
+                || areaParam == ChockAreaParam.FRONT_OF_DRIVE_WHEEL)
             {
                 IsBroken = false;
                 OnWheelChockPlaced?.Invoke();
-            }
-            else if (isChockNearWheel) 
-            {
-                IsBroken = true;
-                OnWheelChockPlacedIncorrect?.Invoke();
             }
             else
             {

@@ -31,7 +31,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73621670}
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: -32.897}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -41,7 +41,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -11.645, y: 2.278}
+  m_AnchoredPosition: {x: -11.48, y: 3}
   m_SizeDelta: {x: 2, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &73621677
@@ -411,7 +411,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5947676179706873040}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -738,7 +738,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4181172542853149940}
   - component: {fileID: 4030369193287765929}
-  - component: {fileID: 7972451062482301322}
   - component: {fileID: 2327087419077859365}
   m_Layer: 0
   m_Name: Root
@@ -799,19 +798,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &7972451062482301322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3812742432295920214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AllowSwitchOff: 1
 --- !u!114 &2327087419077859365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1220,7 +1206,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1965966587239943951}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -1563,9 +1549,7 @@ MonoBehaviour:
   _distanceGrabbable: {fileID: 0}
   _canvasGroup: {fileID: 7312581261020538281}
   _nearWaypoint: {fileID: 510017343}
-  _useNearWaypoint: 0
   _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
-  _stepManager: {fileID: 0}
   _questionText: {fileID: 7658210769432607427}
   _answerOptions:
   - {fileID: 8434115796316101354}
@@ -1579,8 +1563,12 @@ MonoBehaviour:
   sfxIncorrectAnswer: {fileID: 8300000, guid: fb62181b69506354ba75ac25565b38fe, type: 3}
   sfxFixBrokenItem: {fileID: 8300000, guid: 12f22c4f730c1f84d90d9b78ca457024, type: 3}
   sfxClick: {fileID: 8300000, guid: fee71802ef98b894ca08b2af8dabb40f, type: 3}
+  _visibilityControlPoints: []
   currentQuestionIndex: 0
-  selectedAnswerOptionID: 5
+  _objectsShouldBeRepaired: 0
+  _correectAnswerShouldBeCleanedForNone: 0
+  _useNearWaypoint: 0
+  _selectedAnswerOptionID: 0
 --- !u!114 &1179362891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2186,7 +2174,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8218568137747974915}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2409,9 +2397,9 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6853713814226015067}
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -32.35}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 1}
+  m_LocalRotation: {x: -0, y: 0.9999863, z: -0, w: 0.0052361456}
+  m_LocalPosition: {x: 0, y: 0, z: -31.323}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1409543302676141457}
@@ -2424,7 +2412,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -11.42, y: 2.7}
+  m_AnchoredPosition: {x: -11.684, y: 3}
   m_SizeDelta: {x: 32.2, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6813387346364900225
@@ -2696,7 +2684,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 545269000284757623}
   toggleTransition: 0
   graphic: {fileID: 0}
-  m_Group: {fileID: 7972451062482301322}
+  m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []

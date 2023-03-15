@@ -1,7 +1,6 @@
 using Hellmade.Sound;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -10,6 +9,7 @@ namespace PixoVR.Audio
     {
         [SerializeField] private VoiceOverData voices;
         [SerializeField] private VoiceOverData soundsFx;
+        [SerializeField] private SpatialSoundSettings defaultSpatialSoundSettings;
 
         public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
 
@@ -20,6 +20,16 @@ namespace PixoVR.Audio
         public event Action RepeatableAudioStopped;
 
         private Hellmade.Sound.Audio _lastStartedVO;
+
+        private void Start()
+        {
+            EazySoundManager.AudioStopped += OnAudioStopped;
+        }
+    
+        private void OnDestroy()
+        {
+            EazySoundManager.AudioStopped -= OnAudioStopped;
+        }
 
         public void InitCurrentVoiceOverdata(VoiceOverData voData)
         {
@@ -38,17 +48,17 @@ namespace PixoVR.Audio
             return voiceOverData;
         }
 
-        public void PlayFX(string fxName)
+        public int PlayFX(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
 
             if (clip == null)
             {
                 Debug.LogError("audio clip not found " + fxName);
-                return;
+                return -1;
             }
 
-            var soundId = EazySoundManager.PlaySound(clip);
+            return EazySoundManager.PlaySound(clip);
         }
 
         public void PlayFX(string fxName, bool loop)
@@ -61,7 +71,7 @@ namespace PixoVR.Audio
                 return;
             }
 
-            var soundId = EazySoundManager.PlaySound(clip, loop);
+            EazySoundManager.PlaySound(clip, loop);
         }
 
         public void PlayFX(string fxName, float volume, bool loop)
@@ -74,7 +84,75 @@ namespace PixoVR.Audio
                 return;
             }
 
-            var soundId = EazySoundManager.PlaySound(clip, volume, loop);
+            EazySoundManager.PlaySound(clip, volume, loop);
+        }
+        
+        public int PlaySpatiallyFX(string fxName, float volume, bool loop, Transform sourceTransform)
+        {
+            Debug.Log($"TestAudio PlaySpatiallyFX {fxName}");
+            var fxInfo = soundsFx.GetDataVO(fxName);
+
+            if (fxInfo == null)
+            {
+                Debug.LogError("voice over info not found " + fxName);
+                return -1;
+            }
+            
+            var audioId = EazySoundManager.PlaySound(fxInfo.voiceOver, volume, loop, sourceTransform);
+
+            var spatialSoundSettings = GetSpatialSoundSettings(fxInfo);
+            
+            if (spatialSoundSettings == null) return -1;
+            
+            ConfigureAudioSource(EazySoundManager.GetAudio(audioId), spatialSoundSettings);
+            
+            return audioId;
+        }
+
+        private void ConfigureAudioSource(Hellmade.Sound.Audio audio, SpatialSoundSettings spatialSoundSettings)
+        {
+            audio.RolloffMode = spatialSoundSettings.audioRolloffMode;
+            audio.Max3DDistance = spatialSoundSettings.maxDistance;
+            audio.Min3DDistance = spatialSoundSettings.minDistance;
+            audio.SpatialBlend = 1f;
+        }
+
+        private SpatialSoundSettings GetSpatialSoundSettings(VoiceOverInfo voiceOverInfo)
+        {
+            if (voiceOverInfo.UseSpatialSoundSettings)
+            {
+                if (voiceOverInfo.spatialSoundSettings != null)
+                    return voiceOverInfo.spatialSoundSettings;
+                else
+                {
+                    Debug.LogError("Can't use SpatialSoundSettings because it is null");
+                    return null;
+                }
+            }
+            else
+            {
+                if (defaultSpatialSoundSettings != null)
+                    return defaultSpatialSoundSettings;
+                else
+                {
+                    Debug.LogError("defaultSpatialSoundSettings is null");
+                    return null;
+                }
+            }
+        }
+
+        public void SetSfxVolume(int audioID, float volume)
+        {
+            EazySoundManager.GetAudio(audioID)?.SetVolume(volume);
+        }
+        
+        public void SetSfxPitch(int audioID, float pitch)
+        {
+            Hellmade.Sound.Audio audioInstance = EazySoundManager.GetAudio(audioID);
+            if (audioInstance != null)
+            {
+                audioInstance.Pitch = pitch;
+            }
         }
 
         public void StopFx(string fxName)
@@ -95,6 +173,20 @@ namespace PixoVR.Audio
             }
         }
 
+        public void StopFxById(int fxId)
+        {
+            var audio = EazySoundManager.GetSoundAudio(fxId);
+
+            if (audio == null)
+            {
+                Debug.LogWarning($"Fx id - {fxId} is not exist");
+
+                return;
+            }
+            
+            audio.Stop();
+        }
+
         public void PlayFX(AudioClip clip)
         {
             if (clip == null)
@@ -102,7 +194,7 @@ namespace PixoVR.Audio
                 Debug.LogError("audio clip not found ");
             }
 
-            var soundId = EazySoundManager.PlaySound(clip);
+            EazySoundManager.PlaySound(clip);
         }
 
         public void PlayOnlyOneFX(string fxName)
@@ -117,7 +209,7 @@ namespace PixoVR.Audio
                 return;
             }
 
-            var soundId = EazySoundManager.PlaySound(clip);
+            EazySoundManager.PlaySound(clip);
         }
 
         public void StopPlaying()
@@ -201,15 +293,20 @@ namespace PixoVR.Audio
             var soundId = PlayMusicWithParams(clip);
 
             LastPlayedRepeatableAudio.Audio = EazySoundManager.GetAudio(soundId);
-
-            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
-        private void OnRepeatableAudioStopped(Hellmade.Sound.Audio audio)
+        private void OnAudioStopped(Hellmade.Sound.Audio audio)
         {
+            if (LastPlayedRepeatableAudio == null) return;
+            if (LastPlayedRepeatableAudio.Audio != audio) return;
+                
             RepeatableAudioStopped?.Invoke();
-            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
 
+            if (_playRepeatableCoroutine != null)
+            {
+                StopCoroutine(_playRepeatableCoroutine);
+            }
+            
             _playRepeatableCoroutine = StartCoroutine(PlayRepeatableCoroutine());
         }
 
@@ -222,18 +319,12 @@ namespace PixoVR.Audio
 
             LastPlayedRepeatableAudio.Audio.Play();
             LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume);
-
-            LastPlayedRepeatableAudio.Audio.AudioStopped += OnRepeatableAudioStopped;
         }
 
         public void StopRepeatable()
         {
-            if (LastPlayedRepeatableAudio == null)
-            {
-                Debug.LogWarning("Repeatable sound is not exist");
-                return;
-            }
-
+            if (LastPlayedRepeatableAudio == null) return;
+            
             LastPlayedRepeatableAudio.Audio.Stop();
 
             if (_playRepeatableCoroutine != null)
@@ -241,8 +332,8 @@ namespace PixoVR.Audio
                 StopCoroutine(_playRepeatableCoroutine);
             }
 
-            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
             LastPlayedRepeatableAudio = null;
+            _playRepeatableCoroutine = null;
         }
 
         public void StopRepeatableTemporarily()
@@ -260,17 +351,18 @@ namespace PixoVR.Audio
                 StopCoroutine(_playRepeatableCoroutine);
             }
 
-            LastPlayedRepeatableAudio.Audio.AudioStopped -= OnRepeatableAudioStopped;
             RepeatableAudioStopped?.Invoke();
         }
 
         public void StopAllVoiceOvers()
         {
+            Debug.Log("TestAudio StopAllVoiceOvers");
             EazySoundManager.StopAllMusic();
         }
 
         public void StopAllFx()
         {
+            Debug.Log("TestAudio StopAllFx");
             EazySoundManager.StopAllSounds();
         }
 

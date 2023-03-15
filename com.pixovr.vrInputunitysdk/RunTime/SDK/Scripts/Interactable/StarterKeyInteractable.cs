@@ -16,10 +16,6 @@ namespace PixoVR.Vrinput
         [SerializeField] private ItemsEnum _turnONState;
         [SerializeField] private ItemsEnum _engineStarted;
 
-        [SerializeField] private string _clipKeyTurnedOn;
-        [SerializeField] private string _clipStartEngine;
-        [SerializeField] private string _clipEngineWork;
-
         [SerializeField] private string _airAlarmFx;
 
         [SerializeField] private ObjectAxisRotator _primaryAirNeedle;
@@ -33,13 +29,12 @@ namespace PixoVR.Vrinput
         private AudioService _audioService;
         public bool IsEngineWorking => _starterKey.IsEngineWorking;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             _starterKey.OnKeyInIgnitionPosition += KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition += KeyTurnedOff;
             _starterKey.OnStartEngineSuccessfully += StartedEngine;
-            _starterKey.OnStartEngineUnsuccessfully += StartingEngine;
-            _starterKey.OnStopGrabKeyReleased += StopFX;
         }
 
         private void OnDestroy()
@@ -47,21 +42,11 @@ namespace PixoVR.Vrinput
             _starterKey.OnKeyInIgnitionPosition -= KeyTurnedOn;
             _starterKey.OnKeyOnOffPosition -= KeyTurnedOff;
             _starterKey.OnStartEngineSuccessfully -= StartedEngine;
-            _starterKey.OnStartEngineUnsuccessfully -= StartingEngine;
-            _starterKey.OnStopGrabKeyReleased -= StopFX;
         }
 
         private void Start()
         {
             _audioService = ServiceLocator.Resolve<AudioService>();
-        }
-
-        private void StopFX()
-        {
-            if (!_starterKey.IsEngineWorking)
-            {
-                _audioService.StopAllFx();
-            }
         }
 
         private void StartedEngine()
@@ -82,14 +67,6 @@ namespace PixoVR.Vrinput
 
 
             _secondaryAirNeedle.SetValue(_psiRange - SECONDARY_PSI_DIFFERENCE);
-
-            _audioService.PlayFX(_clipEngineWork);
-        }
-
-        private void StartingEngine()
-        {
-            Debug.Log("StartingEngine");
-            _audioService.PlayFX(_clipStartEngine);
         }
 
         private void KeyTurnedOn()
@@ -99,8 +76,6 @@ namespace PixoVR.Vrinput
             {
                 item = _turnONState
             });
-
-            _audioService.PlayFX(_clipKeyTurnedOn);
         }
 
         private void KeyTurnedOff()
@@ -110,8 +85,6 @@ namespace PixoVR.Vrinput
             {
                 item = _turnOffState
             });
-            _audioService.StopAllFx();
-            _audioService.PlayFX(_clipKeyTurnedOn);
         }
 
         public override void Interactive(bool state)
