@@ -15,7 +15,7 @@ namespace PixoVR.Event.Editor
 
         private OdinMenuTree _tree;
 
-        [MenuItem("Windows/PIXO/Scenario Editor")]
+        [MenuItem("Window/PIXO/Scenario Editor")]
         public static void Open()
         {
             GetWindow(typeof(ScenarioEditorWindow), true, "Scenario Editor");

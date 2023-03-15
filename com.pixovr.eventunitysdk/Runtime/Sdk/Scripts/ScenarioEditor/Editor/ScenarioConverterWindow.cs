@@ -13,7 +13,7 @@ namespace PixoVR.Event.Editor
         private ScenariosDataSO _senariosData;
         private StepsData _stepsData;
 
-        [MenuItem("Tools/PIXO/Scenario Converter")]
+        [MenuItem("Window/PIXO/Scenario Converter")]
         public static void Open()
         {
             instance = GetWindow(
