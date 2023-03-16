@@ -277,6 +277,7 @@ MonoBehaviour:
   answerOption: {fileID: 6268272160000045835}
   toggle: {fileID: 4737488962944295342}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &1113753060532259894
 GameObject:
   m_ObjectHideFlags: 0
@@ -850,6 +851,7 @@ MonoBehaviour:
   answerOption: {fileID: 4576122438529128748}
   toggle: {fileID: 4936233101991579995}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &4865072654566188807
 GameObject:
   m_ObjectHideFlags: 0
@@ -992,6 +994,7 @@ MonoBehaviour:
   answerOption: {fileID: 6987031531008228959}
   toggle: {fileID: 309505952779603663}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &5118677170200761421
 GameObject:
   m_ObjectHideFlags: 0
@@ -1674,6 +1677,7 @@ MonoBehaviour:
   answerOption: {fileID: 2165846436098617914}
   toggle: {fileID: 4183611778085915624}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &7022048995270018799
 GameObject:
   m_ObjectHideFlags: 0
@@ -1816,6 +1820,7 @@ MonoBehaviour:
   answerOption: {fileID: 11989865754363819}
   toggle: {fileID: 6756235366022189766}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &8291360791147859811
 GameObject:
   m_ObjectHideFlags: 0
@@ -1910,6 +1915,7 @@ MonoBehaviour:
   answerOption: {fileID: 1107027924026737698}
   toggle: {fileID: 0}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!114 &6457135666555447484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2096,6 +2102,7 @@ MonoBehaviour:
   answerOption: {fileID: 2735306249063860427}
   toggle: {fileID: 2396588456949075549}
   isAnswerCorrect: 0
+  toggleID: 0
 --- !u!1 &8504951855792907995
 GameObject:
   m_ObjectHideFlags: 0
@@ -2454,6 +2461,7 @@ GameObject:
   - component: {fileID: 9002052308966567275}
   - component: {fileID: 9107323097270112545}
   - component: {fileID: 4518075918654079601}
+  - component: {fileID: 1751637634191079334}
   m_Layer: 0
   m_Name: QuizVariantDialog
   m_TagString: Untagged
@@ -2502,7 +2510,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4026540279
 --- !u!223 &9107323097270112545
 Canvas:
   m_ObjectHideFlags: 0
@@ -2536,30 +2544,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b78d4432da33fe641954c0f983839e0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model: []
-  StepsId: 2c000000
+  ItemId: 0
   IsActive: 0
   IsBroken: 0
-  _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
+  isInspected: 0
+  StepsId: 2c000000
+  correctModels: []
+  brokenModels: []
+  _outline: {fileID: 0}
+  _distanceGrabbable: {fileID: 0}
+  _canvasGroup: {fileID: 0}
+  _nearWaypoint: {fileID: 0}
+  _quizData: {fileID: 11400000, guid: 17e1181deebdfa345a1fbc34f4cf5834, type: 2}
+  _questionText: {fileID: 0}
   _answerOptions:
   - {fileID: 6298366480471413760}
   - {fileID: 4098146081535691589}
   - {fileID: 7400232248948570375}
   - {fileID: 8192614242369924207}
+  _confirmButton: {fileID: 0}
+  _confirmText: {fileID: 4576122438529128748}
+  singleText: {fileID: 2986661864063651245}
   sfxCorrectAnswer: {fileID: 0}
   sfxIncorrectAnswer: {fileID: 0}
-  _question: {fileID: 5198521000954606633}
-  _confirmButton: {fileID: 0}
-  _noButton: {fileID: 4183611778085915624}
-  _confirmText: {fileID: 4576122438529128748}
-  _noText: {fileID: 2165846436098617914}
-  singleText: {fileID: 2986661864063651245}
-  _toggles:
-  - {fileID: 4737488962944295342}
-  - {fileID: 309505952779603663}
-  - {fileID: 6756235366022189766}
-  - {fileID: 2396588456949075549}
-  multiple: 0
+  sfxFixBrokenItem: {fileID: 0}
+  sfxClick: {fileID: 0}
+  _visibilityControlPoints: []
+  currentQuestionIndex: 0
+  _objectsShouldBeRepaired: 0
+  _correectAnswerShouldBeCleanedForNone: 0
+  _useNearWaypoint: 0
+  _selectedAnswerOptionID: 0
+--- !u!114 &1751637634191079334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9042943513757900209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce6cf3b030a8eb046889011145e108de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9049364012089804942
 GameObject:
   m_ObjectHideFlags: 0

@@ -1549,7 +1549,7 @@ MonoBehaviour:
   _distanceGrabbable: {fileID: 0}
   _canvasGroup: {fileID: 7312581261020538281}
   _nearWaypoint: {fileID: 510017343}
-  _quizData: {fileID: 11400000, guid: e0776f1afcca5f04aa325a70806a1ea0, type: 2}
+  _quizData: {fileID: 11400000, guid: 17e1181deebdfa345a1fbc34f4cf5834, type: 2}
   _questionText: {fileID: 7658210769432607427}
   _answerOptions:
   - {fileID: 8434115796316101354}
@@ -1559,10 +1559,10 @@ MonoBehaviour:
   _confirmButton: {fileID: 2182500917624404101}
   _confirmText: {fileID: 512087145898982000}
   singleText: {fileID: 797546651457618759}
-  sfxCorrectAnswer: {fileID: 8300000, guid: 5d00831c09ab9fc4ebd4fb42fc036ae0, type: 3}
-  sfxIncorrectAnswer: {fileID: 8300000, guid: fb62181b69506354ba75ac25565b38fe, type: 3}
-  sfxFixBrokenItem: {fileID: 8300000, guid: 12f22c4f730c1f84d90d9b78ca457024, type: 3}
-  sfxClick: {fileID: 8300000, guid: fee71802ef98b894ca08b2af8dabb40f, type: 3}
+  sfxCorrectAnswer: {fileID: 8300000, guid: 472883ecb00294c4584ebcf7f68e1e13, type: 3}
+  sfxIncorrectAnswer: {fileID: 8300000, guid: ea5a96e541107cb4fbeb63b8fb8d341a, type: 3}
+  sfxFixBrokenItem: {fileID: 8300000, guid: 210c5dbc347ff0f419238ac68b7fea4a, type: 3}
+  sfxClick: {fileID: 8300000, guid: a947ce27f8257574c9f33fe125c7155f, type: 3}
   _visibilityControlPoints: []
   currentQuestionIndex: 0
   _objectsShouldBeRepaired: 0
