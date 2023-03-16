@@ -23,7 +23,8 @@ namespace PixoVR.Event
                                CustomRemoveIndexFunction = "RemoveAt",
                                CustomAddFunction = "Add",
                                OnBeginListElementGUI = "OnBeginListElementGUI"
-                           ), DisableContextMenu(DisableForCollectionElements = true, DisableForMember = false),]
+                           ), DisableContextMenu(DisableForCollectionElements = true, DisableForMember = false),
+         Searchable]
         public List<StepItemSO> listOfSteps;
 
 #if UNITY_EDITOR
@@ -155,6 +156,7 @@ namespace PixoVR.Event
                                                    else
 
                                                    {
+                                                       step.stepID = stepId;
                                                        EditorUtility.SetDirty(step);
                                                        AssetDatabase.SaveAssetIfDirty(step);
                                                        AssetDatabase.Refresh();

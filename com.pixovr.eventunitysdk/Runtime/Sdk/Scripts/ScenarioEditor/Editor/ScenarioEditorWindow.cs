@@ -18,7 +18,7 @@ namespace PixoVR.Event.Editor
         [MenuItem("Window/PIXO/Scenario Editor")]
         public static void Open()
         {
-            GetWindow(typeof(ScenarioEditorWindow), true, "Scenario Editor");
+            GetWindow(typeof(ScenarioEditorWindow), false, "Scenario Editor");
         }
 
         protected override void OnDisable()

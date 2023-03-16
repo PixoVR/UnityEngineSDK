@@ -61,7 +61,7 @@ namespace PixoVR.Event
     [Serializable]
     public class StepItem
     {
-        [HideInInspector] public string stepID;
+        public string stepID;
         [Space] public List<StepFunction> functionsStep;
         public bool waitForUserAction;
         public List<string> nextSteps;
