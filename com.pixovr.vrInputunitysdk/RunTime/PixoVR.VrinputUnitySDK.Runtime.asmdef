@@ -1,0 +1,28 @@
+{
+    "name": "PixoVR.Vrinput.UnitySDK",
+    "rootNamespace": "PixoVR.Vrinput",
+    "references": [
+        "NaughtyAttributes.Core",
+        "NaughtyAttributes.Editor",
+        "Unity.TextMeshPro",
+        "PixoVR.EventUnitySDK",
+        "PixoVR.CoreUnitySDK",
+        "PixoVR.AudioUnitySDK",
+        "AutoHands",
+        "PixoVR.FadeUnitySDK",
+        "DoTweenModules",
+        "OutlineAssembly"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "DOTween.dll",
+        "DOTweenEditor.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
