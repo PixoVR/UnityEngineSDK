@@ -17,7 +17,7 @@ namespace PixoVR.Event
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsDataSO : ScriptableObject
     {
-        [InlineEditor, Searchable,
+        [InlineEditor,
          ListDrawerSettings(
                                CustomRemoveElementFunction = "Remove",
                                CustomRemoveIndexFunction = "RemoveAt",
@@ -219,7 +219,7 @@ namespace PixoVR.Event
             for (int i = 0; i < listOfSteps.Count; i++)
             {
                 listOfSteps[i].Validate();
-                var v1 = listOfSteps[i].item.stepID;
+                var v1 = listOfSteps[i].stepID;
 
                 if (Regex.IsMatch(v1, @"\p{IsCyrillic}"))
                 {
@@ -228,7 +228,7 @@ namespace PixoVR.Event
 
                 for (int j = i + 1; j < listOfSteps.Count; j++)
                 {
-                    var v2 = listOfSteps[j].item.stepID;
+                    var v2 = listOfSteps[j].stepID;
 
                     if (v1.Equals(v2))
                     {

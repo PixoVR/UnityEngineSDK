@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -63,7 +64,7 @@ namespace PixoVR.Event
         [HideInInspector] public string stepID;
         [Space] public List<StepFunction> functionsStep;
         public bool waitForUserAction;
-        [StepIDDropdown] public List<string> nextSteps;
+        public List<string> nextSteps;
         public string voiceOverIDWrongAction;
     }
 

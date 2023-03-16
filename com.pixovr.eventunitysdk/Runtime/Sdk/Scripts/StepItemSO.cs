@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using PixoVR.Event.Attributes;
+using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 
@@ -11,10 +13,45 @@ namespace PixoVR.Event
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Step", fileName = "Step", order = 2)]
     public class StepItemSO : ScriptableObject
     {
-        public StepItem item = new StepItem();
+        [ReadOnly] public string stepID;
+        public List<StepFunction> functionsStep;
+        public bool waitForUserAction;
 
+        [ValueDropdown("GetStepNames")]
+        public List<string> nextSteps;
+
+        public string voiceOverIDWrongAction;
+
+        public StepItem item
+        {
+            get =>
+                _item ??= new StepItem()
+                {
+                    functionsStep = functionsStep, waitForUserAction = waitForUserAction, nextSteps = nextSteps,
+                    stepID = stepID, voiceOverIDWrongAction = voiceOverIDWrongAction
+                };
+        }
+
+        private StepItem _item;
 #if UNITY_EDITOR
-        [HideInInspector] public StepsDataSO dataOwner;
+        [ReadOnly] public StepsDataSO dataOwner;
+
+        private IEnumerable GetStepNames()
+        {
+            var list = new ValueDropdownList<string>();
+
+            for (int i = 0; i < dataOwner.listOfSteps.Count; i++)
+            {
+                list.Add(dataOwner.listOfSteps[i].stepID);
+            }
+
+            return list;
+        }
+
+        private void OnValidate()
+        {
+            Validate();
+        }
 
         public void Validate()
         {
@@ -39,7 +76,7 @@ namespace PixoVR.Event
             foreach (string guid in guids)
             {
                 return !AssetDatabase.LoadAssetAtPath<StepsDataSO>(AssetDatabase.GUIDToAssetPath(guid))
-                                     .listOfSteps.Any(s => item.stepID.Equals(currentStepID));
+                                     .listOfSteps.Any(s => stepID.Equals(currentStepID));
             }
 
             return false;

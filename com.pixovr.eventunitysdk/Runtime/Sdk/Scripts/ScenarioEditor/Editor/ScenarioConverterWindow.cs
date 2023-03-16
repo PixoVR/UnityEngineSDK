@@ -76,24 +76,24 @@ namespace PixoVR.Event.Editor
 
                             if (!string.IsNullOrEmpty(stepId))
                             {
-                                if (!stepsDataSO.listOfSteps.Any(d => d.item.stepID.Equals(stepId)))
+                                if (!stepsDataSO.listOfSteps.Any(d => d.stepID.Equals(stepId)))
                                 {
                                     var stepPath = $"{scenarioPath}/Steps/{stepId}.asset";
 
                                     if (_senariosData != null)
                                     {
                                         var stepItem = ScriptableObject.CreateInstance<StepItemSO>();
-                                        stepItem.item.stepID = stepId;
+                                        stepItem.stepID = stepId;
 
-                                        stepItem.item.functionsStep =
+                                        stepItem.functionsStep =
                                             new List<StepFunction>(stepsData.listOfSteps[i].functionsStep);
 
-                                        stepItem.item.waitForUserAction = stepsData.listOfSteps[i].waitForUserAction;
+                                        stepItem.waitForUserAction = stepsData.listOfSteps[i].waitForUserAction;
 
-                                        stepItem.item.voiceOverIDWrongAction =
+                                        stepItem.voiceOverIDWrongAction =
                                             stepsData.listOfSteps[i].voiceOverIDWrongAction;
 
-                                        stepItem.item.nextSteps = new List<string>(stepsData.listOfSteps[i].nextSteps);
+                                        stepItem.nextSteps = new List<string>(stepsData.listOfSteps[i].nextSteps);
 
                                         AssetDatabase.CreateAsset(stepItem, stepPath);
 
