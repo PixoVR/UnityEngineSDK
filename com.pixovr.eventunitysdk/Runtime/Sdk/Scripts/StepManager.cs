@@ -124,6 +124,11 @@ namespace PixoVR.Event
         {
             return dictionaryOfItems.GetValueOrDefault(itemId);
         }
+        
+        public Dictionary<ItemsEnum, InteractableClass> GetDictionary()
+        {
+            return dictionaryOfItems;
+        }
 
         private void StartScenario()
         {

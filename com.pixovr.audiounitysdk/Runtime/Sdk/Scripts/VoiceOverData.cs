@@ -44,10 +44,12 @@ namespace PixoVR.Audio
                 {
                     Debug.LogError($"VoiceoverData {v1} audioData not presented");
                 }
-                if (v1.voiceOverText.Equals(String.Empty))
-                {
-                    Debug.LogError($"VoiceoverData {v1} voiceOverText not presented");
-                }
+                //TODO
+                //Additional conditions are needed because effects do not need text
+                // if (v1.voiceOverText.Equals(String.Empty))
+                // {
+                //     Debug.LogError($"VoiceoverData {v1} voiceOverText not presented");
+                // }
                 
                 for (int j = i+1; j < _voiceOverInfos.Count; j++)
                 {
