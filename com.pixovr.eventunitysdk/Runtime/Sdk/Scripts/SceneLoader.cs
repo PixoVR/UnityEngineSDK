@@ -7,7 +7,11 @@ namespace PixoVR.Event
 {
     public class SceneLoader : MonoBehaviour
     {
-        private Scene _currentScene;
+        const string LOGIN_SCENE = "Login";
+        const string LOBBY_SCENE = "LobbyRoom";
+        const string SCENARIO_SCENE = "Scenario";
+        
+        private SceneType _currentSceneType;
 
         private FadeEffect _fadeEffect;
 
@@ -16,16 +20,16 @@ namespace PixoVR.Event
             _fadeEffect = ServiceLocator.Resolve<FadeEffect>();
         }
 
-        public void LoadScene(Scene scene)
+        public void LoadScene(SceneType sceneType)
         {
             ServiceLocator.UnregisterAll();
 
             _fadeEffect.Fade(FadeAction.FadeIn, () =>
             {
-                SceneManager.LoadScene($"{scene}");
+                SceneManager.LoadScene(GetSceneName(sceneType));
             });
 
-            _currentScene = scene;
+            _currentSceneType = sceneType;
         }    
 
         public void RestartScene()
@@ -34,14 +38,26 @@ namespace PixoVR.Event
 
             _fadeEffect.Fade(FadeAction.FadeIn, () =>
             {
-                SceneManager.LoadScene($"{_currentScene}");
+                SceneManager.LoadScene(GetSceneName(_currentSceneType));
             });
+        }
+
+        private static string GetSceneName(SceneType sceneType)
+        {
+            return sceneType switch
+            {
+                SceneType.Login => LOGIN_SCENE,
+                SceneType.Lobby => LOBBY_SCENE,
+                SceneType.Scenario => SCENARIO_SCENE,
+                _ => ""
+            };
         }
     }
 
-    public enum Scene
+    public enum SceneType
     {
         Scenario,
-        Lobby
+        Lobby,
+        Login
     }
 }
