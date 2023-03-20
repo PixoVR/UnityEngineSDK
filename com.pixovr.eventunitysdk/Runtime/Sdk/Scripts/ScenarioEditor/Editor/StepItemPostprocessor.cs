@@ -19,7 +19,7 @@ public class StepItemPostprocessor : AssetPostprocessor
         {
             var asset = deletedAssets[i];
 
-            if (asset.Contains(ScenarioEditorWindow.ScenarioRootPath))
+            if (asset.Contains(ScenarioEditorWindow.ScenariosRootPath))
             {
                 CheckScenarioData(asset);
                 validateScenario = true;
@@ -30,7 +30,7 @@ public class StepItemPostprocessor : AssetPostprocessor
         {
             var asset = movedAssets[i];
 
-            if (asset.Contains(ScenarioEditorWindow.ScenarioRootPath))
+            if (asset.Contains(ScenarioEditorWindow.ScenariosRootPath))
             {
                 CheckScenarioData(asset);
                 validateScenario = true;
@@ -41,7 +41,7 @@ public class StepItemPostprocessor : AssetPostprocessor
         {
             var asset = movedFromAssetPaths[i];
 
-            if (asset.Contains(ScenarioEditorWindow.ScenarioRootPath))
+            if (asset.Contains(ScenarioEditorWindow.ScenariosRootPath))
             {
                 CheckScenarioData(asset);
                 validateScenario = true;
@@ -52,7 +52,7 @@ public class StepItemPostprocessor : AssetPostprocessor
         {
             var asset = importedAssets[i];
 
-            if (asset.Contains(ScenarioEditorWindow.ScenarioRootPath))
+            if (asset.Contains(ScenarioEditorWindow.ScenariosRootPath))
             {
                 CheckScenarioData(asset);
                 validateScenario = true;
@@ -65,7 +65,7 @@ public class StepItemPostprocessor : AssetPostprocessor
                                                       "t:ScenariosDataSO",
                                                       new[]
                                                       {
-                                                          Path.GetDirectoryName(ScenarioEditorWindow.ScenarioRootPath)
+                                                          Path.GetDirectoryName(ScenarioEditorWindow.ScenariosRootPath)
                                                       }
                                                      );
 

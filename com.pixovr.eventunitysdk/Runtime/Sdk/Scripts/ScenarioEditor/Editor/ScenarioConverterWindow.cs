@@ -8,41 +8,19 @@ namespace PixoVR.Event.Editor
 {
     public class ScenarioConverterWindow : EditorWindow
     {
-        public const string ScenarioRootPath = "Assets/ScenarioData";
-        public static ScenarioConverterWindow instance;
-        private ScenariosDataSO _senariosData;
         private StepsData _stepsData;
+        private ScenariosDataSO _module;
 
         [MenuItem("Window/PIXO/Scenario Converter")]
         public static void Open()
         {
-            instance = GetWindow(
-                                 typeof(ScenarioConverterWindow),
-                                 true,
-                                 "Scenario Converter"
-                                ) as ScenarioConverterWindow;
-        }
-
-        private void OnEnable()
-        {
-            if (_senariosData == null)
-            {
-                var scenariosDataPath = $"{ScenarioRootPath}/ScenariosData.asset";
-
-                _senariosData =
-                    AssetDatabase.LoadAssetAtPath<ScenariosDataSO>($"{ScenarioRootPath}/ScenariosData.asset");
-
-                if (_senariosData == null)
-                {
-                    Directory.CreateDirectory(scenariosDataPath);
-                    _senariosData = ScriptableObject.CreateInstance<ScenariosDataSO>();
-                    AssetDatabase.CreateAsset(_senariosData, scenariosDataPath);
-                }
-            }
+            GetWindow(typeof(ScenarioConverterWindow), true, "Scenario Converter");
         }
 
         private void OnGUI()
         {
+            _module = EditorGUILayout.ObjectField("Target Module", _module, typeof(ScenariosDataSO)) as ScenariosDataSO;
+
             _stepsData = EditorGUILayout.ObjectField("Source Step Data", _stepsData, typeof(StepsData)) as StepsData;
 
             if (GUILayout.Button("Convert"))
@@ -55,21 +33,21 @@ namespace PixoVR.Event.Editor
         {
             if (!string.IsNullOrEmpty(name))
             {
-                var scenarioPath = $"{ScenarioRootPath}/{name}";
+                var scenarioPath = $"{ScenarioEditorWindow.ScenariosRootPath}/{_module.name}/{name}";
 
                 if (!Directory.Exists(scenarioPath))
                 {
-                    var scenarioInfoPath = $"{scenarioPath}/{name}ScenarioInfo.asset";
-                    var scenarioStepDataPath = $"{scenarioPath}/{name}StepData.asset";
-                    var scenarioStepsPath = $"{ScenarioRootPath}/{name}/Steps";
-
-                    if (_senariosData != null)
+                    if (_module != null)
                     {
+                        var scenarioInfoPath = $"{scenarioPath}/{name}ScenarioInfo.asset";
+                        var scenarioStepDataPath = $"{scenarioPath}/{name}StepData.asset";
+                        var scenarioStepsPath = $"{scenarioPath}/Steps";
                         Directory.CreateDirectory(scenarioPath);
                         Directory.CreateDirectory(scenarioStepsPath);
 
                         var stepsDataSO = ScriptableObject.CreateInstance<StepsDataSO>();
                         stepsDataSO.listOfSteps = new List<StepItemSO>();
+
                         for (int i = 0; i < stepsData.listOfSteps.Count; i++)
                         {
                             var stepId = stepsData.listOfSteps[i].stepID;
@@ -78,9 +56,9 @@ namespace PixoVR.Event.Editor
                             {
                                 if (!stepsDataSO.listOfSteps.Any(d => d.stepID.Equals(stepId)))
                                 {
-                                    var stepPath = $"{scenarioPath}/Steps/{stepId}.asset";
+                                    var stepPath = $"{scenarioStepsPath}/{stepId}.asset";
 
-                                    if (_senariosData != null)
+                                    if (_module != null)
                                     {
                                         var stepItem = ScriptableObject.CreateInstance<StepItemSO>();
                                         stepItem.stepID = stepId;
@@ -117,8 +95,9 @@ namespace PixoVR.Event.Editor
                         info.StepsDataLink = stepsDataSO;
                         AssetDatabase.CreateAsset(info, scenarioInfoPath);
 
-                        _senariosData.listOfScenariosInfo.Add(info);
-                        EditorUtility.SetDirty(_senariosData);
+                        _module.listOfScenariosInfo.Add(info);
+                        EditorUtility.SetDirty(_module);
+                        ScenarioEditorWindow.Reinit();
                     }
                 }
                 else

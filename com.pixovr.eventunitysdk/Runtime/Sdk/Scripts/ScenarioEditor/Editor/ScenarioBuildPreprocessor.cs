@@ -12,7 +12,7 @@ namespace PixoVR.Event.ScenarioEditor.Build
         {
             var scenariosData =
                 AssetDatabase.LoadAssetAtPath<ScenariosDataSO>(
-                                                               $"{ScenarioEditorWindow.ScenarioRootPath}/ScenariosData.asset"
+                                                               $"{ScenarioEditorWindow.ScenariosRootPath}/ScenariosData.asset"
                                                               );
 
             scenariosData.Validate();
