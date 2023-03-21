@@ -14,7 +14,7 @@ namespace PixoVR.Event.Editor
         [MenuItem("Window/PIXO/Scenario Converter")]
         public static void Open()
         {
-            GetWindow(typeof(ScenarioConverterWindow), true, "Scenario Converter");
+            GetWindow(typeof(ScenarioConverterWindow), false, "Scenario Converter");
         }
 
         private void OnGUI()

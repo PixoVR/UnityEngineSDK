@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace PixoVR.Audio
@@ -9,7 +10,7 @@ namespace PixoVR.Audio
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create VoiceOver Data", fileName = "VoiceOverData", order = 3)]
     public class VoiceOverData : ScriptableObject
     {
-        [SerializeField] private List<VoiceOverInfo> _voiceOverInfos;
+        [SerializeField][Searchable] private List<VoiceOverInfo> _voiceOverInfos = new List<VoiceOverInfo>();
 
         public AudioClip GetAudioClipVO(string voID)
         {
