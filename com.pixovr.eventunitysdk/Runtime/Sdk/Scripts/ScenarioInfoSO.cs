@@ -10,12 +10,13 @@ namespace PixoVR.Event
         public Scenario Scenario;
         public VoiceOverData VoiceOverData;
         public QuizData QuizData;
-        [InlineEditor]public StepsDataSO StepsDataLink;
+        [InlineEditor] public StepsDataSO StepsDataLink;
 
 #if UNITY_EDITOR
         public void Validate()
         {
             StepsDataLink?.Validate();
+            StepsDataLink.owner = this;
         }
 #endif
     }

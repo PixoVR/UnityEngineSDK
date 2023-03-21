@@ -17,7 +17,7 @@ namespace PixoVR.Event
                                CustomAddFunction = "Add"
                            ), DisableContextMenu(DisableForCollectionElements = true, DisableForMember = false)]
         public List<ScenarioInfoSO> listOfScenariosInfo = new List<ScenarioInfoSO>();
-        
+
         public ScenarioInfoSO GetScenarioInfo(Scenario scenario)
         {
             var scenarioInfo = listOfScenariosInfo.SingleOrDefault(x => x.Scenario == scenario);
@@ -29,6 +29,7 @@ namespace PixoVR.Event
 
             return scenarioInfo;
         }
+        
 #if UNITY_EDITOR
         public void Add()
         {
@@ -37,12 +38,12 @@ namespace PixoVR.Event
                                            scenarioName => { AddScenario(scenarioName); }
                                           );
         }
-        
+
         public void RemoveAt(int index)
         {
             var path = AssetDatabase.GetAssetPath(listOfScenariosInfo[index]);
             listOfScenariosInfo.RemoveAt(index);
-            
+
             AssetDatabase.DeleteAsset(Path.GetDirectoryName(path));
             AssetDatabase.Refresh();
             Validate();
@@ -53,7 +54,7 @@ namespace PixoVR.Event
         {
             RemoveAt(listOfScenariosInfo.IndexOf(item));
         }
-        
+
         private void AddScenario(string name)
         {
             if (!string.IsNullOrEmpty(name))
@@ -65,8 +66,7 @@ namespace PixoVR.Event
                     var scenarioInfoPath = $"{scenarioPath}/{name}ScenarioInfo.asset";
                     var scenarioStepDataPath = $"{scenarioPath}/{name}StepData.asset";
 
-                    var scenarioStepsPath =
-                        $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}";
+                    var scenarioStepsPath = $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}";
 
                     Directory.CreateDirectory(scenarioPath);
                     Directory.CreateDirectory(scenarioStepsPath);

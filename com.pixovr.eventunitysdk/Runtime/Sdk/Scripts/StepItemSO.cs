@@ -1,9 +1,7 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using PixoVR.Event.Attributes;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
@@ -17,10 +15,9 @@ namespace PixoVR.Event
         public List<StepFunction> functionsStep;
         public bool waitForUserAction;
 
-        [ValueDropdown("GetStepNames")]
-        public List<string> nextSteps;
+        [ValueDropdown("GetStepNames")] public List<string> nextSteps;
 
-        public string voiceOverIDWrongAction;
+        [ValueDropdown("GetVoiceoverNames")]public string voiceOverIDWrongAction;
 
         public StepItem item
         {
@@ -34,15 +31,27 @@ namespace PixoVR.Event
 
         private StepItem _item;
 #if UNITY_EDITOR
-        [ReadOnly] public StepsDataSO dataOwner;
+        [ReadOnly] public StepsDataSO owner;
 
         private IEnumerable GetStepNames()
         {
             var list = new ValueDropdownList<string>();
 
-            for (int i = 0; i < dataOwner.listOfSteps.Count; i++)
+            for (int i = 0; i < owner.listOfSteps.Count; i++)
             {
-                list.Add(dataOwner.listOfSteps[i].stepID);
+                list.Add(owner.listOfSteps[i].stepID);
+            }
+
+            return list;
+        }
+        
+        private IEnumerable GetVoiceoverNames()
+        {
+            var list = new ValueDropdownList<string>();
+
+            for (int i = 0; i < owner.owner.VoiceOverData.voiceOverInfos.Count; i++)
+            {
+                list.Add(owner.owner.VoiceOverData.voiceOverInfos[i].id);
             }
 
             return list;
@@ -62,7 +71,12 @@ namespace PixoVR.Event
 
             foreach (string guid in guids)
             {
-                dataOwner = AssetDatabase.LoadAssetAtPath<StepsDataSO>(AssetDatabase.GUIDToAssetPath(guid));
+                owner = AssetDatabase.LoadAssetAtPath<StepsDataSO>(AssetDatabase.GUIDToAssetPath(guid));
+            }
+
+            for (int i = 0; i < functionsStep.Count; i++)
+            {
+                functionsStep[i].owner = this;
             }
         }
 
