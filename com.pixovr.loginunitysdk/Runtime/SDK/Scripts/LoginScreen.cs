@@ -61,6 +61,11 @@ namespace PixoVR.Login
             _passwordInputField.text = password;
         }
 
+        public void SetRememberMe(bool isOn)
+        {
+            _rememberMeToggle.isOn = isOn;
+        }
+
         public void ShowErrorMessage(string message)
         {
             _errorMessageGameObject.SetActive(true);

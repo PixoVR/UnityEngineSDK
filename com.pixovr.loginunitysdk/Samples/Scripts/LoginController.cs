@@ -11,6 +11,10 @@ namespace PixoVR.Login.Samples
     {
         [SerializeField] private LoginScreen _loginScreen;
 
+        private const string LOGIN_PLAYER_PREF = "login";
+        private const string PASSWORD_PLAYER_PREF = "password";
+        private const string REMEMBER_ME_PLAYER_PREF = "rememberMe";
+        
         private bool isRememberCredentials;
 
         private SceneLoader _sceneLoader;
@@ -37,8 +41,11 @@ namespace PixoVR.Login.Samples
 
         private void Start()
         {
-            TryGetRememberedCredentials();
-
+            TryRestoreRememberMeState();
+            if (isRememberCredentials)
+            {
+                TryGetRememberedCredentials();
+            }
             _sceneLoader = GetComponent<SceneLoader>();
         }
 
@@ -54,8 +61,8 @@ namespace PixoVR.Login.Samples
 
         private void TryGetRememberedCredentials()
         {
-            var login = PlayerPrefs.GetString("login", string.Empty);
-            var password = PlayerPrefs.GetString("password", string.Empty);
+            var login = PlayerPrefs.GetString(LOGIN_PLAYER_PREF, string.Empty);
+            var password = PlayerPrefs.GetString(PASSWORD_PLAYER_PREF, string.Empty);
 
             Debug.Log($"SavedCredsTest::TryGetRememberedCredentials login {login} password {!string.IsNullOrEmpty(password)}");
             
@@ -64,10 +71,17 @@ namespace PixoVR.Login.Samples
             _loginScreen.ShowRememberedCredentials(login, password);
         }
 
+        private void TryRestoreRememberMeState()
+        {
+            var rememberMe = PlayerPrefs.GetInt(REMEMBER_ME_PLAYER_PREF, 0);
+            isRememberCredentials = rememberMe == 1;
+            _loginScreen.SetRememberMe(isRememberCredentials);
+        }
 
         private void OnRememberMeToggleValueChanged(bool isToggleOn)
         {
             isRememberCredentials = isToggleOn;
+            PlayerPrefs.SetInt(REMEMBER_ME_PLAYER_PREF, isToggleOn ? 1 : 0);
             Debug.Log($"SavedCredsTest::OnRememberMeToggleValueChanged isRememberCredentials {isRememberCredentials}");
         }
 
@@ -80,14 +94,19 @@ namespace PixoVR.Login.Samples
             
             if (isRememberCredentials)
             {
-                PlayerPrefs.SetString("login", login);
-                PlayerPrefs.SetString("password", password);
+                PlayerPrefs.SetString(LOGIN_PLAYER_PREF, login);
+                PlayerPrefs.SetString(PASSWORD_PLAYER_PREF, password);
                 
                 //for testing only, remove when remember me is fixed
-                var savedLogin = PlayerPrefs.GetString("login", string.Empty);
-                var savedPassword = PlayerPrefs.GetString("password", string.Empty);
+                var savedLogin = PlayerPrefs.GetString(LOGIN_PLAYER_PREF, string.Empty);
+                var savedPassword = PlayerPrefs.GetString(PASSWORD_PLAYER_PREF, string.Empty);
                 Debug.Log($"SavedCredsTest::OnLoginButtonClicked " +
                           $"savedLogin {savedLogin} savedPassword {!string.IsNullOrEmpty(savedPassword)}");
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey(LOGIN_PLAYER_PREF);
+                PlayerPrefs.DeleteKey(PASSWORD_PLAYER_PREF);
             }
 
             StatesService.SaveState(new ApexSessionState());
