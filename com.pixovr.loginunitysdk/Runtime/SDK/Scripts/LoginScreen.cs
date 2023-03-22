@@ -63,7 +63,7 @@ namespace PixoVR.Login
 
         public void SetRememberMe(bool isOn)
         {
-            _rememberMeToggle.isOn = isOn;
+            _rememberMeToggle.SetIsOnWithoutNotify(isOn);
         }
 
         public void ShowErrorMessage(string message)
