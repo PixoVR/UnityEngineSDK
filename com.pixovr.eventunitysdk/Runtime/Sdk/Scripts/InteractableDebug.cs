@@ -26,8 +26,6 @@ namespace PixoVR.Event
         [SerializeField] private Toggle _isBroken;
         [SerializeField] private Toggle _isInspected;
         
-        [SerializeField] private Button _applyButton;
-        
         [SerializeField] private Button _activateButton;
         [SerializeField] private Button _deactivateButton;
         
@@ -39,6 +37,8 @@ namespace PixoVR.Event
         
         [SerializeField] private Button _repairOnButton;
         [SerializeField] private Button _breakDownButton;
+        
+        [SerializeField] private Button _closeButton;
         
         //
         
@@ -55,10 +55,12 @@ namespace PixoVR.Event
         private Dictionary<ItemsEnum, InteractableClass> _ItemsDictionary;
         private Dictionary<string, InteractableClass> _StringItemsDictionary;
 
+        
+        public event Action CloseDebugUI;
+        
         void Start()
         {
             // _pointerSwitchButtons.Any(button => _thisHand.ButtonPressed(button));
-            
             _stepManager = ServiceLocator.Resolve<StepManager>();
             
             var stepsData = StatesService.GetState<StepsData>();
@@ -75,7 +77,6 @@ namespace PixoVR.Event
             
             
             _stepManager.StepInformationUpdated += UpdateStepInfo;
-            _applyButton.onClick.AddListener(ApplyChanges);
             
             _activateButton.onClick.AddListener(ActivateObject);
             _deactivateButton.onClick.AddListener(DeactivateObject);
@@ -91,33 +92,16 @@ namespace PixoVR.Event
 
             _skipStepButton.onClick.AddListener(SkipStep);
             _goToStepButton.onClick.AddListener(GoToSelectedStep);
-            
 
-            _currentItem = _stepManager.GetGameObjectByID(ItemsEnum.GAME_MENU);
+            _closeButton.onClick.AddListener(() => CloseDebugUI?.Invoke());
+
+            // _currentItem = _stepManager.GetGameObjectByID(ItemsEnum.GAME_MENU);
         }
-
-        // public bool ButtonPressed(CommonButton button) {
-        //     if (button == CommonButton.none)
-        //         return false;
-        //
-        //     if(device.TryGetFeatureValue(GetCommonButton(button), out bool pressed)) {
-        //         return pressed;
-        //     }
-        //
-        //     return false;
-        // }
-        
-        private void Update()
-        {
-        }
-
 
         private void OnDestroy()
         {
             _stepManager.StepInformationUpdated -= UpdateStepInfo;
             _dropdownSteps.onValueChanged.RemoveListener(delegate {StepSelected(_dropdownSteps);});
-            
-            _applyButton.onClick.RemoveListener(ApplyChanges);
             
             _activateButton.onClick.RemoveListener(ActivateObject);
             _deactivateButton.onClick.RemoveListener(DeactivateObject);
@@ -133,6 +117,8 @@ namespace PixoVR.Event
             
             _skipStepButton.onClick.RemoveListener(SkipStep);
             _goToStepButton.onClick.RemoveListener(GoToSelectedStep);
+            
+            _closeButton.onClick.RemoveListener(() => CloseDebugUI?.Invoke());
 
         }
         

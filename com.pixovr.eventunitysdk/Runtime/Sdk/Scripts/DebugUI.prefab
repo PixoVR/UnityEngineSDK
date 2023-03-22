@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3556955985162356092}
   - component: {fileID: 4582501734927928944}
   - component: {fileID: 3148642108345675775}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: DropdownItems
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,7 +145,7 @@ GameObject:
   - component: {fileID: 301388783727471231}
   - component: {fileID: 6723628080848386565}
   - component: {fileID: 3561308420693116003}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Template
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -253,7 +253,7 @@ GameObject:
   - component: {fileID: 8787291847234961858}
   - component: {fileID: 4676686706016461146}
   - component: {fileID: 117848118477373850}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +391,7 @@ GameObject:
   - component: {fileID: 3925329244037112675}
   - component: {fileID: 6260168360733507932}
   - component: {fileID: 3835749863067151378}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonTurnOn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -512,7 +512,7 @@ GameObject:
   - component: {fileID: 6176105976964595994}
   - component: {fileID: 8964381131322282147}
   - component: {fileID: 4152221931899526496}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -647,7 +647,7 @@ GameObject:
   - component: {fileID: 3635870784290308243}
   - component: {fileID: 1438291234397907105}
   - component: {fileID: 5052804216413959713}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Broken
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -782,7 +782,7 @@ GameObject:
   - component: {fileID: 5101886675502042563}
   - component: {fileID: 1842093766562778215}
   - component: {fileID: 8962065291167222715}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -918,7 +918,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1778378548176650307}
   - component: {fileID: 6516189700837719649}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1005,7 +1005,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1196411961767072340}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: StepsSection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1031,7 +1031,7 @@ RectTransform:
   - {fileID: 3521109734732705837}
   - {fileID: 7742430890786318073}
   m_Father: {fileID: 7742430890685169369}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1048,7 +1048,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4114121470019420678}
   - component: {fileID: 3896026848409310903}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Toggle_Inspected
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1070,7 +1070,7 @@ RectTransform:
   - {fileID: 7050243049974987728}
   - {fileID: 3403728625059488650}
   m_Father: {fileID: 7742430890685169369}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1137,7 +1137,7 @@ GameObject:
   - component: {fileID: 4036869187958790007}
   - component: {fileID: 5127446057599510944}
   - component: {fileID: 8257427752685440129}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonRepair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1257,7 +1257,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3375556004705537572}
   - component: {fileID: 2879840998801583474}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Toggle_Highlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1279,7 +1279,7 @@ RectTransform:
   - {fileID: 2626565885058220288}
   - {fileID: 3972503425895113154}
   m_Father: {fileID: 7742430890685169369}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1346,7 +1346,7 @@ GameObject:
   - component: {fileID: 1424190909148883764}
   - component: {fileID: 6282227788934372483}
   - component: {fileID: 2537906120003832371}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonBreakDown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1467,7 +1467,7 @@ GameObject:
   - component: {fileID: 8416194952901033648}
   - component: {fileID: 4269160134415058383}
   - component: {fileID: 7164776487295248610}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1604,7 +1604,7 @@ GameObject:
   - component: {fileID: 5482123303574325867}
   - component: {fileID: 6233544039034537013}
   - component: {fileID: 3838115556427210258}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1741,7 +1741,7 @@ GameObject:
   - component: {fileID: 3985852408143286357}
   - component: {fileID: 7351387997048379918}
   - component: {fileID: 3025798072264913026}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1817,7 +1817,7 @@ GameObject:
   - component: {fileID: 2473439433023038230}
   - component: {fileID: 1080532469425018275}
   - component: {fileID: 7048337597876921868}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: CurrentStep
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1954,7 +1954,7 @@ GameObject:
   - component: {fileID: 9013629656111010682}
   - component: {fileID: 6176151799739450426}
   - component: {fileID: 2144350123649016914}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Scrollbar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2080,7 +2080,7 @@ GameObject:
   - component: {fileID: 2626565885058220288}
   - component: {fileID: 8636296560785323273}
   - component: {fileID: 4015837297769652040}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2157,7 +2157,7 @@ GameObject:
   - component: {fileID: 5433546274684279438}
   - component: {fileID: 3781519180436109674}
   - component: {fileID: 3496517295238513408}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2233,7 +2233,7 @@ GameObject:
   - component: {fileID: 3814180672169100547}
   - component: {fileID: 3114036215527998834}
   - component: {fileID: 3249557930868179909}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2310,7 +2310,7 @@ GameObject:
   - component: {fileID: 9012077639771867593}
   - component: {fileID: 8359627494224738135}
   - component: {fileID: 6384619715632544406}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2386,7 +2386,7 @@ GameObject:
   - component: {fileID: 2636943168781699346}
   - component: {fileID: 6884710433723007227}
   - component: {fileID: 4750267598686584512}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ValueCurrentStep
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2521,7 +2521,7 @@ GameObject:
   - component: {fileID: 7050243049974987728}
   - component: {fileID: 7609797762422605563}
   - component: {fileID: 4844678676728746074}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2596,7 +2596,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3484714015111827978}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2635,7 +2635,7 @@ GameObject:
   - component: {fileID: 6990315242333632147}
   - component: {fileID: 1251449117956107644}
   - component: {fileID: 6340417814275210218}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Active
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2770,7 +2770,7 @@ GameObject:
   - component: {fileID: 6767178372575068845}
   - component: {fileID: 1536546754528110000}
   - component: {fileID: 5715217484909634856}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ITEMS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2905,7 +2905,7 @@ GameObject:
   - component: {fileID: 8067787853998401624}
   - component: {fileID: 8880632901666153005}
   - component: {fileID: 6271945380747805766}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3041,7 +3041,7 @@ GameObject:
   - component: {fileID: 4455496324606428477}
   - component: {fileID: 2650473387419579514}
   - component: {fileID: 5933309704792256167}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonActivate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3162,7 +3162,7 @@ GameObject:
   - component: {fileID: 813925028784501309}
   - component: {fileID: 4606048483501338986}
   - component: {fileID: 5470529825442419902}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3299,7 +3299,7 @@ GameObject:
   - component: {fileID: 1378738381490678738}
   - component: {fileID: 1801957663318147102}
   - component: {fileID: 1686151481739685011}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: CurrentFunction
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3438,7 +3438,7 @@ GameObject:
   - component: {fileID: 4254080073248670034}
   - component: {fileID: 6085689210626931533}
   - component: {fileID: 836711101884538080}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonHighlightOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3559,7 +3559,7 @@ GameObject:
   - component: {fileID: 3403728625059488650}
   - component: {fileID: 4707522174431155139}
   - component: {fileID: 3388945299031664146}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Inspected
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3694,7 +3694,7 @@ GameObject:
   - component: {fileID: 4152957631048712620}
   - component: {fileID: 23425026118977662}
   - component: {fileID: 4828813631077218500}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3831,7 +3831,7 @@ GameObject:
   - component: {fileID: 97689102126694637}
   - component: {fileID: 9036761420192515852}
   - component: {fileID: 6627167984237148817}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: STEPS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3968,7 +3968,7 @@ GameObject:
   - component: {fileID: 3686373882066975239}
   - component: {fileID: 6392384531769007195}
   - component: {fileID: 8473946117327076526}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4106,7 +4106,7 @@ GameObject:
   - component: {fileID: 8674379700357928553}
   - component: {fileID: 6968334404500125887}
   - component: {fileID: 7816752801494236794}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonTurnOff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4228,7 +4228,7 @@ GameObject:
   - component: {fileID: 5038532460051695179}
   - component: {fileID: 7303553737901462323}
   - component: {fileID: 7487653827438290324}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonGoToStep
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4349,7 +4349,7 @@ GameObject:
   - component: {fileID: 1150192064197657431}
   - component: {fileID: 2719127063409518441}
   - component: {fileID: 7245037496193863626}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4475,6 +4475,141 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6689316744396629744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3087915824338100695}
+  - component: {fileID: 1732718628315454846}
+  - component: {fileID: 8757835237075236352}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3087915824338100695
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6689316744396629744}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 228162639239331748}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -2, y: -2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1732718628315454846
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6689316744396629744}
+  m_CullTransparentMesh: 1
+--- !u!114 &8757835237075236352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6689316744396629744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: X
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281874488
+  m_fontColor: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 30
+  m_fontSizeBase: 30
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 10
+  m_fontSizeMax: 60
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &6716632266086805821
 GameObject:
   m_ObjectHideFlags: 0
@@ -4486,7 +4621,7 @@ GameObject:
   - component: {fileID: 1696474227689902852}
   - component: {fileID: 1116100636220307798}
   - component: {fileID: 5478935632367610779}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ValueCurrentFunction
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4621,7 +4756,7 @@ GameObject:
   - component: {fileID: 644248703559073025}
   - component: {fileID: 2785615001063529850}
   - component: {fileID: 2683241900672378649}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4698,7 +4833,7 @@ GameObject:
   - component: {fileID: 6558224288915931260}
   - component: {fileID: 7967004900490349883}
   - component: {fileID: 4158070106239526481}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonHighlightOn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4808,6 +4943,128 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &7348029456659857024
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 228162639239331748}
+  - component: {fileID: 628785456161390499}
+  - component: {fileID: 3303029068570341489}
+  - component: {fileID: 5600953548471826656}
+  m_Layer: 0
+  m_Name: ButtonClose
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &228162639239331748
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7348029456659857024}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3087915824338100695}
+  m_Father: {fileID: 7742430890685169369}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -2.1, y: 414.9}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &628785456161390499
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7348029456659857024}
+  m_CullTransparentMesh: 1
+--- !u!114 &3303029068570341489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7348029456659857024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.29789305, b: 0.09811318, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: fbd9a5e440cde1d4aa12612ae85b6479, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5600953548471826656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7348029456659857024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.7882353, g: 0.8862745, b: 0.9137255, a: 1}
+    m_PressedColor: {r: 0.62352943, g: 0.8235294, b: 0.8862745, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3303029068570341489}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7472564594661672176
 GameObject:
   m_ObjectHideFlags: 0
@@ -4817,7 +5074,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6822195902245431348}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Sliding Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4856,7 +5113,7 @@ GameObject:
   - component: {fileID: 7368174470243693448}
   - component: {fileID: 7348682973612257836}
   - component: {fileID: 2821757778498846887}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: WhiteBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4933,7 +5190,7 @@ GameObject:
   - component: {fileID: 7742430889824770500}
   - component: {fileID: 7742430889824770499}
   - component: {fileID: 7742430889824770498}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Template
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5042,7 +5299,7 @@ GameObject:
   - component: {fileID: 7742430889876683371}
   - component: {fileID: 7742430889876683370}
   - component: {fileID: 7742430889876683369}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Scrollbar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5168,7 +5425,7 @@ GameObject:
   - component: {fileID: 7742430889903635012}
   - component: {fileID: 7742430889903635014}
   - component: {fileID: 9079188360612394009}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5303,7 +5560,7 @@ GameObject:
   - component: {fileID: 7742430890251989430}
   - component: {fileID: 7742430890251989432}
   - component: {fileID: 7742430890251989431}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5379,7 +5636,7 @@ GameObject:
   - component: {fileID: 7742430890273795498}
   - component: {fileID: 7742430890273795500}
   - component: {fileID: 7742430890273795499}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5454,7 +5711,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7742430890352878163}
   - component: {fileID: 7742430890352878164}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5543,7 +5800,7 @@ GameObject:
   - component: {fileID: 7742430890521676211}
   - component: {fileID: 7742430890521676213}
   - component: {fileID: 7742430890521676212}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5620,7 +5877,7 @@ GameObject:
   - component: {fileID: 7742430890634552906}
   - component: {fileID: 7742430890634552905}
   - component: {fileID: 7742430890634552904}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonSkipStep
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5743,7 +6000,7 @@ GameObject:
   - component: {fileID: 7742430890685169367}
   - component: {fileID: 7742430890685169366}
   - component: {fileID: 4219052755989189112}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: DebugUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5759,11 +6016,12 @@ RectTransform:
   m_GameObject: {fileID: 7742430890685169365}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.0005, y: 0.0005, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7368174470243693448}
   - {fileID: 7742430891263344121}
+  - {fileID: 228162639239331748}
   - {fileID: 1196411961767072340}
   - {fileID: 7176916574451628781}
   - {fileID: 7742430891046002507}
@@ -5821,7 +6079,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &7742430890685169366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5838,7 +6096,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4026540279
+    m_Bits: 4026540087
 --- !u!114 &4219052755989189112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5869,6 +6127,7 @@ MonoBehaviour:
   _turnOffButton: {fileID: 7816752801494236794}
   _repairOnButton: {fileID: 8257427752685440129}
   _breakDownButton: {fileID: 2537906120003832371}
+  _closeButton: {fileID: 5600953548471826656}
 --- !u!1 &7742430890744709324
 GameObject:
   m_ObjectHideFlags: 0
@@ -5880,7 +6139,7 @@ GameObject:
   - component: {fileID: 7742430890744709325}
   - component: {fileID: 7742430890744709327}
   - component: {fileID: 3421176968826357725}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6015,7 +6274,7 @@ GameObject:
   - component: {fileID: 7742430890779992118}
   - component: {fileID: 7742430890779992120}
   - component: {fileID: 7742430890779992119}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6093,7 +6352,7 @@ GameObject:
   - component: {fileID: 7742430890786318076}
   - component: {fileID: 7742430890786318075}
   - component: {fileID: 7742430890786318074}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: DropdownSteps
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6225,7 +6484,7 @@ GameObject:
   - component: {fileID: 7742430890944643993}
   - component: {fileID: 7742430890944643995}
   - component: {fileID: 7742430890944643994}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6300,7 +6559,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7742430891046002507}
   - component: {fileID: 7742430891046002508}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Toggle_Active
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6322,7 +6581,7 @@ RectTransform:
   - {fileID: 7742430890779992118}
   - {fileID: 6990315242333632147}
   m_Father: {fileID: 7742430890685169369}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -6389,7 +6648,7 @@ GameObject:
   - component: {fileID: 7742430891160861931}
   - component: {fileID: 7742430891160861930}
   - component: {fileID: 7742430891160861929}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Viewport
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6479,7 +6738,7 @@ GameObject:
   - component: {fileID: 7742430891263344121}
   - component: {fileID: 7742430891263344123}
   - component: {fileID: 7742430891263344122}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: BlueForeground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6555,7 +6814,7 @@ GameObject:
   - component: {fileID: 7742430891265150355}
   - component: {fileID: 7742430891265150357}
   - component: {fileID: 1246790920297748586}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6690,7 +6949,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7742430891270442372}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6729,7 +6988,7 @@ GameObject:
   - component: {fileID: 7742430891291274042}
   - component: {fileID: 7742430891291274044}
   - component: {fileID: 7742430891291274043}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Item Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6803,7 +7062,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7742430891374543552}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Sliding Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6841,7 +7100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3264960306356605451}
   - component: {fileID: 9081890704763385103}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Toggle_Broken
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6863,7 +7122,7 @@ RectTransform:
   - {fileID: 3814180672169100547}
   - {fileID: 3635870784290308243}
   m_Father: {fileID: 7742430890685169369}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -6930,7 +7189,7 @@ GameObject:
   - component: {fileID: 7058312398819624450}
   - component: {fileID: 39006441135411512}
   - component: {fileID: 805379079356882544}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Viewport
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7020,7 +7279,7 @@ GameObject:
   - component: {fileID: 5917553981668866753}
   - component: {fileID: 748951503414346648}
   - component: {fileID: 3731689315700637475}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7096,7 +7355,7 @@ GameObject:
   - component: {fileID: 8083366681254304671}
   - component: {fileID: 379544597319435491}
   - component: {fileID: 8939459473296983034}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7233,7 +7492,7 @@ GameObject:
   - component: {fileID: 3972503425895113154}
   - component: {fileID: 4256499303295571118}
   - component: {fileID: 4713173318154725879}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Highlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7366,7 +7625,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7176916574451628781}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ItemsSection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7396,7 +7655,7 @@ RectTransform:
   - {fileID: 7936798909530784630}
   - {fileID: 4714420393525500177}
   m_Father: {fileID: 7742430890685169369}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -7415,7 +7674,7 @@ GameObject:
   - component: {fileID: 8194241995578085383}
   - component: {fileID: 2444952009326186739}
   - component: {fileID: 5144941454771955005}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ButtonDeactivate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7536,7 +7795,7 @@ GameObject:
   - component: {fileID: 5773848282908862591}
   - component: {fileID: 8561213571288270964}
   - component: {fileID: 1455005659705274073}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Checkmark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7612,7 +7871,7 @@ GameObject:
   - component: {fileID: 6806264866123319401}
   - component: {fileID: 5652967826158358643}
   - component: {fileID: 9205435874726071158}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
