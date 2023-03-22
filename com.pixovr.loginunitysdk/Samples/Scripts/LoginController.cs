@@ -73,15 +73,16 @@ namespace PixoVR.Login.Samples
 
         private void TryRestoreRememberMeState()
         {
-            var rememberMe = PlayerPrefs.GetInt(REMEMBER_ME_PLAYER_PREF, 0);
+            var rememberMe = PlayerPrefs.GetInt(REMEMBER_ME_PLAYER_PREF, -1);
             isRememberCredentials = rememberMe == 1;
+            Debug.Log($"SavedCredsTest::TryRestoreRememberMeState rememberMe {rememberMe} isRememberCredentials {isRememberCredentials}");
             _loginScreen.SetRememberMe(isRememberCredentials);
         }
 
         private void OnRememberMeToggleValueChanged(bool isToggleOn)
         {
             isRememberCredentials = isToggleOn;
-            PlayerPrefs.SetInt(REMEMBER_ME_PLAYER_PREF, isToggleOn ? 1 : 0);
+            PlayerPrefs.SetInt(REMEMBER_ME_PLAYER_PREF, isRememberCredentials ? 1 : 0);
             Debug.Log($"SavedCredsTest::OnRememberMeToggleValueChanged isRememberCredentials {isRememberCredentials}");
         }
 
@@ -105,6 +106,8 @@ namespace PixoVR.Login.Samples
             }
             else
             {
+                var rememberMe = PlayerPrefs.GetInt(REMEMBER_ME_PLAYER_PREF, -1);
+                Debug.Log($"SavedCredsTest::OnLoginButtonClicked deleted creds rememberMe {rememberMe}");
                 PlayerPrefs.DeleteKey(LOGIN_PLAYER_PREF);
                 PlayerPrefs.DeleteKey(PASSWORD_PLAYER_PREF);
             }
