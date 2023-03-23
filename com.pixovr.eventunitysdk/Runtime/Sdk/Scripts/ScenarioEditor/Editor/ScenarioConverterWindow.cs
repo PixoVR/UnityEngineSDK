@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using PixoVR.Audio;
 using UnityEditor;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ namespace PixoVR.Event.Editor
     {
         private StepsData _stepsData;
         private ScenariosDataSO _module;
+        
+        public VoiceOverData _voiceOverData;
+        public QuizData _quizData;
 
         [MenuItem("Window/PIXO/Scenario Converter")]
         public static void Open()
@@ -22,14 +26,18 @@ namespace PixoVR.Event.Editor
             _module = EditorGUILayout.ObjectField("Target Module", _module, typeof(ScenariosDataSO)) as ScenariosDataSO;
 
             _stepsData = EditorGUILayout.ObjectField("Source Step Data", _stepsData, typeof(StepsData)) as StepsData;
+            
+            _voiceOverData =  EditorGUILayout.ObjectField("Source VO Data", _voiceOverData, typeof(VoiceOverData)) as VoiceOverData;
+            
+            _quizData =  EditorGUILayout.ObjectField("Source Quiz Data", _quizData, typeof(QuizData)) as QuizData;
 
             if (GUILayout.Button("Convert"))
             {
-                AddScenario(_stepsData.name, _stepsData);
+                AddScenario(_stepsData.name, _stepsData, _voiceOverData, _quizData);
             }
         }
 
-        private void AddScenario(string name, StepsData stepsData)
+        private void AddScenario(string name, StepsData stepsData, VoiceOverData voData, QuizData quizData)
         {
             if (!string.IsNullOrEmpty(name))
             {
@@ -47,6 +55,7 @@ namespace PixoVR.Event.Editor
 
                         var stepsDataSO = ScriptableObject.CreateInstance<StepsDataSO>();
                         stepsDataSO.listOfSteps = new List<StepItemSO>();
+                        
 
                         for (int i = 0; i < stepsData.listOfSteps.Count; i++)
                         {
@@ -93,6 +102,8 @@ namespace PixoVR.Event.Editor
 
                         var info = ScriptableObject.CreateInstance<ScenarioInfoSO>();
                         info.StepsDataLink = stepsDataSO;
+                        info.VoiceOverData = voData;
+                        info.QuizData = quizData;
                         AssetDatabase.CreateAsset(info, scenarioInfoPath);
 
                         _module.listOfScenariosInfo.Add(info);

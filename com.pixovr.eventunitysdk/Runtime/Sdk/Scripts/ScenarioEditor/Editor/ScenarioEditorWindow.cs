@@ -110,6 +110,7 @@ namespace PixoVR.Event.Editor
             for (int j = 0; j < _modules.Count; j++)
             {
                 var senariosData = _modules[j];
+                senariosData.Validate();
                 _tree.Add($"{senariosData.name}", senariosData);
 
                 for (int i = 0; i < senariosData.listOfScenariosInfo.Count; i++)
