@@ -19,7 +19,7 @@ namespace PixoVR.Event
         [SerializeField] protected GameObject[] correctModels;
         [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
-        [SerializeField] private DistanceGrabbable _distanceGrabbable;
+        [SerializeField] protected DistanceGrabbable _distanceGrabbable;
 
         private const int MinValue = 1;
         private const int MaxValue = 100;

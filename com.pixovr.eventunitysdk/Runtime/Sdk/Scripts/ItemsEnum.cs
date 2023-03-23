@@ -187,6 +187,10 @@
         DoorOpened = 36,
         UIHideIndicators = 34,
         
+        SteeringWheel_FreePlayTest = 201,
+        SteeringWheel_FreePlayTestStarted = 202,
+        SteeringWheel_FreePlayTestFinished = 203,
+        
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
         GAME_MENU = 84,
