@@ -172,6 +172,16 @@ namespace PixoVR.Audio
                 audio.Stop();
             }
         }
+        
+        public void StopFx(AudioClip clip)
+        {
+            var audio = EazySoundManager.GetAudio(clip);
+
+            if (audio != null)
+            {
+                audio.Stop();
+            }
+        }
 
         public void StopFxById(int fxId)
         {
@@ -195,6 +205,16 @@ namespace PixoVR.Audio
             }
 
             EazySoundManager.PlaySound(clip);
+        }
+        
+        public void PlayFX(AudioClip clip,bool loop)
+        {
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found ");
+            }
+
+            EazySoundManager.PlaySound(clip,loop);
         }
 
         public void PlayOnlyOneFX(string fxName)
