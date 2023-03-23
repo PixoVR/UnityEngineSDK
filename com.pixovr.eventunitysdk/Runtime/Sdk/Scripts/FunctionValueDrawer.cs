@@ -13,6 +13,11 @@ namespace PixoVR.Event
             {
                 case Function.PlayVoiceOver:
                 {
+                    if (stepItemSo.owner.owner.VoiceOverData == null)
+                    {
+                        goto default;
+                    }
+
                     var names = stepItemSo.owner.owner.VoiceOverData.voiceOverInfos.ConvertAll(v => v.id);
 
                     return SirenixEditorFields.Dropdown(label, value, names);
