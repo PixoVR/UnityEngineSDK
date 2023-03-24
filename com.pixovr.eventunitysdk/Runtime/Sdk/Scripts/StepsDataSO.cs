@@ -42,13 +42,13 @@ namespace PixoVR.Event
                                                    var scenarioPath =
                                                        $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(this))}";
 
-                                                   if (!stepData.listOfSteps.Any(d => d.item.stepID.Equals(stepId)))
+                                                   if (!stepData.listOfSteps.Any(d => d.stepID.Equals(stepId)))
                                                    {
                                                        var stepPath =
                                                            $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}/{stepId}.asset";
 
                                                        var stepItem = ScriptableObject.CreateInstance<StepItemSO>();
-                                                       stepItem.item.stepID = stepId;
+                                                       stepItem.stepID = stepId;
                                                        AssetDatabase.CreateAsset(stepItem, stepPath);
                                                    }
                                                    else
@@ -103,7 +103,7 @@ namespace PixoVR.Event
                                                        var scenarioPath =
                                                            $"{Path.GetDirectoryName(AssetDatabase.GetAssetPath(this))}";
 
-                                                       if (!stepData.listOfSteps.Any(d => d.item.stepID.Equals(stepId)))
+                                                       if (!stepData.listOfSteps.Any(d => d.stepID.Equals(stepId)))
                                                        {
                                                            var stepPath =
                                                                $"{scenarioPath}/{ScenarioEditorWindow.StepsDirectoryName}/{stepId}.asset";
@@ -111,7 +111,7 @@ namespace PixoVR.Event
                                                            var stepItem =
                                                                ScriptableObject.Instantiate(listOfSteps[index]);
 
-                                                           stepItem.item.stepID = stepId;
+                                                           stepItem.stepID = stepId;
                                                            AssetDatabase.CreateAsset(stepItem, stepPath);
                                                        }
                                                        else

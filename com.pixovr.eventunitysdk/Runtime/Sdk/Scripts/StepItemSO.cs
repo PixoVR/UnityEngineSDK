@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -29,6 +30,7 @@ namespace PixoVR.Event
                 };
         }
 
+        [NonSerialized]
         private StepItem _item;
 #if UNITY_EDITOR
         [ReadOnly] public StepsDataSO owner;
