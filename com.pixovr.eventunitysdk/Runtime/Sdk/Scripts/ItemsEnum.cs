@@ -191,6 +191,11 @@
         SteeringWheel_FreePlayTestStarted = 202,
         SteeringWheel_FreePlayTestFinished = 203,
         
+        Windshield_Cleaning = 210,
+        Windshield_CleaningStarted = 211,
+        Windshield_CleaningFinished = 212,
+        
+        
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
         GAME_MENU = 84,
