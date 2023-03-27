@@ -1,4 +1,5 @@
 using PixoVR.Event.Editor;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.Build;
 
@@ -12,10 +13,20 @@ namespace PixoVR.Event.ScenarioEditor.Build
         {
             var scenariosData =
                 AssetDatabase.LoadAssetAtPath<ScenariosDataSO>(
-                                                               $"{ScenarioEditorWindow.ScenariosRootPath}/ScenariosData.asset"
-                                                              );
+#if LightsInspection
+                    $"{ScenarioEditorWindow.ScenariosRootPath}/LightsInspection.asset"
+#endif
 
+#if BrakesInspection
+            $"{ScenarioEditorWindow.ScenariosRootPath}/BrakesInspection.asset"
+#endif
+            
+#if InVehicleInspection
+            $"{ScenarioEditorWindow.ScenariosRootPath}/InVehicle.asset"
+#endif
+                                                              );
             scenariosData.Validate();
         }
     }
 }
+#endif

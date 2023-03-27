@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.IO;
+using UnityEngine;
+#if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
-using UnityEngine;
+using UnityEditor.Build;
 
 namespace PixoVR.Event.Editor
 {
@@ -126,3 +128,4 @@ namespace PixoVR.Event.Editor
         }
     }
 }
+#endif

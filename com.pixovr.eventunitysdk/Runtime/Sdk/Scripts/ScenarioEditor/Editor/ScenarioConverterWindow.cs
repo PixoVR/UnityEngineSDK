@@ -2,11 +2,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using PixoVR.Audio;
-using UnityEditor;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 
 namespace PixoVR.Event.Editor
 {
+#if UNITY_EDITOR
     public class ScenarioConverterWindow : EditorWindow
     {
         private StepsData _stepsData;
@@ -122,4 +126,5 @@ namespace PixoVR.Event.Editor
             }
         }
     }
+#endif
 }

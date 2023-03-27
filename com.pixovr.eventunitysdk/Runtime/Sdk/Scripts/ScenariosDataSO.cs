@@ -3,7 +3,9 @@ using System.IO;
 using System.Linq;
 using PixoVR.Event.Editor;
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace PixoVR.Event

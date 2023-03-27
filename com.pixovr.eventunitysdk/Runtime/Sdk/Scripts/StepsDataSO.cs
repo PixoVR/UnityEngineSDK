@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+#if UNITY_EDITOR
 using Sirenix.OdinInspector;
 using Sirenix.Utilities.Editor;
-#if UNITY_EDITOR
 using PixoVR.Event.Editor;
 using UnityEditor;
 #endif
@@ -16,6 +16,7 @@ namespace PixoVR.Event
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
     public class StepsDataSO : ScriptableObject
     {
+#if UNITY_EDITOR
         [InlineEditor,
          ListDrawerSettings(
                                CustomRemoveElementFunction = "Remove",
@@ -24,6 +25,7 @@ namespace PixoVR.Event
                                OnBeginListElementGUI = "OnBeginListElementGUI"
                            ), DisableContextMenu(DisableForCollectionElements = true, DisableForMember = false),
          Searchable]
+#endif
         public List<StepItemSO> listOfSteps;
 
 #if UNITY_EDITOR
@@ -195,6 +197,7 @@ namespace PixoVR.Event
             // listOfSteps.Sort((s, s2) => String.Compare(s.item.stepID, s2.item.stepID, StringComparison.Ordinal));
             EditorUtility.SetDirty(this);
         }
+#endif
 
         public StepItem GetStepItem(string stepID = "")
         {
@@ -213,7 +216,7 @@ namespace PixoVR.Event
 
             return null;
         }
-
+#if UNITY_EDITOR
         public void Validate()
         {
             Rebuild();

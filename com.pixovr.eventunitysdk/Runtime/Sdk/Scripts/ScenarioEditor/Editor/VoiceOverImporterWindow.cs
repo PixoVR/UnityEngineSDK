@@ -3,14 +3,17 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using PixoVR.Audio;
+#if UNITY_EDITOR
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
+#endif
 using UnityEngine;
 using yutokun;
 
 namespace PixoVR.Event.Editor
 {
+#if UNITY_EDITOR
     public class VoiceOverImporterWindow : OdinEditorWindow
     {
         public const string VoiceOverDataPath = "Assets/VoiceOverData";
@@ -80,4 +83,5 @@ namespace PixoVR.Event.Editor
             EditorUtility.SetDirty(asset);
         }
     }
+#endif
 }

@@ -1,10 +1,13 @@
 using System;
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor;
+#endif
 using UnityEngine;
 
 namespace PixoVR.Event.Editor
 {
+#if UNITY_EDITOR
     public class TextInputDialogue : OdinEditorWindow
     {
         [HideInInspector] public Action<string> onClose;
@@ -24,4 +27,5 @@ namespace PixoVR.Event.Editor
             Close();
         }
     }
+#endif
 }
