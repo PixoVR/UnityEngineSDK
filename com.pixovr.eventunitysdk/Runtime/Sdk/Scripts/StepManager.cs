@@ -15,7 +15,7 @@ namespace PixoVR.Event
     public class StepManager : MonoBehaviour
     {
         public static bool isListen = false;
-        [SerializeField] private StepsData _stepsData;
+        [SerializeField] private StepsDataSO _stepsData;
         [SerializeField] private string _currentStepID;
         [SerializeField] private int _currentFunctionID;
 
@@ -97,7 +97,7 @@ namespace PixoVR.Event
 
         private void OnEnable()
         {
-            var stepsData = StatesService.GetState<StepsData>();
+            var stepsData = StatesService.GetState<StepsDataSO>();
 
             if (stepsData != null)
             {
@@ -542,7 +542,7 @@ namespace PixoVR.Event
         {
             foreach (var step in _stepsData.listOfSteps)
             {
-                foreach (var function in step.functionsStep)
+                foreach (var function in step.item.functionsStep)
                 {
                     foreach (var item in function.itemsForAction)
                     {
