@@ -187,15 +187,57 @@
         DoorOpened = 36,
         UIHideIndicators = 34,
         
-        SteeringWheel_FreePlayTest = 201,
-        SteeringWheel_FreePlayTestStarted = 202,
-        SteeringWheel_FreePlayTestFinished = 203,
         
-        Windshield_Cleaning = 210,
-        Windshield_CleaningStarted = 211,
-        Windshield_CleaningFinished = 212,
+        //InVehicle
+        STEERING_WHEEL_FREE_PLAY_TEST = 201,
+        STEERING_WHEEL_FREE_PLAY_TEST_STARTED = 202,
+        STEERING_WHEEL_FREE_PLAY_TEST_FINISHED = 203,
+        
+        WINDSHIELD_CLEANING = 210,
+        WINDSHIELD_CLEANING_STARTED = 211,
+        WINDSHIELD_CLEANING_FINISHED = 212,
+        
+        COMPARTMENT_DOOR = 213,
+        COMPARTMENT_DOOR_OPEN = 214,
+        COMPARTMENT_DOOR_CLOSED = 215,
+        COMPARTMENT_DOOR_HANDLE = 216,
+        
+        COMPARTMENT_ELEMENTS = 217,
+        
+        DRIVERS_SEAT = 225,
+        
+        LEFT_SIDE_WINDOW = 226,
+        LEFT_SIDE_WINDOW_OPEN = 227,
+        LEFT_SIDE_WINDOW_CLOSED = 228,
+        
+        RIGHT_SIDE_WINDOW = 229,
+        RIGHT_SIDE_WINDOW_OPEN = 230,
+        RIGHT_SIDE_WINDOW_CLOSED = 231,
+
+        LEFT_SIDE_WINDOW_CONTROLLER = 232,
+        RIGHT_SIDE_WINDOW_CONTROLLER = 233,
+
+        DASHBOARD = 234,
+        DASHBOARD_CLEANED = 235,
+        
+        BLOWER_MOTOR = 238,
+        BLOWER_MOTOR_KNOB = 239,
+        
+        THERMOMETER_WIDGET = 240,
+        
+        IV_SCORING_UI = 250,
+        IN_VEHICLE_FIRST_INSPECTION = 251,
+        IN_VEHICLE_SECOND_INSPECTION = 252,
+        IN_VEHICLE_THIRD_INSPECTION = 253,
+        IN_VEHICLE_FOURTH_INSPECTION = 254,
+        IN_VEHICLE_FIFTH_INSPECTION = 255,
+        IN_VEHICLE_SIXTH_INSPECTION = 256,
         
         
+        
+        LITTER = 237,
+        
+
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
         GAME_MENU = 84,
