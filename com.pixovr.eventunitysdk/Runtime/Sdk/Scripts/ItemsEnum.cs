@@ -220,6 +220,7 @@
         DASHBOARD = 234,
         DASHBOARD_CLEANED = 235,
         
+        LITTER = 237,
         BLOWER_MOTOR = 238,
         BLOWER_MOTOR_KNOB = 239,
         
@@ -233,9 +234,10 @@
         IN_VEHICLE_FIFTH_INSPECTION = 255,
         IN_VEHICLE_SIXTH_INSPECTION = 256,
         
+        WIPERS_CLEANING_START = 260, 
+        WIPERS_CLEANING_FINISHED = 261, 
         
         
-        LITTER = 237,
         
 
         WORKER_LEFT = 78,
