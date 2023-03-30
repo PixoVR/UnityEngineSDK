@@ -220,11 +220,19 @@
         DASHBOARD = 234,
         DASHBOARD_CLEANED = 235,
         
-        LITTER = 237,
+
         BLOWER_MOTOR = 238,
         BLOWER_MOTOR_KNOB = 239,
+        BLOWER_MOTOR_KNOB_ON = 240,
+        BLOWER_MOTOR_KNOB_OFF = 241,
         
-        THERMOMETER_WIDGET = 240,
+        
+        TEMPERATURE_CONTROLLER = 244,
+        TEMPERATURE_RISEN = 245,
+        
+        HEATING_SELECTOR = 248,
+        HEATING_WINDOW_FINISHED = 249,
+        
         
         IV_SCORING_UI = 250,
         IN_VEHICLE_FIRST_INSPECTION = 251,
