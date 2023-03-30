@@ -234,11 +234,6 @@
         IN_VEHICLE_FIFTH_INSPECTION = 255,
         IN_VEHICLE_SIXTH_INSPECTION = 256,
         
-        WIPERS_CLEANING_START = 260, 
-        WIPERS_CLEANING_FINISHED = 261, 
-        
-        
-        
 
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
