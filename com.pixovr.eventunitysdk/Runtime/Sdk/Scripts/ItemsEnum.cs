@@ -221,6 +221,7 @@
 
         DASHBOARD = 234,
         DASHBOARD_CLEANED = 235,
+        DASHBOARD_CLEANER = 236,
         
 
         BLOWER_MOTOR = 238,
@@ -244,7 +245,6 @@
         IN_VEHICLE_FIFTH_INSPECTION = 255,
         IN_VEHICLE_SIXTH_INSPECTION = 256,
         
-
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
         GAME_MENU = 84,
