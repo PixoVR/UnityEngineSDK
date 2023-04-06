@@ -134,6 +134,56 @@ PrefabInstance:
       propertyPath: m_Name
       value: LoginScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 114629076367982966, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 114629076367982966, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_fontSizeBase
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 114629076367982966, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_overflowMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114629076367982966, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 114629076367982966, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_enableWordWrapping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114717771599794722, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 114717771599794722, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_fontSizeBase
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 114717771599794722, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_overflowMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114717771599794722, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 114717771599794722, guid: 6ab4ab0a188906b4885891da8a45a30e,
+        type: 3}
+      propertyPath: m_enableWordWrapping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 224164688440742852, guid: 6ab4ab0a188906b4885891da8a45a30e,
         type: 3}
       propertyPath: m_Pivot.x
