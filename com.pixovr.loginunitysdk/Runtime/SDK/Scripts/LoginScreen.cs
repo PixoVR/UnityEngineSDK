@@ -29,63 +29,18 @@ namespace PixoVR.Login
         {
             _rememberMeToggle.onValueChanged.AddListener(OnRememberMeToggleValueChanged);
             _loginButton.onClick.AddListener(OnLoginButtonClicked);
-
-            _loginInputField.onSelect.AddListener(OnLoginInputSelected);
-            _loginInputField.onDeselect.AddListener(OnLoginInputDeselected);
-            _passwordInputField.onSelect.AddListener(OnPasswordInputSelected);
-            _passwordInputField.onDeselect.AddListener(OnPasswordInputDeselected);
-            _loginInputField.onValueChanged.AddListener(OnLoginInputValueChanged);
-            _passwordInputField.onValueChanged.AddListener(OnPasswordInputValueChanged);
         }
-        
+
         private void OnDisable()
         {
             _rememberMeToggle.onValueChanged.RemoveListener(OnRememberMeToggleValueChanged);
             _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
-            
-            _loginInputField.onSelect.RemoveListener(OnLoginInputSelected);
-            _loginInputField.onDeselect.RemoveListener(OnLoginInputDeselected);
-            _passwordInputField.onSelect.RemoveListener(OnPasswordInputSelected);
-            _passwordInputField.onDeselect.RemoveListener(OnPasswordInputDeselected);
-            _loginInputField.onValueChanged.RemoveListener(OnLoginInputValueChanged);
-            _passwordInputField.onValueChanged.RemoveListener(OnPasswordInputValueChanged);
         }
 
         private void Start()
         {
             _errorMessageGameObject.gameObject.SetActive(false);
         }
-        
-        private void OnPasswordInputDeselected(string message)
-        {
-            Debug.Log($"Password input deselected {message}");
-        }
-
-        private void OnLoginInputDeselected(string message)
-        {
-            Debug.Log($"Login input deselected {message}");
-        }
-
-        private void OnPasswordInputSelected(string message)
-        {
-            Debug.Log($"Password input selected {message}");
-        }
-
-        private void OnLoginInputSelected(string message)
-        {
-            Debug.Log($"Login input selected {message}");
-        }
-        
-        private void OnLoginInputValueChanged(string message)
-        {
-            Debug.Log($"Login value change {message}");
-        }
-        
-        private void OnPasswordInputValueChanged(string message)
-        {
-            Debug.Log($"Password value change {message}");
-        }
-
 
         private void OnRememberMeToggleValueChanged(bool isToggleOn)
         {
