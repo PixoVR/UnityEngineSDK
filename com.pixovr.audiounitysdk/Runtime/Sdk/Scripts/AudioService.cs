@@ -21,6 +21,8 @@ namespace PixoVR.Audio
 
         private Hellmade.Sound.Audio _lastStartedVO;
 
+        private const float FxVolume = 0.7f;
+
         private void Start()
         {
             EazySoundManager.AudioStopped += OnAudioStopped;
@@ -58,7 +60,7 @@ namespace PixoVR.Audio
                 return -1;
             }
 
-            return EazySoundManager.PlaySound(clip);
+            return EazySoundManager.PlaySound(clip,FxVolume);
         }
 
         public void PlayFX(string fxName, bool loop)
@@ -71,7 +73,7 @@ namespace PixoVR.Audio
                 return;
             }
 
-            EazySoundManager.PlaySound(clip, loop);
+            EazySoundManager.PlaySound(clip, FxVolume, loop);
         }
 
         public void PlayFX(string fxName, float volume, bool loop)
@@ -84,7 +86,7 @@ namespace PixoVR.Audio
                 return;
             }
 
-            EazySoundManager.PlaySound(clip, volume, loop);
+            EazySoundManager.PlaySound(clip, volume*FxVolume, loop);
         }
         
         public int PlaySpatiallyFX(string fxName, float volume, bool loop, Transform sourceTransform)
@@ -98,7 +100,7 @@ namespace PixoVR.Audio
                 return -1;
             }
             
-            var audioId = EazySoundManager.PlaySound(fxInfo.voiceOver, volume, loop, sourceTransform);
+            var audioId = EazySoundManager.PlaySound(fxInfo.voiceOver, volume*FxVolume, loop, sourceTransform);
 
             var spatialSoundSettings = GetSpatialSoundSettings(fxInfo);
             
@@ -143,7 +145,7 @@ namespace PixoVR.Audio
 
         public void SetSfxVolume(int audioID, float volume)
         {
-            EazySoundManager.GetAudio(audioID)?.SetVolume(volume);
+            EazySoundManager.GetAudio(audioID)?.SetVolume(volume*FxVolume);
         }
         
         public void SetSfxPitch(int audioID, float pitch)
@@ -194,7 +196,7 @@ namespace PixoVR.Audio
                 Debug.LogError("audio clip not found ");
             }
 
-            EazySoundManager.PlaySound(clip);
+            EazySoundManager.PlaySound(clip,FxVolume);
         }
 
         public void PlayOnlyOneFX(string fxName)
@@ -209,7 +211,7 @@ namespace PixoVR.Audio
                 return;
             }
 
-            EazySoundManager.PlaySound(clip);
+            EazySoundManager.PlaySound(clip,FxVolume);
         }
 
         public void StopPlaying()
