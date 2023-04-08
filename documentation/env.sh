@@ -6,7 +6,7 @@ export PROJECT_BRIEF='Documentation for the Unity C# Library'		# a brief descrip
 export PROJECT_STATUS='active'
 export PROJECT_LOGO='docs-doxygen/doxygen-custom/defaultIcon.png'	# an icon for the submodule, or 'docs-doxygen/doxygen-custom/defaultIcon.png'.  Path is relative to the folder containing `build.sh`.
 export PROJECT_REPO='https://github.com/PixoVR/UnityEngineSDK'		# the project repo url, for cloning
-export PROJECT_URL='/UnrealEngineSDK'					# subfolder used for documentation: 'https://docs.pixovr.com/SomeSDK-Target', like 'ApexSDK-Unreal'
+export PROJECT_URL='/UnityEngineSDK'					# subfolder used for documentation: 'https://docs.pixovr.com/SomeSDK-Target', like 'ApexSDK-Unreal'
 export DEV_PROJECT_URL='../../../../Unity/UnityEngineSDK/documentation/html/index.html'	# a url for local development, which is used when `docs-root` is publishing on a local system via `DEV=true ./build.sh`.  This will usually just be to replace `SomeSDK-Target` with the repo name.
 export PROJECT_MAIN_PAGE='../pages/mainpage.md'				# the main home markdown page for the documentation
 
