@@ -51,10 +51,17 @@ namespace PixoVR.Event
                 {
                     VoiceOverName = function.value
                 });
-
-
+                
                 _audioService.PlayRepeatable(function.value);
-
+                if (guideModeState.IsSoundEnabled)
+                {
+                    _audioService.SetRepeatableSoundVolume(1);
+                }
+                else
+                {
+                    _audioService.MuteRepeatableSound();
+                }
+                
                 _audioService.RepeatableAudioStopped += FunctionFinished;
             }
         }
