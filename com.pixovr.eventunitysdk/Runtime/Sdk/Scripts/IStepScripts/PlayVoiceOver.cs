@@ -53,7 +53,14 @@ namespace PixoVR.Event
                 });
                 
                 _audioService.PlayRepeatable(function.value);
-                _audioService.SetRepeatableSoundVolume(guideModeState.IsSoundEnabled ? 1 : 0.001f);
+                if (guideModeState.IsSoundEnabled)
+                {
+                    _audioService.SetRepeatableSoundVolume(1);
+                }
+                else
+                {
+                    _audioService.MuteRepeatableSound();
+                }
                 
                 _audioService.RepeatableAudioStopped += FunctionFinished;
             }
