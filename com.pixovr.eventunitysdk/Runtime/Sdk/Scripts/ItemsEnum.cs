@@ -99,6 +99,7 @@
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
         LeverTurnSignalTOWARDS = 33,
+        LeverTurnSignalClick = 270,
 
         //---//
         TeleportInsideCabine = 26,
