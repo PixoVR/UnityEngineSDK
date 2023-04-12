@@ -14,7 +14,8 @@ namespace PixoVR.Audio
         public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
 
         private const float _soundRepeatDelay = 30;
-        private const float MutedVolume = 0.001f;
+        private const float _mutedVolume = 0.001f;
+        private bool _isSoundMuted = false;
 
         private Coroutine _playRepeatableCoroutine;
 
@@ -369,6 +370,9 @@ namespace PixoVR.Audio
 
         public void SetRepeatableSoundVolume(float volume)
         {
+            if (volume != _mutedVolume) {
+                _isSoundMuted = false; }
+            
             LastPlayedRepeatableAudio.Volume = volume;
 
             LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume, 0, 0);
@@ -376,7 +380,8 @@ namespace PixoVR.Audio
         
         public void MuteRepeatableSound()
         {
-            LastPlayedRepeatableAudio.Audio.SetVolume(MutedVolume, 0, 0);
+            _isSoundMuted = true;
+            LastPlayedRepeatableAudio.Audio.SetVolume(_mutedVolume, 0, 0);
         }
 
         private IEnumerator PlayRepeatableCoroutine()
@@ -399,6 +404,10 @@ namespace PixoVR.Audio
                 }
 
                 LastPlayedRepeatableAudio.Audio.Play();
+                if (_isSoundMuted)
+                {
+                    MuteRepeatableSound();
+                }
             }
         }
 
