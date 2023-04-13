@@ -134,9 +134,9 @@ namespace PixoVR.Login.Samples
 
         private void OnLoginError(FailureResponse info)
         {
-            Debug.Log("OnLoginError " + info.message);
+            Debug.Log("OnLoginError " + info.Message);
 
-            _loginScreen.ShowErrorMessage(info.message);
+            _loginScreen.ShowErrorMessage(info.Message);
         }
     }
 }
