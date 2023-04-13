@@ -8,6 +8,8 @@ namespace Hellmade.Sound
     /// </summary>
     public class Audio
     {
+        public string Name { get; private set; }
+
         /// <summary>
         /// The ID of the Audio
         /// </summary>
@@ -61,7 +63,7 @@ namespace Hellmade.Sound
             get { return sourceTransform; }
             set
             {
-                if(value == null)
+                if (value == null)
                 {
                     sourceTransform = EazySoundManager.Gameobject.transform;
                 }
@@ -97,7 +99,7 @@ namespace Hellmade.Sound
             set
             {
                 loop = value;
-                if(AudioSource != null)
+                if (AudioSource != null)
                 {
                     AudioSource.loop = loop;
                 }
@@ -257,7 +259,7 @@ namespace Hellmade.Sound
             set
             {
                 max3DDistance = Mathf.Max(value, 0.01f);
-                if(AudioSource != null)
+                if (AudioSource != null)
                 {
                     AudioSource.maxDistance = max3DDistance;
                 }
@@ -321,7 +323,7 @@ namespace Hellmade.Sound
         private AudioRolloffMode rolloffMode;
         private float max3DDistance;
         private float min3DDistance;
-        
+
         private float targetVolume;
         private float initTargetVolume;
         private float tempFadeSeconds;
@@ -329,10 +331,14 @@ namespace Hellmade.Sound
         private float onFadeStartVolume;
         private Transform sourceTransform;
 
-        public Audio(AudioType audioType, AudioClip clip, bool loop, bool persist, float volume, float fadeInValue, float fadeOutValue, Transform sourceTransform)
+        public Audio(string name, AudioType audioType, AudioClip clip, bool loop, bool persist, float volume,
+            float fadeInValue,
+            float fadeOutValue, Transform sourceTransform)
         {
-            // Set unique audio ID
-            AudioID = audioCounter;
+            Name = name;
+
+                // Set unique audio ID
+                AudioID = audioCounter;
             audioCounter++;
 
             // Initialize values
@@ -359,6 +365,7 @@ namespace Hellmade.Sound
             {
                 SpatialBlend = 1;
             }
+
             ReverbZoneMix = 1;
             DopplerLevel = 1;
             Spread = 0;
@@ -562,20 +569,20 @@ namespace Hellmade.Sound
             switch (Type)
             {
                 case AudioType.Music:
-                    {
-                        AudioSource.volume = Volume * EazySoundManager.GlobalMusicVolume * EazySoundManager.GlobalVolume;
-                        break;
-                    }
+                {
+                    AudioSource.volume = Volume * EazySoundManager.GlobalMusicVolume * EazySoundManager.GlobalVolume;
+                    break;
+                }
                 case AudioType.Sound:
-                    {
-                        AudioSource.volume = Volume * EazySoundManager.GlobalSoundsVolume * EazySoundManager.GlobalVolume;
-                        break;
-                    }
+                {
+                    AudioSource.volume = Volume * EazySoundManager.GlobalSoundsVolume * EazySoundManager.GlobalVolume;
+                    break;
+                }
                 case AudioType.UISound:
-                    {
-                        AudioSource.volume = Volume * EazySoundManager.GlobalUISoundsVolume * EazySoundManager.GlobalVolume;
-                        break;
-                    }
+                {
+                    AudioSource.volume = Volume * EazySoundManager.GlobalUISoundsVolume * EazySoundManager.GlobalVolume;
+                    break;
+                }
             }
 
             // Completely stop audio if it finished the process of stopping

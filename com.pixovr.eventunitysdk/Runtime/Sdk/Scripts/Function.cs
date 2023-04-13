@@ -28,6 +28,8 @@ namespace PixoVR.Event
         TurnOnObjects = 19,
         SetDefaultState = 21,
         HighlightOnSelection = 22,
-        Delay = 23
+        Delay = 23,
+        SetVoiceOverVolume = 24,
+        SetFxVolume = 25
     }
 }

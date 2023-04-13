@@ -14,7 +14,10 @@ namespace Hellmade.Sound
         /// <summary>
         /// The gameobject that the sound manager is attached to
         /// </summary>
-        public static GameObject Gameobject { get { return Instance.gameObject; } }
+        public static GameObject Gameobject
+        {
+            get { return Instance.gameObject; }
+        }
 
         /// <summary>
         /// When set to true, new music audios that have the same audio clip as any other music audios, will be ignored
@@ -75,6 +78,7 @@ namespace Hellmade.Sound
                         instance = (new GameObject("EazySoundManager")).AddComponent<EazySoundManager>();
                     }
                 }
+
                 return instance;
             }
         }
@@ -251,7 +255,7 @@ namespace Hellmade.Sound
         /// <returns>True if the audio is restored, false if the audio was not in the audio pool.</returns>
         public static bool RestoreAudioFromPool(Audio.AudioType audioType, int audioID)
         {
-            if(audioPool.ContainsKey(audioID))
+            if (audioPool.ContainsKey(audioID))
             {
                 Dictionary<int, Audio> audioDict = GetAudioTypeDictionary(audioType);
                 audioDict.Add(audioID, audioPool[audioID]);
@@ -287,6 +291,31 @@ namespace Hellmade.Sound
             }
 
             audio = GetUISoundAudio(audioID);
+            if (audio != null)
+            {
+                return audio;
+            }
+
+            return null;
+        }
+
+        public static Audio GetAudio(string name)
+        {
+            Audio audio;
+
+            audio = GetMusicAudio(name);
+            if (audio != null)
+            {
+                return audio;
+            }
+
+            audio = GetSoundAudio(name);
+            if (audio != null)
+            {
+                return audio;
+            }
+
+            audio = GetUISoundAudio(name);
             if (audio != null)
             {
                 return audio;
@@ -353,6 +382,21 @@ namespace Hellmade.Sound
             return GetAudio(Audio.AudioType.Sound, true, audioID);
         }
 
+        public static Audio GetMusicAudio(string name)
+        {
+            return GetAudio(Audio.AudioType.Music, true, name);
+        }
+
+        public static Audio GetSoundAudio(string name)
+        {
+            return GetAudio(Audio.AudioType.Sound, true, name);
+        }
+        
+        public static Audio GetUISoundAudio(string name)
+        {
+            return GetAudio(Audio.AudioType.UISound, true, name);
+        }
+
         /// <summary>
         /// Returns the first occurrence of sound Audio that plays the given audioClip. Returns null if no such Audio is found
         /// </summary>
@@ -400,6 +444,15 @@ namespace Hellmade.Sound
             return null;
         }
 
+        private static Audio GetAudio(Audio.AudioType audioType, bool usePool, string name)
+        {
+            Dictionary<int, Audio> audioDict = GetAudioTypeDictionary(audioType);
+
+            var audio = audioDict.SingleOrDefault(x => x.Value.Name == name);
+
+            return audio.Value;
+        }
+
         private static Audio GetAudio(Audio.AudioType audioType, bool usePool, AudioClip audioClip)
         {
             Dictionary<int, Audio> audioDict = GetAudioTypeDictionary(audioType);
@@ -410,19 +463,21 @@ namespace Hellmade.Sound
             foreach (int key in keys)
             {
                 Audio audio = null;
-				if (audioDict.ContainsKey(key))
-				{
-					audio = audioDict[key];
-				}
-				else if(audioPool.ContainsKey(key))
-				{
-					audio = audioPool[key];
-				}
-				if (audio == null)
-				{
-					return null;
-				}
-				if (audio.Clip == audioClip && audio.Type == audioType)
+                if (audioDict.ContainsKey(key))
+                {
+                    audio = audioDict[key];
+                }
+                else if (audioPool.ContainsKey(key))
+                {
+                    audio = audioPool[key];
+                }
+
+                if (audio == null)
+                {
+                    return null;
+                }
+
+                if (audio.Clip == audioClip && audio.Type == audioType)
                 {
                     return audio;
                 }
@@ -479,9 +534,11 @@ namespace Hellmade.Sound
         /// <param name="fadeInValue">How many seconds it needs for the audio to fade in/ reach target volume (if higher than current)</param>
         /// <param name="fadeOutValue"> How many seconds it needs for the audio to fade out/ reach target volume (if lower than current)</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds)
+        public static int PrepareMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds,
+            float fadeOutSeconds)
         {
-            return PrepareAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, -1f, null);
+            return PrepareAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, -1f,
+                null);
         }
 
         /// <summary>
@@ -496,9 +553,11 @@ namespace Hellmade.Sound
         /// <param name="currentMusicfadeOutSeconds"> How many seconds it needs for current music audio to fade out. It will override its own fade out seconds. If -1 is passed, current music will keep its own fade out seconds</param>
         /// <param name="sourceTransform">The transform that is the source of the music (will become 3D audio). If 3D audio is not wanted, use null</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        public static int PrepareMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds,
+            float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
-            return PrepareAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds, sourceTransform);
+            return PrepareAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds,
+                currentMusicfadeOutSeconds, sourceTransform);
         }
 
         /// <summary>
@@ -506,7 +565,7 @@ namespace Hellmade.Sound
         /// </summary>
         /// <param name="clip">The audio clip to prepare</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareSound(AudioClip clip)
+        public static int PrepareSound(AudioClip clip, string name)
         {
             return PrepareAudio(Audio.AudioType.Sound, clip, 1f, false, false, 0f, 0f, -1f, null);
         }
@@ -517,7 +576,7 @@ namespace Hellmade.Sound
         /// <param name="clip">The audio clip to prepare</param>
         /// <param name="volume"> The volume the music will have</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareSound(AudioClip clip, float volume)
+        public static int PrepareSound(AudioClip clip, string name, float volume)
         {
             return PrepareAudio(Audio.AudioType.Sound, clip, volume, false, false, 0f, 0f, -1f, null);
         }
@@ -528,7 +587,7 @@ namespace Hellmade.Sound
         /// <param name="clip">The audio clip to prepare</param>
         /// <param name="loop">Wether the sound is looped</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareSound(AudioClip clip, bool loop)
+        public static int PrepareSound(AudioClip clip, string name, bool loop)
         {
             return PrepareAudio(Audio.AudioType.Sound, clip, 1f, loop, false, 0f, 0f, -1f, null);
         }
@@ -541,9 +600,9 @@ namespace Hellmade.Sound
         /// <param name="loop">Wether the sound is looped</param>
         /// <param name="sourceTransform">The transform that is the source of the sound (will become 3D audio). If 3D audio is not wanted, use null</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareSound(AudioClip clip, float volume, bool loop, Transform sourceTransform)
+        public static int PrepareSound(AudioClip clip, string name, float volume, bool loop, Transform sourceTransform)
         {
-            return PrepareAudio(Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, sourceTransform);
+            return PrepareAudio(name, Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, sourceTransform);
         }
 
         /// <summary>
@@ -551,9 +610,9 @@ namespace Hellmade.Sound
         /// </summary>
         /// <param name="clip">The audio clip to prepare</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareUISound(AudioClip clip)
+        public static int PrepareUISound(AudioClip clip, string name)
         {
-            return PrepareAudio(Audio.AudioType.UISound, clip, 1f, false, false, 0f, 0f, -1f, null);
+            return PrepareAudio(name, Audio.AudioType.UISound, clip, 1f, false, false, 0f, 0f, -1f, null);
         }
 
         /// <summary>
@@ -562,12 +621,14 @@ namespace Hellmade.Sound
         /// <param name="clip">The audio clip to prepare</param>
         /// <param name="volume"> The volume the music will have</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PrepareUISound(AudioClip clip, float volume)
+        public static int PrepareUISound(AudioClip clip, string name, float volume)
         {
-            return PrepareAudio(Audio.AudioType.UISound, clip, volume, false, false, 0f, 0f, -1f, null);
+            return PrepareAudio(name, Audio.AudioType.UISound, clip, volume, false, false, 0f, 0f, -1f, null);
         }
 
-        private static int PrepareAudio(Audio.AudioType audioType, AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        private static int PrepareAudio(string name, Audio.AudioType audioType, AudioClip clip, float volume, bool loop,
+            bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds,
+            Transform sourceTransform)
         {
             if (clip == null)
             {
@@ -580,14 +641,46 @@ namespace Hellmade.Sound
             if (ignoreDuplicateAudio)
             {
                 Audio duplicateAudio = GetAudio(audioType, true, clip);
-                if(duplicateAudio != null)
+                if (duplicateAudio != null)
                 {
                     return duplicateAudio.AudioID;
                 }
             }
 
             // Create the audioSource
-            Audio audio = new Audio(audioType, clip, loop, persist, volume, fadeInSeconds, fadeOutSeconds, sourceTransform);
+            Audio audio = new Audio(name, audioType, clip, loop, persist, volume, fadeInSeconds, fadeOutSeconds,
+                sourceTransform);
+
+            // Add it to dictionary
+            audioDict.Add(audio.AudioID, audio);
+
+            return audio.AudioID;
+        }
+
+        private static int PrepareAudio(Audio.AudioType audioType, AudioClip clip, float volume, bool loop,
+            bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds,
+            Transform sourceTransform)
+        {
+            if (clip == null)
+            {
+                Debug.LogError("[Eazy Sound Manager] Audio clip is null", clip);
+            }
+
+            Dictionary<int, Audio> audioDict = GetAudioTypeDictionary(audioType);
+            bool ignoreDuplicateAudio = GetAudioTypeIgnoreDuplicateSetting(audioType);
+
+            if (ignoreDuplicateAudio)
+            {
+                Audio duplicateAudio = GetAudio(audioType, true, clip);
+                if (duplicateAudio != null)
+                {
+                    return duplicateAudio.AudioID;
+                }
+            }
+
+            // Create the audioSource
+            Audio audio = new Audio(string.Empty, audioType, clip, loop, persist, volume, fadeInSeconds, fadeOutSeconds,
+                sourceTransform);
 
             // Add it to dictionary
             audioDict.Add(audio.AudioID, audio);
@@ -643,9 +736,11 @@ namespace Hellmade.Sound
         /// <param name="fadeInSeconds">How many seconds it needs for the audio to fade in/ reach target volume (if higher than current)</param>
         /// <param name="fadeOutSeconds"> How many seconds it needs for the audio to fade out/ reach target volume (if lower than current)</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PlayMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds)
+        public static int PlayMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds,
+            float fadeOutSeconds)
         {
-            return PlayAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, -1f, null);
+            return PlayAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, -1f,
+                null);
         }
 
         /// <summary>
@@ -660,46 +755,37 @@ namespace Hellmade.Sound
         /// <param name="currentMusicfadeOutSeconds"> How many seconds it needs for current music audio to fade out. It will override its own fade out seconds. If -1 is passed, current music will keep its own fade out seconds</param>
         /// <param name="sourceTransform">The transform that is the source of the music (will become 3D audio). If 3D audio is not wanted, use null</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PlayMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        public static int PlayMusic(AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds,
+            float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
-            return PlayAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds, sourceTransform);
+            return PlayAudio(Audio.AudioType.Music, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds,
+                currentMusicfadeOutSeconds, sourceTransform);
         }
-
-        /// <summary>
-        /// Play a sound fx
-        /// </summary>
-        /// <param name="clip">The audio clip to play</param>
-        /// <returns>The ID of the created Audio object</returns>
-        public static int PlaySound(AudioClip clip)
+        
+        public static int PlaySound(AudioClip clip,string name)
         {
             return PlayAudio(Audio.AudioType.Sound, clip, 1f, false, false, 0f, 0f, -1f, null);
         }
-
-        /// <summary>
-        /// Play a sound fx
-        /// </summary>
-        /// <param name="clip">The audio clip to play</param>
-        /// <param name="volume"> The volume the music will have</param>
-        /// <returns>The ID of the created Audio object</returns>
-        public static int PlaySound(AudioClip clip, float volume)
+        
+        public static int PlaySound(AudioClip clip, string name, float volume)
         {
             return PlayAudio(Audio.AudioType.Sound, clip, volume, false, false, 0f, 0f, -1f, null);
         }
-
+        
         /// <summary>
         /// Play a sound fx
         /// </summary>
         /// <param name="clip">The audio clip to play</param>
         /// <param name="loop">Wether the sound is looped</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PlaySound(AudioClip clip, bool loop)
+        public static int PlaySound(AudioClip clip, string name, bool loop)
         {
-            return PlayAudio(Audio.AudioType.Sound, clip, 1f, loop, false, 0f, 0f, -1f, null);
+            return PlayAudio(name,Audio.AudioType.Sound, clip, 1f, loop, false, 0f, 0f, -1f, null);
         }
 
-        public static int PlaySound(AudioClip clip,float volume, bool loop)
+        public static int PlaySound(AudioClip clip, string name, float volume, bool loop)
         {
-            return PlayAudio(Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, null);
+            return PlayAudio(name,Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, null);
         }
 
         /// <summary>
@@ -710,9 +796,9 @@ namespace Hellmade.Sound
         /// <param name="loop">Wether the sound is looped</param>
         /// <param name="sourceTransform">The transform that is the source of the sound (will become 3D audio). If 3D audio is not wanted, use null</param>
         /// <returns>The ID of the created Audio object</returns>
-        public static int PlaySound(AudioClip clip, float volume, bool loop, Transform sourceTransform)
+        public static int PlaySound(AudioClip clip, string name, float volume, bool loop, Transform sourceTransform)
         {
-            return PlayAudio(Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, sourceTransform);
+            return PlayAudio(name,Audio.AudioType.Sound, clip, volume, loop, false, 0f, 0f, -1f, sourceTransform);
         }
 
         /// <summary>
@@ -736,9 +822,28 @@ namespace Hellmade.Sound
             return PlayAudio(Audio.AudioType.UISound, clip, volume, false, false, 0f, 0f, -1f, null);
         }
 
-        private static int PlayAudio(Audio.AudioType audioType, AudioClip clip, float volume, bool loop, bool persist, float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        private static int PlayAudio(Audio.AudioType audioType, AudioClip clip, float volume, bool loop, bool persist,
+            float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
         {
-            int audioID = PrepareAudio(audioType, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds, currentMusicfadeOutSeconds, sourceTransform);
+            int audioID = PrepareAudio(audioType, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds,
+                currentMusicfadeOutSeconds, sourceTransform);
+
+            // Stop all current music playing
+            if (audioType == Audio.AudioType.Music)
+            {
+                StopAllMusic(currentMusicfadeOutSeconds);
+            }
+
+            GetAudio(audioType, false, audioID).Play();
+
+            return audioID;
+        }
+        
+        private static int PlayAudio(string name,Audio.AudioType audioType, AudioClip clip, float volume, bool loop, bool persist,
+            float fadeInSeconds, float fadeOutSeconds, float currentMusicfadeOutSeconds, Transform sourceTransform)
+        {
+            int audioID = PrepareAudio(name,audioType, clip, volume, loop, persist, fadeInSeconds, fadeOutSeconds,
+                currentMusicfadeOutSeconds, sourceTransform);
 
             // Stop all current music playing
             if (audioType == Audio.AudioType.Music)
@@ -819,6 +924,7 @@ namespace Hellmade.Sound
                 {
                     audio.FadeOutSeconds = fadeOutSeconds;
                 }
+
                 audio.Stop();
             }
         }
