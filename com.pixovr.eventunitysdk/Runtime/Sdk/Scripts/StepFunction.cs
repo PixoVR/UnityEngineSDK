@@ -13,6 +13,10 @@ namespace PixoVR.Event
         [Space] [SerializeField] [CustomValueDrawer("DrawValueProperty")]
         public string value;
 
+        
+        [Space] [SerializeField] 
+        public string [] additionalValues;
+        
         [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
         [SerializeField] public bool waitForDone;
         [ReadOnly] public StepItemSO owner;

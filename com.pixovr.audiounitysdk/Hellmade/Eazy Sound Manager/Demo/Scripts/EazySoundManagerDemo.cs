@@ -87,23 +87,7 @@ public class EazySoundManagerDemo : MonoBehaviour
             audioControl.audio.Play();
         }
     }
-
-    public void PlaySound1()
-    {
-        EazySoundDemoAudioControls audioControl = AudioControls[2];
-        int audioID = EazySoundManager.PlaySound(audioControl.audioclip, audioControl.volumeSlider.value);
-
-        AudioControls[2].audio = EazySoundManager.GetAudio(audioID);
-    }
-
-    public void PlaySound2()
-    {
-        EazySoundDemoAudioControls audioControl = AudioControls[3];
-        int audioID = EazySoundManager.PlaySound(audioControl.audioclip, audioControl.volumeSlider.value);
-
-        AudioControls[3].audio = EazySoundManager.GetAudio(audioID);
-    }
-
+    
     public void Pause(string audioControlIDStr)
     {
         int audioControlID = int.Parse(audioControlIDStr);

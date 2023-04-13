@@ -292,7 +292,16 @@ namespace PixoVR.Event
                 case Function.Delay:
                     Debug.Log("case Function.Delay");
                     ExecuteFunction(new Delay(), stepItem, stepFunction);
-
+                    break;
+                    
+                case Function.SetVoiceOverVolume:
+                    Debug.Log("case Function.SetVoiceOverVolume");
+                    ExecuteFunction(new SetVoiceOverVolume(), stepItem, stepFunction);
+                    break;
+                    
+                case Function.SetFxVolume:
+                    Debug.Log("case Function.Delay");
+                    ExecuteFunction(new SetFxVolume(), stepItem, stepFunction);
                     break;
                 default:
                     break;
