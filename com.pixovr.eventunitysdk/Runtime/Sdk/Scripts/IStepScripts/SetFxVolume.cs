@@ -27,29 +27,30 @@ namespace PixoVR.Event
             
             if (function.additionalValues.Length == 0)
             {
-                Debug.LogError("Audio volume value not added");
+                Debug.LogError("Audio additionalValues value not added");
 
                 return;
             }
 
-            var fxName = function.additionalValues[0];
+            var volume = function.additionalValues[0];
+            var fxName = function.value;
 
             if (string.IsNullOrEmpty(fxName))
+            {
+                Debug.LogError("FxName is empty");
+
+                return;
+            }
+            
+            if (string.IsNullOrEmpty(volume))
             {
                 Debug.LogError("Audio volume value is empty");
 
                 return;
             }
 
-            if (float.TryParse(fxName, out float value))
-            {
-                _audioService.SetSfxVolume(fxName,value);
-            }
-            
-            else
-            {
-                Debug.LogError("Value is not number value");
-            }
+            float volumeValue = float.Parse(volume, System.Globalization.CultureInfo.InvariantCulture);
+            _audioService.SetSfxVolume(fxName,volumeValue);
         }
 
         public void FunctionFinished()
