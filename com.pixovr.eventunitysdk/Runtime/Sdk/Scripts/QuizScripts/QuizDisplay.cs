@@ -340,6 +340,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
+                        _audioService.PlayFX(sfxIncorrectAnswer.name);
                         PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
                     }
                 }
@@ -377,6 +378,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
+                            _audioService.PlayFX(sfxIncorrectAnswer.name);
                             PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_Broken);
                         }
                     }
@@ -404,6 +406,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
+                            _audioService.PlayFX(sfxIncorrectAnswer.name);
                             PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
                         }
                     }
