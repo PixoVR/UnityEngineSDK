@@ -328,7 +328,7 @@ namespace PixoVR.Event
                     if (questionInformation.VO_ID_Incorrect_NotBroken != string.Empty
                         && !scenarioState.isEvaluation)
                     {
-                        PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
+                        PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken, true);
                     }
                 }
             }
@@ -357,7 +357,7 @@ namespace PixoVR.Event
                         if (questionInformation.VO_ID_Incorrect_Broken != string.Empty
                             && !scenarioState.isEvaluation)
                         {
-                            PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_Broken);
+                            PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_Broken,true);
                         }
                     }
                 }
@@ -378,9 +378,9 @@ namespace PixoVR.Event
                         _audioService.PlayFX(sfxIncorrectAnswer.name);
 
                         if (questionInformation.VO_ID_Incorrect_NotBroken != string.Empty
-                            && scenarioState.isEvaluation)
+                            && !scenarioState.isEvaluation)
                         {
-                            PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
+                            PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken, true);
                         }
                     }
                 }
