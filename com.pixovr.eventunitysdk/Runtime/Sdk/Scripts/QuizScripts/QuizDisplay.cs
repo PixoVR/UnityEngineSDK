@@ -315,32 +315,19 @@ namespace PixoVR.Event
             {
                 if (_isSelectedCorrectAnswer)
                 {
-                    if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty
-                        || scenarioState.isEvaluation)
-                    {
-                        if (sfxCorrectAnswer != null)
-                        {
-                            _audioService.PlayFX(sfxCorrectAnswer.name);
-                        }
-                    }
-                    else
+                    _audioService.PlayFX(sfxCorrectAnswer.name);
+                    if (questionInformation.VO_ID_RightAnswer_NotBroken != string.Empty
+                        && !scenarioState.isEvaluation)
                     {
                         PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
                     }
                 }
                 else
                 {
-                    if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty
-                        || scenarioState.isEvaluation)
+                    _audioService.PlayFX(sfxIncorrectAnswer.name);
+                    if (questionInformation.VO_ID_Incorrect_NotBroken != string.Empty
+                        && !scenarioState.isEvaluation)
                     {
-                        if (sfxIncorrectAnswer != null)
-                        {
-                            _audioService.PlayFX(sfxIncorrectAnswer.name);
-                        }
-                    }
-                    else
-                    {
-                        _audioService.PlayFX(sfxIncorrectAnswer.name);
                         PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
                     }
                 }
@@ -351,34 +338,25 @@ namespace PixoVR.Event
                 {
                     if (_isSelectedCorrectAnswer)
                     {
-                        if (questionInformation.VO_ID_RightAnswerBroken == string.Empty
-                            || scenarioState.isEvaluation)
+                        _audioService.PlayFX(sfxCorrectAnswer.name);
+                        if (_objectsShouldBeRepaired)
                         {
-                            _audioService.PlayFX(sfxCorrectAnswer.name);
-                            if (_objectsShouldBeRepaired)
-                            {
-                                _audioService.PlayFX(sfxFixBrokenItem.name);
-                            }
+                            _audioService.PlayFX(sfxFixBrokenItem.name);
                         }
-                        else
+
+                        if (questionInformation.VO_ID_RightAnswerBroken != string.Empty
+                            && !scenarioState.isEvaluation)
                         {
                             PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswerBroken, true);
-                            if (_objectsShouldBeRepaired)
-                            {
-                                _audioService.PlayFX(sfxFixBrokenItem.name);
-                            }
                         }
                     }
                     else
                     {
-                        if (questionInformation.VO_ID_Incorrect_Broken == string.Empty
-                            || scenarioState.isEvaluation)
+                        _audioService.PlayFX(sfxIncorrectAnswer.name);
+                        
+                        if (questionInformation.VO_ID_Incorrect_Broken != string.Empty
+                            && !scenarioState.isEvaluation)
                         {
-                            _audioService.PlayFX(sfxIncorrectAnswer.name);
-                        }
-                        else
-                        {
-                            _audioService.PlayFX(sfxIncorrectAnswer.name);
                             PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_Broken);
                         }
                     }
@@ -387,26 +365,21 @@ namespace PixoVR.Event
                 {
                     if (_isSelectedCorrectAnswer)
                     {
-                        if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty
-                            || scenarioState.isEvaluation)
-                        {
-                            _audioService.PlayFX(sfxCorrectAnswer.name);
-                        }
-                        else
+                        _audioService.PlayFX(sfxCorrectAnswer.name);
+                        
+                        if (questionInformation.VO_ID_RightAnswer_NotBroken != string.Empty
+                            && !scenarioState.isEvaluation)
                         {
                             PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
                         }
                     }
                     else
                     {
-                        if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty
-                            || scenarioState.isEvaluation)
+                        _audioService.PlayFX(sfxIncorrectAnswer.name);
+
+                        if (questionInformation.VO_ID_Incorrect_NotBroken != string.Empty
+                            && scenarioState.isEvaluation)
                         {
-                            _audioService.PlayFX(sfxIncorrectAnswer.name);
-                        }
-                        else
-                        {
-                            _audioService.PlayFX(sfxIncorrectAnswer.name);
                             PlayFeedbackVoiceOver(questionInformation.VO_ID_Incorrect_NotBroken);
                         }
                     }
