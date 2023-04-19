@@ -37,8 +37,16 @@ namespace PixoVR.Event
 
         static private int stepId = 0;
 
+        private ErrorMessagePopup _errorMessagePopup;
+        private ScenarioState _scenarioState;
+        private Extension _contextExtension;
+
+        private bool _apexJoinTryRepeated;
+
         private void Awake()
         {
+            _errorMessagePopup = ServiceLocator.Resolve<ErrorMessagePopup>();
+            
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.Item, msg.InteractableClass));
 
             isListen = true;
@@ -58,41 +66,65 @@ namespace PixoVR.Event
             }
 
             var apexSessionState = StatesService.GetState<ApexSessionState>(true);
-            var scenarioState = StatesService.GetState<ScenarioState>();
+            _scenarioState = StatesService.GetState<ScenarioState>();
             _quizData = StatesService.GetState<QuizData>();
 
             if (apexSessionState.IsLoggedIn)
             {
-                var contextExtension = new Extension();
-                contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
-                contextExtension.AddSimple("UserName", $"{apexSessionState.UserName}");
-                contextExtension.AddSimple("UserEmail", $"{apexSessionState.Email}");
-                contextExtension.AddSimple("Mode", $"{scenarioState.CurrentScenario}");
-                contextExtension.AddSimple("Truck model", $"Freightliner Cascadia (2016-2020))");
-                contextExtension.AddSimple("Software version number", $"{Application.version}");
+                _contextExtension = new Extension();
+                _contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
+                _contextExtension.AddSimple("UserName", $"{apexSessionState.UserName}");
+                _contextExtension.AddSimple("UserEmail", $"{apexSessionState.Email}");
+                _contextExtension.AddSimple("Mode", $"{_scenarioState.CurrentScenario}");
+                _contextExtension.AddSimple("Truck model", $"Freightliner Cascadia (2016-2020))");
+                _contextExtension.AddSimple("Software version number", $"{Application.version}");
 
                 //TODO:hack for transmission definition
-                contextExtension.AddSimple(
+                _contextExtension.AddSimple(
                                            "Transmission",
-                                           scenarioState.CurrentScenario.ToString().Contains("MANUAL")
+                                           _scenarioState.CurrentScenario.ToString().Contains("MANUAL")
                                                ? "Manual"
                                                : "Automatic"
                                           );
 
                 apexSessionState.StartTime = DateTime.UtcNow;
 
-                ApexSystem.JoinSession($"{scenarioState.CurrentScenario}", contextExtension);
+                ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension, errorText =>
+                {
+                    if(_apexJoinTryRepeated) return;
+
+                    _apexJoinTryRepeated = true;
+                    
+                    _errorMessagePopup.ShowErrorMessage(errorText + " Try to join again");
+                    
+                    _errorMessagePopup.CloseButtonClicked += () =>
+                    {
+                        ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension);    
+                    };
+                });
             }
         }
 
         private void OnJoinSessionFailed(FailureResponse failureResponse)
         {
             Debug.Log("Apex OnJoinSessionFailed");
+            
+            if(_apexJoinTryRepeated) return;
+
+            _apexJoinTryRepeated = true;
+            
+            _errorMessagePopup.ShowErrorMessage("APEX. Join session failed.Try to connect again");
+            _errorMessagePopup.CloseButtonClicked += () =>
+            {
+                ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension);    
+            };
         }
 
         private void OnJoinSessionSuccess(HttpResponseMessage httpResponseMessage)
         {
             Debug.Log("Apex OnJoinSessionSuccess");
+            
+            _apexJoinTryRepeated = false;
         }
 
         private void OnEnable()
