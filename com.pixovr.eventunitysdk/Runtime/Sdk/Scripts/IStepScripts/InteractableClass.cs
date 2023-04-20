@@ -138,8 +138,31 @@ namespace PixoVR.Event
         public virtual void OpenInspectionMenu(string quizId)
         { }
 
-        public virtual void OpenInteractionMenu()
-        { }
+        public virtual void ShowModel()
+        {
+            foreach (var model in correctModels)
+            {
+                model.SetActive(true);
+            }
+
+            foreach (var model in brokenModels)
+            {
+                model.SetActive(true);
+            }
+        }
+
+        public virtual void HideModel()
+        {
+            foreach (var model in correctModels)
+            {
+                model.SetActive(false);
+            }
+
+            foreach (var model in brokenModels)
+            {
+                model.SetActive(false);
+            }
+        }
 
         public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
         { }

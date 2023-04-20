@@ -196,17 +196,17 @@ namespace PixoVR.Event
 
             switch (stepFunction.function)
             {
-                case Function.ActivateObject:
+                case Function.ACTIVATE_OBJECT:
                     Debug.Log("case Function.ActivateObject");
                     ExecuteFunction(new ActivateObject(), stepItem, stepFunction);
 
                     break;
-                case Function.DeactivateObject:
+                case Function.DEACTIVATE_OBJECT:
                     Debug.Log("case Function.DeactivateObject");
                     ExecuteFunction(new DeactivateObject(), stepItem, stepFunction);
 
                     break;
-                case Function.HighlightObjects:
+                case Function.HIGHLIGHT_OBJECTS:
                     Debug.Log("case Function.HighlightObjects");
                     
                     if (StatesService.GetState<ScenarioState>().isEvaluation)
@@ -219,11 +219,11 @@ namespace PixoVR.Event
                     }
 
                     break;
-                case Function.TurnOffHighlightObject:
+                case Function.TURN_OFF_HIGHLIGHT_OBJECT:
                     Debug.Log("case Function.TurnOffHighlightObject");
                     ExecuteFunction(new TurnOffHighlightObject(), stepItem, stepFunction);
                     break;
-                case Function.ActivateAndHighlight:
+                case Function.ACTIVATE_AND_HIGHLIGHT:
                     Debug.Log("case Function.ActivateAndHighlight");
 
                     if (StatesService.GetState<ScenarioState>().isEvaluation)
@@ -236,102 +236,102 @@ namespace PixoVR.Event
                     }
 
                     break;
-                case Function.DeactivateAndHighlightOff:
+                case Function.DEACTIVATE_AND_HIGHLIGHT_OFF:
                     Debug.Log("case Function.DeactivateAndHighlightOff");
                     ExecuteFunction(new DeactivateAndHighlightOff(), stepItem, stepFunction);
                     break;
-                case Function.PlayVoiceOver:
+                case Function.PLAY_VOICE_OVER:
                     Debug.Log("case Function.PlayVoiceOver");
                     ExecuteFunction(new PlayVoiceOver(), stepItem, stepFunction);
 
                     break;
-                case Function.OpenTheDoor:
-                    Debug.Log("case Function.OpenTheDoor");
-                    ExecuteFunction(new OpenTheDoor(), stepItem, stepFunction);
-
-                    break;
-                case Function.GrableOrInteractObject:
+                case Function.GRABLE_OR_INTERACT_OBJECT:
                     Debug.Log("case Function.GrableOrInteractObject");
                     ExecuteFunction(new GrableOrInteractObject(), stepItem, stepFunction);
 
                     break;
-                case Function.TeleportToPosition:
+                case Function.TELEPORT_TO_POSITION:
                     Debug.Log("case Function.TeleportToPosition");
                     ExecuteFunction(new TeleportToPosition(), stepItem, stepFunction);
 
                     break;
-                case Function.TransitToScene:
+                case Function.TRANSIT_TO_SCENE:
                     Debug.Log("case Function.TransitToScene");
                     ExecuteFunction(new TransitToScene(), stepItem, stepFunction);
 
                     break;
-                case Function.StartPlayAnimation:
+                case Function.START_PLAY_ANIMATION:
                     Debug.Log("case Function:StartPlayAnimation");
                     ExecuteFunction(new StartPlayAnimation(), stepItem, stepFunction);
 
                     break;
-                case Function.StartReverseAnimation:
+                case Function.START_REVERSE_ANIMATION:
                     Debug.Log("case Function:StartReverseAnimation");
                     ExecuteFunction(new StartReverseAnimation(), stepItem, stepFunction);
 
                     break;
-                case Function.OpenInspectionMenuForItem:
+                case Function.OPEN_INSPECTION_MENU_FOR_ITEM:
                     Debug.Log("case Function:OpenInspectionMenuForItem");
                     ExecuteFunction(new OpenInspectionMenuForItem(), stepItem, stepFunction);
 
                     break;
-                case Function.PrepareInspectionReport:
+                case Function.PREPARE_INSPECTION_REPORT:
                     Debug.Log("case Function:PrepareInspectionReport");
                     ExecuteFunction(new PrepareInspectionReport(), stepItem, stepFunction);
 
                     break;
-                case Function.OpenInteractionMenuForItem:
-                    Debug.Log("case Function:OpenInformationMenuAboutItem");
-                    ExecuteFunction(new OpenInteractionMenuForItem(), stepItem, stepFunction);
+                case Function.SHOW_MODEL:
+                    Debug.Log("case Function.SHOW_MODEL");
+                    ExecuteFunction(new ShowModel(), stepItem, stepFunction);
 
                     break;
-                case Function.GenerateBreakdown:
+                case Function.HIDE_MODEL:
+                    Debug.Log("case Function.HIDE_MODEL");
+                    ExecuteFunction(new HideModel(), stepItem, stepFunction);
+
+                    break;                
+                case Function.GENERATE_BREAKDOWN:
                     Debug.Log("case Function:GenerateBreakdown");
                     ExecuteFunction(new GenerateBreakdown(), stepItem, stepFunction);
 
                     break;
-                case Function.SetDefaultState:
+                case Function.SET_DEFAULT_STATE:
                     Debug.Log("case Function:SetDefaultStateForItem");
                     ExecuteFunction(new SetDefaultStateForItem(), stepItem, stepFunction);
 
                     break;
-                case Function.TurnOnObjects:
+                case Function.TURN_ON_OBJECTS:
                     Debug.Log("case Function.ActivateObject");
                     ExecuteFunction(new TurnOnObjects(), stepItem, stepFunction);
 
                     break;
-                case Function.TurnOffObjects:
+                case Function.TURN_OFF_OBJECTS:
                     Debug.Log("case Function.DeactivateObject");
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
 
                     break;
-                case Function.WaitingForChoice:
+                case Function.WAITING_FOR_CHOICE:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
 
                     break;
-                case Function.HighlightOnSelection:
+                case Function.HIGHLIGHT_ON_SELECTION:
                     Debug.Log("case Function.HighlightOnSelection");
                     ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
 
                     break;
-                case Function.Delay:
+                case Function.DELAY:
                     Debug.Log("case Function.Delay");
                     ExecuteFunction(new Delay(), stepItem, stepFunction);
                     break;
                     
-                case Function.SetVoiceOverVolume:
+                case Function.SET_VOICE_OVER_VOLUME:
                     Debug.Log("case Function.SetVoiceOverVolume");
                     ExecuteFunction(new SetVoiceOverVolume(), stepItem, stepFunction);
                     break;
                     
-                case Function.SetFxVolume:
+                case Function.SET_FX_VOLUME:
                     Debug.Log("case Function.Delay");
                     ExecuteFunction(new SetFxVolume(), stepItem, stepFunction);
                     break;
