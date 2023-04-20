@@ -11,7 +11,7 @@ namespace PixoVR.Event
         {
             switch (function)
             {
-                case Function.PlayVoiceOver:
+                case Function.PLAY_VOICE_OVER:
                 {
                     if (stepItemSo.owner.owner.VoiceOverData == null)
                     {
