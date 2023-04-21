@@ -19,6 +19,7 @@ namespace PixoVR.Event
         [SerializeField] protected GameObject[] correctModels;
         [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
+        [SerializeField] private Outline[] _additionalOutlines;
         [SerializeField] protected DistanceGrabbable _distanceGrabbable;
 
         private const int MinValue = 1;
@@ -73,6 +74,14 @@ namespace PixoVR.Event
             }
 
             _outline.enabled = state;
+
+            if (_additionalOutlines != null)
+            {
+                foreach (var outline in _additionalOutlines)
+                {
+                    outline.enabled = state;
+                }
+            }
         }
 
         public void WaitForSelection()
