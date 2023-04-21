@@ -18,7 +18,7 @@ namespace PixoVR.Event
 
         [ValueDropdown("GetStepNames")] public List<string> nextSteps;
 
-        [ValueDropdown("GetVoiceoverNames")] public string voiceOverIDWrongAction;
+        [ValueDropdown("GetVoiceoverNames")] public string voiceOverIDWrongAction = "";
 
         public StepItem item
         {
@@ -50,6 +50,7 @@ namespace PixoVR.Event
         private IEnumerable GetVoiceoverNames()
         {
             var list = new ValueDropdownList<string>();
+            list.Add("");
 
             if (owner.owner.VoiceOverData != null)
             {
