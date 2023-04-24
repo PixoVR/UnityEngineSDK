@@ -34,6 +34,7 @@ namespace PixoVR.Event
         private AudioService _audioService;
 
         private VoiceOverData _voData;
+        public event Action<string, int> StepInformationUpdated;
 
         static private int stepId = 0;
 
@@ -155,6 +156,16 @@ namespace PixoVR.Event
         public InteractableClass GetGameObjectByID(ItemsEnum itemId)
         {
             return dictionaryOfItems.GetValueOrDefault(itemId);
+        }
+        
+        public void GoToStep(string stepId)
+        {
+            //TODO
+        }
+        
+        public Dictionary<ItemsEnum, InteractableClass> GetDictionary()
+        {
+            return dictionaryOfItems;
         }
 
         private void StartScenario()
@@ -574,6 +585,7 @@ namespace PixoVR.Event
 
         public void UpdateDebugUI()
         {
+            StepInformationUpdated?.Invoke(_currentStepID, _currentFunctionID);
             _currentStepText.SetText(_currentStepID);
             _currentFunctionText.SetText(_currentFunctionID.ToString());
         }
