@@ -237,6 +237,8 @@
         
         RED_BOX = 280,
         RED_BOX_CLICKED = 281,
+        FUSE_ORGANIZER = 285,
+        FUSE_ORGANIZER_CLICKED = 286,
 
         IV_SCORING_UI = 250,
         IN_VEHICLE_FIRST_INSPECTION = 251,
