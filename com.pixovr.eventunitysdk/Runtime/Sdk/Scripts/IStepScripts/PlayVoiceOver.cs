@@ -36,12 +36,12 @@ namespace PixoVR.Event
                 {
                     _audioService.UpdateLastRepeatable(function.value);
                     FunctionFinished();
-            
                     onStepSkipped.Invoke();
                 }
                 else
                 {
                     _audioService.PlayRepeatable(function.value);
+                    _audioService.SetRepeatableSoundVolume(1);
                     _audioService.RepeatableAudioStopped += FunctionFinished;
                 }
             }
@@ -51,10 +51,18 @@ namespace PixoVR.Event
                 {
                     VoiceOverName = function.value
                 });
-
-
+                
                 _audioService.PlayRepeatable(function.value);
-
+                
+                if (guideModeState.IsSoundEnabled)
+                {
+                    _audioService.SetRepeatableSoundVolume(1);
+                }
+                else
+                {
+                    _audioService.MuteRepeatableSound();
+                }
+                
                 _audioService.RepeatableAudioStopped += FunctionFinished;
             }
         }

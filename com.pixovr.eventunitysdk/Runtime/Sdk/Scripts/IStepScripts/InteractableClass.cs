@@ -19,7 +19,8 @@ namespace PixoVR.Event
         [SerializeField] protected GameObject[] correctModels;
         [SerializeField] protected GameObject[] brokenModels;
         [SerializeField] private Outline _outline;
-        [SerializeField] private DistanceGrabbable _distanceGrabbable;
+        [SerializeField] private Outline[] _additionalOutlines;
+        [SerializeField] protected DistanceGrabbable _distanceGrabbable;
 
         private const int MinValue = 1;
         private const int MaxValue = 100;
@@ -73,6 +74,14 @@ namespace PixoVR.Event
             }
 
             _outline.enabled = state;
+
+            if (_additionalOutlines != null)
+            {
+                foreach (var outline in _additionalOutlines)
+                {
+                    outline.enabled = state;
+                }
+            }
         }
 
         public void WaitForSelection()
@@ -138,8 +147,31 @@ namespace PixoVR.Event
         public virtual void OpenInspectionMenu(string quizId)
         { }
 
-        public virtual void OpenInteractionMenu()
-        { }
+        public virtual void ShowModel()
+        {
+            foreach (var model in correctModels)
+            {
+                model.SetActive(true);
+            }
+
+            foreach (var model in brokenModels)
+            {
+                model.SetActive(true);
+            }
+        }
+
+        public virtual void HideModel()
+        {
+            foreach (var model in correctModels)
+            {
+                model.SetActive(false);
+            }
+
+            foreach (var model in brokenModels)
+            {
+                model.SetActive(false);
+            }
+        }
 
         public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
         { }

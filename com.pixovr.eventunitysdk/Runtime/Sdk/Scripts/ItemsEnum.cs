@@ -99,6 +99,7 @@
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
         LeverTurnSignalTOWARDS = 33,
+        LeverTurnSignalClick = 270,
 
         //---//
         TeleportInsideCabine = 26,
@@ -186,6 +187,64 @@
         LaserToolLh = 2,
         DoorOpened = 36,
         UIHideIndicators = 34,
+        
+        
+        //InVehicle
+        STEERING_WHEEL_FREE_PLAY_TEST = 201,
+        STEERING_WHEEL_FREE_PLAY_TEST_STARTED = 202,
+        STEERING_WHEEL_FREE_PLAY_TEST_FINISHED = 203,
+        
+        WINDSHIELD_CLEANING = 210,
+        WINDSHIELD_CLEANING_STARTED = 211,
+        WINDSHIELD_CLEANING_FINISHED = 212,
+        
+        COMPARTMENT_DOOR = 213,
+        COMPARTMENT_DOOR_OPEN = 214,
+        COMPARTMENT_DOOR_CLOSED = 215,
+        COMPARTMENT_DOOR_HANDLE = 216,
+        COMPARTMENT_DOOR_HANDLE_PULLED = 230,
+        
+        COMPARTMENT_ELEMENTS = 217,
+        
+        DRIVERS_SEAT = 225,
+        
+        WINDOWS_CONTROLLER = 227,
+
+        LEFT_SIDE_WINDOW = 226,
+        RIGHT_SIDE_WINDOW = 229,
+
+        LEFT_SIDE_WINDOW_CONTROLLER = 232,
+        RIGHT_SIDE_WINDOW_CONTROLLER = 233,
+        LEFT_SIDE_WINDOW_INSPECTED = 260,
+        RIGHT_SIDE_WINDOW_INSPECTED = 261,
+
+        DASHBOARD = 234,
+        DASHBOARD_CLEANED = 235,
+        DASHBOARD_CLEANER = 236,
+        
+        BLOWER_MOTOR = 238,
+        BLOWER_MOTOR_KNOB = 239,
+        BLOWER_MOTOR_KNOB_ON = 240,
+        BLOWER_MOTOR_KNOB_OFF = 241,
+
+        TEMPERATURE_CONTROLLER = 244,
+        TEMPERATURE_RISEN = 245,
+        TEMPERATURE_TURN_OFF = 246,
+        
+        HEATING_SELECTOR = 248,
+        HEATING_WINDOW_FINISHED = 249,
+        HEATING_SELECTOR_OFF = 247,
+        
+        RED_BOX = 280,
+        RED_BOX_CLICKED = 281,
+
+        IV_SCORING_UI = 250,
+        IN_VEHICLE_FIRST_INSPECTION = 251,
+        IN_VEHICLE_SECOND_INSPECTION = 252,
+        IN_VEHICLE_THIRD_INSPECTION = 253,
+        IN_VEHICLE_FOURTH_INSPECTION = 254,
+        IN_VEHICLE_FIFTH_INSPECTION = 255,
+        IN_VEHICLE_SIXTH_INSPECTION = 256,
         
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,

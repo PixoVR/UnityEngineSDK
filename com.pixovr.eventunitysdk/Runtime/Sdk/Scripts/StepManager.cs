@@ -15,7 +15,7 @@ namespace PixoVR.Event
     public class StepManager : MonoBehaviour
     {
         public static bool isListen = false;
-        [SerializeField] private StepsData _stepsData;
+        [SerializeField] private StepsDataSO _stepsData;
         [SerializeField] private string _currentStepID;
         [SerializeField] private int _currentFunctionID;
 
@@ -38,8 +38,16 @@ namespace PixoVR.Event
 
         static private int stepId = 0;
 
+        private ErrorMessagePopup _errorMessagePopup;
+        private ScenarioState _scenarioState;
+        private Extension _contextExtension;
+
+        private bool _apexJoinTryRepeated;
+
         private void Awake()
         {
+            _errorMessagePopup = ServiceLocator.Resolve<ErrorMessagePopup>();
+            
             EventBetter.Listen(this, (ItemInformation msg) => RegisterItems(msg.Item, msg.InteractableClass));
 
             isListen = true;
@@ -59,46 +67,70 @@ namespace PixoVR.Event
             }
 
             var apexSessionState = StatesService.GetState<ApexSessionState>(true);
-            var scenarioState = StatesService.GetState<ScenarioState>();
+            _scenarioState = StatesService.GetState<ScenarioState>();
             _quizData = StatesService.GetState<QuizData>();
 
             if (apexSessionState.IsLoggedIn)
             {
-                var contextExtension = new Extension();
-                contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
-                contextExtension.AddSimple("UserName", $"{apexSessionState.UserName}");
-                contextExtension.AddSimple("UserEmail", $"{apexSessionState.Email}");
-                contextExtension.AddSimple("Mode", $"{scenarioState.CurrentScenario}");
-                contextExtension.AddSimple("Truck model", $"Freightliner Cascadia (2016-2020))");
-                contextExtension.AddSimple("Software version number", $"{Application.version}");
+                _contextExtension = new Extension();
+                _contextExtension.AddSimple("Session Start Time", $"{DateTime.UtcNow}");
+                _contextExtension.AddSimple("UserName", $"{apexSessionState.UserName}");
+                _contextExtension.AddSimple("UserEmail", $"{apexSessionState.Email}");
+                _contextExtension.AddSimple("Mode", $"{_scenarioState.CurrentScenario}");
+                _contextExtension.AddSimple("Truck model", $"Freightliner Cascadia (2016-2020))");
+                _contextExtension.AddSimple("Software version number", $"{Application.version}");
 
                 //TODO:hack for transmission definition
-                contextExtension.AddSimple(
+                _contextExtension.AddSimple(
                                            "Transmission",
-                                           scenarioState.CurrentScenario.ToString().Contains("MANUAL")
+                                           _scenarioState.CurrentScenario.ToString().Contains("MANUAL")
                                                ? "Manual"
                                                : "Automatic"
                                           );
 
                 apexSessionState.StartTime = DateTime.UtcNow;
 
-                ApexSystem.JoinSession($"{scenarioState.CurrentScenario}", contextExtension);
+                ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension, errorText =>
+                {
+                    if(_apexJoinTryRepeated) return;
+
+                    _apexJoinTryRepeated = true;
+                    
+                    _errorMessagePopup.ShowErrorMessage(errorText + " Try to join again");
+                    
+                    _errorMessagePopup.CloseButtonClicked += () =>
+                    {
+                        ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension);    
+                    };
+                });
             }
         }
 
         private void OnJoinSessionFailed(FailureResponse failureResponse)
         {
             Debug.Log("Apex OnJoinSessionFailed");
+            
+            if(_apexJoinTryRepeated) return;
+
+            _apexJoinTryRepeated = true;
+            
+            _errorMessagePopup.ShowErrorMessage("APEX. Join session failed.Try to connect again");
+            _errorMessagePopup.CloseButtonClicked += () =>
+            {
+                ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension);    
+            };
         }
 
         private void OnJoinSessionSuccess(HttpResponseMessage httpResponseMessage)
         {
             Debug.Log("Apex OnJoinSessionSuccess");
+            
+            _apexJoinTryRepeated = false;
         }
 
         private void OnEnable()
         {
-            var stepsData = StatesService.GetState<StepsData>();
+            var stepsData = StatesService.GetState<StepsDataSO>();
 
             if (stepsData != null)
             {
@@ -175,17 +207,17 @@ namespace PixoVR.Event
 
             switch (stepFunction.function)
             {
-                case Function.ActivateObject:
+                case Function.ACTIVATE_OBJECT:
                     Debug.Log("case Function.ActivateObject");
                     ExecuteFunction(new ActivateObject(), stepItem, stepFunction);
 
                     break;
-                case Function.DeactivateObject:
+                case Function.DEACTIVATE_OBJECT:
                     Debug.Log("case Function.DeactivateObject");
                     ExecuteFunction(new DeactivateObject(), stepItem, stepFunction);
 
                     break;
-                case Function.HighlightObjects:
+                case Function.HIGHLIGHT_OBJECTS:
                     Debug.Log("case Function.HighlightObjects");
                     
                     if (StatesService.GetState<ScenarioState>().isEvaluation)
@@ -198,11 +230,11 @@ namespace PixoVR.Event
                     }
 
                     break;
-                case Function.TurnOffHighlightObject:
+                case Function.TURN_OFF_HIGHLIGHT_OBJECT:
                     Debug.Log("case Function.TurnOffHighlightObject");
                     ExecuteFunction(new TurnOffHighlightObject(), stepItem, stepFunction);
                     break;
-                case Function.ActivateAndHighlight:
+                case Function.ACTIVATE_AND_HIGHLIGHT:
                     Debug.Log("case Function.ActivateAndHighlight");
 
                     if (StatesService.GetState<ScenarioState>().isEvaluation)
@@ -215,95 +247,104 @@ namespace PixoVR.Event
                     }
 
                     break;
-                case Function.DeactivateAndHighlightOff:
+                case Function.DEACTIVATE_AND_HIGHLIGHT_OFF:
                     Debug.Log("case Function.DeactivateAndHighlightOff");
                     ExecuteFunction(new DeactivateAndHighlightOff(), stepItem, stepFunction);
                     break;
-                case Function.PlayVoiceOver:
+                case Function.PLAY_VOICE_OVER:
                     Debug.Log("case Function.PlayVoiceOver");
                     ExecuteFunction(new PlayVoiceOver(), stepItem, stepFunction);
 
                     break;
-                case Function.OpenTheDoor:
-                    Debug.Log("case Function.OpenTheDoor");
-                    ExecuteFunction(new OpenTheDoor(), stepItem, stepFunction);
-
-                    break;
-                case Function.GrableOrInteractObject:
+                case Function.GRABLE_OR_INTERACT_OBJECT:
                     Debug.Log("case Function.GrableOrInteractObject");
                     ExecuteFunction(new GrableOrInteractObject(), stepItem, stepFunction);
 
                     break;
-                case Function.TeleportToPosition:
+                case Function.TELEPORT_TO_POSITION:
                     Debug.Log("case Function.TeleportToPosition");
                     ExecuteFunction(new TeleportToPosition(), stepItem, stepFunction);
 
                     break;
-                case Function.TransitToScene:
+                case Function.TRANSIT_TO_SCENE:
                     Debug.Log("case Function.TransitToScene");
                     ExecuteFunction(new TransitToScene(), stepItem, stepFunction);
 
                     break;
-                case Function.StartPlayAnimation:
+                case Function.START_PLAY_ANIMATION:
                     Debug.Log("case Function:StartPlayAnimation");
                     ExecuteFunction(new StartPlayAnimation(), stepItem, stepFunction);
 
                     break;
-                case Function.StartReverseAnimation:
+                case Function.START_REVERSE_ANIMATION:
                     Debug.Log("case Function:StartReverseAnimation");
                     ExecuteFunction(new StartReverseAnimation(), stepItem, stepFunction);
 
                     break;
-                case Function.OpenInspectionMenuForItem:
+                case Function.OPEN_INSPECTION_MENU_FOR_ITEM:
                     Debug.Log("case Function:OpenInspectionMenuForItem");
                     ExecuteFunction(new OpenInspectionMenuForItem(), stepItem, stepFunction);
 
                     break;
-                case Function.PrepareInspectionReport:
+                case Function.PREPARE_INSPECTION_REPORT:
                     Debug.Log("case Function:PrepareInspectionReport");
                     ExecuteFunction(new PrepareInspectionReport(), stepItem, stepFunction);
 
                     break;
-                case Function.OpenInteractionMenuForItem:
-                    Debug.Log("case Function:OpenInformationMenuAboutItem");
-                    ExecuteFunction(new OpenInteractionMenuForItem(), stepItem, stepFunction);
+                case Function.SHOW_MODEL:
+                    Debug.Log("case Function.SHOW_MODEL");
+                    ExecuteFunction(new ShowModel(), stepItem, stepFunction);
 
                     break;
-                case Function.GenerateBreakdown:
+                case Function.HIDE_MODEL:
+                    Debug.Log("case Function.HIDE_MODEL");
+                    ExecuteFunction(new HideModel(), stepItem, stepFunction);
+
+                    break;                
+                case Function.GENERATE_BREAKDOWN:
                     Debug.Log("case Function:GenerateBreakdown");
                     ExecuteFunction(new GenerateBreakdown(), stepItem, stepFunction);
 
                     break;
-                case Function.SetDefaultState:
+                case Function.SET_DEFAULT_STATE:
                     Debug.Log("case Function:SetDefaultStateForItem");
                     ExecuteFunction(new SetDefaultStateForItem(), stepItem, stepFunction);
 
                     break;
-                case Function.TurnOnObjects:
+                case Function.TURN_ON_OBJECTS:
                     Debug.Log("case Function.ActivateObject");
                     ExecuteFunction(new TurnOnObjects(), stepItem, stepFunction);
 
                     break;
-                case Function.TurnOffObjects:
+                case Function.TURN_OFF_OBJECTS:
                     Debug.Log("case Function.DeactivateObject");
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
 
                     break;
-                case Function.WaitingForChoice:
+                case Function.WAITING_FOR_CHOICE:
                     Debug.Log("case Function.WaitingForChoice");
                     isWaitForUserChoice = true;
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
 
                     break;
-                case Function.HighlightOnSelection:
+                case Function.HIGHLIGHT_ON_SELECTION:
                     Debug.Log("case Function.HighlightOnSelection");
                     ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
 
                     break;
-                case Function.Delay:
+                case Function.DELAY:
                     Debug.Log("case Function.Delay");
                     ExecuteFunction(new Delay(), stepItem, stepFunction);
-
+                    break;
+                    
+                case Function.SET_VOICE_OVER_VOLUME:
+                    Debug.Log("case Function.SetVoiceOverVolume");
+                    ExecuteFunction(new SetVoiceOverVolume(), stepItem, stepFunction);
+                    break;
+                    
+                case Function.SET_FX_VOLUME:
+                    Debug.Log("case Function.Delay");
+                    ExecuteFunction(new SetFxVolume(), stepItem, stepFunction);
                     break;
                 default:
                     break;
@@ -554,7 +595,7 @@ namespace PixoVR.Event
         {
             foreach (var step in _stepsData.listOfSteps)
             {
-                foreach (var function in step.functionsStep)
+                foreach (var function in step.item.functionsStep)
                 {
                     foreach (var item in function.itemsForAction)
                     {
