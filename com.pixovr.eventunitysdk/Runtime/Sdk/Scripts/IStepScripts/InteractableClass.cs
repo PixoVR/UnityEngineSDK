@@ -25,7 +25,7 @@ namespace PixoVR.Event
         private const int MinValue = 1;
         private const int MaxValue = 100;
 
-        private Grabbable[] _grabbables;
+        protected Grabbable[] _grabbables;
         private bool _waitingForSelection;
 
         public virtual void Interactive(bool state)
@@ -151,12 +151,12 @@ namespace PixoVR.Event
         {
             foreach (var model in correctModels)
             {
-                model.SetActive(true);
+                model.SetActive(!IsBroken);
             }
 
             foreach (var model in brokenModels)
             {
-                model.SetActive(true);
+                model.SetActive(IsBroken);
             }
         }
 
