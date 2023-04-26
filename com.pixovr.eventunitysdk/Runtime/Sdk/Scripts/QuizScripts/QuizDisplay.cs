@@ -275,14 +275,27 @@ namespace PixoVR.Event
             }
         }
 
-        private void PlayFeedbackVoiceOver(string idVo, bool isVoMustFinished = false)
+        private void PlayFeedbackVoiceOver(string idVo,bool isLastQuestion = true, bool isVoMustFinished = false)
         {
             if (isVoMustFinished)
             {
                 _isShouldWaitForEndingVO = true;
                 _canvasGroup.interactable = false;
                 _confirmButton.interactable = false;
-                _audioService.RepeatableAudioStopped += Hide;
+                if (isLastQuestion)
+                {
+                    _audioService.RepeatableAudioStopped += Hide;
+                }
+                else
+                {
+                    _audioService.RepeatableAudioStopped += () =>
+                    {
+                        _isShouldWaitForEndingVO = false;
+                        _canvasGroup.interactable = true;
+                        _confirmButton.interactable = true;
+                    };
+                }
+
             }
             else
             {
@@ -325,7 +338,7 @@ namespace PixoVR.Event
                     }
                     else
                     {
-                        PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
+                        PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken,IsLastQuestion(), true);
                     }
                 }
                 else
@@ -361,7 +374,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswerBroken, true);
+                            PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswerBroken,IsLastQuestion(), true);
                             if (_objectsShouldBeRepaired)
                             {
                                 _audioService.PlayFX(sfxFixBrokenItem.name);
@@ -392,7 +405,7 @@ namespace PixoVR.Event
                         }
                         else
                         {
-                            PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, true);
+                            PlayFeedbackVoiceOver(questionInformation.VO_ID_RightAnswer_NotBroken, IsLastQuestion(), true);
                         }
                     }
                     else
