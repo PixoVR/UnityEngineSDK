@@ -31,11 +31,24 @@ namespace PixoVR.Event
 
             if (IsBroken)
             {
-                foreach (var breakItem in Breaks)
-                {
-                    var random = UnityEngine.Random.Range(0, 100);
+                var random = UnityEngine.Random.Range(0, 100);
+                int lowerLimit = -1;
+                int upperBorder = 0;
 
-                    breakItem.IsActive = breakItem.percentChance >= random;
+                for (var i = 0; i < Breaks.Count; i++)
+                {
+                    var breakItem = Breaks[i];
+                    upperBorder += breakItem.percentChance;
+
+                    breakItem.IsActive = lowerLimit < random && upperBorder >= random;
+                    
+                    if (breakItem.IsActive)
+                    {
+                        BrokenId = i;
+                        return;
+                    }
+                    
+                    lowerLimit = upperBorder;
                 }
             }
         }
