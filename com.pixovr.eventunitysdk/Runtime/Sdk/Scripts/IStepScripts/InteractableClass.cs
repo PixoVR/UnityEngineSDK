@@ -14,6 +14,7 @@ namespace PixoVR.Event
         public ItemsEnum ItemId;
         public bool IsActive;
         public bool IsBroken;
+        public int BrokenId = 0;
         public bool isInspected = false;
         public ItemsEnum[] StepsId;
         [SerializeField] protected GameObject[] correctModels;

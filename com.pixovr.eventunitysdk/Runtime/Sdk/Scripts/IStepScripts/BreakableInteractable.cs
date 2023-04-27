@@ -12,7 +12,7 @@ namespace PixoVR.Event
 
         private void Start()
         {
-            GenerateBreakdown();
+            GenerateBreakdown(0);
         }
 
         protected List<Break<TBreakType>> Breaks
@@ -21,13 +21,22 @@ namespace PixoVR.Event
             set => _breaks = value;
         }
 
-        protected virtual void GenerateBreakdown()
+        public override void GenerateBreakdown(int percentage)
         {
-            foreach (var breakItem in Breaks)
+            base.GenerateBreakdown(percentage);
+            
+            var isBrokenRandom = UnityEngine.Random.Range(0, 100);
+            
+            IsBroken = percentage >= isBrokenRandom;
+
+            if (IsBroken)
             {
-                var random = UnityEngine.Random.Range(0, 100);
-                
-                breakItem.IsActive = breakItem.percentChance >= random;
+                foreach (var breakItem in Breaks)
+                {
+                    var random = UnityEngine.Random.Range(0, 100);
+
+                    breakItem.IsActive = breakItem.percentChance >= random;
+                }
             }
         }
 
