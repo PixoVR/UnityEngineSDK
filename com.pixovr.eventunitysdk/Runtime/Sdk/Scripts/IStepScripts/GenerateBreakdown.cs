@@ -23,7 +23,7 @@ namespace PixoVR.Event
 
             for (int i = 0; i < interactables.Count; i++)
             {
-                int percents = isOneForAll ? Int32.Parse(stringsOfPercent[0]) : Int32.Parse(stringsOfPercent[i]);
+                int percents = isOneForAll ? int.Parse(stringsOfPercent[0]) : int.Parse(stringsOfPercent[i]);
                 interactables[i].GenerateBreakdown(percents);
             }
 
