@@ -50,6 +50,20 @@ namespace PixoVR.Audio
             return voiceOverData;
         }
 
+        public bool IsPlaying(string fxName)
+        {
+            var clip = soundsFx.GetAudioClipVO(fxName);
+
+            if (clip == null)
+            {
+                Debug.LogError("audio clip not found " + fxName);
+                return false;
+            }
+
+            var audio = EazySoundManager.GetAudio(clip);
+            return audio != null ? audio.IsPlaying : false;
+        }
+
         public int PlayFX(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
