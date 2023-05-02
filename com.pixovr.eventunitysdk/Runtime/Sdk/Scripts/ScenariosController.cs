@@ -10,6 +10,13 @@ namespace PixoVR.Event
 
         private Scenario _scenario;
 
+        private SceneLoader _sceneLoader;
+
+        private void Start()
+        {
+            _sceneLoader = ServiceLocator.Resolve<SceneLoader>();
+        }
+        
         private void OnEnable()
         {
             EventBetter.Listen(this, (ScenarioSelectedEvent scenarioSelectedEvent) =>
@@ -37,6 +44,11 @@ namespace PixoVR.Event
             StatesService.SaveState(scenarios.StepsDataLink);
             StatesService.SaveState(scenarios.QuizData);
             StatesService.SaveState(scenarios.VoiceOverData);
+        }
+
+        public void LoadScenario()
+        {
+            _sceneLoader.LoadScene(SceneType.Scenario);
         }
     }
 

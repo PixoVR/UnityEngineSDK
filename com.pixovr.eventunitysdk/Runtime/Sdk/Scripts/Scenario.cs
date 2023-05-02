@@ -2,6 +2,7 @@
 {
     public enum Scenario
     {
+        UNKNOWN = -1,
         CONTROLTEST = 0,
         PRACTICEMODE = 1,
         EVALUATIONMODE = 2,
@@ -15,6 +16,12 @@
 
         CONTROLTEST_AUTOMATIC = 6,
         PRACTICEMODE_AUTOMATIC = 7,
-        EVALUATIONMODE_AUTOMATIC = 8
+        EVALUATIONMODE_AUTOMATIC = 8,
+        
+        PRACTICEMODE_AUTOMATIC_WHEEL_LOCK = 9,
+        EVALUATIONMODE_AUTOMATIC_WHEEL_LOCK = 10,
+        
+        PRACTICEMODE_MANUA_WHEEL_LOCK = 11,
+        EVALUATIONMODE_MANUAL_WHEEL_LOCK = 12,
     }
 }
