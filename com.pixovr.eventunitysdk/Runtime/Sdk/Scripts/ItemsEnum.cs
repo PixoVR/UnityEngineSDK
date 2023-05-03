@@ -264,6 +264,10 @@
         ELECTRIC_HORN = 321,
         AIR_HORN = 322,
         
+        HAZARD_SWITCH = 330,
+        DOME_LIGHT_SWITCH = 331,
+        UTILITY_LIGHT_SWITCH = 332,
+        
         IV_SCORING_UI = 250,
         IN_VEHICLE_FIRST_INSPECTION = 251,
         IN_VEHICLE_SECOND_INSPECTION = 252,
