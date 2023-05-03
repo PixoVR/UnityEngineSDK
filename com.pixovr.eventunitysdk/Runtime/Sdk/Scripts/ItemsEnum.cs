@@ -260,6 +260,9 @@
         REGISTRATION_CHECKED = 312,
         
         SEAT_BELT = 271,
+        HORNS_CONTROLLER = 320,
+        ELECTRIC_HORN = 321,
+        AIR_HORN = 322,
         
         IV_SCORING_UI = 250,
         IN_VEHICLE_FIRST_INSPECTION = 251,
