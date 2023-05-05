@@ -33,7 +33,8 @@ namespace PixoVR.Event
 
             if (IsBroken)
             {
-                var random = UnityEngine.Random.Range(0, 100);
+                var maxValue = Breaks.Sum(t => t.percentChance);
+                var random = UnityEngine.Random.Range(0, maxValue+1);
                 int lowerLimit = -1;
                 int upperBorder = 0;
 

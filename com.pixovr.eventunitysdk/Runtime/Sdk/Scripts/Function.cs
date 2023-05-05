@@ -30,6 +30,7 @@ namespace PixoVR.Event
         HIGHLIGHT_ON_SELECTION = 22,
         DELAY = 23,
         SET_VOICE_OVER_VOLUME = 24,
-        SET_FX_VOLUME = 25
+        SET_FX_VOLUME = 25,
+        CHECK_ALREADY_INSPECTION = 26
     }
 }

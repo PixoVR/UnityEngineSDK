@@ -346,6 +346,11 @@ namespace PixoVR.Event
                     Debug.Log("case Function.Delay");
                     ExecuteFunction(new SetFxVolume(), stepItem, stepFunction);
                     break;
+                
+                case Function.CHECK_ALREADY_INSPECTION:
+                    Debug.Log("case Function.CheckAlreadyInspection");
+                    ExecuteFunction(new CheckAlreadyInspection(), stepItem, stepFunction);
+                    break;
                 default:
                     break;
             }

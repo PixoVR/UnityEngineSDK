@@ -49,12 +49,12 @@ namespace PixoVR.Event
         {
             if (correctModels.Length > 0)
             {
-                correctModels[(int) ModelState.NORMAL].SetActive(true);
+                correctModels[(int)ModelState.NORMAL].SetActive(true);
             }
 
             if ((IsBroken) && (correctModels.Length > 1))
             {
-                correctModels[(int) ModelState.NORMAL].SetActive(false);
+                correctModels[(int)ModelState.NORMAL].SetActive(false);
 
                 int randIndex = Random.Range(1, correctModels.Length);
 
@@ -147,7 +147,8 @@ namespace PixoVR.Event
         }
 
         public virtual void OpenInspectionMenu(string quizId)
-        { }
+        {
+        }
 
         public virtual void ShowModel()
         {
@@ -176,10 +177,12 @@ namespace PixoVR.Event
         }
 
         public virtual void PrepareInspectionReport(List<InteractableClass> interactables)
-        { }
+        {
+        }
 
         public virtual void SetDefaultState()
-        { }
+        {
+        }
 
         public virtual void GenerateBreakdown(int percentBroke)
         {
@@ -194,18 +197,20 @@ namespace PixoVR.Event
         public virtual void Execute()
         {
             EventBetter.Raise(
-                              new TriggeredItemEvent()
-                              {
-                                  item = ItemId
-                              }
-                             );
+                new TriggeredItemEvent()
+                {
+                    item = ItemId
+                }
+            );
         }
 
         public virtual void ActivateSetCallback(Action callback)
-        { }
+        {
+        }
 
         public virtual void TurnOnOffState(bool turnOn)
-        { }
+        {
+        }
 
         public virtual void RepairElement()
         {
@@ -232,6 +237,23 @@ namespace PixoVR.Event
                 {
                     _grabbables[i].enabled = isEnabled;
                 }
+            }
+        }
+
+        public virtual void CheckInspectionStatus()
+        {
+            if (isInspected)
+            {
+                Execute();
+            }
+            else
+            {
+                EventBetter.Raise(
+                    new TriggeredItemEvent()
+                    {
+                        item = ItemsEnum.NONE
+                    }
+                );
             }
         }
     }
