@@ -20,6 +20,7 @@
         WHEEL_CHOCK_1 = 101,
         WHEEL_CHOCK_2 = 102,
         
+        WHEEL_CHOCKS_MANAGER = 141,
         WHEEL_CHOCKS_CORRECT = 142,
         WHEEL_CHOCKS_INCORRECT = 143,
         WHEEL_CHOCKS_REMOVED = 157,
@@ -267,6 +268,9 @@
         HAZARD_SWITCH = 330,
         DOME_LIGHT_SWITCH = 331,
         UTILITY_LIGHT_SWITCH = 332,
+        
+        INTERAXLE_DIFFERENTIAL = 360,
+        FIFTH_WHEEL = 361,
         
         IV_SCORING_UI = 250,
         FINISHED_ALL_INSPECTION = 262,
