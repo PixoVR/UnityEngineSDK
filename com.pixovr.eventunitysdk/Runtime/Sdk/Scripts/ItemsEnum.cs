@@ -281,6 +281,8 @@
         IN_VEHICLE_NINE_INSPECTION = 258,
         IN_VEHICLE_TEN_INSPECTION = 259,
         
+        LEFT_WINDOW_GLASS = 333,
+        RIGHT_WINDOW_GLASS = 334,
         
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
