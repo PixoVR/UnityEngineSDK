@@ -70,11 +70,12 @@ namespace PixoVR.Event
             if (_outline == null)
             {
                 Debug.LogWarning("Outline is not exist");
-
-                return;
+            }
+            else
+            {
+                _outline.enabled = state;
             }
 
-            _outline.enabled = state;
 
             if (_additionalOutlines != null)
             {
