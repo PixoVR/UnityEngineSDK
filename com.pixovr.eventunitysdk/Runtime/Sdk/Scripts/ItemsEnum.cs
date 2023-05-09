@@ -277,6 +277,8 @@
         HIGH_BEAM_INDICATOR = 372,
         HIGH_BEAM_INDICATOR_CHECKED = 373,
         
+        ABS_CHECK = 380,
+        
         IV_SCORING_UI = 250,
         FINISHED_ALL_INSPECTION = 262,
         NON_LINEAR_CONTROLLER = 268,
