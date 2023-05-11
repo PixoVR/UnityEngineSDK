@@ -10,7 +10,7 @@ namespace PixoVR.Audio
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create VoiceOver Data", fileName = "VoiceOverData", order = 3)]
     public class VoiceOverData : ScriptableObject
     {
-        [SerializeField][Searchable] private List<VoiceOverInfo> _voiceOverInfos = new List<VoiceOverInfo>();
+        [SerializeField] [Searchable] private List<VoiceOverInfo> _voiceOverInfos = new List<VoiceOverInfo>();
 
         public AudioClip GetAudioClipVO(string voID)
         {
@@ -33,7 +33,11 @@ namespace PixoVR.Audio
             return voiceOverInfo;
         }
 #if UNITY_EDITOR
-        public List<VoiceOverInfo> voiceOverInfos => _voiceOverInfos;
+        public List<VoiceOverInfo> voiceOverInfos
+        {
+            get { return _voiceOverInfos; }
+            set { _voiceOverInfos = value; }
+        }
 
         private void OnValidate()
         {
