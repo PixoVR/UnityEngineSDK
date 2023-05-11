@@ -10,6 +10,8 @@ namespace PixoVR.Event
     {
         [SerializeField] private List<Break<TBreakType>> _breaks;
 
+        protected TBreakType _currentBreakdownType;
+        
         private void Start()
         {
             GenerateBreakdown(0);
@@ -31,7 +33,8 @@ namespace PixoVR.Event
 
             if (IsBroken)
             {
-                var random = UnityEngine.Random.Range(0, 100);
+                var maxValue = Breaks.Sum(t => t.percentChance);
+                var random = UnityEngine.Random.Range(0, maxValue+1);
                 int lowerLimit = -1;
                 int upperBorder = 0;
 
@@ -45,24 +48,13 @@ namespace PixoVR.Event
                     if (breakItem.IsActive)
                     {
                         BrokenId = i;
+                        _currentBreakdownType =  (TBreakType)Enum.ToObject(typeof(TBreakType), BrokenId);
                         return;
                     }
                     
                     lowerLimit = upperBorder;
                 }
             }
-        }
-
-        protected bool IsBreakdownExist(TBreakType breakType)
-        {
-            var breaks = Breaks.SingleOrDefault(x =>
-                EqualityComparer<TBreakType>.Default.Equals(x.BrakeType, breakType));
-
-            if (breaks == null) return false;
-
-            if (!breaks.IsActive) return false;
-
-            return true;
         }
     }
 }
