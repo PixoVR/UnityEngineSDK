@@ -295,6 +295,10 @@
         LEFT_WINDOW_GLASS = 333,
         RIGHT_WINDOW_GLASS = 334,
         
+        FOOT_PEDALS_GARBAGE = 340,
+        FOOT_PEDALS_TUG = 341,
+        FOOT_PEDALS_STATE_CHECK = 342,
+        
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
         GAME_MENU = 84,
