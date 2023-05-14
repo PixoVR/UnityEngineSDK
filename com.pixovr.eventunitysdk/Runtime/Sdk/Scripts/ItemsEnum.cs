@@ -278,6 +278,14 @@
         HIGH_BEAM_INDICATOR_CHECKED = 373,
         
         ABS_CHECK = 380,
+        //Gauges
+        OIL_PRESSURE_GAUGE = 350,
+        COOLANT_TEMPERATURE_GAUGE = 351,
+        TACHOMETER_GAUGE = 352,
+        SPEEDOMETER_GAUGE = 353,
+        FUEL_GAUGE = 354,
+        AIR_PRESSURE_GAUGE = 355,
+        VOLTMETER_GAUGE = 356,
         
         IV_SCORING_UI = 250,
         FINISHED_ALL_INSPECTION = 262,
