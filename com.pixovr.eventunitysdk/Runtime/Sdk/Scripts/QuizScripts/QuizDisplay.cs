@@ -498,6 +498,7 @@ namespace PixoVR.Event
 
         public override void Interactive(bool isInteractive)
         {
+            bool isAlreadySubscribe = IsActive;
             IsActive = isInteractive;
             _canvasGroup.alpha = isInteractive ? 1 : 0;
             _canvasGroup.blocksRaycasts = isInteractive;
@@ -505,14 +506,14 @@ namespace PixoVR.Event
 
             _visibilityControlPoints?.ForEach(x => x.enabled = isInteractive);
 
-            if (isInteractive)
+            if (isInteractive && !isAlreadySubscribe)
             {
                 SubscribeOnToggles();
 
                 _confirmButton.onClick.AddListener(OnConfirmButtonClick);
             }
 
-            else
+            else if(!isInteractive)
             {
                 UnsubscribeOnToggles();
 
