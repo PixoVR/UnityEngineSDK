@@ -247,6 +247,9 @@
         
         FROST_ON_WINDOW = 231,
         
+        CONTROLLERS_MANUAL = 242,
+        CONTROLLERS_AUTOMATIC = 243,
+        
         RED_BOX = 280,
         RED_BOX_CLICKED = 281,
         FUSE_ORGANIZER = 285,
