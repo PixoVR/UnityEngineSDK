@@ -27,10 +27,6 @@ namespace PixoVR.Event
         {
             base.GenerateBreakdown(percentage);
             
-            var isBrokenRandom = UnityEngine.Random.Range(0, 100);
-            
-            IsBroken = percentage >= isBrokenRandom;
-
             if (IsBroken)
             {
                 var maxValue = Breaks.Sum(t => t.percentChance);

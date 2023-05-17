@@ -245,6 +245,8 @@
         HEATING_WINDOW_FINISHED = 249,
         HEATING_SELECTOR_OFF = 247,
         
+        FROST_ON_WINDOW = 231,
+        
         RED_BOX = 280,
         RED_BOX_CLICKED = 281,
         FUSE_ORGANIZER = 285,

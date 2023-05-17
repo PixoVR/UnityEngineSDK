@@ -50,7 +50,7 @@ namespace PixoVR.Audio
 
                 if (v1.voiceOver == null)
                 {
-                    Debug.LogError($"VoiceoverData {v1} audioData not presented");
+                    Debug.LogError($"VoiceoverData {v1.id} audioData not presented");
                 }
 
                 // if (v1.voiceOverText.Equals(String.Empty))
