@@ -9,6 +9,8 @@ namespace PixoVR.Event
         public string UserName { get; set; }
 
         public string Email { get; set; }
+        
+        public int MinimumPassingScore { get; set; }
 
         public DateTime StartTime { get; set; }
     }

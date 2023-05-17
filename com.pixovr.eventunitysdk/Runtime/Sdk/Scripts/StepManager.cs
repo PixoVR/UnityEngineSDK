@@ -90,19 +90,7 @@ namespace PixoVR.Event
 
                 apexSessionState.StartTime = DateTime.UtcNow;
 
-                ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension, errorText =>
-                {
-                    if(_apexJoinTryRepeated) return;
-
-                    _apexJoinTryRepeated = true;
-                    
-                    _errorMessagePopup.ShowErrorMessage(errorText + " Try to join again");
-                    
-                    _errorMessagePopup.CloseButtonClicked += () =>
-                    {
-                        ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension);    
-                    };
-                });
+                ApexSystem.JoinSession($"{_scenarioState.CurrentScenario}", _contextExtension);
             }
         }
 
