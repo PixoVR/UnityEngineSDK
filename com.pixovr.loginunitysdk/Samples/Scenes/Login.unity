@@ -359,7 +359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   serverIP: https://module.pixovr.com/
   moduleID: 171
-  moduleName: PreTrip Vehicle Inspection Brake System
+  moduleName: PreTrip Vehicle Inspection InVehicle System
   moduleVersion: 1.00.00
   scenarioID: Generic
   OnPingSuccess:
@@ -396,6 +396,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnSendEventFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAuthorizationCodeReceived:
     m_PersistentCalls:
       m_Calls: []
 --- !u!4 &490287129

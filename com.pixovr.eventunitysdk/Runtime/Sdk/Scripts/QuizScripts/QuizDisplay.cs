@@ -187,7 +187,8 @@ namespace PixoVR.Event
                 { "Max Score", $"{questionInformation.Scoring}" }
             };
 
-            ApexSystem.SendSessionEvent(eventData);
+            ApexSystem.SendSimpleSessionEvent("Custom event","",
+                new Extension(eventData));
         }
 
         private bool IsLastQuestion()

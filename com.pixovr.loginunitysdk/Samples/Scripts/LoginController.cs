@@ -126,6 +126,7 @@ namespace PixoVR.Login.Samples
             apexSessionState.IsLoggedIn = true;
             apexSessionState.Email = info.Email;
             apexSessionState.UserName = info.First + " " + info.Last;
+            apexSessionState.MinimumPassingScore = info.MinimumPassingScore;
 
             StatesService.SaveState(apexSessionState);
 
