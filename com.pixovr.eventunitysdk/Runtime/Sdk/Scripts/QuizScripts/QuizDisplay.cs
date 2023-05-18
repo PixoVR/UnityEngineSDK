@@ -348,7 +348,7 @@ namespace PixoVR.Event
                 if (_isSelectedCorrectAnswer)
                 {
                     if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty
-                        || scenarioState.isEvaluation)
+                        || scenarioState.IsEvaluation)
                     {
                         if (sfxCorrectAnswer != null)
                         {
@@ -363,7 +363,7 @@ namespace PixoVR.Event
                 else
                 {
                     if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty
-                        || scenarioState.isEvaluation)
+                        || scenarioState.IsEvaluation)
                     {
                         if (sfxIncorrectAnswer != null)
                         {
@@ -384,7 +384,7 @@ namespace PixoVR.Event
                     {
                         if ((questionInformation.VO_ID_RightAnswerBroken == string.Empty&& _brokenID == 0) 
                             ||(_brokenID > 0 && questionInformation.VO_ID_RightAnswersAdditionalBroken[_brokenID - 1] == string.Empty)
-                            || scenarioState.isEvaluation)
+                            || scenarioState.IsEvaluation)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer.name);
                             if (_objectsShouldBeRepaired)
@@ -416,7 +416,7 @@ namespace PixoVR.Event
                     {
                         if ((questionInformation.VO_ID_Incorrect_Broken == string.Empty && _brokenID == 0) ||
                             (_brokenID > 0 && questionInformation.VO_ID_Incorrect_AdditionalBroken[_brokenID - 1] == string.Empty)
-                             || scenarioState.isEvaluation)
+                             || scenarioState.IsEvaluation)
                         {
                             _audioService.PlayFX(sfxIncorrectAnswer.name);
                         }
@@ -438,7 +438,7 @@ namespace PixoVR.Event
                     if (_isSelectedCorrectAnswer)
                     {
                         if (questionInformation.VO_ID_RightAnswer_NotBroken == string.Empty
-                            || scenarioState.isEvaluation)
+                            || scenarioState.IsEvaluation)
                         {
                             _audioService.PlayFX(sfxCorrectAnswer.name);
                         }
@@ -451,7 +451,7 @@ namespace PixoVR.Event
                     else
                     {
                         if (questionInformation.VO_ID_Incorrect_NotBroken == string.Empty
-                            || scenarioState.isEvaluation)
+                            || scenarioState.IsEvaluation)
                         {
                             _audioService.PlayFX(sfxIncorrectAnswer.name);
                         }

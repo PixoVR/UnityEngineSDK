@@ -208,7 +208,7 @@ namespace PixoVR.Event
                 case Function.HIGHLIGHT_OBJECTS:
                     Debug.Log("case Function.HighlightObjects");
                     
-                    if (StatesService.GetState<ScenarioState>().isEvaluation)
+                    if (StatesService.GetState<ScenarioState>().IsEvaluation)
                     {
                         ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
                     }
@@ -225,7 +225,7 @@ namespace PixoVR.Event
                 case Function.ACTIVATE_AND_HIGHLIGHT:
                     Debug.Log("case Function.ActivateAndHighlight");
 
-                    if (StatesService.GetState<ScenarioState>().isEvaluation)
+                    if (StatesService.GetState<ScenarioState>().IsEvaluation)
                     {
                         ExecuteFunction(new ActivateAndHighlightOnSelection(), stepItem, stepFunction);
                     }
