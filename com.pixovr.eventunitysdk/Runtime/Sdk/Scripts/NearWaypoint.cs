@@ -23,7 +23,8 @@ namespace PixoVR.Event
             int index = 0;
             for (int i = 0; i < waypoints.Length; i++)
             {
-                if (Vector3.Distance(_cameraTransform.position, waypoints[i].transform.position) < min)
+                if (Vector3.Distance(_cameraTransform.position, waypoints[i].transform.position) < min
+                    && waypoints[i].activeSelf)
                 {
                     index = i;
                     min = Vector3.Distance(_cameraTransform.position, waypoints[i].transform.position);
