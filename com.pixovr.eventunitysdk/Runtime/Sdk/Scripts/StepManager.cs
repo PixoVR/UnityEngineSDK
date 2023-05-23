@@ -464,7 +464,6 @@ namespace PixoVR.Event
                 {
                     if (stepItem.voiceOverIDWrongAction != string.Empty)
                     {
-                        // PlayVoiceOver(stepItem.voiceOverIDWrongAction);
                         PlayVoiceOverOnceTime(stepItem.voiceOverIDWrongAction);
                     }
                 }
