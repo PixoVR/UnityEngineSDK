@@ -21,6 +21,7 @@ namespace PixoVR.Event
 
         [SerializeField] private TMP_Text _currentStepText;
         [SerializeField] private TMP_Text _currentFunctionText;
+        [SerializeField] private BreakdownDebug _breakdownDebug;
         private QuizData _quizData;
 
         private bool _isLastFunctionInStep;
@@ -69,6 +70,7 @@ namespace PixoVR.Event
             var apexSessionState = StatesService.GetState<ApexSessionState>(true);
             _scenarioState = StatesService.GetState<ScenarioState>();
             _quizData = StatesService.GetState<QuizData>();
+            _breakdownDebug.SetQuizData(_quizData);
 
             if (apexSessionState.IsLoggedIn)
             {
@@ -292,6 +294,7 @@ namespace PixoVR.Event
                 case Function.GENERATE_BREAKDOWN:
                     Debug.Log("case Function:GenerateBreakdown");
                     ExecuteFunction(new GenerateBreakdown(), stepItem, stepFunction);
+                    _breakdownDebug.AddBreakdownsInfo(stepFunction);
 
                     break;
                 case Function.SET_DEFAULT_STATE:
