@@ -22,6 +22,8 @@
             CurrentScenario == Scenario.CONTROLTEST_AUTOMATIC;
         
         public bool IsAutomatic => 
+            CurrentScenario == Scenario.PRACTICEMODE_AUTOMATIC ||
+            CurrentScenario == Scenario.PRACTICEMODE_AUTOMATIC_WHEEL_LOCK ||
             CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC ||
             CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC_WHEEL_LOCK || 
             CurrentScenario == Scenario.CONTROLTEST_AUTOMATIC;
