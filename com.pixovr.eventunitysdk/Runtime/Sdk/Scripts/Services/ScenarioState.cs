@@ -20,5 +20,16 @@
             CurrentScenario == Scenario.CONTROLTEST ||
             CurrentScenario == Scenario.CONTROLTEST_MANUAL ||
             CurrentScenario == Scenario.CONTROLTEST_AUTOMATIC;
+        
+        public bool IsAutomatic => 
+            CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC ||
+            CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC_WHEEL_LOCK || 
+            CurrentScenario == Scenario.CONTROLTEST_AUTOMATIC;
+
+        public bool IsOptional => 
+            CurrentScenario == Scenario.EVALUATIONMODE_MANUAL_WHEEL_LOCK ||
+            CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC_WHEEL_LOCK ||
+            CurrentScenario == Scenario.PRACTICEMODE_MANUAL_WHEEL_LOCK ||
+            CurrentScenario == Scenario.PRACTICEMODE_AUTOMATIC_WHEEL_LOCK; 
     }
 }
