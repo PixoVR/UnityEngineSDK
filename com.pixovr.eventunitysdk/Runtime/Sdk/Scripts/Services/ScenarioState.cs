@@ -27,6 +27,13 @@
             CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC ||
             CurrentScenario == Scenario.EVALUATIONMODE_AUTOMATIC_WHEEL_LOCK || 
             CurrentScenario == Scenario.CONTROLTEST_AUTOMATIC;
+        
+        public bool IsManual => 
+            CurrentScenario == Scenario.PRACTICEMODE_MANUAL ||
+            CurrentScenario == Scenario.PRACTICEMODE_MANUAL_WHEEL_LOCK ||
+            CurrentScenario == Scenario.EVALUATIONMODE_MANUAL ||
+            CurrentScenario == Scenario.EVALUATIONMODE_MANUAL_WHEEL_LOCK || 
+            CurrentScenario == Scenario.CONTROLTEST_MANUAL;
 
         public bool IsOptional => 
             CurrentScenario == Scenario.EVALUATIONMODE_MANUAL_WHEEL_LOCK ||

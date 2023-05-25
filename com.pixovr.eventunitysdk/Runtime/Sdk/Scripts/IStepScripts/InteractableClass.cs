@@ -86,7 +86,7 @@ namespace PixoVR.Event
             }
         }
 
-        public void WaitForSelection()
+        public virtual void WaitForSelection()
         {
             if (!_waitingForSelection)
             {
@@ -111,7 +111,7 @@ namespace PixoVR.Event
             }
         }
 
-        public void TurnOffWaitForSelection()
+        public virtual void TurnOffWaitForSelection()
         {
             if (_waitingForSelection)
             {
