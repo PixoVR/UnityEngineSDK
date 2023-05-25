@@ -448,14 +448,18 @@ namespace PixoVR.Audio
                 _isSoundMuted = false; }
             
             LastPlayedRepeatableAudio.Volume = volume;
+            if(PlayOnceAudio!=null)
+                PlayOnceAudio.Volume = volume;
 
             LastPlayedRepeatableAudio.Audio.SetVolume(LastPlayedRepeatableAudio.Volume, 0, 0);
+            PlayOnceAudio?.Audio.SetVolume(PlayOnceAudio.Volume, 0, 0);
         }
 
         public void MuteRepeatableSound()
         {
             _isSoundMuted = true;
             LastPlayedRepeatableAudio.Audio.SetVolume(_mutedVolume, 0, 0);
+            PlayOnceAudio?.Audio.SetVolume(_mutedVolume, 0 ,0);
         }
 
         private IEnumerator PlayRepeatableCoroutine()
