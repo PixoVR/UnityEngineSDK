@@ -320,6 +320,8 @@
         WAYPOINTS_INSIDE_CABIN = 390,
         WAYPOINTS_OUTSIDE_CABIN = 391,
         
+        FINISH_INSPECTION_REMINDER = 400,
+        
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
         GAME_MENU = 84,

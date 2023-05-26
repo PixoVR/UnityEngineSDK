@@ -342,6 +342,16 @@ namespace PixoVR.Event
                     Debug.Log("case Function.CheckAlreadyInspection");
                     ExecuteFunction(new CheckAlreadyInspection(), stepItem, stepFunction);
                     break;
+                
+                case Function.SET_TIMER:
+                    Debug.Log("case Function.SET_TIMER");
+                    ExecuteFunction(new SetTimer(), stepItem, stepFunction);
+                    break;
+                
+                case Function.STOP_TIMER:
+                    Debug.Log("case Function.STOP_TIMER");
+                    ExecuteFunction(new StopTimer(), stepItem, stepFunction);
+                    break;
                 default:
                     break;
             }
