@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Autohand;
 using JJKeller;
@@ -28,6 +29,8 @@ namespace PixoVR.Event
 
         protected Grabbable[] _grabbables;
         private bool _waitingForSelection;
+
+        private Coroutine _timerCoroutine;
 
         public virtual void Interactive(bool state)
         {
@@ -255,6 +258,43 @@ namespace PixoVR.Event
                     }
                 );
             }
+        }
+
+        public void SetTimer(float timer)
+        {
+            if (_timerCoroutine != null)
+            {
+                Debug.LogWarning("Stopped previous timer manually");
+                
+                StopTimer();
+            }
+
+            _timerCoroutine = StartCoroutine(StartTimer(timer));
+        }
+
+        public void StopTimer()
+        {
+            if (_timerCoroutine != null)
+            {
+                StopCoroutine(_timerCoroutine);
+
+                _timerCoroutine = null;
+            }
+        }
+
+        private IEnumerator StartTimer(float timer)
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(timer);
+
+                OnTimerExpired();
+            }
+        }
+
+        public virtual void OnTimerExpired()
+        {
+            
         }
     }
 

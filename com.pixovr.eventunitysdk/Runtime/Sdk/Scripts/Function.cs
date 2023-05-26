@@ -31,6 +31,8 @@ namespace PixoVR.Event
         DELAY = 23,
         SET_VOICE_OVER_VOLUME = 24,
         SET_FX_VOLUME = 25,
-        CHECK_ALREADY_INSPECTION = 26
+        CHECK_ALREADY_INSPECTION = 26,
+        SET_TIMER = 27,
+        STOP_TIMER = 28
     }
 }
