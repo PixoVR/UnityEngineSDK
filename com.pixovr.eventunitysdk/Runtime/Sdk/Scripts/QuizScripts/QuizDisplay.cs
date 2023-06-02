@@ -28,6 +28,7 @@ namespace PixoVR.Event
         [SerializeField] private string sfxIncorrectAnswer;
         [SerializeField] private string sfxFixBrokenItem;
         [SerializeField] private string sfxClick;
+        [SerializeField] private GameObject[] _additionalItemsToEnable;
         [SerializeField] private List<VisibilityControlPoint> _visibilityControlPoints;
 
         [SerializeField] private int currentQuestionIndex;
@@ -59,6 +60,7 @@ namespace PixoVR.Event
             _apexSessionState = StatesService.GetState<ApexSessionState>(true);
 
             ClearAnswersHistory();
+            EnableAdditionalItems(false);
         }
 
         private void SubscribeOnToggles()
@@ -479,6 +481,8 @@ namespace PixoVR.Event
             _canvasGroup.blocksRaycasts = isInteractive;
             _canvasGroup.interactable = isInteractive;
 
+            EnableAdditionalItems(isInteractive);
+
             _visibilityControlPoints?.ForEach(x => x.enabled = isInteractive);
 
             if (isInteractive && !isAlreadySubscribe)
@@ -498,6 +502,17 @@ namespace PixoVR.Event
             if (isInteractive && _useNearWaypoint)
             {
                 _nearWaypoint.CheckNearestPoint();
+            }
+        }
+        
+        private void EnableAdditionalItems(bool isActive)
+        {
+            if (_additionalItemsToEnable != null && _additionalItemsToEnable.Length > 0)
+            {
+                foreach (var go in _additionalItemsToEnable)
+                {
+                    go.SetActive(isActive);
+                }
             }
         }
     }

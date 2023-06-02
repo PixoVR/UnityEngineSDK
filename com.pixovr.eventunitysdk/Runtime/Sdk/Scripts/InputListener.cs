@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Autohand;
@@ -8,10 +9,14 @@ using UnityEngine;
 
 public class InputListener : MonoBehaviour
 {
+    public event Action<Hand> TriggerPressed;
+    public event Action<Hand> TriggerReleased;
+    
     [SerializeField] private XRHandControllerLink _rightController;
     [SerializeField] private XRHandControllerLink _leftController;
 
-    private bool _buttonPressed;
+    private bool _rightTriggerPressed;
+    private bool _leftTriggerPressed;
 
     public bool IsButtonPressed(Hand hand, CommonButton button)
     {
@@ -27,7 +32,32 @@ public class InputListener : MonoBehaviour
     
         return false;
     }
-    
+
+    private void Update()
+    {
+        if (_rightController.ButtonPressed(CommonButton.triggerButton) && !_rightTriggerPressed)
+        {
+            _rightTriggerPressed = true;
+            TriggerPressed?.Invoke(_rightController.hand);
+        }
+        if (!_rightController.ButtonPressed(CommonButton.triggerButton) && _rightTriggerPressed)
+        {
+            _rightTriggerPressed = false;
+            TriggerReleased?.Invoke(_rightController.hand);
+        }
+        
+        if (_leftController.ButtonPressed(CommonButton.triggerButton) && !_leftTriggerPressed)
+        {
+            _leftTriggerPressed = true;
+            TriggerPressed?.Invoke(_leftController.hand);
+        }
+        if (!_leftController.ButtonPressed(CommonButton.triggerButton) && _leftTriggerPressed)
+        {
+            _leftTriggerPressed = false;
+            TriggerReleased?.Invoke(_leftController.hand);
+        }
+    }
+
     public Vector2 GetAxis(Hand hand)
     {
         if (_rightController.hand == hand )
