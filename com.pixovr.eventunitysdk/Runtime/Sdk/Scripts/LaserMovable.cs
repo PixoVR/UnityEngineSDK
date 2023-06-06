@@ -151,14 +151,14 @@ public class LaserMovable : MonoBehaviour
         IsPulling = true;
         _previousParent = _transformToMove.parent;
         _initialRotation = _transformToMove.rotation;
-        _transformToMove.parent = _currentSelectingHand.transform;
+        _transformToMove.SetParent(_currentSelectingHand.transform);
     }
 
     public virtual void OnTriggerReleased(Hand hand, Grabbable grabbable)
     {
         IsPulling = false; 
         OnStopTargeting(hand, grabbable);
-        _transformToMove.parent = _previousParent;
+        _transformToMove.SetParent(_previousParent);
         if (_rotationOnRelease == RotationOnRelease.Initial)
         {
             _transformToMove.rotation = _initialRotation;
