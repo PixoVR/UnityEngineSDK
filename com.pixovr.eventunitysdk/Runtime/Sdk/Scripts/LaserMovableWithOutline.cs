@@ -16,32 +16,26 @@ namespace PixoVR.Event
             _highlightOutline.enabled = false;
         }
 
-        public override void StartTargeting(Hand hand, Grabbable grabbable)
+        public override void StartTargeting()
         {
-            base.StartTargeting(hand, grabbable);
-            if (IsPulling)
-            {
-                return;
-            }
-
+            base.StartTargeting();
             _highlightOutline.enabled = true;
             _highlightOutline.OutlineColor = _targetingColor;
         }
 
-        public override void StopTargeting(Hand hand, Grabbable grabbable)
+        public override void StopTargeting()
         {
-            base.StopTargeting(hand, grabbable);
-            if (IsPulling)
-            {
-                return;
-            }
+            base.StopTargeting();
             _highlightOutline.enabled = false;
         }
     
         public override void OnTriggerGrab(Hand hand, Grabbable grabbable)
         {
             base.OnTriggerGrab(hand, grabbable);
-            _highlightOutline.OutlineColor = _pullingColor;
+            if (IsPulling)
+            {
+                _highlightOutline.OutlineColor = _pullingColor;
+            }
         }
 
         public override void OnTriggerReleased(Hand hand, Grabbable grabbable)

@@ -24,7 +24,7 @@ public class LaserMovable : MonoBehaviour
     [SerializeField] private float _zoomInSpeed = 2;
     [SerializeField] private bool _invertedForward = true;
 
-    private const float MAX_DISTANCE = 25;
+    private const float MAX_DISTANCE = 15;
     private const float MIN_DISTANCE = 1;
     
     private Hand _currentSelectingHand;
@@ -43,8 +43,8 @@ public class LaserMovable : MonoBehaviour
 
     private void OnEnable()
     {
-        _distanceGrabbable.StartTargeting.AddListener(StartTargeting);
-        _distanceGrabbable.StopTargeting.AddListener(StopTargeting);
+        _distanceGrabbable.StartTargeting.AddListener(OnStartTargeting);
+        _distanceGrabbable.StopTargeting.AddListener(OnStopTargeting);
         _distanceGrabbable.StartSelecting.AddListener((Hand hand, Grabbable grabbable) =>
         {
             Debug.Log($"StartSelecting scene path {transform.parent.parent.name}");
@@ -61,8 +61,8 @@ public class LaserMovable : MonoBehaviour
 
     private void OnDisable()
     {
-        _distanceGrabbable.StartTargeting.RemoveListener(StartTargeting);
-        _distanceGrabbable.StopTargeting.RemoveListener(StopTargeting);
+        _distanceGrabbable.StartTargeting.RemoveListener(OnStartTargeting);
+        _distanceGrabbable.StopTargeting.RemoveListener(OnStopTargeting);
         _inputListener.TriggerPressed -= OnTriggerPressed;
         _inputListener.TriggerReleased -= OnTriggerReleased;
     }
@@ -82,18 +82,6 @@ public class LaserMovable : MonoBehaviour
                 MoveAlongRay(yAxis);
             }
         }
-
-        // if (_inputListener.IsButtonPressed(_currentSelectingHand, CommonButton.triggerButton) && !IsPulling)
-        // {
-        //     IsPulling = true;
-        //     OnTriggerGrab(_currentSelectingHand, null);
-        // }
-        //
-        // if (!_inputListener.IsButtonPressed(_currentSelectingHand, CommonButton.triggerButton) && IsPulling)
-        // {
-        //     IsPulling = false;
-        //     OnTriggerReleased(_currentSelectingHand, null);
-        // }
     }
 
     private void MoveAlongRay(float moveDirection)
@@ -122,7 +110,7 @@ public class LaserMovable : MonoBehaviour
     }
     
 
-    public virtual void StartTargeting(Hand hand, Grabbable grabbable)
+    private void OnStartTargeting(Hand hand, Grabbable grabbable)
     {
         if (hand.holdingObj != null || IsPulling)
         {
@@ -131,29 +119,14 @@ public class LaserMovable : MonoBehaviour
         Debug.Log($"StartTargeting scene path {transform.parent.parent.name}");
         _currentSelectingHand = hand;
         IsTargeted = true;
+        StartTargeting();
     }
 
-    private void OnTriggerPressed(Hand hand)
+    public virtual void StartTargeting()
     {
-        Debug.Log($"OnTriggerPressed scene path {transform.parent.parent.name} _currentSelectingHand {_currentSelectingHand}");
-        if (hand == _currentSelectingHand && IsTargeted)
-        {
-            IsPulling = true;
-            OnTriggerGrab(_currentSelectingHand, null);
-        }
     }
 
-    private void OnTriggerReleased(Hand hand)
-    {
-        Debug.Log($"OnTriggerReleased scene path {transform.parent.parent.name} _currentSelectingHand {_currentSelectingHand}");
-        if (hand == _currentSelectingHand && IsTargeted)
-        {
-            IsPulling = false; 
-            OnTriggerReleased(_currentSelectingHand, null);
-        }
-    }
-    
-    public virtual void StopTargeting(Hand hand, Grabbable grabbable)
+    private void OnStopTargeting(Hand hand, Grabbable grabbable)
     {
         if (IsPulling || _startedSelecting)
         {
@@ -162,6 +135,11 @@ public class LaserMovable : MonoBehaviour
         Debug.Log($"StopTargeting scene path {transform.parent.parent.name}");
         _currentSelectingHand = null;
         IsTargeted = false;
+        StopTargeting();
+    }
+    
+    public virtual void StopTargeting()
+    {
     }
     
     public virtual void OnTriggerGrab(Hand hand, Grabbable grabbable)
@@ -170,6 +148,7 @@ public class LaserMovable : MonoBehaviour
         {
             return;
         }
+        IsPulling = true;
         _previousParent = _transformToMove.parent;
         _initialRotation = _transformToMove.rotation;
         _transformToMove.parent = _currentSelectingHand.transform;
@@ -177,7 +156,8 @@ public class LaserMovable : MonoBehaviour
 
     public virtual void OnTriggerReleased(Hand hand, Grabbable grabbable)
     {
-        StopTargeting(hand, grabbable);
+        IsPulling = false; 
+        OnStopTargeting(hand, grabbable);
         _transformToMove.parent = _previousParent;
         if (_rotationOnRelease == RotationOnRelease.Initial)
         {
@@ -187,16 +167,37 @@ public class LaserMovable : MonoBehaviour
         {
             if (Camera.main != null)
             {
+                Vector3 lookPosition = _transformToMove.position - Camera.main.transform.position;
+                //don't change the up vector
+                lookPosition.y = 0;
                 if (_invertedForward)
                 {
-                    _transformToMove.rotation = Quaternion.LookRotation(_transformToMove.position - Camera.main.transform.position);
+                    _transformToMove.rotation = Quaternion.LookRotation(lookPosition);
                 }
                 else
                 {
-                    _transformToMove.rotation = Quaternion.LookRotation(Camera.main.transform.position - _transformToMove.position);
+                    _transformToMove.rotation = Quaternion.LookRotation(Vector3.Scale(lookPosition, new Vector3(-1, -1, -1)));
                 }
-                //_transformToMove.LookAt(_invertedForward ? -Camera.main.transform : Camera.main.transform);
             }
+        }
+    }
+    
+    
+    private void OnTriggerPressed(Hand hand)
+    {
+        Debug.Log($"OnTriggerPressed scene path {transform.parent.parent.name} _currentSelectingHand {_currentSelectingHand}");
+        if (hand == _currentSelectingHand && IsTargeted)
+        {
+            OnTriggerGrab(_currentSelectingHand, null);
+        }
+    }
+
+    private void OnTriggerReleased(Hand hand)
+    {
+        Debug.Log($"OnTriggerReleased scene path {transform.parent.parent.name} _currentSelectingHand {_currentSelectingHand}");
+        if (hand == _currentSelectingHand && IsTargeted)
+        {
+            OnTriggerReleased(_currentSelectingHand, null);
         }
     }
 }
