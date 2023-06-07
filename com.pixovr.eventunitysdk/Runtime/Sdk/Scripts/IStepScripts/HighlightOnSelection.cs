@@ -5,6 +5,10 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Highlight an object when the pointer is on it or when the hand is close to it
+    /// This is often used to interact with objects in evaluation mode
+    /// </summary>
     public class HighlightOnSelection : IStep
     {
         public event Action OnFunctionFinished;

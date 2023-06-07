@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Stop function of cyclically launching the method after some time specified in the steplist
+    /// </summary>
     public class StopTimer : IStep
     {
         public event Action OnFunctionFinished;

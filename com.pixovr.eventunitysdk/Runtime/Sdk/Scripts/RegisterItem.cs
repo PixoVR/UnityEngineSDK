@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Interactable object self-registration in step manager logic
+    /// </summary>
     public class RegisterItem : MonoBehaviour
     {
          private ItemsEnum ItemId;

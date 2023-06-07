@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// TurnOnOff (Off) method call function
+    /// </summary>
     public class TurnOffObjects : IStep
     {
         public event Action OnFunctionFinished;

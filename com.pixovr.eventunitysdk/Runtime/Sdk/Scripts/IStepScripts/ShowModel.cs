@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Show model method call
+    /// </summary>
     public class ShowModel : IStep
     {
 

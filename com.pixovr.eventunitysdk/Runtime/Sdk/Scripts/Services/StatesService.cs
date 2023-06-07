@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Logic for saving and unloading states during project execution
+    /// </summary>
     public static class StatesService
     {
         private static readonly Dictionary<Type, object> _states = new Dictionary<Type, object>();

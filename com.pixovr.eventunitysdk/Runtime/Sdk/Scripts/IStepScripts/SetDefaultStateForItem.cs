@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Function of returning an object to its initial state
+    /// </summary>
     public class SetDefaultStateForItem : IStep
     {
         public event Action OnFunctionFinished;

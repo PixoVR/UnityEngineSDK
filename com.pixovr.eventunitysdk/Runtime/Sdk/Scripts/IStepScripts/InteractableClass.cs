@@ -9,6 +9,10 @@ using Random = UnityEngine.Random;
 
 namespace PixoVR.Event
 {
+    /// <summary>s
+    /// Base class for interactable objects with which the step manager interacts.
+    /// It also stores a set of basic functions
+    /// </summary>
     [RequireComponent(typeof(RegisterItem))]
     public abstract class InteractableClass : MonoBehaviour
     {
@@ -32,6 +36,10 @@ namespace PixoVR.Event
 
         private Coroutine _timerCoroutine;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="state"></param>
         public virtual void Interactive(bool state)
         {
             IsActive = state;
@@ -48,6 +56,9 @@ namespace PixoVR.Event
             IsActive = state;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         protected void ShowModels()
         {
             if (correctModels.Length > 0)
@@ -68,6 +79,10 @@ namespace PixoVR.Event
             }
         }
 
+        /// <summary>
+        /// Highlight an object
+        /// </summary>
+        /// <param name="state"></param>
         public virtual void Highlight(bool state)
         {
             if (_outline == null)
@@ -89,6 +104,10 @@ namespace PixoVR.Event
             }
         }
 
+        /// <summary>
+        /// Highlight the object with a pointer or hand approach.
+        /// Mainly used in evaluation mode
+        /// </summary>
         public virtual void WaitForSelection()
         {
             if (!_waitingForSelection)
@@ -114,6 +133,9 @@ namespace PixoVR.Event
             }
         }
 
+        /// <summary>
+        /// Disable waiting for object highlighting with a pointer or hand approach. Mainly used in eval fashion
+        /// </summary>
         public virtual void TurnOffWaitForSelection()
         {
             if (_waitingForSelection)
@@ -149,10 +171,17 @@ namespace PixoVR.Event
             Highlight(false);
         }
 
+        /// <summary>
+        /// Enable inpection menu UI
+        /// </summary>
+        /// <param name="quizId"></param>
         public virtual void OpenInspectionMenu(string quizId)
         {
         }
 
+        /// <summary>
+        /// Enable parts of some object childs models. Useful for configuring object breakdowns
+        /// </summary>some
         public virtual void ShowModel()
         {
             foreach (var model in correctModels)
@@ -166,6 +195,9 @@ namespace PixoVR.Event
             }
         }
 
+        /// <summary>
+        /// Disable parts of some object childs  models. Useful for configuring object breakdowns
+        /// </summary>
         public virtual void HideModel()
         {
             foreach (var model in correctModels)
@@ -183,20 +215,35 @@ namespace PixoVR.Event
         {
         }
 
+        /// <summary>
+        /// Restoring the original state of an object after any actions with it
+        /// </summary>
         public virtual void SetDefaultState()
         {
         }
 
+        /// <summary>
+        /// Generate a breakdown on the object with a certain probability
+        /// </summary>
+        /// <param name="percentBroke"></param>
         public virtual void GenerateBreakdown(int percentBroke)
         {
             IsBroken = Random.Range(MinValue, MaxValue) <= percentBroke;
         }
 
+        /// <summary>
+        /// Used to play an animation and wait for it to finish.
+        /// </summary>
+        /// <param name="playForward"></param>
+        /// <param name="callback"></param>
         public virtual void PlayForwardAnimation(bool playForward, Action callback)
         {
             callback?.Invoke();
         }
 
+        /// <summary>
+        /// Used to indicate to the step manager that some actions were performed on the object
+        /// </summary>
         public virtual void Execute()
         {
             EventBetter.Raise(
@@ -207,14 +254,25 @@ namespace PixoVR.Event
             );
         }
 
+        /// <summary>
+        /// Waiting for object activation
+        /// </summary>
+        /// <param name="callback"></param>
         public virtual void ActivateSetCallback(Action callback)
         {
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="turnOn"></param>
         public virtual void TurnOnOffState(bool turnOn)
         {
         }
 
+        /// <summary>
+        /// Remove from the broken state object
+        /// </summary>
         public virtual void RepairElement()
         {
             IsBroken = false;
@@ -260,6 +318,10 @@ namespace PixoVR.Event
             }
         }
 
+        /// <summary>
+        /// Loops and infinitely runs a method after some time in seconds
+        /// </summary>
+        /// <param name="timer"></param>
         public void SetTimer(float timer)
         {
             if (_timerCoroutine != null)
@@ -272,6 +334,9 @@ namespace PixoVR.Event
             _timerCoroutine = StartCoroutine(StartTimer(timer));
         }
 
+        /// <summary>
+        /// Stop loops and infinitely runs a method
+        /// </summary>
         public void StopTimer()
         {
             if (_timerCoroutine != null)

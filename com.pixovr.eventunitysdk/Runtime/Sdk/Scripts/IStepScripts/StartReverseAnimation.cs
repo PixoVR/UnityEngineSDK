@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    ///  Function of playing the reverse animation and waiting for it to complete
+    /// </summary>
     public class StartReverseAnimation : IStep
     {
         public event Action OnFunctionFinished;

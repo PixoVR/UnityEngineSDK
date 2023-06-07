@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Change general voice overs volume functions
+    /// </summary>
     public class SetVoiceOverVolume : IStep
     {
         private readonly AudioService _audioService;
@@ -23,7 +26,7 @@ namespace PixoVR.Event
             Debug.Log("SetVoiceOverVolume : IStep VO:" + function.value);
 
             FunctionFinished();
-            
+
             if (function.additionalValues.Length == 0)
             {
                 Debug.LogError("Audio volume value not added");
@@ -44,7 +47,7 @@ namespace PixoVR.Event
             {
                 _audioService.SetRepeatableSoundVolume(value);
             }
-            
+
             else
             {
                 Debug.LogError("Value is not number value");

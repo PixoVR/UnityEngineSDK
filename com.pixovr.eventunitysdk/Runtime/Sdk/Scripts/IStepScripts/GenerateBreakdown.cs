@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Function of generating a random breakdown for an object with a certain probability
+    /// </summary>
     public class GenerateBreakdown : IStep
     {
         public event Action OnFunctionFinished;

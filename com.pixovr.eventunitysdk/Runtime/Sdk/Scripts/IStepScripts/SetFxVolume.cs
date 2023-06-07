@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Change general fxs volume function
+    /// </summary>
     public class SetFxVolume : IStep
     {
         private readonly AudioService _audioService;

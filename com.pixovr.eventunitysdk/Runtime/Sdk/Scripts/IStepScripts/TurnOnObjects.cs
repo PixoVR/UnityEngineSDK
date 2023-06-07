@@ -4,6 +4,10 @@ using PixoVR.Core;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// TurnOnOff (On) method call function.
+    /// This is often used to include the initial state of an object
+    /// </summary>
     public class TurnOnObjects : IStep
     {
         public event Action OnFunctionFinished;

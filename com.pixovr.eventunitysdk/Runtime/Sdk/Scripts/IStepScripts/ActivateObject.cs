@@ -4,6 +4,10 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Interactive (true) method call on interactable objects function
+    /// Often this is used to enable the ability to grob an object or turn it on with a pointer
+    /// </summary>
     public class ActivateObject : IStep
     {
         public event Action OnFunctionFinished;

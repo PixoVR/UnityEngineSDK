@@ -6,6 +6,10 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Base type for objects with different types of breakdowns
+    /// </summary>
+    /// <typeparam name="TBreakType"></typeparam>
     public class BreakableInteractable<TBreakType> : InteractableClass where TBreakType : Enum
     {
         [SerializeField] private List<Break<TBreakType>> _breaks;

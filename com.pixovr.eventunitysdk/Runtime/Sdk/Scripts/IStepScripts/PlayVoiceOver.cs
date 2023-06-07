@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Voice over play function
+    /// </summary>
     public class PlayVoiceOver : IStep
     {
         public event Action OnFunctionFinished;

@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// TurnOnOFF (false) method call and highlight off on interactable objects function 
+    /// </summary>
     public class TurnOffHighlightObject : IStep
     {
         public event Action OnFunctionFinished;

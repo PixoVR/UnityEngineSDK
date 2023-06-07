@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Interactive (false) method call and highlight off interactable objects function 
+    /// </summary>
     public class DeactivateAndHighlightOff : IStep
     {
         public event Action OnFunctionFinished;

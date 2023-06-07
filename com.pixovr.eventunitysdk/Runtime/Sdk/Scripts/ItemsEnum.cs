@@ -1,5 +1,8 @@
 ﻿namespace PixoVR.Event
 {
+    /// <summary>
+    /// Represents a list of ID for interactable objects
+    /// </summary>
     [System.Serializable]
     public enum ItemsEnum
     {
