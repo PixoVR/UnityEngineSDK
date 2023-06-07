@@ -631,6 +631,34 @@ PrefabInstance:
       propertyPath: m_Alpha
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7658210769432607427, guid: 7d11a11eb9b1f2240bdb0ce2bad6ef6c,
+        type: 3}
+      propertyPath: m_text
+      value: Does the vehicle have windshield wiper fluid and do the wipers function
+        properlyDoes the vehicle have windshield wiper fluid and do the wipers function
+        properly?Does the vehicle have windshield wiper fluid and do the wipers function
+        properly??
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658210769432607427, guid: 7d11a11eb9b1f2240bdb0ce2bad6ef6c,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658210769432607427, guid: 7d11a11eb9b1f2240bdb0ce2bad6ef6c,
+        type: 3}
+      propertyPath: m_fontSizeMax
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658210769432607427, guid: 7d11a11eb9b1f2240bdb0ce2bad6ef6c,
+        type: 3}
+      propertyPath: m_fontSizeMin
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7658210769432607427, guid: 7d11a11eb9b1f2240bdb0ce2bad6ef6c,
+        type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8877612499173157697, guid: 7d11a11eb9b1f2240bdb0ce2bad6ef6c,
         type: 3}
       propertyPath: m_AnchorMax.y

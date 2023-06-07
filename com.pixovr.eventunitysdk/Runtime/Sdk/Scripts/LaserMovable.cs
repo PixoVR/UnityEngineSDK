@@ -65,6 +65,15 @@ public class LaserMovable : MonoBehaviour
         _distanceGrabbable.StopTargeting.RemoveListener(OnStopTargeting);
         _inputListener.TriggerPressed -= OnTriggerPressed;
         _inputListener.TriggerReleased -= OnTriggerReleased;
+        
+        if (_currentSelectingHand != null)
+        {
+            OnTriggerReleased(_currentSelectingHand);
+        }
+
+        IsPulling = false;
+        IsTargeted = false;
+        _currentSelectingHand = null;
     }
 
     private void Update()
