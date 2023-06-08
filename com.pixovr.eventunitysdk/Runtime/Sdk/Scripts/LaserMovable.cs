@@ -47,12 +47,10 @@ public class LaserMovable : MonoBehaviour
         _distanceGrabbable.StopTargeting.AddListener(OnStopTargeting);
         _distanceGrabbable.StartSelecting.AddListener((Hand hand, Grabbable grabbable) =>
         {
-            Debug.Log($"StartSelecting scene path {transform.parent.parent.name}");
             _startedSelecting = true;
         });
         _distanceGrabbable.StopSelecting.AddListener((Hand hand, Grabbable grabbable) =>
         {
-            Debug.Log($"StopSelecting scene path {transform.parent.parent.name}");
             _startedSelecting = false;
         });
         _inputListener.TriggerPressed += OnTriggerPressed;
@@ -125,7 +123,6 @@ public class LaserMovable : MonoBehaviour
         {
             return;
         }
-        Debug.Log($"StartTargeting scene path {transform.parent.parent.name}");
         _currentSelectingHand = hand;
         IsTargeted = true;
         StartTargeting();
@@ -141,7 +138,6 @@ public class LaserMovable : MonoBehaviour
         {
             return;
         }
-        Debug.Log($"StopTargeting scene path {transform.parent.parent.name}");
         _currentSelectingHand = null;
         IsTargeted = false;
         StopTargeting();
@@ -194,7 +190,6 @@ public class LaserMovable : MonoBehaviour
     
     private void OnTriggerPressed(Hand hand)
     {
-        Debug.Log($"OnTriggerPressed scene path {transform.parent.parent.name} _currentSelectingHand {_currentSelectingHand}");
         if (hand == _currentSelectingHand && IsTargeted)
         {
             OnTriggerGrab(_currentSelectingHand, null);
@@ -203,7 +198,6 @@ public class LaserMovable : MonoBehaviour
 
     private void OnTriggerReleased(Hand hand)
     {
-        Debug.Log($"OnTriggerReleased scene path {transform.parent.parent.name} _currentSelectingHand {_currentSelectingHand}");
         if (hand == _currentSelectingHand && IsTargeted)
         {
             OnTriggerReleased(_currentSelectingHand, null);
