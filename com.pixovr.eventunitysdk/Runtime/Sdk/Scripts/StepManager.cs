@@ -12,6 +12,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Main system for working with steps lists
+    /// </summary>
     public class StepManager : MonoBehaviour
     {
         public static bool isListen = false;
@@ -146,6 +149,11 @@ namespace PixoVR.Event
             StartScenario();
         }
 
+        /// <summary>
+        /// Get scene object by item id
+        /// </summary>
+        /// <param name="itemId"></param>
+        /// <returns></returns>
         public InteractableClass GetGameObjectByID(ItemsEnum itemId)
         {
             return dictionaryOfItems.GetValueOrDefault(itemId);
@@ -190,7 +198,7 @@ namespace PixoVR.Event
             UpdateDebugUI();
             StartFunction(stepItem);
         }
-
+        
         private void StartFunction(StepItem stepItem)
         {
             StepFunction stepFunction = stepItem.functionsStep[_currentFunctionID];
@@ -363,6 +371,12 @@ namespace PixoVR.Event
             }
         }
 
+        /// <summary>
+        /// Runs a function and waits for its execution to complete, then moves on to the next one.
+        /// </summary>
+        /// <param name="step"></param>
+        /// <param name="stepItem"></param>
+        /// <param name="function"></param>
         private void ExecuteFunction(IStep step, StepItem stepItem, StepFunction function)
         {
             List<InteractableClass> listGameObjects = new List<InteractableClass>();
@@ -444,6 +458,10 @@ namespace PixoVR.Event
             dictionaryOfItems.Add(item, interactableClass);
         }
 
+        /// <summary>
+        /// Save self-registering interactable objects
+        /// </summary>
+        /// <param name="item"></param>
         private void RegisterTriggeredItems(ItemsEnum item)
         {
             Debug.Log("RegisterClickOnItems  item : " + item);

@@ -2,6 +2,9 @@ using System;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// A list of functions ID that are used by the step manager to call specific methods
+    /// </summary>
     [Serializable]
     public enum Function
     {

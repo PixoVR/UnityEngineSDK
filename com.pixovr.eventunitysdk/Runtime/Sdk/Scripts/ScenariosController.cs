@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// System for transferring state from lobby to scenario 
+    /// </summary>
     public class ScenariosController : MonoBehaviour
     {
         [SerializeField] private ScenariosDataSO scenariosData;
@@ -29,7 +32,7 @@ namespace PixoVR.Event
         {
             EventBetter.Unlisten<ScenarioSelectedEvent>(this);
         }
-
+        
         public void SaveScenario(Scenario scenario)
         {
             _scenario = scenario;

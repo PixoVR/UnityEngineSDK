@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Function of waiting for the player to teleport to a position
+    /// </summary>
     public class TeleportToPosition : IStep
     {
         public event Action OnFunctionFinished;

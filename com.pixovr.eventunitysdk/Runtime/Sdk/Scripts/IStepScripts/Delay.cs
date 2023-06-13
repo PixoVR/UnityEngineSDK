@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Next function execution delay in seconds function
+    /// </summary>
     public class Delay : IStep
     {
         public event Action OnFunctionFinished;

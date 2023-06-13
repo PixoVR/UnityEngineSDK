@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Function of showing the inspection report for the current interactable object
+    /// </summary>
     public class OpenInspectionMenuForItem : IStep
     {
         public event Action OnFunctionFinished;

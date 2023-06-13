@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    ///  Function of playing the animation and waiting for it to complete
+    /// </summary>
     public class StartPlayAnimation : IStep
     {
         public event Action OnFunctionFinished;

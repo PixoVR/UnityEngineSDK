@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Highlight on objects function
+    /// </summary>
     public class HighlightObject : IStep
     {
         public event Action OnFunctionFinished;

@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 namespace PixoVR.Core.Fade
 {
+    /// <summary>
+    /// Main camera fade logic
+    /// </summary>
     public class FadeEffect : MonoBehaviour
     {
         [SerializeField] private RawImage _fadeRawImage;
