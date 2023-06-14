@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using PixoVR.Vrinput;
 using PixoVR.Audio;
 using PixoVR.Core;
@@ -514,6 +515,17 @@ namespace PixoVR.Event
                     go.SetActive(isActive);
                 }
             }
+        }
+
+        public override void SetParametersForItem(string quizId, string[] additionalValues)
+        {
+            _currentQuiz = _quizData.GetQuizItem(quizId);
+            var firstQuestion = _currentQuiz.Questions[0];
+            
+            firstQuestion.SetCorrectAnswer(additionalValues[0]);
+            firstQuestion.SetSelectedAnswer(additionalValues[1]);
+            
+            SetInspectedMark(firstQuestion.BreakableObjectID);
         }
     }
 }

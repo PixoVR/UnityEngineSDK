@@ -215,6 +215,11 @@ namespace PixoVR.Event
         {
         }
 
+        public virtual void SetParametersForItem(string value, string[] additionalValues)
+        {
+            
+        }
+
         /// <summary>
         /// Restoring the original state of an object after any actions with it
         /// </summary>
