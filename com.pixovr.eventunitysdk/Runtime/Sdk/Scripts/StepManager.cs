@@ -286,6 +286,11 @@ namespace PixoVR.Event
                     Debug.Log("case Function:OpenInspectionMenuForItem");
                     ExecuteFunction(new OpenInspectionMenuForItem(), stepItem, stepFunction);
 
+                    break;                
+                case Function.SET_ADDITIONAL_PARAMS_FOR_ITEM:
+                    Debug.Log("case Function:SetAdditionalParamsForItem");
+                    ExecuteFunction(new SetAdditionalParamsForItem(), stepItem, stepFunction);
+
                     break;
                 case Function.PREPARE_INSPECTION_REPORT:
                     Debug.Log("case Function:PrepareInspectionReport");
