@@ -67,6 +67,7 @@ public class BreakdownDebug : MonoBehaviour
             }
         }
 
-        _text.text = stringBuilder.ToString();
+        Debug.Log($"BreakdownDebug data {stringBuilder}");
+       // _text.text = stringBuilder.ToString();
     }
 }
