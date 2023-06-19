@@ -315,7 +315,6 @@ namespace PixoVR.Event
                     {
                         _isShouldWaitForEndingVO = false;
                         _canvasGroup.interactable = true;
-                        _confirmButton.interactable = true;
                     };
                 }
             }
