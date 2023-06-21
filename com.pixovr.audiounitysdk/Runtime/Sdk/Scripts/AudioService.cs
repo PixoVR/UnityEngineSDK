@@ -429,6 +429,18 @@ namespace PixoVR.Audio
 
             RepeatableAudioStopped?.Invoke();
         }
+        
+        public void StopOnceTimeTemporarily()
+        {
+            if (PlayOnceAudio == null)
+            {
+                Debug.LogWarning("PlayOnceAudio sound is not exist");
+                return;
+            }
+
+            PlayOnceAudio.Audio.Stop();
+            PlayOnceAudio = null;
+        }
 
         public void StopAllVoiceOvers()
         {
