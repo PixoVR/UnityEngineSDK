@@ -209,17 +209,17 @@ namespace PixoVR.Event
             switch (stepFunction.function)
             {
                 case Function.ACTIVATE_OBJECT:
-                    Debug.Log("case Function.ActivateObject");
+                    Debug.Log($"case Function.ActivateObject {stepItem.stepID}");
                     ExecuteFunction(new ActivateObject(), stepItem, stepFunction);
 
                     break;
                 case Function.DEACTIVATE_OBJECT:
-                    Debug.Log("case Function.DeactivateObject");
+                    Debug.Log($"case Function.DeactivateObject {stepItem.stepID}");
                     ExecuteFunction(new DeactivateObject(), stepItem, stepFunction);
 
                     break;
                 case Function.HIGHLIGHT_OBJECTS:
-                    Debug.Log("case Function.HighlightObjects");
+                    Debug.Log($"case Function.HighlightObjects {stepItem.stepID}");
 
                     if (StatesService.GetState<ScenarioState>().IsEvaluation)
                     {
@@ -232,11 +232,11 @@ namespace PixoVR.Event
 
                     break;
                 case Function.TURN_OFF_HIGHLIGHT_OBJECT:
-                    Debug.Log("case Function.TurnOffHighlightObject");
+                    Debug.Log($"case Function.TurnOffHighlightObject {stepItem.stepID}");
                     ExecuteFunction(new TurnOffHighlightObject(), stepItem, stepFunction);
                     break;
                 case Function.ACTIVATE_AND_HIGHLIGHT:
-                    Debug.Log("case Function.ActivateAndHighlight");
+                    Debug.Log($"case Function.ActivateAndHighlight {stepItem.stepID}");
 
                     if (StatesService.GetState<ScenarioState>().IsEvaluation)
                     {
@@ -249,66 +249,66 @@ namespace PixoVR.Event
 
                     break;
                 case Function.DEACTIVATE_AND_HIGHLIGHT_OFF:
-                    Debug.Log("case Function.DeactivateAndHighlightOff");
+                    Debug.Log($"case Function.DeactivateAndHighlightOff {stepItem.stepID}");
                     ExecuteFunction(new DeactivateAndHighlightOff(), stepItem, stepFunction);
                     break;
                 case Function.PLAY_VOICE_OVER:
-                    Debug.Log("case Function.PlayVoiceOver");
+                    Debug.Log($"case Function.PlayVoiceOver {stepItem.stepID}");
                     ExecuteFunction(new PlayVoiceOver(), stepItem, stepFunction);
 
                     break;
                 case Function.GRABLE_OR_INTERACT_OBJECT:
-                    Debug.Log("case Function.GrableOrInteractObject");
+                    Debug.Log($"case Function.GrableOrInteractObject {stepItem.stepID}");
                     ExecuteFunction(new GrableOrInteractObject(), stepItem, stepFunction);
 
                     break;
                 case Function.TELEPORT_TO_POSITION:
-                    Debug.Log("case Function.TeleportToPosition");
+                    Debug.Log($"case Function.TeleportToPosition {stepItem.stepID}");
                     ExecuteFunction(new TeleportToPosition(), stepItem, stepFunction);
 
                     break;
                 case Function.TRANSIT_TO_SCENE:
-                    Debug.Log("case Function.TransitToScene");
+                    Debug.Log($"case Function.TransitToScene {stepItem.stepID}");
                     ExecuteFunction(new TransitToScene(), stepItem, stepFunction);
 
                     break;
                 case Function.START_PLAY_ANIMATION:
-                    Debug.Log("case Function:StartPlayAnimation");
+                    Debug.Log($"case Function:StartPlayAnimation {stepItem.stepID}");
                     ExecuteFunction(new StartPlayAnimation(), stepItem, stepFunction);
 
                     break;
                 case Function.START_REVERSE_ANIMATION:
-                    Debug.Log("case Function:StartReverseAnimation");
+                    Debug.Log($"case Function:StartReverseAnimation {stepItem.stepID}");
                     ExecuteFunction(new StartReverseAnimation(), stepItem, stepFunction);
 
                     break;
                 case Function.OPEN_INSPECTION_MENU_FOR_ITEM:
-                    Debug.Log("case Function:OpenInspectionMenuForItem");
+                    Debug.Log($"case Function:OpenInspectionMenuForItem {stepItem.stepID}");
                     ExecuteFunction(new OpenInspectionMenuForItem(), stepItem, stepFunction);
 
                     break;                
                 case Function.SET_ADDITIONAL_PARAMS_FOR_ITEM:
-                    Debug.Log("case Function:SetAdditionalParamsForItem");
+                    Debug.Log($"case Function:SetAdditionalParamsForItem {stepItem.stepID}");
                     ExecuteFunction(new SetAdditionalParamsForItem(), stepItem, stepFunction);
 
                     break;
                 case Function.PREPARE_INSPECTION_REPORT:
-                    Debug.Log("case Function:PrepareInspectionReport");
+                    Debug.Log($"case Function:PrepareInspectionReport {stepItem.stepID}");
                     ExecuteFunction(new PrepareInspectionReport(), stepItem, stepFunction);
 
                     break;
                 case Function.SHOW_MODEL:
-                    Debug.Log("case Function.SHOW_MODEL");
+                    Debug.Log($"case Function.SHOW_MODEL {stepItem.stepID}");
                     ExecuteFunction(new ShowModel(), stepItem, stepFunction);
 
                     break;
                 case Function.HIDE_MODEL:
-                    Debug.Log("case Function.HIDE_MODEL");
+                    Debug.Log($"case Function.HIDE_MODEL {stepItem.stepID}");
                     ExecuteFunction(new HideModel(), stepItem, stepFunction);
 
                     break;
                 case Function.GENERATE_BREAKDOWN:
-                    Debug.Log("case Function:GenerateBreakdown");
+                    Debug.Log($"case Function:GenerateBreakdown {stepItem.stepID}");
                     ExecuteFunction(new GenerateBreakdown(), stepItem, stepFunction);
                     if (_breakdownDebug != null)
                     {
@@ -317,58 +317,58 @@ namespace PixoVR.Event
 
                     break;
                 case Function.SET_DEFAULT_STATE:
-                    Debug.Log("case Function:SetDefaultStateForItem");
+                    Debug.Log($"case Function:SetDefaultStateForItem {stepItem.stepID}");
                     ExecuteFunction(new SetDefaultStateForItem(), stepItem, stepFunction);
 
                     break;
                 case Function.TURN_ON_OBJECTS:
-                    Debug.Log("case Function.ActivateObject");
+                    Debug.Log($"case Function.ActivateObject {stepItem.stepID}");
                     ExecuteFunction(new TurnOnObjects(), stepItem, stepFunction);
 
                     break;
                 case Function.TURN_OFF_OBJECTS:
-                    Debug.Log("case Function.DeactivateObject");
+                    Debug.Log($"case Function.DeactivateObject {stepItem.stepID}");
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
 
                     break;
                 case Function.WAITING_FOR_CHOICE:
-                    Debug.Log("case Function.WaitingForChoice");
+                    Debug.Log($"case Function.WaitingForChoice {stepItem.stepID}");
                     isWaitForUserChoice = true;
                     ExecuteFunction(new TurnOffObjects(), stepItem, stepFunction);
 
                     break;
                 case Function.HIGHLIGHT_ON_SELECTION:
-                    Debug.Log("case Function.HighlightOnSelection");
+                    Debug.Log($"case Function.HighlightOnSelection {stepItem.stepID}");
                     ExecuteFunction(new HighlightOnSelection(), stepItem, stepFunction);
 
                     break;
                 case Function.DELAY:
-                    Debug.Log("case Function.Delay");
+                    Debug.Log($"case Function.Delay {stepItem.stepID}");
                     ExecuteFunction(new Delay(), stepItem, stepFunction);
                     break;
 
                 case Function.SET_VOICE_OVER_VOLUME:
-                    Debug.Log("case Function.SetVoiceOverVolume");
+                    Debug.Log($"case Function.SetVoiceOverVolume {stepItem.stepID}");
                     ExecuteFunction(new SetVoiceOverVolume(), stepItem, stepFunction);
                     break;
 
                 case Function.SET_FX_VOLUME:
-                    Debug.Log("case Function.Delay");
+                    Debug.Log($"case Function.Delay {stepItem.stepID}");
                     ExecuteFunction(new SetFxVolume(), stepItem, stepFunction);
                     break;
 
                 case Function.CHECK_ALREADY_INSPECTION:
-                    Debug.Log("case Function.CheckAlreadyInspection");
+                    Debug.Log($"case Function.CheckAlreadyInspection {stepItem.stepID}");
                     ExecuteFunction(new CheckAlreadyInspection(), stepItem, stepFunction);
                     break;
                 
                 case Function.SET_TIMER:
-                    Debug.Log("case Function.SET_TIMER");
+                    Debug.Log($"case Function.SET_TIMER {stepItem.stepID}");
                     ExecuteFunction(new SetTimer(), stepItem, stepFunction);
                     break;
                 
                 case Function.STOP_TIMER:
-                    Debug.Log("case Function.STOP_TIMER");
+                    Debug.Log($"case Function.STOP_TIMER {stepItem.stepID}");
                     ExecuteFunction(new StopTimer(), stepItem, stepFunction);
                     break;
                 default:

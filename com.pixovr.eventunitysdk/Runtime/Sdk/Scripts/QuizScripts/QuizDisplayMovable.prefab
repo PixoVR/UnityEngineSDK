@@ -118,6 +118,11 @@ PrefabInstance:
       propertyPath: _transformToMove
       value: 
       objectReference: {fileID: 4133177957677503206}
+    - target: {fileID: 4422419437035907223, guid: 7fdec7b130384634ca93962d19f3734a,
+        type: 3}
+      propertyPath: _rotationOnRelease
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4422419437815784833, guid: 7fdec7b130384634ca93962d19f3734a,
         type: 3}
       propertyPath: m_IsActive
