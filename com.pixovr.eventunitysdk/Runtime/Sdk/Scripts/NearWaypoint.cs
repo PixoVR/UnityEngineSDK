@@ -1,7 +1,13 @@
+using PixoVR.Core;
 using UnityEngine;
 
 namespace PixoVR.Event
 {
+    public class WaypointRespawnEvent
+    {
+        public Transform RespawnTransform { get; set; }
+    }
+
     public class NearWaypoint : MonoBehaviour
     {
         [SerializeField] private GameObject[] waypoints;
@@ -37,6 +43,11 @@ namespace PixoVR.Event
         {
             transform.SetPositionAndRotation(waypoints[index].transform.position,
                 waypoints[index].transform.rotation);
+            
+            EventBetter.Raise(new WaypointRespawnEvent()
+            {
+                RespawnTransform = transform
+            });
         }
     }
 }

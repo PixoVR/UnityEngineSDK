@@ -12,6 +12,7 @@ public enum RotationOnRelease
 {
     None,
     Initial,
+    OnGrabStart,
     LookAtCamera
 }
 
@@ -31,7 +32,9 @@ public class LaserMovable : MonoBehaviour
     public bool IsPulling { get; internal set; }
     public bool IsTargeted { get; internal set; }
     private Transform _previousParent = null;
-    private Quaternion _initialRotation;
+    private Quaternion _rotationOnGrab;
+    private Vector3 _initialPosition;
+    private Quaternion _intitialRotation;
     private InputListener _inputListener;
 
     private bool _startedSelecting = false;
@@ -39,6 +42,8 @@ public class LaserMovable : MonoBehaviour
     public virtual void Awake()
     {
         _inputListener = ServiceLocator.Resolve<InputListener>();
+        _initialPosition = _transformToMove.position;
+        _intitialRotation = _transformToMove.rotation;
     }
 
     private void OnEnable()
@@ -55,10 +60,37 @@ public class LaserMovable : MonoBehaviour
         });
         _inputListener.TriggerPressed += OnTriggerPressed;
         _inputListener.TriggerReleased += OnTriggerReleased;
+
+        EventBetter.Listen(this, (WaypointRespawnEvent respawnEvent) =>
+        {
+            if (respawnEvent.RespawnTransform == _transformToMove)
+            {
+                _initialPosition = _transformToMove.position;
+                _intitialRotation = _transformToMove.rotation;
+            }
+        });
+        
+        EventBetter.Listen(this, (LongPressEvent longPressEvent) =>
+        {
+            if (longPressEvent.Button != CommonButton.gripButton)
+            {
+                return;
+            }
+            
+            if (_currentSelectingHand != null)
+            {
+                OnTriggerReleased(_currentSelectingHand);
+            }
+
+            _transformToMove.position = _initialPosition;
+            _transformToMove.rotation = _intitialRotation;
+        });
     }
 
     private void OnDisable()
     {
+        EventBetter.Unlisten<LongPressEvent>(this);
+        EventBetter.Unlisten<WaypointRespawnEvent>(this);
         _distanceGrabbable.StartTargeting.RemoveListener(OnStartTargeting);
         _distanceGrabbable.StopTargeting.RemoveListener(OnStopTargeting);
         _inputListener.TriggerPressed -= OnTriggerPressed;
@@ -155,7 +187,7 @@ public class LaserMovable : MonoBehaviour
         }
         IsPulling = true;
         _previousParent = _transformToMove.parent;
-        _initialRotation = _transformToMove.rotation;
+        _rotationOnGrab = _transformToMove.rotation;
         _transformToMove.SetParent(_currentSelectingHand.transform);
     }
 
@@ -166,7 +198,11 @@ public class LaserMovable : MonoBehaviour
         _transformToMove.SetParent(_previousParent);
         if (_rotationOnRelease == RotationOnRelease.Initial)
         {
-            _transformToMove.rotation = _initialRotation;
+            _transformToMove.rotation = _intitialRotation;
+        }
+        else if (_rotationOnRelease == RotationOnRelease.OnGrabStart)
+        {
+            _transformToMove.rotation = _rotationOnGrab;
         }
         else if (_rotationOnRelease == RotationOnRelease.LookAtCamera)
         {
