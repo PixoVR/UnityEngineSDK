@@ -280,13 +280,13 @@ namespace PixoVR.Audio
         
         public void PlayOnceTime(string voiceOverName)
         {
-            if (PlayOnceAudio != null)
-            {
-                if (PlayOnceAudio.Name == voiceOverName)
-                {
-                    return;
-                }
-            }
+            // if (PlayOnceAudio != null)
+            // {
+            //     if (PlayOnceAudio.Name == voiceOverName)
+            //     {
+            //         return;
+            //     }
+            // }
             var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
 
             PlayOnceTime(voiceOverAudioClip, voiceOverName);
@@ -356,6 +356,7 @@ namespace PixoVR.Audio
                 string idVO = LastPlayedRepeatableAudio.Name;
                 LastPlayedRepeatableAudio = null;
                 OnceTimeAudioStopped?.Invoke(idVO);
+                PlayOnceAudio.Name = null;
                 PlayOnceAudio = null;
                 return;
             }
@@ -439,6 +440,17 @@ namespace PixoVR.Audio
             }
 
             PlayOnceAudio.Audio.Stop();
+            PlayOnceAudio = null;
+        }
+        
+        public void CleanOnceTimeVO()
+        {
+            if (PlayOnceAudio == null)
+            {
+                Debug.LogWarning("PlayOnceAudio sound is not exist");
+                return;
+            }
+
             PlayOnceAudio = null;
         }
 
