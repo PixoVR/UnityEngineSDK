@@ -483,6 +483,8 @@ namespace PixoVR.Event
             var isFirstItem = items[0] == item;
             listOfTrigeredItems.Add(item);
 
+            var itemsID = function.additionalValues;
+
             var isActionAssessment = function.value != String.Empty;
 
             if (!isWaitForUserChoice)
@@ -501,7 +503,8 @@ namespace PixoVR.Event
                 }
                 else
                 {
-                    if (stepItem.voiceOverIDWrongAction != string.Empty)
+                    if (stepItem.voiceOverIDWrongAction != string.Empty 
+                        && !(itemsID.Any(s => s == item.ToString())))
                     {
                         PlayVoiceOverOnceTime(stepItem.voiceOverIDWrongAction);
                     }
@@ -617,14 +620,26 @@ namespace PixoVR.Event
                 );
                 _audioService.PauseRepeatable();
                 _audioService.PlayOnceTime(idVo);
+                if (!guideModeState.IsSoundEnabled)
+                {
+                    _audioService.MuteRepeatableSound();
+                }
+
                 _audioService.OnceTimeAudioStopped += AudioServiceOnOnceTimeAudioStopped;
             }
         }
 
         private void AudioServiceOnOnceTimeAudioStopped(string voID)
         {
+            var guideModeState = StatesService.GetState<GuideModeState>();
+            
             PlayVoiceOver(voID);
+            if (!guideModeState.IsSoundEnabled)
+            {
+                _audioService.MuteRepeatableSound();
+            }
             _audioService.OnceTimeAudioStopped -= AudioServiceOnOnceTimeAudioStopped;
+            _audioService.CleanOnceTimeVO();
         }
 
         public void SetActionResultInQuiz(string quizID, bool isActionCorrect)
