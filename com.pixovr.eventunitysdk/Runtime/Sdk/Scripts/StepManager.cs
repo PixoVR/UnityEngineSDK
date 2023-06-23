@@ -189,6 +189,7 @@ namespace PixoVR.Event
             }
 
             _audioService.StopRepeatable();
+            _audioService.StopOnceTimeTemporarily();
 
             _currentStepID = stepItem.stepID;
             isWaitForUserChoice = false;
