@@ -181,12 +181,10 @@ namespace PixoVR.Event
 
         private IEnumerator StartStep_FunctionEnumerator(StepItem stepItem)
         {
-            yield return new WaitForSeconds(0.5f);
+            Debug.Log($"StartStep_FunctionEnumerator UnlistenTriggeredItems {stepItem.stepID}");
+            EventBetter.Unlisten<TriggeredItemEvent>(this);
 
-            if (stepItem.waitForUserAction)
-            {
-                EventBetter.Unlisten<TriggeredItemEvent>(this);
-            }
+            yield return new WaitForSeconds(0.5f);
 
             _audioService.StopRepeatable();
             _audioService.StopOnceTimeTemporarily();
@@ -198,6 +196,8 @@ namespace PixoVR.Event
             _currentFunctionID = 0;
             UpdateDebugUI();
             StartFunction(stepItem);
+
+            yield return null;
         }
         
         private void StartFunction(StepItem stepItem)
