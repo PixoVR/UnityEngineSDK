@@ -1,6 +1,6 @@
 {
     "name": "PixoVR.FadeUnitySDK",
-    "rootNamespace": "PicoVR.Fade",
+    "rootNamespace": "PixoVR.Fade",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

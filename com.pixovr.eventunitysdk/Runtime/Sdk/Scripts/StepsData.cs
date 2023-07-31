@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
-    [CreateAssetMenu(menuName = "Scenarios Data Menu/Create Steps Data", fileName = "StepsData", order = 2)]
+    [Obsolete("Use StepsDataSO instead")]
     public class StepsData : ScriptableObject
     {
         public List<StepItem> listOfSteps;
@@ -27,55 +29,32 @@ namespace PixoVR.Event
 
             return null;
         }
-    }
 
-    [Serializable]
-    public class StepItem
-    {
-        [SerializeField] public string stepID;
-        [Space]
-        [SerializeField]public List<StepFunction> functionsStep;
-        [SerializeField] public bool waitForUserAction;
-        [SerializeField] public List<string> nextSteps;
-        [SerializeField] public string voiceOverIDWrongAction;
-    }
-
-    [Serializable]
-    public class StepFunction
-    {
-        [SerializeField] public Function function;
-        [Space] 
-        [FormerlySerializedAs("voiceOverOrAdditionalParams")] 
-        [SerializeField] public string voiceOver;
-        [SerializeField] public List<ItemsEnum> itemsForAction; //view, take, highlight, activate
-        [SerializeField] public bool waitForDone;
-
-        public int GetFunctionId()
+        private void OnValidate()
         {
-            return (int)function;
-        }
-    }
+            Debug.Log($"StepsData {name} validation begin");
 
-    [Serializable]
-    public enum Function
-    {
-        None = -1,
-        ActivateObject = 0,
-        DeactivateObject = 12,
-        HighlightObjects = 1,
-        TurnOffHighlightObject = 7,
-        ActivateAndHighlight = 2,
-        DeactivateAndHighlight = 3,
-        PlayVoiceOver = 4,
-        OpenTheDoor = 5,
-        GrableOrInteractObject = 6,
-        TeleportToPosition = 9,
-        TransitToScene = 10,
-        WaitingForChoice =11, //function which waiting for result of user action with item state after action
-        StartPlayAnimation = 13,
-        StartReverseAnimation =14,
-        OpenInspectionMenuForItem =15,
-        OpenInformationMenuAboutItem =16,
-        GenerateBreakdown = 17
+            for (int i = 0; i < listOfSteps.Count; i++)
+            {
+                var v1 = listOfSteps[i].stepID;
+
+                if (Regex.IsMatch(v1, @"\p{IsCyrillic}"))
+                {
+                    Debug.LogError($"StepsData {v1} Cyrillic symbol presented!!");
+                }
+
+                for (int j = i + 1; j < listOfSteps.Count; j++)
+                {
+                    var v2 = listOfSteps[j].stepID;
+
+                    if (v1.Equals(v2))
+                    {
+                        Debug.LogError($"StepsData {v1} duplicates at position {i}:{j}");
+                    }
+                }
+            }
+
+            Debug.Log($"StepsData {name} validation finish");
+        }
     }
 }

@@ -8,11 +8,18 @@ namespace PixoVR.Core
     public class ServiceRegister : MonoBehaviour
     {
         [SerializeField]
-        MonoBehaviour service;
-        // Start is called before the first frame update
-        void Awake()
+        private MonoBehaviour service;
+
+        private void Awake()
         {
+            Debug.Log(gameObject.name);
+
             ServiceLocator.Register(service);
+        }
+
+        private void OnDestroy()
+        {
+            ServiceLocator.Unregister(service);
         }
     }
 }

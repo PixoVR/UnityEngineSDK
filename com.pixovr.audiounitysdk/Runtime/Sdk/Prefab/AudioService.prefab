@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3464576116784493054}
   - component: {fileID: 1094285987350606947}
-  - component: {fileID: 1033546171801082854}
+  - component: {fileID: 2518597412344068074}
   m_Layer: 0
   m_Name: AudioService
   m_TagString: Untagged
@@ -45,100 +45,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f52c6fac532fc247885a2f70912c2f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audiosource: {fileID: 1033546171801082854}
---- !u!82 &1033546171801082854
-AudioSource:
+  voices: {fileID: 11400000, guid: 08c472c0799d3fc45bba50b6a52647fc, type: 2}
+  soundsFx: {fileID: 11400000, guid: d886c6ac068489340a8f192a23d49c30, type: 2}
+  defaultSpatialSoundSettings:
+    maxDistance: 50
+    audioRolloffMode: 0
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: -0.084999494
+        outSlope: -0.084999494
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.99567527
+      - serializedVersion: 3
+        time: 0.09727742
+        value: 0.93802
+        inSlope: -1.5167906
+        outSlope: -1.5167906
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.66184616
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.32887924
+        value: 0.3837774
+        inSlope: -1.5183195
+        outSlope: -1.5183195
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.29373056
+        outWeight: 0.100853786
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -0.06528879
+        outSlope: -0.06528879
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.12567328
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+--- !u!114 &2518597412344068074
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3035058626533270131}
   m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2843dfe7fca5e840b359dbaa7f3dd5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  service: {fileID: 1094285987350606947}

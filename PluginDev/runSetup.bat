@@ -1,5 +1,5 @@
 @echo off
-
+set completion-ignore-case on
 :: BatchGotAdmin
 :-------------------------------------
 REM  --> Check for permissions

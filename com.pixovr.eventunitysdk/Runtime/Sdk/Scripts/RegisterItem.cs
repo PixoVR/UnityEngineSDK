@@ -1,14 +1,16 @@
 using System;
 using PixoVR.Core;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Interactable object self-registration in step manager logic
+    /// </summary>
     public class RegisterItem : MonoBehaviour
     {
-        [FormerlySerializedAs("itemId")] public ItemsEnum ItemId;
-        [SerializeField] private InteractableClass interactableClassItem;
+         private ItemsEnum ItemId;
+         private InteractableClass interactableClassItem;
 
         private void Start()
         {
@@ -29,20 +31,28 @@ namespace PixoVR.Event
 
         private void Register()
         {
-            interactableClassItem.ItemId = ItemId;
-            Register(ItemId);
+            ItemId = interactableClassItem.ItemId;
+            if (ItemId >= 0)
+            {
+                Register(ItemId,interactableClassItem);
+            }
+
             foreach (var item in interactableClassItem.StepsId)
             {
-                if (((int)item >= 0) && (item != ItemId))
+                if (item != ItemId)
                 {
-                    Register(item);
+                    Register(item,interactableClassItem);
                 }
             }
         }
 
-        private void Register(ItemsEnum itemId)
+        public void Register(ItemsEnum itemId,InteractableClass interactableClassItem)
         {
-            Debug.Log("ItemInformation ", this);
+            if ((int)itemId<0)
+            {
+                return;
+            }
+            
             EventBetter.Raise(new ItemInformation()
             {
                 Item = itemId,
@@ -50,8 +60,7 @@ namespace PixoVR.Event
             });
         }
     }
-
-
+    
     [Serializable]
     public class ItemInformation
     {

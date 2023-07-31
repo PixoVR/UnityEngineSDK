@@ -4,11 +4,26 @@ using UnityEngine;
 
 namespace PixoVR.Event
 {
+    /// <summary>
+    /// Interactive (true) method call and highlight on objects function 
+    /// </summary>
     public class ActivateAndHighlight : IStep
     {
-        public event Action OnStepFinished;
+        public event Action OnFunctionFinished;
 
-        public void StartStep(StepItem stepItem, StepFunction function, List<InteractableClass> interactables)
+        /// <summary>
+        /// Activate grab posibility and highlight interactable objects
+        /// </summary>
+        /// <param name="stepItem"></param>
+        /// <param name="function"></param>
+        /// <param name="interactables"></param>
+        /// <param name="onStepSkipped"></param>
+        public void StartStep(
+            StepItem stepItem,
+            StepFunction function,
+            List<InteractableClass> interactables,
+            Action onStepSkipped = null
+        )
         {
             Debug.Log("ActivateAndHighlight : IStep");
 
@@ -17,11 +32,17 @@ namespace PixoVR.Event
                 foreach (var item in interactables)
                 {
                     item.Interactive(true);
+
                     item.Highlight(true);
                 }
             }
 
-            OnStepFinished?.Invoke();
+            FunctionFinished();
+        }
+
+        public void FunctionFinished()
+        {
+            OnFunctionFinished?.Invoke();
         }
     }
 }
