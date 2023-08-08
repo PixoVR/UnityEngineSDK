@@ -1,4 +1,4 @@
-\page audio_sdk
+\page audio_sdk The Audio SDK
 
 ## Audio service
 All audio logic is encapsulated in the audio manager class, which is also used to play music and sounds. 

@@ -1,4 +1,4 @@
-\page login_sdk
+\page login_sdk The Login SDK
 
 This SDK includes a login scene. In the login scene we have a few important things
 
