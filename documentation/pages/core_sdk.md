@@ -1,4 +1,4 @@
-\page Core.SDK
+\page core_sdk
 
 It is a set of functionality for building an projects architecture. 
 Exists for storing very common things for all projects.

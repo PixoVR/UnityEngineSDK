@@ -1,4 +1,4 @@
-\page EventSystem.SDK
+\page eventSystem_sdk
 
 The most important part in project development, a system that is designed to easily create, modify, and control scripts in the editor
 

@@ -1,4 +1,4 @@
-\page AUTOHAND.SDK
+\page autohand_sdk
 
 An asset from an asset store that deals with a huge number of VR based things. 
 All VR interactions, items grabbing, laser pointer, player movement and headset rotation, teleportation are built on it.
