@@ -10,9 +10,12 @@ COPY	. .
 
 RUN	doxygen -v	# confirm doxygen version from docs-docker-base
 
-RUN	git submodule set-branch --branch main documentation/docs-doxygen && \
-	cd documentation/docs-doxygen && git pull origin main && cd ../../ && \
-	git submodule update --init documentation/docs-doxygen
+# ensure the doxygen stuff is most up to date
+RUN	cd /build && \
+	git submodule update --init --recursive && \
+	cd documentation/docs-doxygen && git pull origin main
+
+RUN	git fetch --tags
 
 ADD	$CACHEBREAKER skipcache
 
