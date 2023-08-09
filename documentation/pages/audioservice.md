@@ -2,7 +2,7 @@
 
 ## Audio service
 
-All audio logic is encapsulated in the audio manager class, which is also used to play music and sounds. 
+All audio logic is encapsulated in the \ref PixoVR.Audio.AudioService "AudioService" class, which is also used to play music and sounds. 
 
 It is also important to note that it is based on an asset from  Asset Store named - EazySoundManager.
 
