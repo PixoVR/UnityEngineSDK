@@ -4,7 +4,7 @@ The most important part in project development, a system that is designed to eas
 
 ## Scenarios
 
-The main system that controls all the scenarios in them is called /ref StepManager, it is here that all the steps of the scenario are executed, the transition between them and the execution of their functions on interactable objects.
+The main system that controls all the scenarios in them is called \ref StepManager, it is here that all the steps of the scenario are executed, the transition between them and the execution of their functions on interactable objects.
 
 The scenarios in our implementation are a scriptable object file with a number of configurations.
 
@@ -37,7 +37,7 @@ See step 3 to see what the typical structure of a simple two step scenario looks
 
 Examples of interactable objects:
 
-- /ref DoorWindowInteractable 
-- /ref DriverSeatInteractable 
-- /ref ElectricHornInteractable 
-- /ref FifthWheelSwitchInteractable 
+- \ref DoorWindowInteractable 
+- \ref DriverSeatInteractable 
+- \ref ElectricHornInteractable 
+- \ref FifthWheelSwitchInteractable 
