@@ -3,7 +3,7 @@
 This is a set of functionality for building a project's architecture.  It exists for storing very common things for all projects.
 
 
-# Events done better
+# Events better
 
 One of the implementations of the popular pattern - Signal bus.
 

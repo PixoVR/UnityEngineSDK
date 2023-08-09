@@ -14,12 +14,12 @@ All logic for working specifically with the keyboard is located in `/Runtime/SDK
 
 This SDK also deals with the login process. It checks whether errors have been generated. 
 
-In the case of successful login, it loads the next scene.
+In the case of successful login, it loads the next scene (lobby room).
 
 
 # Login Controller
 
-Link to all the parts that were described above, also deals with saving player data on the client.
+\ref PixoVR.Login.Samples.LoginController "Login controller" link to all the parts that were described above, also deals with saving player data on the client.
 
 Saving data is based on unity functionality (player prefs) and saved on the client's device 
 
