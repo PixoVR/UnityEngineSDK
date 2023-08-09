@@ -19,7 +19,7 @@ To interact with the scenario, you need to follow these steps:
 3. Change the item id, this is the actual id of the object by which it is accessed by the \ref PixoVR.Event.StepManager "StepManager" from step list (see screenshot 1)
 4. Open steps list (Windows-PIXO)
 5. Add step and create new id for it in StepId field
-6. Add function step and choose the function you need, see \ref PixoVR.Event.StepFunction StepFunction to find out the list of available functions or add your own function 
+6. Add function step and choose the function you need, see \ref PixoVR.Event.StepFunction "StepFunction" to find out the list of available functions or add your own function 
 7. Add interactive objects to the items for actions list on which the function you need will be called (see screenshot 2)
 
 To start the next step, add its id to the next steps list
@@ -34,10 +34,3 @@ See step 3 to see what the typical structure of a simple two step scenario looks
 \image html EventSystem_2.png "2"
 
 \image html EventSystem_3.png "3"
-
-Examples of interactable objects:
-
-- DoorWindowInteractable 
-- DriverSeatInteractable 
-- ElectricHornInteractable 
-- FifthWheelSwitchInteractable 
