@@ -17,7 +17,6 @@ namespace PixoVR.Audio
         public RepeatableAudio LastPlayedRepeatableAudio { get; private set; }
         public RepeatableAudio PlayOnceAudio { get; private set; }
 
-
         private const float _soundRepeatDelay = 30;
         private const float _mutedVolume = 0.001f;
         private bool _isSoundMuted = false;
@@ -50,8 +49,9 @@ namespace PixoVR.Audio
 
         /// <summary>
         /// Get voice over data Info by name
+        /// If VO data is missing from the data, it will return an error
         /// </summary>
-        /// <param name="voiceOverName"></param>
+        /// <param name="voiceOverName">id to search for a clip in the VO data </param>
         /// <returns></returns>
         public VoiceOverInfo GetOverOverData(string voiceOverName)
         {
@@ -66,9 +66,9 @@ namespace PixoVR.Audio
         }
 
         /// <summary>
-        /// 
+        /// If the clip is missing from the data, it will return an error
         /// </summary>
-        /// <param name="fxName"></param>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
         /// <returns></returns>
         public bool IsPlaying(string fxName)
         {
@@ -87,8 +87,8 @@ namespace PixoVR.Audio
         /// <summary>
         /// Play FX by fx name
         /// </summary>
-        /// <param name="fxName"></param>
-        /// <returns></returns>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
+        /// <returns>Will return -1 if no clip is found in VO data</returns>
         public int PlayFX(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
@@ -103,9 +103,10 @@ namespace PixoVR.Audio
         }
 
         /// <summary>
-        /// Play FX by fx name 
+        /// Play FX by fx name
+        /// If the clip is missing from the data, it will return an error
         /// </summary>
-        /// <param name="fxName"></param>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
         /// <param name="loop"></param>
         public void PlayFX(string fxName, bool loop)
         {
@@ -121,9 +122,10 @@ namespace PixoVR.Audio
         }
 
         /// <summary>
-        /// Play FX by fx name 
+        /// Play FX by fx name
+        /// If the clip is missing from the data, it will return an error
         /// </summary>
-        /// <param name="fxName"></param>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
         /// <param name="volume"></param>
         /// <param name="loop"></param>
         public void PlayFX(string fxName, float volume, bool loop)
@@ -141,9 +143,10 @@ namespace PixoVR.Audio
 
 
         /// <summary>
-        /// Play 3d FX by fx name 
+        /// Play 3d FX by fx name
+        /// If the clip is missing from the data, it will return an error
         /// </summary>
-        /// <param name="fxName"></param>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
         /// <param name="volume"></param>
         /// <param name="loop"></param>
         public int PlaySpatiallyFX(string fxName, float volume, bool loop, Transform sourceTransform)
@@ -210,6 +213,12 @@ namespace PixoVR.Audio
             EazySoundManager.GetAudio(audioID)?.SetVolume(volume);
         }
 
+        /// <summary>
+        /// Set sfx volume
+        /// If the clip is missing from the data, it will return an warning
+        /// </summary>
+        /// <param name="name">id to search for a clip in the VO data </param>
+        /// <param name="volume"></param>
         public void SetSfxVolume(string name, float volume)
         {
             var fx = EazySoundManager.GetAudio(name);
@@ -241,8 +250,9 @@ namespace PixoVR.Audio
 
         /// <summary>
         /// Stop fx by name
+        /// If the clip is missing from the data, it will return an error
         /// </summary>
-        /// <param name="fxName"></param>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
         public void StopFx(string fxName)
         {
             var clip = soundsFx.GetAudioClipVO(fxName);
@@ -263,8 +273,9 @@ namespace PixoVR.Audio
 
         /// <summary>
         /// Stop fx by id
+        /// If the clip is missing from the data, it will return an warning
         /// </summary>
-        /// <param name="fxId"></param>
+        /// <param name="fxId">id to search for a clip in the VO data </param>
         public void StopFxById(int fxId)
         {
             var audio = EazySoundManager.GetSoundAudio(fxId);
@@ -282,7 +293,7 @@ namespace PixoVR.Audio
         /// <summary>
         /// Play fx by name and stop the others that are playing
         /// </summary>
-        /// <param name="fxName"></param>
+        /// <param name="fxName">id to search for a clip in the VO data </param>
         public void PlayOnlyOneFX(string fxName)
         {
             StopAllFx();
@@ -307,9 +318,10 @@ namespace PixoVR.Audio
         }
 
         /// <summary>
-        /// Play voice over by id 
+        /// Play voice over by id
+        /// If the clip is missing from the data, it will return an error
         /// </summary>
-        /// <param name="voiceOver"></param>
+        /// <param name="voiceOver">id to search for a clip in the VO data </param>
         public void PlayVoice(string voiceOver)
         {
             var clip = voices.GetAudioClipVO(voiceOver);
@@ -338,7 +350,7 @@ namespace PixoVR.Audio
         /// <summary>
         /// Play voice repeating it at a certain time intervals
         /// </summary>
-        /// <param name="voiceOverName"></param>
+        /// <param name="voiceOverName">id to search for a clip in the VO data</param>
         public void PlayRepeatable(string voiceOverName)
         {
             if (LastPlayedRepeatableAudio != null)
@@ -358,16 +370,9 @@ namespace PixoVR.Audio
         /// <summary>
         /// Play once time by voice over name
         /// </summary>
-        /// <param name="voiceOverName"></param>
+        /// <param name="voiceOverName">id to search for a clip in the VO data</param>
         public void PlayOnceTime(string voiceOverName)
         {
-            // if (PlayOnceAudio != null)
-            // {
-            //     if (PlayOnceAudio.Name == voiceOverName)
-            //     {
-            //         return;
-            //     }
-            // }
             var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
 
             PlayOnceTime(voiceOverAudioClip, voiceOverName);
@@ -375,8 +380,9 @@ namespace PixoVR.Audio
 
         /// <summary>
         /// Update last repeatable
+        /// Used to restore the last played audio
         /// </summary>
-        /// <param name="voiceOverName"></param>
+        /// <param name="voiceOverName">id to search for a clip in the VO data</param>
         public void UpdateLastRepeatable(string voiceOverName)
         {
             var voiceOverAudioClip = voices.GetAudioClipVO(voiceOverName);
@@ -393,14 +399,15 @@ namespace PixoVR.Audio
 
         /// <summary>
         /// Play repeatable voice over
+        /// 
         /// </summary>
         /// <param name="clip"></param>
-        /// <param name="voiceOverName"></param>
+        /// <param name="voiceOverName">id to search for a clip in the VO data </param>
         public void PlayRepeatable(AudioClip clip, string voiceOverName)
         {
             if (clip == null)
             {
-                Debug.Log("No Audio File");
+                Debug.LogError("No Audio File");
                 RepeatableAudioStopped?.Invoke();
                 return;
             }
@@ -420,12 +427,12 @@ namespace PixoVR.Audio
         /// Play once time audio clip
         /// </summary>
         /// <param name="clip"></param>
-        /// <param name="voiceOverName"></param>
+        /// <param name="voiceOverName">id to search for a clip in the VO data </param>
         public void PlayOnceTime(AudioClip clip, string voiceOverName)
         {
             if (clip == null)
             {
-                Debug.Log("No Audio File");
+                Debug.LogError("No Audio File");
                 string idVO = LastPlayedRepeatableAudio.Name;
                 LastPlayedRepeatableAudio = null;
                 OnceTimeAudioStopped?.Invoke(idVO);
@@ -469,7 +476,7 @@ namespace PixoVR.Audio
         }
 
         /// <summary>
-        /// Play last played repeatable voice over 
+        /// Play last played repeatable voice over from the moment it stopped
         /// </summary>
         public void PlayLastRepeatable()
         {
@@ -484,7 +491,8 @@ namespace PixoVR.Audio
 
 
         /// <summary>
-        /// Stop currently playing repeatable voice over
+        /// Stop currently playing repeatable voice over and remove its state
+        /// Used for hard manual stop without notifying of the step manager
         /// </summary>
         public void StopRepeatable()
         {
@@ -502,7 +510,8 @@ namespace PixoVR.Audio
         }
 
         /// <summary>
-        /// Pause currently playing repeatable voice over
+        /// Pause currently playing repeatable voice over and save its state
+        /// Stop currently playing repeatable and saving the moment at which the music ended without notifying of the step manager
         /// </summary>
         public void PauseRepeatable()
         {
@@ -520,6 +529,7 @@ namespace PixoVR.Audio
 
         /// <summary>
         /// Temporarily stop currently playing repeatable voice over
+        /// Stop currently playing repeatable  and saving the moment at which the music ended with notifying of the step manager
         /// </summary>
         public void StopRepeatableTemporarily()
         {
