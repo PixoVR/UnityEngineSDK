@@ -7,11 +7,19 @@ using UnityEngine;
 
 namespace PixoVR.Audio
 {
+    /// <summary>
+    /// Data that stores all information about voice overs
+    /// </summary>
     [CreateAssetMenu(menuName = "Scenarios Data Menu/Create VoiceOver Data", fileName = "VoiceOverData", order = 3)]
     public class VoiceOverData : ScriptableObject
     {
         [SerializeField][Searchable] private List<VoiceOverInfo> _voiceOverInfos = new List<VoiceOverInfo>();
 
+        /// <summary>
+        /// Get voiceover audio clip by id
+        /// </summary>
+        /// <param name="voID"></param>
+        /// <returns></returns>
         public AudioClip GetAudioClipVO(string voID)
         {
             var voiceOverInfo = _voiceOverInfos.SingleOrDefault(x => x.id == voID);
@@ -26,6 +34,11 @@ namespace PixoVR.Audio
             return voiceOverInfo.voiceOver;
         }
 
+        /// <summary>
+        ///  Get voiceover info by id
+        /// </summary>
+        /// <param name="voID"></param>
+        /// <returns></returns>
         public VoiceOverInfo GetDataVO(string voID)
         {
             VoiceOverInfo voiceOverInfo = _voiceOverInfos.SingleOrDefault(x => x.id == voID);
