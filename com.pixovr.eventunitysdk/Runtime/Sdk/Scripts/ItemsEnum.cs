@@ -333,6 +333,8 @@
         STATIC_GUIDE_UI_ON_CAB = 394,
         
         FINISH_INSPECTION_REMINDER = 400,
+        THROTTLE_AND_TACHOMETER = 401,
+        
         
         WORKER_LEFT = 78,
         WORKER_RIGHT = 85,
