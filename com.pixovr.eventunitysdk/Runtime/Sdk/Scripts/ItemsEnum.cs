@@ -103,6 +103,7 @@
         LeverTurnSignalDOWN = 31,
         LeverTurnSignalUP = 32,
         LeverTurnSignalTOWARDS = 33,
+        LeverTurnSignalFOWARDS = 410,
         LeverTurnSignalClick = 270,
 
         //---//
