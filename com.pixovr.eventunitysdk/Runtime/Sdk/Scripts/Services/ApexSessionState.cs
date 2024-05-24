@@ -13,5 +13,7 @@ namespace PixoVR.Event
         public int MinimumPassingScore { get; set; }
 
         public DateTime StartTime { get; set; }
+
+        public bool LoggedFromHub { get; set; }
     }
 }

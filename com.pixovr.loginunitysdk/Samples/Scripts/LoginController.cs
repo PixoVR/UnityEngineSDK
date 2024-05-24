@@ -16,16 +16,19 @@ namespace PixoVR.Login.Samples
         private const string REMEMBER_ME_PLAYER_PREF = "rememberMe";
         
         private bool isRememberCredentials;
+        private bool isLoggedFromHub = false;
 
         private SceneLoader _sceneLoader;
 
         private void OnEnable()
         {
+            _sceneLoader = GetComponent<SceneLoader>();
             ApexSystem.Instance.OnPingFailed.AddListener(OnApexPingFailed);
             ApexSystem.Instance.OnPingSuccess.AddListener(OnApexPingSucceeded);
             
             ApexSystem.Ping();
             _loginScreen.SetOnlineMode(Mode.Unknown);
+            //OnLoginButtonClicked("dberezniak@n-ix.com", "PixoSecrets!");
             _loginScreen.LoginButtonClicked += OnLoginButtonClicked;
             _loginScreen.RememberMeToggleValueChanged += OnRememberMeToggleValueChanged;
         }
@@ -41,12 +44,25 @@ namespace PixoVR.Login.Samples
 
         private void Start()
         {
+            StatesService.SaveState(new ApexSessionState());
+            ApexSystem.Instance.OnModuleAccessSuccess.AddListener(OnLoginSuccess);
+            ApexSystem.Instance.OnLoginFailed.AddListener(OnLoginError);
+            ApexSystem.Instance.OnModuleAccessFailed.AddListener(OnLoginError);
+            
+            if (LoginFromHub())
+            {
+                Debug.Log("HUB_APP: Logged in from Hub");
+                isLoggedFromHub = true;
+                return;
+            }
+
+            isLoggedFromHub = false;
+            Debug.Log("HUB_APP: Regular login");
             TryRestoreRememberMeState();
             if (isRememberCredentials)
             {
                 TryGetRememberedCredentials();
             }
-            _sceneLoader = GetComponent<SceneLoader>();
         }
 
         private void OnApexPingFailed(HttpResponseMessage info)
@@ -88,9 +104,6 @@ namespace PixoVR.Login.Samples
 
         private void OnLoginButtonClicked(string login, string password)
         {
-            ApexSystem.Instance.OnLoginSuccess.AddListener(OnLoginSuccess);
-            ApexSystem.Instance.OnLoginFailed.AddListener(OnLoginError);
-
             Debug.Log($"SavedCredsTest::OnLoginButtonClicked isRememberCredentials {isRememberCredentials}");
             
             if (isRememberCredentials)
@@ -112,21 +125,22 @@ namespace PixoVR.Login.Samples
                 PlayerPrefs.DeleteKey(PASSWORD_PLAYER_PREF);
             }
 
-            StatesService.SaveState(new ApexSessionState());
-
             ApexSystem.Login(login, password);
         }
 
         private void OnLoginSuccess(LoginResponseContent info)
         {
-            Debug.Log("OnLoginSuccess " + info);
+            Debug.Log($"OnLoginSuccess {info != null}");
 
             var apexSessionState = StatesService.GetState<ApexSessionState>();
-
+            Debug.Log($"OnLoginSuccess apexSessionState {apexSessionState != null}");
+            
             apexSessionState.IsLoggedIn = true;
-            apexSessionState.Email = info.Email;
-            apexSessionState.UserName = info.First + " " + info.Last;
-            apexSessionState.MinimumPassingScore = info.MinimumPassingScore;
+            apexSessionState.Email = info?.Email;
+            apexSessionState.UserName = info?.First + " " + info?.Last;
+            apexSessionState.MinimumPassingScore = info != null ? info.MinimumPassingScore : 0;
+            apexSessionState.LoggedFromHub = isLoggedFromHub;
+            Debug.Log($"HUB_APP: apexSessionState.LoggedFromHub {apexSessionState.LoggedFromHub}");
 
             StatesService.SaveState(apexSessionState);
 
@@ -138,6 +152,24 @@ namespace PixoVR.Login.Samples
             Debug.Log("OnLoginError " + info.Message);
 
             _loginScreen.ShowErrorMessage(info.Message);
+        }
+
+        private bool LoginFromHub()
+        {
+            if (!LoginUtils.CheckHubInstalled())
+            {
+                Debug.Log($"HUB_APP: Hub App not installed");
+                return false;
+            }
+            
+            string token = ApexSystem.Instance._GetAuthenticationToken();
+            Debug.Log($"HUB_APP: LoginFromHub token {token}");
+            if (!string.IsNullOrEmpty(token))
+            {
+                return ApexSystem.Instance._LoginWithToken(token);
+            }
+
+            return false;
         }
     }
 }
