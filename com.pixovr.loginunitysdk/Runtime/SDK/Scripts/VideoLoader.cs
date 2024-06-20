@@ -40,8 +40,6 @@ namespace PixoVR.Login
                 videoPlayer = GetComponent<VideoPlayer>();
             }
 
-            OnFinish.AddListener(() => { loginscreen.SetActive(true); });
-
             StartCoroutine(VideoDelay(() => { OnFinish.Invoke(); }));
         }
 

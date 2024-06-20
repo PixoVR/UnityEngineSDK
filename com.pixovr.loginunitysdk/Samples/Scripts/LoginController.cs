@@ -2,6 +2,7 @@ using PixoVR.Apex;
 using PixoVR.Apex.XAPI;
 using PixoVR.Event;
 using System;
+using System.Collections;
 using System.Net.Http;
 using UnityEngine;
 
@@ -9,8 +10,10 @@ namespace PixoVR.Login.Samples
 {
     public class LoginController : MonoBehaviour
     {
+        [SerializeField] private GameObject _loginUIRoot;
         [SerializeField] private LoginScreen _loginScreen;
 
+        private const int HUB_LOGIN_FALLBACK_TIMEOUT = 4;
         private const string LOGIN_PLAYER_PREF = "login";
         private const string PASSWORD_PLAYER_PREF = "password";
         private const string REMEMBER_ME_PLAYER_PREF = "rememberMe";
@@ -62,6 +65,19 @@ namespace PixoVR.Login.Samples
             if (isRememberCredentials)
             {
                 TryGetRememberedCredentials();
+            }
+        }
+
+        public void PromoVideoFinished()
+        {
+            Debug.Log($"HUB_APP: Promo video finished. isLoggedFromHub {isLoggedFromHub}");
+            if (!isLoggedFromHub)
+            {
+                _loginUIRoot.SetActive(true);
+            }
+            else
+            {
+                StartCoroutine(FallbackFromHubLogin());
             }
         }
 
@@ -170,6 +186,14 @@ namespace PixoVR.Login.Samples
             }
 
             return false;
+        }
+
+        private IEnumerator FallbackFromHubLogin()
+        {
+            Debug.Log($"HUB_APP: FallbackFromHubLogin started for {HUB_LOGIN_FALLBACK_TIMEOUT}");
+            yield return new WaitForSeconds(HUB_LOGIN_FALLBACK_TIMEOUT);
+            _loginUIRoot.SetActive(true);
+            Debug.Log($"HUB_APP: FallbackFromHubLogin finished after timeout, activating regular login UI");
         }
     }
 }

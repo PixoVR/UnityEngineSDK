@@ -357,15 +357,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e17ef0e07b7db34c9aea6ffca41e822, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serverIP: https://module.pixovr.com/
+  platformTargetServer: 0
+  serverIP: https://module.pixovr.com
   moduleID: 200
   moduleName: PreTrip Vehicle Inspection InVehicle System
   moduleVersion: 1.00.00
   scenarioID: Generic
+  runSetupOnAwake: 1
+  loginCheckModuleAccess: 1
+  heartbeatTime: 5
   OnPingSuccess:
     m_PersistentCalls:
       m_Calls: []
   OnPingFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  OnModuleAccessSuccess:
+    m_PersistentCalls:
+      m_Calls: []
+  OnModuleAccessFailed:
     m_PersistentCalls:
       m_Calls: []
   OnLoginSuccess:
@@ -378,6 +388,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnGetUserFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  OnGetUserModulesSuccess:
+    m_PersistentCalls:
+      m_Calls: []
+  OnGetUserModulesFailed:
     m_PersistentCalls:
       m_Calls: []
   OnJoinSessionSuccess:
@@ -605,6 +621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c51874258003b264eb1f331e51a5af44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _loginUIRoot: {fileID: 1471835264}
   _loginScreen: {fileID: 274304772}
 --- !u!4 &1477129470
 Transform:
@@ -634,35 +651,40 @@ PrefabInstance:
       objectReference: {fileID: 1471835264}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1471835264}
+      objectReference: {fileID: 1477129469}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
+      value: PromoVideoFinished
       objectReference: {fileID: 0}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: PixoVR.Login.Samples.LoginController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2102569200, guid: 9e6359e633523544397e58acab42b5f4, type: 3}
       propertyPath: OnFinish.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2767674142519566453, guid: 9e6359e633523544397e58acab42b5f4,
+        type: 3}
+      propertyPath: m_BlockingMask.m_Bits
+      value: 4026540279
       objectReference: {fileID: 0}
     - target: {fileID: 2767674142519566454, guid: 9e6359e633523544397e58acab42b5f4,
         type: 3}
