@@ -164,3 +164,7 @@ PluginDev/[Aa]ssets/[Ss]treamingAssets/aa/*
 
 Pico Unity Integration SDK-2.0.5/[Aa]ssets/[Ss]treamingAssets/aa.meta
 Pico Unity Integration SDK-2.0.5/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+.DS_Store
+*.swo
+*.swp
